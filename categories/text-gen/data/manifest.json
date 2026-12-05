@@ -528,7 +528,7 @@
     "key": "step-5-preview-600b",
     "label": "Step-5 Preview (600B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
-    "config": "https://hf-mirror.com/SHSLab/Step-5-Preview-BF16/resolve/main/config.json",
+    "config": "https://hf-mirror.com/stepfun-ai/Step-5-Preview/resolve/main/config.json",
     "family": "stepfun",
     "path": "models/stepfun/step-5-preview-600b",
     "date": "2026-09-20",
@@ -2756,21 +2756,6 @@
     "stats": {
       "downloads30d": 621,
       "likes": 149,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "step-5-preview",
-    "label": "Step-5 Preview (~629B-A32B)",
-    "figure": null,
-    "config": "https://hf-mirror.com/stepfun-ai/Step-5-Preview/resolve/main/config.json",
-    "family": "stepfun",
-    "path": "models/stepfun/step-5-preview",
-    "date": "2026-09-20",
-    "dateSource": "hf-created",
-    "stats": {
-      "downloads30d": 13265,
-      "likes": 168,
       "src": "hf"
     }
   },
