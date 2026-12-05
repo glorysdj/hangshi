@@ -4,7 +4,7 @@
 
 ## 两个 tab
 
-**谱系图** = 下面三张图。**Forward 解剖**（锚点 `#forward`）= 给代表模型做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B，其它架构陆续补。🐻‍❄️
+**谱系图** = 下面三张图。**模型Pipeline**（锚点 `#forward`，即 forward 解剖）= 给代表模型做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B，其它架构陆续补。🐻‍❄️
 
 ## 三张图
 
@@ -22,7 +22,7 @@
 
 图上规则：白名单家族各占一行（按最新发布时间倒序），其余家族合并进 Other 带（名字带 `家族名/` 前缀）；高亮圈 = 每家族最新一代（发布超过 3 个月自动取消），白名单家族的高亮模型标签带黄底，名字带 "Flash" 且发布 6 个月内的标签带绿底；模型名里的参数量（XXB）与激活量（AXXB）一律加粗；没有官方品牌色的家族按家族名哈希取稳定配色；三谱分色系——时间谱保留品牌色原味，尺寸谱把家族色相按原顺序映射进冷青蓝窗，性能谱映射进暖金窗（跨图家族色相变、排序不变，泳道与标签仍负责认家族）；hover 任意模型看参数、激活、下载量、Elo、单科分。🐻‍❄️
 
-本地预览：`cd web && python3 -m http.server 8021`，打开 http://127.0.0.1:8021/ ，Forward 解剖在 http://127.0.0.1:8021/#forward 🐻‍❄️
+本地预览：`cd web && python3 -m http.server 8021`，打开 http://127.0.0.1:8021/ ，模型Pipeline 在 http://127.0.0.1:8021/#forward 🐻‍❄️
 
 ## 数据
 

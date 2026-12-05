@@ -130,10 +130,10 @@
 <body class="viz-root">
 <h1><img class="sitelogo" src="logo.png" alt="行什">
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
-  <span class="tagline">开源模型架构谱系与 forward 解剖 / text-generation</span></h1>
+  <span class="tagline">开源模型架构谱系 · 模型 Pipeline / text-generation</span></h1>
 <div class="sub" id="meta"></div>
 <div class="tabs">
-  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">Forward 解剖</button>
+  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型Pipeline</button>
 </div>
 <section id="tab-charts">
 <div class="legend">
@@ -675,7 +675,7 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
   :r.stats.downloadsTotal!=null?fmtN(r.stats.downloadsTotal):'—';
 </script>
 <script>
-/* ================= Tab 2 · Forward 解剖：Llama-3.1-8B =================
+/* ================= Tab 2 · 模型Pipeline（forward 解剖）：Llama-3.1-8B =================
    方法沿用 InfoQ《如何定量分析 Llama 3》：matmul FLOPs = 2·M·K·N，shape 记 [B,S,H]。
    代码锚点（抓取自各仓库 main 分支，行号按此 commit 核对）：
      T = transformers @bdc94eee (2026-11-25) src/transformers/models/llama/modeling_llama.py
