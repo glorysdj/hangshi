@@ -159,8 +159,8 @@
     "label": "Marin Mochi (535B-A23B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/marin-mochi-535b-a23b.webp",
     "config": "https://hf-mirror.com/open-athena/Marin-Mochi-535B-A23B/resolve/main/config.json",
-    "family": "community",
-    "path": "models/community/marin-mochi-535b-a23b",
+    "family": "marin",
+    "path": "models/marin/marin-mochi-535b-a23b",
     "date": "2026-11-17",
     "dateSource": "gallery",
     "stats": {
