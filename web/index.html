@@ -199,8 +199,10 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   // direct labels on highlights (drawn last, above everything)
   // name always carries params, e.g. "Qwen4 (35B-A3B)"
   const sizeTag = r => `${fmtB(r.totalB)}${r.activeB? '-A'+fmtB(r.activeB) : ''}`;
-  const withSize = r => /\(\s*~?\d+(\.\d+)?\s*[BT]/.test(r.label)
-    ? r.label : `${r.label} (${sizeTag(r)})`;
+  const withSize = r => {
+    const m = r.label.match(/\(\s*(~?\d+(?:\.\d+)?\s*[BT](?:\s*-\s*A\d+(?:\.\d+)?\s*[BT])?)\s*\)\s*$/);
+    return `${r.label.replace(/\s*\([^)]*\)\s*$/, '')} - ${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`;
+  };
   const hl = placed.filter(r=>r.hl);
   const byF = {};
   hl.forEach(r => (byF[r.family] ??= []).push(r));
