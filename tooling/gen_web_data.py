@@ -19,6 +19,13 @@ FAM_NAME = {
  'marin':'Marin',
  'fdtn':'FDTN','gigachat':'GigaChat','ibm':'IBM','jetbrains':'JetBrains',
  'reflection':'Reflection','upstage':'Upstage','weibo':'Weibo','misc':'Misc',
+ # one-off vendors pulled out of 'misc' (family = their HF org)
+ 'openeurollm':'OpenEuroLLM','ovhaimlm':'OVHaiLLM','datologyai':'DatologyAI',
+ 'nous':'Nous Research','domyn':'Domyn','recursive':'Recursive',
+ 'alephalpha':'Aleph Alpha','naiveai':'NaiveAI','yandex':'Yandex','ornith':'Ornith AI',
+ 'amd':'AMD','motif':'Motif Technologies','badtheorylabs':'Bad Theory Labs',
+ 'soofi':'Soofi Project','infix':'InfiX','blackforest':'Black Forest Labs',
+ 'caveman':'Caveman',
 }
 # Official marketed sizes for models whose gallery/manifest label omits them (B units).
 KNOWN_SIZE_B = {
@@ -36,7 +43,6 @@ KNOWN_SIZE_B = {
 OVERRIDE_SIZE_B = {
  'llama-4-scout': (109.0, 17.0), 'llama-4-maverick': (400.0, 17.0),
  'gpt-oss-20b': (20.0, 3.6), 'gpt-oss-120b': (117.0, 5.1),
- 'gpt-oss-safeguard-20b': (20.0, 3.6), 'gpt-oss-safeguard-120b': (117.0, 5.1),
  'mixtral-8x7b': (47.0, 13.0), 'mixtral-8x7b-instruct': (47.0, 13.0),
  'mixtral-8x22b': (141.0, 39.0),
  # README labels 'MiniCPM-2B' parses to 2.0; official figure is 2.4B
@@ -49,6 +55,9 @@ OVERRIDE_SIZE_B = {
 TOTAL = re.compile(r'(\d+(?:\.\d+)?)\s*([BT])\b')
 ACTIVE = re.compile(r'A\s*(\d+(?:\.\d+)?)\s*([BT])\b')
 KEY_SIZE = re.compile(r'(\d+(?:\.\d+)?)b\b')
+# "7A1B"-style compact labels: total glued to A-active. A plain TOTAL scan
+# would read the active token as the total (Olala v1.0 Mini 7A1B -> 1B bug)
+COMPACT = re.compile(r'(?<![\w.])(\d+(?:\.\d+)?)A(\d+(?:\.\d+)?)([BT])\b')
 
 
 def to_b(num, unit):
@@ -135,6 +144,11 @@ def main():
             if active is None:
                 k = re.search(r'-a(\d+(?:\.\d+)?)b\b', e['key'])
                 active = float(k.group(1)) if k else None
+            cm = COMPACT.search(label)
+            if cm and (total is None or (active is not None and total <= active)):
+                total = to_b(cm.group(1), cm.group(3))
+                if active is None:
+                    active = to_b(cm.group(2), cm.group(3))
             if total is None and e['key'] in KNOWN_SIZE_B:
                 total, known_a = KNOWN_SIZE_B[e['key']]
                 if active is None:

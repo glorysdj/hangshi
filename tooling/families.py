@@ -14,6 +14,13 @@ FAMILIES = [
     ('tulu', 'ai2'), ('olmicro', 'ai2'), ('antares', 'fdtn'), ('solar', 'upstage'),
     ('muse', 'meta'), ('beam', 'reflection'), ('step', 'stepfun'),
     ('vibethinker', 'weibo'), ('nanbeige', 'nanbeige'), ('marin', 'marin'),
+    # one-off vendors (2026-12 audit: pulled out of 'misc')
+    ('openeurollm', 'openeurollm'), ('olala', 'ovhaimlm'), ('datology', 'datologyai'),
+    ('arete', 'nous'), ('domyn', 'domyn'), ('flint', 'recursive'),
+    ('kolibri', 'alephalpha'), ('naive', 'naiveai'), ('aliceai', 'yandex'),
+    ('ornith', 'ornith'), ('instella', 'amd'), ('motif', 'motif'),
+    ('btl', 'badtheorylabs'), ('soofi', 'soofi'), ('north-mini', 'cohere'),
+    ('infix', 'infix'), ('flung', 'blackforest'), ('caveling', 'caveman'),
 ]
 
 
