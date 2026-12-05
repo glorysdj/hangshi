@@ -159,7 +159,12 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     const x=Math.min(ev.clientX+14, innerWidth-320), y=Math.min(ev.clientY+14, innerHeight-260);
     tip.style.left=x+'px'; tip.style.top=y+'px';
   };
-  placed.forEach(r=>{
+  // z-order: oldest/dimmest first, highlights last on top
+  const drawOrder = [...placed].sort((a,b)=>{
+    const rank = r => r.hl ? 2 : (r.dim ? 0 : 1);
+    return rank(a)-rank(b) || (a.date||'').localeCompare(b.date||'');
+  });
+  drawOrder.forEach(r=>{
     const fill = r.dim ? 'var(--dim)' : (r.moe?'var(--moe)':'var(--dense)');
     let m;
     if(r.moe){
