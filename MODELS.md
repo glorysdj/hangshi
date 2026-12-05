@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（106）
+## category: text-gen（116）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -87,6 +87,16 @@
 | Nemotron 3 Ultra (550B-A55B) | nvidia | `models/nvidia/nemotron-3-ultra-550b-a55b` | ✓ |
 | Nemotron 3.5 Lightning (30B-A3B) | nvidia | `models/nvidia/nemotron-3-5-lightning-30b-a3b` | ✓ |
 | Nemotron 3.5 Super VL (120B-A12B) | nvidia | `models/nvidia/nemotron-3-5-super-vl-120b-a12b` | ✓ |
+| Qwen3 (0.6B) | qwen | `models/qwen/qwen3-0-6b` | ✓ |
+| Qwen3 (1.7B) | qwen | `models/qwen/qwen3-1-7b` | ✓ |
+| Qwen3 (14B) | qwen | `models/qwen/qwen3-14b` | ✓ |
+| Qwen3 (235B-A22B) | qwen | `models/qwen/qwen3-235b-a22b` | ✓ |
+| Qwen3 (30B-A3B) | qwen | `models/qwen/qwen3-30b-a3b` | ✓ |
+| Qwen3 (32B) | qwen | `models/qwen/qwen3-32b` | ✓ |
+| Qwen3 (4B) | qwen | `models/qwen/qwen3-4b` | ✓ |
+| Qwen3 (8B) | qwen | `models/qwen/qwen3-8b` | ✓ |
+| Qwen3-Next (80B-A3B) | qwen | `models/qwen/qwen3-next-80b-a3b` | ✓ |
+| Qwen3.5 (122B-A10B) | qwen | `models/qwen/qwen3-5-122b` | ✓ |
 | Qwen3.5 (397B) | qwen | `models/qwen/qwen3-5-397b` | ✓ |
 | Qwen3.6 (27B) | qwen | `models/qwen/qwen3-6-27b` | ✓ |
 | Qwen3.6 (35B-A3B) | qwen | `models/qwen/qwen3-6-35b-a3b` | ✓ |
@@ -113,4 +123,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：misc×17, ant×10, tencent×8, qwen×6, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：misc×17, qwen×16, ant×10, tencent×8, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
