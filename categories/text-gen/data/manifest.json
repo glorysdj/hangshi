@@ -814,5 +814,37 @@
     "config": "https://hf-mirror.com/moonshotai/Kimi-K2.5/resolve/main/config.json",
     "family": "kimi",
     "path": "models/kimi/kimi-k2-5"
+  },
+  {
+    "key": "hunyuan-0-5b",
+    "label": "Hunyuan 0.5B-Instruct",
+    "family": "tencent",
+    "path": "models/tencent/hunyuan-0-5b",
+    "figure": null,
+    "config": "https://hf-mirror.com/tencent/Hunyuan-0.5B-Instruct/resolve/main/config.json"
+  },
+  {
+    "key": "hunyuan-1-8b",
+    "label": "Hunyuan 1.8B-Instruct",
+    "family": "tencent",
+    "path": "models/tencent/hunyuan-1-8b",
+    "figure": null,
+    "config": "https://hf-mirror.com/tencent/Hunyuan-1.8B-Instruct/resolve/main/config.json"
+  },
+  {
+    "key": "hunyuan-4b",
+    "label": "Hunyuan 4B-Instruct",
+    "family": "tencent",
+    "path": "models/tencent/hunyuan-4b",
+    "figure": null,
+    "config": "https://hf-mirror.com/tencent/Hunyuan-4B-Instruct/resolve/main/config.json"
+  },
+  {
+    "key": "hunyuan-7b",
+    "label": "Hunyuan 7B-Instruct",
+    "family": "tencent",
+    "path": "models/tencent/hunyuan-7b",
+    "figure": null,
+    "config": "https://hf-mirror.com/tencent/Hunyuan-7B-Instruct/resolve/main/config.json"
   }
 ]

@@ -113,8 +113,12 @@ def main() -> None:
     entries = parse(page)
     print(f"parsed {len(entries)} architecture cards")
     (CAT / "data").mkdir(exist_ok=True)
-    (CAT / "data" / "manifest.json").write_text(
-        json.dumps(entries, indent=2, ensure_ascii=False))
+    mfp = CAT / "data" / "manifest.json"
+    if mfp.exists():  # keep manually-added entries not present in the gallery
+        old = json.loads(mfp.read_text())
+        gallery_keys = {e["key"] for e in entries}
+        entries += [e for e in old if e["key"] not in gallery_keys]
+    mfp.write_text(json.dumps(entries, indent=2, ensure_ascii=False))
 
     fails = 0
     with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:

@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（102）
+## category: text-gen（106）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -98,6 +98,10 @@
 | Sarvam (30B) | sarvam | `models/sarvam/sarvam-30b` | ✓ |
 | Step 3.5 Flash (196B) | stepfun | `models/stepfun/step-3-5-flash-196b` | ✓ |
 | Step-5 Preview (600B) | stepfun | `models/stepfun/step-5-preview-600b` | — |
+| Hunyuan 0.5B-Instruct | tencent | `models/tencent/hunyuan-0-5b` | ✓ |
+| Hunyuan 1.8B-Instruct | tencent | `models/tencent/hunyuan-1-8b` | ✓ |
+| Hunyuan 4B-Instruct | tencent | `models/tencent/hunyuan-4b` | ✓ |
+| Hunyuan 7B-Instruct | tencent | `models/tencent/hunyuan-7b` | ✓ |
 | Tencent Hy3-preview (295B-A21B) | tencent | `models/tencent/tencent-hy3-preview-295b-a21b` | ✓ |
 | Tencent Hy4 (770B-A49B) | tencent | `models/tencent/tencent-hy4-770b-a49b` | ✓ |
 | Tencent Hy4-flash (220B-A12B) | tencent | `models/tencent/tencent-hy4-flash-220b-a12b` | ✓ |
@@ -109,4 +113,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：misc×17, ant×10, qwen×6, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, tencent×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：misc×17, ant×10, tencent×8, qwen×6, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
