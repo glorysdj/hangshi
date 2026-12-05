@@ -1,4 +1,6 @@
-# hangshi
+# 行什 hangshi
+
+<img src="web/logo.png" alt="行什" width="72">
 
 整理所有开源模型的架构信息。🐻‍❄️
 
