@@ -117,11 +117,11 @@ Promise.all([
     'openai','llama','thinkingmachines','minicpm']);
   const inTop = r => TOP.has(r.family);
   // pinned families get own rows (newest first); everything else shares one
-  // "Other" band 6 rows tall, labels prefixed "Family/"
+  // "Other" band 8 rows tall, labels prefixed "Family/"
   const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
     .sort((a,b)=>(famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b));
   const fams = placed.some(r=>!inTop(r)) ? topFams.concat(['other']) : topFams;
-  const RH = f => f==='other' ? 6*ROW : ROW;
+  const RH = f => f==='other' ? 8*ROW : ROW;
   const bandTop = i => T + fams.slice(0,i).reduce((s,f)=>s+RH(f), 0);
   const bandIdx = f => fams.indexOf(TOP.has(f) ? f : 'other');
   const FAMNM = {};
@@ -257,7 +257,7 @@ Promise.all([
   placed.forEach(r=>{ (byFam[r.family]??=[]).push(r); });
   const laneAssign = (list, band)=>{
     const yi = bandIdx(list[0].family);
-    const nL = band ? 10 : 3;
+    const nL = band ? 14 : 3;
     const xs = new Map(list.map(r=>[r, xOf(r)]));
     list.sort((a,b)=>xs.get(a)-xs.get(b));
     const lastX=Array(nL).fill(-99), lastF=Array(nL).fill(0);
