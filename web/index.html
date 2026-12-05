@@ -8,26 +8,35 @@
 <style>
   .viz-root {
     color-scheme: light;
-    --surface-1: #ffffff; --page: #f9f9f9;
-    --text-primary: #191919; --text-secondary: #666666;
-    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
-    --dense: #257de0; --moe: #f47230; --dim: #b9b9b9;
+    --serif: "Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --page: #f6f5f1; --surface-1: #fdfcf9;
+    --text-primary: #1d1f21; --text-secondary: #5c6066;
+    --grid: #e5e3dc; --axis: #c4c1b8; --ring: rgba(29,31,33,.13);
+    --accent: #14675f; --gold: #c89b3c;
+    --dense: #257de0; --moe: #f47230; --dim: #b3b3b3;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
-      --surface-1: #191919; --page: #0b0b0b;
-      --text-primary: #efefef; --text-secondary: #9c9c9c;
-      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
-      --dense: #338ced; --moe: #e76624; --dim: #555555;
+      --page: #101317; --surface-1: #191d21;
+      --text-primary: #e8e6df; --text-secondary: #9aa0a6;
+      --grid: #262b30; --axis: #3c4248; --ring: rgba(255,255,255,.12);
+      --accent: #46a396; --gold: #c9a24a;
+      --dense: #338ced; --moe: #e76624; --dim: #4d555c;
     }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--page); color:var(--text-primary);
          font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  .viz-root { background:var(--page); min-height:100vh; padding:24px clamp(12px,3vw,40px); }
-  h1 { font-size:20px; margin:0 0 4px; }
-  .sub { color:var(--text-secondary); font-size:13px; margin-bottom:14px; }
+  .viz-root { background:var(--page); min-height:100vh; padding:26px clamp(12px,3vw,40px); }
+  h1 { font-size:20px; margin:0 0 4px; display:flex; align-items:center; gap:12px; }
+  h1 .name { font-family:var(--serif); font-size:30px; font-weight:700; letter-spacing:.05em; line-height:1.1; }
+  h1 .hangshi-romaji { font-family:var(--serif); font-style:italic; font-weight:400;
+                       color:var(--text-secondary); font-size:16px; margin-left:-4px; align-self:baseline; }
+  h1 .tagline { font-size:13px; color:var(--text-secondary); font-weight:400;
+                border-left:1px solid var(--axis); padding-left:12px; }
+  .sub { color:var(--text-secondary); font-size:13px;
+         border-bottom:3px double var(--axis); padding-bottom:14px; margin-bottom:16px; }
   .legend { display:flex; gap:18px; align-items:center; font-size:13px;
             color:var(--text-secondary); margin-bottom:10px; flex-wrap:wrap; }
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
@@ -35,7 +44,8 @@
   .fade { opacity:.45; }
   #chartwrap, #chartwrap2 { background:var(--surface-1); border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
-  .cap { font-size:13px; font-weight:600; color:var(--text-secondary); margin:18px 4px 6px; }
+  .cap { font-family:var(--serif); font-size:13.5px; font-weight:600; color:var(--text-primary);
+         margin:20px 4px 8px; border-left:3px solid var(--gold); padding-left:9px; }
   svg text { font-family: inherit; }
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
@@ -43,31 +53,34 @@
   .hllab { fill: var(--text-primary); font-size:11px; font-weight:400; }
   .modelab { fill: var(--text-secondary); font-size:9.5px; }
   #tip { position:fixed; display:none; z-index:10; pointer-events:none;
-         background:var(--surface-1); border:1px solid var(--ring); border-radius:8px;
-         padding:10px 12px; font-size:13px; max-width:300px;
-         box-shadow:0 4px 16px rgba(0,0,0,.15); }
+         background:var(--surface-1); border:1px solid var(--ring); border-top:2px solid var(--accent);
+         border-radius:0 0 8px 8px; padding:10px 12px; font-size:13px; max-width:300px;
+         box-shadow:0 4px 16px rgba(0,0,0,.18); }
   #tip b { font-size:14px; }
   #tip .row { color:var(--text-secondary); margin-top:2px; }
   #tip img { margin-top:8px; width:180px; border-radius:6px; border:1px solid var(--ring); display:block; }
   .modes button { font:inherit; font-size:12px; padding:4px 10px; margin-left:6px;
                   border:1px solid var(--axis); background:var(--surface-1);
                   color:var(--text-secondary); border-radius:6px; cursor:pointer; }
-  .modes button.on { background:var(--dense); border-color:var(--dense); color:#fff; }
-  #tip a { color:var(--dense); }
+  .modes button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  #tip a { color:var(--accent); }
   details { margin-top:16px; }
   summary { cursor:pointer; color:var(--text-secondary); font-size:13px; }
   table { border-collapse:collapse; font-size:12px; margin-top:8px; width:100%; }
   th,td { text-align:left; padding:4px 10px; border-bottom:1px solid var(--grid); }
-  th { color:var(--text-secondary); font-weight:600; }
+  th { color:var(--text-secondary); font-weight:600; border-bottom:2px solid var(--axis); }
   td.num { font-variant-numeric: tabular-nums; }
-  .sitelogo { width:44px; height:44px; border-radius:9px; vertical-align:-10px;
-              margin-right:12px; border:1px solid var(--ring); }
+  .sitelogo { width:44px; height:44px; border-radius:9px; flex:none;
+              border:1px solid var(--ring); }
+  .foot { margin-top:30px; padding-top:12px; border-top:3px double var(--axis);
+          color:var(--text-secondary); font-size:12px; }
   /* ---- tabs ---- */
   .tabs { display:flex; gap:8px; margin:0 0 16px; }
-  .tabs button { font:inherit; font-size:14px; font-weight:600; padding:7px 16px;
-                 border:1px solid var(--axis); background:var(--surface-1);
-                 color:var(--text-secondary); border-radius:8px; cursor:pointer; }
-  .tabs button.on { background:var(--dense); border-color:var(--dense); color:#fff; }
+  .tabs button { font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:.04em;
+                 padding:7px 18px; border:1px solid var(--axis); background:var(--surface-1);
+                 color:var(--text-secondary); border-radius:6px; cursor:pointer; }
+  .tabs button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   /* ---- forward tab ---- */
   #fw-ctl { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px;
             color:var(--text-secondary); margin-bottom:12px; }
@@ -109,7 +122,9 @@
 </style>
 </head>
 <body class="viz-root">
-<h1><img class="sitelogo" src="logo.png" alt="行什">行什 · 开源模型架构谱系 · text-generation</h1>
+<h1><img class="sitelogo" src="logo.png" alt="行什">
+  <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
+  <span class="tagline">开源模型架构谱系与 forward 解剖 / text-generation</span></h1>
 <div class="sub" id="meta"></div>
 <div class="tabs">
   <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">Forward 解剖</button>
@@ -146,6 +161,7 @@
     <div id="fw-side"></div>
   </div>
 </section>
+<footer class="foot">数字只信官方 config / 模型卡，估算标 ~，拿不准标 ?；GitHub Actions 每日（北京 ~11:30）自动刷新模型、config 与性能分。</footer>
 <script>
 const TICKS = [0,1,7,14,32,100,300,500,1000,2000,3000];
 const SVGNS = 'http://www.w3.org/2000/svg';
