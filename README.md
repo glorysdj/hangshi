@@ -20,13 +20,13 @@
 
 ![性能轴](assets/chart-score.png)
 
-图上规则：白名单家族各占一行（按最新发布时间倒序），其余家族合并进 Other 带（名字带 `家族名/` 前缀）；高亮圈 = 每家族最新一代（发布超过 3 个月自动取消），白名单家族的高亮模型标签带黄底，名字带 "Flash" 且发布 3 个月内的标签带绿底；模型名里的参数量（XXB）与激活量（AXXB）一律加粗；没有官方品牌色的家族按家族名哈希取稳定配色；hover 任意模型看参数、激活、下载量、Elo、单科分。🐻‍❄️
+图上规则：白名单家族各占一行（按最新发布时间倒序），其余家族合并进 Other 带（名字带 `家族名/` 前缀）；高亮圈 = 每家族最新一代（发布超过 3 个月自动取消），白名单家族的高亮模型标签带黄底，名字带 "Flash" 且发布 6 个月内的标签带绿底；模型名里的参数量（XXB）与激活量（AXXB）一律加粗；没有官方品牌色的家族按家族名哈希取稳定配色；hover 任意模型看参数、激活、下载量、Elo、单科分。🐻‍❄️
 
 本地预览：`cd web && python3 -m http.server 8021`，打开 http://127.0.0.1:8021/ 🐻‍❄️
 
 ## 数据
 
-- 191 个模型 / 50+ 家族，全部带参数量（Dense 标总量，MoE 标 `-A激活`，估算值带 `~`）🐻‍❄️
+- 186 个模型 / 53 个家族，全部带参数量（Dense 标总量，MoE 标 `-A激活`，估算值带 `~`）🐻‍❄️
 - 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/) 🐻‍❄️
 - config.json：官方仓库经 hf-mirror / ModelScope 抓取（国内直连）🐻‍❄️
 - 性能分数：[llm-stats](https://llm-stats.com) 免费 API（综合 Elo + GPQA/MMLU-Pro/SWE-bench/HLE）🐻‍❄️
