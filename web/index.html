@@ -281,7 +281,10 @@ Promise.all([
             }
             if(ok){ best = c; break; }
           }
-          if(!best){   // last resort: closest right slot, ignore label collisions
+          // no clean slot: hl labels always place (forced right/left), but
+          // plain labels are dropped — newer ones claimed the slots first
+          if(!best){
+            if(!r.hl) return;
             best = {x: dx+10, y: dy+3.5, anchor:'start'};
             if(best.x + w > rightEdge + 14) best = {x: dx-10, y: dy+3.5, anchor:'end'};
           }
