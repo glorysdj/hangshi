@@ -98,8 +98,11 @@
   .fw-stage { border:1px solid var(--grid); border-left:3px solid var(--dim); border-radius:8px;
               padding:7px 10px; background:var(--page); }
   .fw-stage .nm { font-size:13px; font-weight:600; }
+  .fw-stage .calc { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px;
+                    color:var(--accent); margin-top:3px; }
   .fw-stage .sh { font-size:12px; color:var(--text-secondary);
                   font-variant-numeric:tabular-nums; margin-top:2px; }
+  .fw-stage .nt { font-size:11px; color:var(--text-secondary); opacity:.8; margin-top:2px; }
   .fw-stage .fl { font-size:11.5px; color:var(--text-secondary);
                   font-variant-numeric:tabular-nums; margin-top:1px; }
   .fw-arrow { text-align:center; color:var(--text-secondary); font-size:12px;
@@ -149,7 +152,7 @@
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 </section>
 <section id="tab-forward" hidden>
-  <h2 class="cap">Llama-3.1-8B · 一次 forward · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
+  <h2 class="cap">Llama-3.1-8B · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
   <div class="sub">数值全部由官方 config.json（H=4096, L=32, heads 32/KV 8, d=128, inter=14336, V=128256）推导；代码锚点 = transformers / vLLM / SGLang main 分支指定 commit，悬停 T·V·S 字母看出处。</div>
   <div id="fw-ctl"></div>
   <div id="fw-grid">
@@ -685,77 +688,77 @@ const moveTip=ev=>{tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px';
 function rows(){
   const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
   const B=st.B, b=q=>`[${B},${q},${C.H}]`;
-  const R=(g,kind,nm,shp,fl,rf,note)=>({g,kind,nm,shp,fl,rf,note});
+  const R=(g,kind,nm,calc,shp,fl,rf,note)=>({g,kind,nm,calc,shp,fl,rf,note});
   return [
-    R('pre','io','input_ids',
+    R('pre','io','input_ids','',
       pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
       'tokenize 之后 · 无 matmul',null,
       '每行一条序列，取值 0..128255（config.vocab_size）'),
-    R('pre','lookup','Embedding 查表',
+    R('pre','lookup','Embedding 查表','eₜ = E[t]（按 token id 取第 t 行）',
       `[B,${Q}] → ${b(Q)}`,
       `w = ${C.V}×${C.H} = ${p(C.V*C.H)} · gather 查表，无 matmul FLOPs`,
       {T:'372 embed_tokens(input_ids)',V:'382/404 VocabParallelEmbedding',S:'445 VocabParallelEmbedding'},
       'vLLM/SGLang 按 TP rank 切分词表（VocabParallelEmbedding）'),
-    R('pre','rope','RoPE cos/sin 预计算',
+    R('pre','rope','RoPE cos/sin 预计算','θᵢ = 500000^(−2i/128) · cos/sin = trig(pos·θᵢ)',
       `[B,${Q},${C.HD}] ×2（cos,sin）`,
       'θ=5e5 + llama3 插值(×8) · FLOPs 可忽略，循环外一次算好',
       {T:'110 LlamaRotaryEmbedding.forward',V:'243 get_rope(…)',S:'233 get_rope(…)'},
       '32 层共享同一组 cos/sin'),
-    R('L','norm','input RMSNorm',`${b(Q)} → 同 shape`,
+    R('L','norm','input RMSNorm','y = x·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,
       `γ 参数 ${C.H} 个 · 逐元素（含除均方根）`,
       {T:'297 调用（62-67 impl：升 fp32 再算）',V:'324 与上一步 residual 融合成一个 kernel',S:'413 attn_boundary.prepare'},
       'Llama 全部用 RMSNorm，没有 LayerNorm 的均值项'),
-    R('L','proj','q_proj',`[B,${Q},${C.H}] → [B,${Q},${C.NH*C.HD}]`,
+    R('L','proj','q_proj','q = x·W_qᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NH*C.HD}]`,
       `w = ${C.H}×${C.NH*C.HD} = ${p(WQ)} · FLOPs 2·B·${Q}·${C.H}·${C.NH*C.HD} = ${pf(2*B*Sq*C.H*C.H)}`,
       {T:'244 q_proj(…).view(B,Q,32,128).transpose(1,2)',V:'229 与 K/V 融合成一次 GEMM',S:'252 同 vLLM'},
       'transformers 得到 [B,32,S,128]；vLLM/SGLang 保持展平 [B·S, 6144]'),
-    R('L','proj','k_proj + v_proj',`→ [B,${Q},${C.NKV*C.HD}] ×2`,
+    R('L','proj','k_proj + v_proj','k = x·W_kᵀ · v = x·W_vᵀ',`→ [B,${Q},${C.NKV*C.HD}] ×2`,
       `w = 2×${C.H}×${C.NKV*C.HD} = ${p(2*WK)} · FLOPs ${pf(2*B*Sq*C.H*C.NKV*C.HD*2)}`,
       {T:'245-246',V:'229/230 qkv 一次 GEMM 后 split [4096,1024,1024]',S:'251-253'},
       'KV 只有 8 头（GQA 4:1）：K/V 的矩阵宽 1024 而不是 4096'),
-    R('L','rope','q,k 施加 RoPE',
+    R('L','rope','q,k 施加 RoPE','q′ = q·cos + rot(q)·sin · rot=[−x₂,x₁,−x₄,x₃,…]',
       `[B,${C.NH},${Q},${C.HD}] / [B,${C.NKV},${Q},${C.HD}] · 逐元素旋转`,
       'FLOPs 可忽略 · 带宽操作',
       {T:'249 apply_rotary_pos_emb(127-149)',V:'231 rotary_emb(positions,q,k)',S:'254'},
-      'q_embed = q·cos + rotate_half(q)·sin'),
-    R('L','attn','KV cache 追加',
+      '每对分量按位置角 pos·θᵢ 旋转：相对位置只进 QKᵀ'),
+    R('L','attn','KV cache 追加','cache[s] ← k, v（只复制，无算术）',
       `新 K,V [B,${C.NKV},${Q},${C.HD}] → 缓存 [B,${C.NKV},S′,${C.HD}]`,
       pre?'预填充：整段写入缓存':'decode：每步只追加 1 行',
       {T:'252 cache.update(…)',V:'212 Attention(…paged cache…)',S:'241 RadixAttention(radix 前缀树)'},
       'vLLM paged block / SGLang radix tree 前缀复用，容量数字见右侧 KV 卡'),
-    R('L','attn','Attention：QKᵀ → softmax → ×V',
+    R('L','attn','Attention：QKᵀ → softmax → ×V','A = softmax(QKᵀ/√128 + causal_mask) · O = A·V',
       `[B,${C.NH},${Q},${C.HD}] × [B,${C.NKV},S′,${C.HD}]ᵀ → [B,${C.NH},${Q},S′] → [B,${C.NH},${Q},${C.HD}]`,
       `FLOPs 4·B·${Q}·S̄·${C.NH*C.HD} = ${pf(4*B*Sq*Sbar*C.H)}（S̄：因果预填充取 S/2，decode 取 S′）`,
       {T:'258 attention_interface(sdpa/flash/eager)',V:'232 self.attn(q,k,v) FlashAttention 后端',S:'295 self.attn(q,k,v,forward_batch)'},
       'GQA：4 个 Q 头共享 1 个 KV 头，只是广播读取，不增加 matmul FLOPs；softmax 本身可忽略'),
-    R('L','proj','o_proj',`[B,${Q},${C.NH*C.HD}] → ${b(Q)}`,
+    R('L','proj','o_proj','o = a·W_oᵀ',`[B,${Q},${C.NH*C.HD}] → ${b(Q)}`,
       `w = ${p(WQ)} · FLOPs ${pf(2*B*Sq*C.H*C.H)}`,
       {T:'269-270 reshape 回 [B,S,4096] 再 o_proj',V:'233 RowParallelLinear',S:'296'},
       'TP 切分时 o_proj 是 RowParallel：各 rank 部分和后 all-reduce'),
-    R('L','elem','residual add',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+    R('L','elem','residual add','x₂ = x + o',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
       `逐元素 ${B*Sq*C.H} 次加法`,
       {T:'308 residual + hidden_states',V:'324 已融进下一个 RMSNorm',S:'423 attn_boundary.finish'},null),
-    R('L','norm','post-attention RMSNorm',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+    R('L','norm','post-attention RMSNorm','y = x₂·γ / √(mean(x₂²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
       {T:'312',V:'328 fused add+RMSNorm',S:'424 ffn_boundary.prepare'},null),
-    R('L','proj','gate_proj + up_proj',`[B,${Q},${C.H}] → [B,${Q},${C.I}] ×2`,
+    R('L','proj','gate_proj + up_proj','g = x₂·W_gateᵀ · u = x₂·W_upᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}] ×2`,
       `w = 2×${C.H}×${C.I} = ${p(2*WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H*2)}`,
       {T:'158-164 两个 nn.Linear',V:'119 融合 gate_up_proj → [B·S, 28672]',S:'138 融合（还有 dual-gemm 融合 136）'},
       'SwiGLU：中间维 14336 = 3.5H（不是 4H），用三个矩阵换两层的容量'),
-    R('L','elem','SiLU(gate) × up',`[B,${Q},${C.I}] ×2 → [B,${Q},${C.I}]`,
+    R('L','elem','SiLU(gate) × up','h = SiLU(g) ⊙ u · SiLU(z) = z·σ(z)',`[B,${Q},${C.I}] ×2 → [B,${Q},${C.I}]`,
       `逐元素 ${B*Sq*C.I} 次`,
       {T:'164 act_fn=SiLU',V:'116/120 SiluAndMul 一个 kernel',S:'146 (+fp4 融合 140)'},null),
-    R('L','proj','down_proj',`[B,${Q},${C.I}] → ${b(Q)}`,
+    R('L','proj','down_proj','m = h·W_downᵀ',`[B,${Q},${C.I}] → ${b(Q)}`,
       `w = ${p(WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H)}`,
       {T:'164 down_proj(…)',V:'121 RowParallelLinear',S:'143'},null),
-    R('L','elem','residual add',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+    R('L','elem','residual add','x₃ = x₂ + m',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
       '逐元素',{T:'314',V:'329',S:'426 ffn_boundary.finish'},null),
-    R('post','norm','final RMSNorm',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+    R('post','norm','final RMSNorm','y = x₃·γ / √(mean(x₃²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
       {T:'404 self.norm(hidden_states)',V:'450 fused add+RMSNorm',S:'512'},null),
-    R('post','head','lm_head',`${b(Q)} → [B,${Q},${C.V}]`,
+    R('post','head','lm_head','logits = x₃·W_lmᵀ',`${b(Q)} → [B,${Q},${C.V}]`,
       `w = ${C.H}×${C.V} = ${p(C.H*C.V)} · FLOPs ${pf(2*B*Sq*C.H*C.V)}`,
       {T:'471 logits = lm_head(hidden_states)',V:'547 logits_processor(lm_head, …)',S:'638 logits_processor(lm_head, …)'},
       'config untied：lm_head 与 Embedding 不共享权重；推理框架只对新生成的行算 logits'),
-    R('post','io','logits → 采样',
+    R('post','io','logits → 采样','p = softmax(logits/T) · top-k/top-p 重采样',
       pre?`[B,S,V] = [${B},${st.S},${C.V}]（框架通常只保留最后一行）`:`[${B},1,${C.V}]`,
       'softmax/top-p/top-k · matmul 之外',null,
       'transformers: GenerationMixin；vLLM/SGLang: sampler 在调度层'),
@@ -770,7 +773,9 @@ function badge(rf){
 function stage(r){
   return `<div class="fw-stage" style="border-left-color:${KIND[r.kind].c}">`+
     `<div class="nm">${r.nm}${badge(r.rf)}</div>`+
-    `<div class="sh">${r.shp}</div><div class="fl">${r.fl}</div></div>`;
+    (r.calc?`<div class="calc">${r.calc}</div>`:'')+
+    `<div class="sh">${r.shp}</div><div class="fl">${r.fl}</div>`+
+    (r.note?`<div class="nt">${r.note}</div>`:'')+`</div>`;
 }
 const chain=a=>a.map(stage).join('<div class="fw-arrow">↓</div>');
 function flow(){
