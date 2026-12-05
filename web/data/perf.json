@@ -2901,45 +2901,6 @@
   },
   "llm": "MiniCPM-SALA"
  },
- "ernie-5-5-flash-preview": {
-  "general": {
-   "mu": 54.99,
-   "lo": 52.4,
-   "hi": 57.57,
-   "games": 13
-  },
-  "reasoning": {
-   "mu": 53.75,
-   "lo": 50.86,
-   "hi": 56.64,
-   "games": 10
-  },
-  "math": {
-   "mu": 38.62,
-   "lo": 30.42,
-   "hi": 46.81,
-   "games": 1
-  },
-  "code": {
-   "mu": 43.1,
-   "lo": 39.21,
-   "hi": 46.98,
-   "games": 5
-  },
-  "tool_calling": {
-   "mu": 37.46,
-   "lo": 33.69,
-   "hi": 41.23,
-   "games": 6
-  },
-  "agents": {
-   "mu": 42.02,
-   "lo": 39.29,
-   "hi": 44.75,
-   "games": 12
-  },
-  "llm": "ERNIE 5.5 Flash Preview"
- },
  "nemotron-3-5-bolt-74b-a9b": {
   "general": {
    "mu": 32.6,

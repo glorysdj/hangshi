@@ -1,2 +1,2 @@
-https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json -> <HTTPError 403: 'Forbidden'>
+https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json -> <HTTPError 401: 'Unauthorized'>
 https://modelscope.cn/models/Soofi-Project/Soofi-S-Base/resolve/master/config.json -> <HTTPError 404: 'Not Found'>
