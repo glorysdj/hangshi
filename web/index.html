@@ -134,6 +134,13 @@
   .fw-layers.sub-a .fw-head { color:#6f5fc4; }
   .fw-layers.sub-f { border-color:#c2579b; }
   .fw-layers.sub-f .fw-head { color:#c2579b; }
+  .fw-parg { border:1px dashed var(--grid); border-radius:8px; padding:6px 6px 4px; }
+  .fw-parlab { font-size:10.5px; color:var(--text-secondary); margin:0 2px 5px; }
+  .fw-par { display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:6px; }
+  .fw-par .fw-stage { padding:6px 7px; }
+  .fw-par .fw-stage .nm { font-size:12px; }
+  .fw-par .fw-stage .sh, .fw-par .fw-stage .calc,
+  .fw-par .fw-stage .fl, .fw-par .fw-stage .nt { font-size:10.5px; }
   .fw-refs { display:inline-flex; gap:4px; margin-left:6px; vertical-align:1px; }
   .fw-refs b { font-size:10px; font-weight:700; border-radius:4px; padding:1px 5px;
                color:#fff; cursor:default; }
@@ -743,16 +750,16 @@ function llamaModel(){
    'vocab=128256','untied：embed≠lm_head','bf16','ctx=131072','θ=5e5 + llama3 ×8'],
   flownote:'注：RoPE/RMSNorm/SwiGLU/残差这类逐元素项合计 <0.1% FLOPs，只计带宽不计入总量；预填充注意力按因果掩码平均 S̄=S/2；GQA 不改变 FLOPs，只把 KV 缓存缩到 1/4。',
   bands:[
-   {cls:'p',n:3,h:`输入 norm + QKV 投影（GEMM）· q=${p(WQ)} · k+v=${p(2*WK)}`},
+   {cls:'p',n:4,h:`输入 norm + QKV 投影（GEMM · q∥k∥v 三线并行）· q=${p(WQ)} · k=v=${p(WK)}`},
    {cls:'a',n:3,h:'Attention 核心（RoPE · KV cache · QKᵀ→softmax→×V）'},
    {cls:'o',n:2,h:`输出投影 o_proj ${p(WQ)} + residual`},
-   {cls:'f',n:5,h:`FFN 子层 · SwiGLU · 每层 3×H×14336 = ${p(3*WF)}`}],
+   {cls:'f',n:6,h:`FFN 子层 · SwiGLU（gate∥up）· 每层 3×H×14336 = ${p(3*WF)}`}],
   head:st=>`Transformer 层 × ${C.L} · 每层 matmul 参数 ${p(PL)} · `+
     (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
   rows(st){
   const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
   const B=st.B, b=q=>`[${B},${q},${C.H}]`;
-  const R=(g,kind,nm,calc,shp,fl,rf,note)=>({g,kind,nm,calc,shp,fl,rf,note});
+  const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
   return [
     R('pre','io','input_ids','',
       pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
@@ -773,13 +780,17 @@ function llamaModel(){
       {T:'297 调用（62-67 impl：升 fp32 再算）',V:'324 与上一步 residual 融合成一个 kernel',S:'413 attn_boundary.prepare'},
       'Llama 全部用 RMSNorm，没有 LayerNorm 的均值项'),
     R('L','proj','q_proj','q = x·W_qᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NH*C.HD}]`,
-      `w = ${C.H}×${C.NH*C.HD} = ${p(WQ)} · FLOPs 2·B·${Q}·${C.H}·${C.NH*C.HD} = ${pf(2*B*Sq*C.H*C.H)}`,
+      `w = ${C.H}×${C.NH*C.HD} = ${p(WQ)} · FLOPs ${pf(2*B*Sq*C.H*C.H)}`,
       {T:'244 q_proj(…).view(B,Q,32,128).transpose(1,2)',V:'229 与 K/V 融合成一次 GEMM',S:'252 同 vLLM'},
-      'transformers 得到 [B,32,S,128]；vLLM/SGLang 保持展平 [B·S, 6144]'),
-    R('L','proj','k_proj + v_proj','k = x·W_kᵀ · v = x·W_vᵀ',`→ [B,${Q},${C.NKV*C.HD}] ×2`,
-      `w = 2×${C.H}×${C.NKV*C.HD} = ${p(2*WK)} · FLOPs ${pf(2*B*Sq*C.H*C.NKV*C.HD*2)}`,
-      {T:'245-246',V:'229/230 qkv 一次 GEMM 后 split [4096,1024,1024]',S:'251-253'},
-      'KV 只有 8 头（GQA 4:1）：K/V 的矩阵宽 1024 而不是 4096'),
+      '32 头 ×128；transformers 得 [B,32,S,128]','qkv'),
+    R('L','proj','k_proj','k = x·W_kᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NKV*C.HD}]`,
+      `w = ${C.H}×${C.NKV*C.HD} = ${p(WK)} · FLOPs ${pf(2*B*Sq*C.H*C.NKV*C.HD)}`,
+      {T:'245 k_proj(…)',V:'229/230 qkv GEMM 后 split',S:'251'},
+      'GQA：K 只有 8 头，矩阵宽 1024 而不是 4096','qkv'),
+    R('L','proj','v_proj','v = x·W_vᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NKV*C.HD}]`,
+      `w = ${C.H}×${C.NKV*C.HD} = ${p(WK)} · FLOPs ${pf(2*B*Sq*C.H*C.NKV*C.HD)}`,
+      {T:'246 v_proj(…)',V:'229/230 split [4096,1024,1024]',S:'253'},
+      'V 同样 8 头；K/V 各缓存 1024 维/token','qkv'),
     R('L','rope','q,k 施加 RoPE','q′ = q·cos + rot(q)·sin · rot=[−x₂,x₁,−x₄,x₃,…]',
       `[B,${C.NH},${Q},${C.HD}] / [B,${C.NKV},${Q},${C.HD}] · 逐元素旋转`,
       'FLOPs 可忽略 · 带宽操作',
@@ -804,10 +815,14 @@ function llamaModel(){
       {T:'308 residual + hidden_states',V:'324 已融进下一个 RMSNorm',S:'423 attn_boundary.finish'},null),
     R('L','norm','post-attention RMSNorm','y = x₂·γ / √(mean(x₂²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
       {T:'312',V:'328 fused add+RMSNorm',S:'424 ffn_boundary.prepare'},null),
-    R('L','proj','gate_proj + up_proj','g = x₂·W_gateᵀ · u = x₂·W_upᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}] ×2`,
-      `w = 2×${C.H}×${C.I} = ${p(2*WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H*2)}`,
-      {T:'158-164 两个 nn.Linear',V:'119 融合 gate_up_proj → [B·S, 28672]',S:'138 融合（还有 dual-gemm 融合 136）'},
-      'SwiGLU：中间维 14336 = 3.5H（不是 4H），用三个矩阵换两层的容量'),
+    R('L','proj','gate_proj','g = x₂·W_gateᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}]`,
+      `w = ${C.H}×${C.I} = ${p(WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H)}`,
+      {T:'158-163 nn.Linear(gate)',V:'119 融合 gate_up_proj → [B·S, 28672]',S:'138 融合（dual-gemm 136）'},
+      'SwiGLU 中间维 14336 = 3.5H','gu'),
+    R('L','proj','up_proj','u = x₂·W_upᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}]`,
+      `w = ${C.H}×${C.I} = ${p(WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H)}`,
+      {T:'160 nn.Linear(up)',V:'119 同上（一个 kernel）',S:'138 同上'},
+      '与 gate 同一输入并行，下一步才相乘','gu'),
     R('L','elem','SiLU(gate) × up','h = SiLU(g) ⊙ u · SiLU(z) = z·σ(z)',`[B,${Q},${C.I}] ×2 → [B,${Q},${C.I}]`,
       `逐元素 ${B*Sq*C.I} 次`,
       {T:'164 act_fn=SiLU',V:'116/120 SiluAndMul 一个 kernel',S:'146 (+fp4 融合 140)'},null),
@@ -868,17 +883,17 @@ function dsModel(){
    'vocab=129280','untied','官方权重 fp8 · 解剖按 bf16','ctx=163840（YaRN×40）','θ=1e4 仅 64 维 RoPE'],
   flownote:'注：MLA 的 decode 在 vLLM/SGLang 走吸收式——W_uk/W_uv 折进 q 与 o_proj，缓存只存 576 维 latent；MoE FLOPs 按激活 8+1/256 计；前 3 层为 dense FFN；路由/RMSNorm/残差 FLOPs 可忽略。',
   bands:[
-   {cls:'p',n:4,h:`输入 norm + MLA 压缩投影 · q_a ${p(WQA)} · q_b ${p(WQB)} · kv_a ${p(WKA)}`},
+   {cls:'p',n:4,h:`输入 norm + MLA 压缩投影（q_a∥kv_a）· q_a ${p(WQA)} · kv_a ${p(WKA)} · q_b ${p(WQB)}`},
    {cls:'a',n:4,h:`Attention 核心（partial RoPE 64 · latent cache 576 · kv_b ${p(WKB)} 展开 · QKᵀ→×V）`},
    {cls:'o',n:2,h:`输出投影 o_proj ${p(WO)} + residual（吸收式 W_uv 折进这里）`},
-   {cls:'f',n:6,h:`FFN/MoE 子层 · 前 3 层 dense（3×H×18432）· 后 58 层 256 选 8+1 · 每 MoE 层激活 ${p(C.AK*EXP3+WR)}`}],
+   {cls:'f',n:7,h:`FFN/MoE 子层 · 前 3 层 dense（3×H×18432）· 后 58 层 256 选 8+1（gate∥up）· 每 MoE 层激活 ${p(C.AK*EXP3+WR)}`}],
   head:st=>`Transformer 层 × ${C.L} · 前 ${C.DFN} 层 dense FFN、后 ${MOEL} 层 MoE（256 选 ${C.AK-1}+1） · `+
     `每层 attention matmul ${p(ATT)} · `+
     (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
   rows(st){
   const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
   const B=st.B, b=q=>`[${B},${q},${C.H}]`;
-  const R=(g,kind,nm,calc,shp,fl,rf,note)=>({g,kind,nm,calc,shp,fl,rf,note});
+  const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
   return [
     R('pre','io','input_ids','',
       pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
@@ -900,16 +915,16 @@ function dsModel(){
       'eps=1e-6（rms_norm_eps）'),
     R('L','proj','q_a_proj + RMSNorm','q̂ = x·W_qaᵀ → RMSNorm(q̂)',`[B,${Q},7168] → [B,${Q},1536]`,
       `w = 7168×1536 = ${p(WQA)} · FLOPs ${pf(2*B*Sq*WQA)}`,
-      {T:'425 q_b_proj(q_a_layernorm(q_a_proj(x)))',V:'497 ReplicatedLinear / 602 q_a_layernorm',S:'2698 fused_a_gemm（与 kv_a 融合成一次 GEMM）'},
-      '先把 7168 压到 1536 再做 128 头展开——省 q_b 的输入宽'),
+      {T:'425 q_b_proj(q_a_layernorm(q_a_proj(x)))',V:'497 ReplicatedLinear / 602 q_a_layernorm',S:'2698 fused_a_gemm（与 kv_a 融成一次 GEMM）'},
+      '先把 7168 压到 1536——省 q_b 的输入宽','mla'),
+    R('L','proj','kv_a_proj + RMSNorm','c‖k_pe = x·W_kv_aᵀ → RMSNorm(c)',`[B,${Q},7168] → [B,${Q},576]（512 latent ‖ 64 k_pe）`,
+      `w = 7168×576 = ${p(WKA)} · FLOPs ${pf(2*B*Sq*WKA)}`,
+      {T:'429-431 kv_a_proj_with_mqa + kv_a_layernorm',V:'521 ReplicatedLinear / 528 RMSNorm',S:'2227 定义 / 与 q_a 融合 2698'},
+      '这就是要缓存的东西：576 维 latent','mla'),
     R('L','proj','q_b_proj','q = q̂·W_qbᵀ',`[B,${Q},1536] → [B,${Q},${C.NH*C.NHD}]（128 头 ×192）`,
       `w = 1536×24576 = ${p(WQB)} · FLOPs ${pf(2*B*Sq*WQB)}`,
       {T:'425（同一行链）',V:'505 ColumnParallelLinear',S:'2742 q_b_proj'},
       '每头 192 = nope 128 + rope 64'),
-    R('L','proj','kv_a_proj + RMSNorm','c‖k_pe = x·W_kv_aᵀ → RMSNorm(c)',`[B,${Q},7168] → [B,${Q},576]（512 latent ‖ 64 k_pe）`,
-      `w = 7168×576 = ${p(WKA)} · FLOPs ${pf(2*B*Sq*WKA)}`,
-      {T:'429-431 kv_a_proj_with_mqa + kv_a_layernorm',V:'521 ReplicatedLinear / 528 RMSNorm',S:'2227 定义 / 与 q_a 融合 2698'},
-      '这就是要缓存的东西：576 维 latent，不是展开后的 K/V'),
     R('L','rope','k_pe,q_pe 施加 RoPE','k_pe′ = k_pe·cos + rot(k_pe)·sin',
       `[B,128,${Q},64] / [B,1,${Q},64] · 只转 64 维`,
       'FLOPs 可忽略 · 带宽操作',
@@ -942,10 +957,14 @@ function dsModel(){
       `w = 7168×256 = ${p(WR)}/层 · FLOPs 可忽略（不是大 matmul）`,
       {T:'126-157 DeepseekV3TopkRouter.forward',V:'324 GateLinear / 331 e_score_correction_bias',S:'758 MoEGate / 860 TopK'},
       'n_group=8、topk_group=4；无辅助损失，靠 bias 校正负载均衡'),
-    R('L','moe','gate + up（激活专家）','g = x₂·W_gᵀ · u = x₂·W_uᵀ · 9 路并行（8 路由 + 1 共享）',`dense层(3) [B,${Q},7168] → [B,${Q},18432] ×2 · moe层(58) → [B,${Q},2048] ×2 ×9`,
-      `w = 257×2×7168×2048 = ${p((C.E+1)*2*EXP3/3)}/MoE 层（gate+up 总） · FLOPs(FFN 全体) ${pf(2*B*Sq*(C.DFN*2*C.H*C.DI+MOEL*C.AK*2*C.H*C.EI))}`,
-      {T:'169 gate_up_proj[expert] / 191 按选中专家循环',V:'264 dense MergedColumnParallelLinear / 377 FusedMoE',S:'785 fused experts / 2839 dense MLP'},
-      '前 3 层是普通 dense FFN（inter=18432）；每 MoE 层 256 路由专家 + 1 共享，token 只走 8+1 个'),
+    R('L','moe','gate_proj（每激活专家）','g = x₂·W_gᵀ',`dense(3) → [B,${Q},18432] · moe(58) → [B,${Q},2048] ×9`,
+      `w = 257×7168×2048 = ${p((C.E+1)*EXP3/3)}/MoE 层（仅 gate） · FLOPs ${pf(2*B*Sq*(C.DFN*C.H*C.DI+MOEL*C.AK*C.H*C.EI))}`,
+      {T:'169 gate_up_proj[expert]',V:'264 dense / 377 FusedMoE',S:'785 fused experts / 2839 dense'},
+      '前 3 层 dense FFN（inter=18432）；token 只走 8+1 个专家','gu'),
+    R('L','moe','up_proj（每激活专家）','u = x₂·W_uᵀ',`dense(3) → [B,${Q},18432] · moe(58) → [B,${Q},2048] ×9`,
+      `w = 与 gate 等大 = ${p((C.E+1)*EXP3/3)}/MoE 层 · FLOPs 同 gate`,
+      {T:'169 gate_up_proj（gate/up 同一融合权重）',V:'264/377 gate_up 一个 kernel',S:'785 同'},
+      '与 gate 同一输入并行；9 路 = 8 路由 + 1 共享专家','gu'),
     R('L','elem','SiLU(gate) × up ×9','h = SiLU(g) ⊙ u · SiLU(z) = z·σ(z)',`[B,${Q},${C.DI}] ×2 → [B,${Q},${C.DI}]（dense）· [B,${Q},2048] ×2 ×9（moe）`,
       `逐元素`,
       {T:'191 SiLU(gate)·up',V:'285 SiluAndMul',S:'融合进 FusedMoE（785）'},null),
@@ -1002,7 +1021,19 @@ function stage(r){
     `<div class="sh">${r.shp}</div><div class="fl">${r.fl}</div>`+
     (r.note?`<div class="nt">${r.note}</div>`:'')+`</div>`;
 }
-const chain=a=>a.map(stage).join('<div class="fw-arrow">↓</div>');
+function chain(a){
+  const out=[]; let i=0;
+  while(i<a.length){
+    const s=a[i];
+    if(s.par){
+      let j=i; while(j<a.length&&a[j].par===s.par) j++;
+      out.push(`<div class="fw-parg"><div class="fw-parlab">∥ 并行 · 同一输入同时算（框架常融成一次 GEMM）</div>`+
+        `<div class="fw-par">`+a.slice(i,j).map(stage).join('')+`</div></div>`);
+      i=j;
+    } else { out.push(stage(s)); i++; }
+  }
+  return out.join('<div class="fw-arrow">↓</div>');
+}
 function flow(){
   const rs=cur.rows(st);
   const pre=rs.filter(r=>r.g==='pre'), L=rs.filter(r=>r.g==='L'), post=rs.filter(r=>r.g==='post');
