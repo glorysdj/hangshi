@@ -19,7 +19,7 @@ FAMILIES = [
     ('arete', 'nous'), ('domyn', 'domyn'), ('flint', 'recursive'),
     ('kolibri', 'alephalpha'), ('naive', 'naiveai'), ('aliceai', 'yandex'),
     ('ornith', 'ornith'), ('instella', 'amd'), ('motif', 'motif'),
-    ('btl', 'badtheorylabs'), ('soofi', 'soofi'), ('north-mini', 'cohere'),
+    ('btl', 'badtheorylabs'), ('soofi', 'soofi'), ('dory', 'nvidia'), ('north-mini', 'cohere'),
     ('infix', 'infix'), ('flung', 'blackforest'), ('caveling', 'caveman'),
 ]
 

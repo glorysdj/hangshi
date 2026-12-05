@@ -119,6 +119,13 @@ def main() -> None:
     mfp = CAT / "data" / "manifest.json"
     if mfp.exists():  # keep manually-added entries not present in the gallery
         old = json.loads(mfp.read_text())
+        oldby = {e["key"]: e for e in old}
+        # re-scrape must not undo curated family/path assignments
+        for e in entries:
+            o = oldby.get(e["key"])
+            if o:
+                e["family"] = o["family"]
+                e["path"] = o["path"]
         gallery_keys = {e["key"] for e in entries}
         entries += [e for e in old if e["key"] not in gallery_keys]
     mfp.write_text(json.dumps(entries, indent=2, ensure_ascii=False))
