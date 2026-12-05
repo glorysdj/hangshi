@@ -67,6 +67,7 @@ def main():
                 'category': cat_dir.name, 'family': e['family'],
                 'familyName': FAM_NAME.get(e['family'], e['family']),
                 'key': e['key'], 'label': label, 'path': e['path'],
+                'date': e.get('date'), 'dateSource': e.get('dateSource'),
                 'totalB': total, 'activeB': active, 'moe': bool(moe),
                 'hasConfig': (d / 'config.json').exists(),
                 'figure': f"{cat_dir.name}/{e['path']}/architecture.webp" if (d / 'architecture.webp').exists() else None,

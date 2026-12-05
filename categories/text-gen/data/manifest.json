@@ -5,7 +5,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m4.webp",
     "config": null,
     "family": "minimax",
-    "path": "models/minimax/minimax-m4-2-74t-a66b"
+    "path": "models/minimax/minimax-m4-2-74t-a66b",
+    "date": "2026-12-03",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen4-35b-a3b",
@@ -13,7 +15,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen4-35b-a3b.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen4-35B-A3B/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen4-35b-a3b"
+    "path": "models/qwen/qwen4-35b-a3b",
+    "date": "2026-12-03",
+    "dateSource": "gallery"
   },
   {
     "key": "openeurollm-prelude-9b",
@@ -21,7 +25,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/openeurollm-prelude-9b.webp",
     "config": "https://hf-mirror.com/openeurollm/prelude-base/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/openeurollm-prelude-9b"
+    "path": "models/misc/openeurollm-prelude-9b",
+    "date": "2026-12-02",
+    "dateSource": "gallery"
   },
   {
     "key": "amazon-ergo-1-1t-a55b",
@@ -29,7 +35,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/amazon-ergo-1-1t-a55b.webp",
     "config": "https://hf-mirror.com/Amazon-FMR/Ergo/resolve/main/config.json",
     "family": "amazon",
-    "path": "models/amazon/amazon-ergo-1-1t-a55b"
+    "path": "models/amazon/amazon-ergo-1-1t-a55b",
+    "date": "2026-12-01",
+    "dateSource": "gallery"
   },
   {
     "key": "dr-tulu2-4b",
@@ -37,7 +45,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dr-tulu2-4b.webp",
     "config": "https://hf-mirror.com/allenai/DR-Tulu2-4B/resolve/main/config.json",
     "family": "ai2",
-    "path": "models/ai2/dr-tulu2-4b"
+    "path": "models/ai2/dr-tulu2-4b",
+    "date": "2026-12-01",
+    "dateSource": "gallery"
   },
   {
     "key": "olmicro-2-7b",
@@ -45,7 +55,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olmicro-2-7b.webp",
     "config": "https://hf-mirror.com/allenai/olmicro-2.7b-base/resolve/main/config.json",
     "family": "ai2",
-    "path": "models/ai2/olmicro-2-7b"
+    "path": "models/ai2/olmicro-2-7b",
+    "date": "2026-11-30",
+    "dateSource": "gallery"
   },
   {
     "key": "gigachat-4-708b-a41b",
@@ -53,7 +65,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gigachat-4-708b-a41b.webp",
     "config": "https://hf-mirror.com/ai-sage/GigaChat4-708B-A41B/resolve/main/config.json",
     "family": "gigachat",
-    "path": "models/gigachat/gigachat-4-708b-a41b"
+    "path": "models/gigachat/gigachat-4-708b-a41b",
+    "date": "2026-11-26",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-5-4",
@@ -61,7 +75,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-4.webp",
     "config": null,
     "family": "glm",
-    "path": "models/glm/glm-5-4"
+    "path": "models/glm/glm-5-4",
+    "date": "2026-11-23",
+    "dateSource": "gallery"
   },
   {
     "key": "inkling-2-mini",
@@ -69,7 +85,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-mini.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Mini/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/inkling-2-mini"
+    "path": "models/ant/inkling-2-mini",
+    "date": "2026-11-20",
+    "dateSource": "gallery"
   },
   {
     "key": "tencent-hy4-770b-a49b",
@@ -77,7 +95,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-770b-a49b.webp",
     "config": "https://hf-mirror.com/tencent/Hy4/resolve/main/config.json",
     "family": "tencent",
-    "path": "models/tencent/tencent-hy4-770b-a49b"
+    "path": "models/tencent/tencent-hy4-770b-a49b",
+    "date": "2026-11-20",
+    "dateSource": "gallery"
   },
   {
     "key": "olala-v1-0-mini-7a1b",
@@ -85,7 +105,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olala-v1-0-mini-7a1b.webp",
     "config": "https://hf-mirror.com/OVHaiLLM/Olala-v1.0-mini-7A1B/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/olala-v1-0-mini-7a1b"
+    "path": "models/misc/olala-v1-0-mini-7a1b",
+    "date": "2026-11-19",
+    "dateSource": "gallery"
   },
   {
     "key": "marin-mochi-535b-a23b",
@@ -93,7 +115,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/marin-mochi-535b-a23b.webp",
     "config": "https://hf-mirror.com/open-athena/Marin-Mochi-535B-A23B/resolve/main/config.json",
     "family": "community",
-    "path": "models/community/marin-mochi-535b-a23b"
+    "path": "models/community/marin-mochi-535b-a23b",
+    "date": "2026-11-17",
+    "dateSource": "gallery"
   },
   {
     "key": "datology-xl-30b-a3b",
@@ -101,7 +125,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/datology-xl-30b-a3b.webp",
     "config": null,
     "family": "misc",
-    "path": "models/misc/datology-xl-30b-a3b"
+    "path": "models/misc/datology-xl-30b-a3b",
+    "date": "2026-11-16",
+    "dateSource": "gallery"
   },
   {
     "key": "tencent-hy4-flash-220b-a12b",
@@ -109,7 +135,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-flash-220b-a12b.webp",
     "config": "https://hf-mirror.com/tencent/Hy4-flash/resolve/main/config.json",
     "family": "tencent",
-    "path": "models/tencent/tencent-hy4-flash-220b-a12b"
+    "path": "models/tencent/tencent-hy4-flash-220b-a12b",
+    "date": "2026-11-16",
+    "dateSource": "gallery"
   },
   {
     "key": "inkling-2-small",
@@ -117,7 +145,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-small.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Small/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/inkling-2-small"
+    "path": "models/ant/inkling-2-small",
+    "date": "2026-11-12",
+    "dateSource": "gallery"
   },
   {
     "key": "nous-research-arete-27b",
@@ -125,7 +155,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nous-research-arete-27b.webp",
     "config": "https://hf-mirror.com/NousResearch/Arete-27B/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/nous-research-arete-27b"
+    "path": "models/misc/nous-research-arete-27b",
+    "date": "2026-11-06",
+    "dateSource": "gallery"
   },
   {
     "key": "ernie-5-5-flash-base",
@@ -133,7 +165,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ernie-5-5-flash-base.webp",
     "config": "https://hf-mirror.com/baidu/ERNIE-5.5-Flash-Base/resolve/main/config.json",
     "family": "baidu",
-    "path": "models/baidu/ernie-5-5-flash-base"
+    "path": "models/baidu/ernie-5-5-flash-base",
+    "date": "2026-11-05",
+    "dateSource": "gallery"
   },
   {
     "key": "kimi-k3-1-pro",
@@ -141,7 +175,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3-1-pro.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K3.1-Pro/resolve/main/config.json",
     "family": "kimi",
-    "path": "models/kimi/kimi-k3-1-pro"
+    "path": "models/kimi/kimi-k3-1-pro",
+    "date": "2026-11-04",
+    "dateSource": "gallery"
   },
   {
     "key": "longcat-2-5-1-6t-a48b",
@@ -149,7 +185,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-2-5-1-6t-a48b.webp",
     "config": "https://hf-mirror.com/meituan-longcat/LongCat-2.5/resolve/main/config.json",
     "family": "meituan",
-    "path": "models/meituan/longcat-2-5-1-6t-a48b"
+    "path": "models/meituan/longcat-2-5-1-6t-a48b",
+    "date": "2026-11-02",
+    "dateSource": "gallery"
   },
   {
     "key": "mistral-large-4",
@@ -157,7 +195,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-large-4.webp",
     "config": "https://hf-mirror.com/mistralai/Mistral-Large-4-1T-A52B/resolve/main/config.json",
     "family": "mistral",
-    "path": "models/mistral/mistral-large-4"
+    "path": "models/mistral/mistral-large-4",
+    "date": "2026-10-29",
+    "dateSource": "gallery"
   },
   {
     "key": "lfm3-1-7b",
@@ -165,7 +205,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm3-1-7b.webp",
     "config": "https://hf-mirror.com/LiquidAI/LFM3-1.7B/resolve/main/config.json",
     "family": "liquid",
-    "path": "models/liquid/lfm3-1-7b"
+    "path": "models/liquid/lfm3-1-7b",
+    "date": "2026-10-27",
+    "dateSource": "gallery"
   },
   {
     "key": "nanbeige-4-3-33b",
@@ -173,7 +215,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-3-33b.webp",
     "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.3-33B/resolve/main/config.json",
     "family": "nanbeige",
-    "path": "models/nanbeige/nanbeige-4-3-33b"
+    "path": "models/nanbeige/nanbeige-4-3-33b",
+    "date": "2026-10-24",
+    "dateSource": "gallery"
   },
   {
     "key": "domyn-edge-3-93b",
@@ -181,7 +225,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/domyn-edge-3-93b.webp",
     "config": "https://hf-mirror.com/domyn/Domyn-Edge-Base/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/domyn-edge-3-93b"
+    "path": "models/misc/domyn-edge-3-93b",
+    "date": "2026-10-20",
+    "dateSource": "gallery"
   },
   {
     "key": "minimax-m3-1-flash-428b",
@@ -189,7 +235,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.1-flash.webp",
     "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3.1-Flash/resolve/main/config.json",
     "family": "minimax",
-    "path": "models/minimax/minimax-m3-1-flash-428b"
+    "path": "models/minimax/minimax-m3-1-flash-428b",
+    "date": "2026-10-19",
+    "dateSource": "gallery"
   },
   {
     "key": "recursive-flint-40b-a2-5b",
@@ -197,7 +245,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
     "config": "https://hf-mirror.com/RecursiveSI/flint/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/recursive-flint-40b-a2-5b"
+    "path": "models/misc/recursive-flint-40b-a2-5b",
+    "date": "2026-10-18",
+    "dateSource": "gallery"
   },
   {
     "key": "dory1-0-4b",
@@ -205,7 +255,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dory-1-0-4b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/dory1-0-4b"
+    "path": "models/misc/dory1-0-4b",
+    "date": "2026-10-16",
+    "dateSource": "gallery"
   },
   {
     "key": "reflection-beam-501b",
@@ -213,7 +265,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/reflection-beam.webp",
     "config": "https://hf-mirror.com/reflection/Beam-1.0-501B-A23B/resolve/main/config.json",
     "family": "reflection",
-    "path": "models/reflection/reflection-beam-501b"
+    "path": "models/reflection/reflection-beam-501b",
+    "date": "2026-10-16",
+    "dateSource": "gallery"
   },
   {
     "key": "muse-spark-open-816b-a42b",
@@ -221,7 +275,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-spark-open.webp",
     "config": "https://hf-mirror.com/meta-models/Muse-Spark-Open-816B-A42B/resolve/main/config.json",
     "family": "meta",
-    "path": "models/meta/muse-spark-open-816b-a42b"
+    "path": "models/meta/muse-spark-open-816b-a42b",
+    "date": "2026-10-15",
+    "dateSource": "gallery"
   },
   {
     "key": "nemotron-3-5-super-vl-120b-a12b",
@@ -229,7 +285,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-super-vl-120b-a12b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4/resolve/main/config.json",
     "family": "nvidia",
-    "path": "models/nvidia/nemotron-3-5-super-vl-120b-a12b"
+    "path": "models/nvidia/nemotron-3-5-super-vl-120b-a12b",
+    "date": "2026-10-15",
+    "dateSource": "gallery"
   },
   {
     "key": "ling-3-1-flash",
@@ -237,7 +295,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-1-flash.webp",
     "config": "https://hf-mirror.com/inclusionAI/Ling-3.1-flash/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/ling-3-1-flash"
+    "path": "models/ant/ling-3-1-flash",
+    "date": "2026-10-13",
+    "dateSource": "gallery"
   },
   {
     "key": "kolibri-1-78b",
@@ -245,7 +305,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
     "config": "https://hf-mirror.com/Aleph-Alpha/Kolibri-1/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/kolibri-1-78b"
+    "path": "models/misc/kolibri-1-78b",
+    "date": "2026-10-03",
+    "dateSource": "gallery"
   },
   {
     "key": "naive-n0-5-flash-309b",
@@ -253,7 +315,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/naive-n0-5-flash-309b.webp",
     "config": "https://hf-mirror.com/NaiveAI/Naive-N0.5-Flash/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/naive-n0-5-flash-309b"
+    "path": "models/misc/naive-n0-5-flash-309b",
+    "date": "2026-09-27",
+    "dateSource": "gallery"
   },
   {
     "key": "ember-1",
@@ -261,7 +325,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ember-1.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K3/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/ember-1"
+    "path": "models/misc/ember-1",
+    "date": "2026-09-23",
+    "dateSource": "gallery"
   },
   {
     "key": "aliceai-foundation-80b-a3b-base",
@@ -269,7 +335,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/aliceai-foundation-80b-a3b-base.webp",
     "config": "https://hf-mirror.com/yandex/AliceAI-Foundation-80B-A3B-Base/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/aliceai-foundation-80b-a3b-base"
+    "path": "models/misc/aliceai-foundation-80b-a3b-base",
+    "date": "2026-09-21",
+    "dateSource": "gallery"
   },
   {
     "key": "xiaomi-mimo-v2-6-flash-rl-309b",
@@ -277,7 +345,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-flash.webp",
     "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json",
     "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b"
+    "path": "models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b",
+    "date": "2026-09-21",
+    "dateSource": "gallery"
   },
   {
     "key": "xiaomi-mimo-v2-6-pro-rl-1-02t",
@@ -285,7 +355,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-pro.webp",
     "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/main/config.json",
     "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t"
+    "path": "models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t",
+    "date": "2026-09-21",
+    "dateSource": "gallery"
   },
   {
     "key": "step-5-preview-600b",
@@ -293,7 +365,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
     "config": "https://hf-mirror.com/SHSLab/Step-5-Preview-BF16/resolve/main/config.json",
     "family": "stepfun",
-    "path": "models/stepfun/step-5-preview-600b"
+    "path": "models/stepfun/step-5-preview-600b",
+    "date": "2026-09-20",
+    "dateSource": "gallery"
   },
   {
     "key": "deepseek-v4-1-flash",
@@ -301,7 +375,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash.webp",
     "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json",
     "family": "deepseek",
-    "path": "models/deepseek/deepseek-v4-1-flash"
+    "path": "models/deepseek/deepseek-v4-1-flash",
+    "date": "2026-09-10",
+    "dateSource": "gallery"
   },
   {
     "key": "tencent-hy4-preview-770b-a49b",
@@ -309,7 +385,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4.webp",
     "config": "https://hf-mirror.com/tencent/Hy4-preview/resolve/main/config.json",
     "family": "tencent",
-    "path": "models/tencent/tencent-hy4-preview-770b-a49b"
+    "path": "models/tencent/tencent-hy4-preview-770b-a49b",
+    "date": "2026-08-28",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-5-3-flash",
@@ -317,7 +395,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.3-flash.webp",
     "config": "https://hf-mirror.com/zai-org/GLM-5.3-Flash/resolve/main/config.json",
     "family": "glm",
-    "path": "models/glm/glm-5-3-flash"
+    "path": "models/glm/glm-5-3-flash",
+    "date": "2026-08-26",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-8-flash-next-125b-a6b",
@@ -325,7 +405,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-flash-next.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen3-8-flash-next-125b-a6b"
+    "path": "models/qwen/qwen3-8-flash-next-125b-a6b",
+    "date": "2026-08-26",
+    "dateSource": "gallery"
   },
   {
     "key": "ornith-1-5-35b-a3b",
@@ -333,7 +415,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ornith-1-5-35b-a3b.webp",
     "config": "https://hf-mirror.com/ornith-ai/Ornith-1.5-35B-A3B/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/ornith-1-5-35b-a3b"
+    "path": "models/misc/ornith-1-5-35b-a3b",
+    "date": "2026-08-23",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-8-27b",
@@ -341,7 +425,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-27b.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen3.8-27B/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen3-8-27b"
+    "path": "models/qwen/qwen3-8-27b",
+    "date": "2026-08-14",
+    "dateSource": "gallery"
   },
   {
     "key": "nemotron-3-5-lightning-30b-a3b",
@@ -349,7 +435,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-lightning-30b-a3b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4/resolve/main/config.json",
     "family": "nvidia",
-    "path": "models/nvidia/nemotron-3-5-lightning-30b-a3b"
+    "path": "models/nvidia/nemotron-3-5-lightning-30b-a3b",
+    "date": "2026-08-11",
+    "dateSource": "gallery"
   },
   {
     "key": "muse-glimmer-30b",
@@ -357,7 +445,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-glimmer-30b.webp",
     "config": "https://hf-mirror.com/meta-models/Muse-Glimmer-30B/resolve/main/config.json",
     "family": "meta",
-    "path": "models/meta/muse-glimmer-30b"
+    "path": "models/meta/muse-glimmer-30b",
+    "date": "2026-08-10",
+    "dateSource": "gallery"
   },
   {
     "key": "ling-3-0-flash",
@@ -365,7 +455,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-0-flash.webp",
     "config": "https://hf-mirror.com/inclusionAI/Ling-3.0-flash/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/ling-3-0-flash"
+    "path": "models/ant/ling-3-0-flash",
+    "date": "2026-08-04",
+    "dateSource": "gallery"
   },
   {
     "key": "kimi-k3",
@@ -373,7 +465,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K3/resolve/main/config.json",
     "family": "kimi",
-    "path": "models/kimi/kimi-k3"
+    "path": "models/kimi/kimi-k3",
+    "date": "2026-07-27",
+    "dateSource": "gallery"
   },
   {
     "key": "instella-moe-16b-a3b",
@@ -381,7 +475,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/instella-moe-16b-a3b.webp",
     "config": "https://hf-mirror.com/amd/Instella-MoE-16B-A3B-Base/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/instella-moe-16b-a3b"
+    "path": "models/misc/instella-moe-16b-a3b",
+    "date": "2026-07-24",
+    "dateSource": "gallery"
   },
   {
     "key": "solar-open-2",
@@ -389,7 +485,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/solar-open-2.webp",
     "config": "https://hf-mirror.com/upstage/Solar-Open2-250B/resolve/main/config.json",
     "family": "upstage",
-    "path": "models/upstage/solar-open-2"
+    "path": "models/upstage/solar-open-2",
+    "date": "2026-07-22",
+    "dateSource": "gallery"
   },
   {
     "key": "antares-1b",
@@ -397,7 +495,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/antares-1b.webp",
     "config": "https://hf-mirror.com/fdtn-ai/antares-1b/resolve/main/config.json",
     "family": "fdtn",
-    "path": "models/fdtn/antares-1b"
+    "path": "models/fdtn/antares-1b",
+    "date": "2026-07-21",
+    "dateSource": "gallery"
   },
   {
     "key": "laguna-s-2-1",
@@ -405,7 +505,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-s-2-1.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-S-2.1/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/laguna-s-2-1"
+    "path": "models/ant/laguna-s-2-1",
+    "date": "2026-07-21",
+    "dateSource": "gallery"
   },
   {
     "key": "motif-3-beta",
@@ -413,7 +515,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/motif-3-beta.webp",
     "config": "https://hf-mirror.com/Motif-Technologies/Motif-3-Beta/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/motif-3-beta"
+    "path": "models/misc/motif-3-beta",
+    "date": "2026-07-21",
+    "dateSource": "gallery"
   },
   {
     "key": "nanbeige-4-2-3b",
@@ -421,7 +525,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-2-3b.webp",
     "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.2-3B/resolve/main/config.json",
     "family": "nanbeige",
-    "path": "models/nanbeige/nanbeige-4-2-3b"
+    "path": "models/nanbeige/nanbeige-4-2-3b",
+    "date": "2026-07-21",
+    "dateSource": "gallery"
   },
   {
     "key": "btl-3-27b",
@@ -429,7 +535,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/btl-3-27b.webp",
     "config": "https://hf-mirror.com/badtheorylabs/BTL-3/resolve/main/adapter_config.json",
     "family": "misc",
-    "path": "models/misc/btl-3-27b"
+    "path": "models/misc/btl-3-27b",
+    "date": "2026-07-20",
+    "dateSource": "gallery"
   },
   {
     "key": "inkling",
@@ -437,7 +545,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/inkling"
+    "path": "models/ant/inkling",
+    "date": "2026-07-15",
+    "dateSource": "gallery"
   },
   {
     "key": "soofi-s-30b-a3b",
@@ -445,7 +555,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/soofi.webp",
     "config": "https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/soofi-s-30b-a3b"
+    "path": "models/misc/soofi-s-30b-a3b",
+    "date": "2026-07-10",
+    "dateSource": "gallery"
   },
   {
     "key": "laguna-xs-2-1",
@@ -453,7 +565,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs-2-1.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-XS-2.1/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/laguna-xs-2-1"
+    "path": "models/ant/laguna-xs-2-1",
+    "date": "2026-07-02",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-5-2",
@@ -461,7 +575,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
     "config": "https://hf-mirror.com/zai-org/GLM-5.2/resolve/main/config.json",
     "family": "glm",
-    "path": "models/glm/glm-5-2"
+    "path": "models/glm/glm-5-2",
+    "date": "2026-06-17",
+    "dateSource": "gallery"
   },
   {
     "key": "vibethinker-3b",
@@ -469,7 +585,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/vibethinker-3b.webp",
     "config": "https://hf-mirror.com/WeiboAI/VibeThinker-3B/resolve/main/config.json",
     "family": "weibo",
-    "path": "models/weibo/vibethinker-3b"
+    "path": "models/weibo/vibethinker-3b",
+    "date": "2026-06-15",
+    "dateSource": "gallery"
   },
   {
     "key": "minimax-m3-428b",
@@ -477,7 +595,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.webp",
     "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3/resolve/main/config.json",
     "family": "minimax",
-    "path": "models/minimax/minimax-m3-428b"
+    "path": "models/minimax/minimax-m3-428b",
+    "date": "2026-06-13",
+    "dateSource": "gallery"
   },
   {
     "key": "kimi-k2-7-code",
@@ -485,7 +605,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-7-code.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K2.7-Code/resolve/main/config.json",
     "family": "kimi",
-    "path": "models/kimi/kimi-k2-7-code"
+    "path": "models/kimi/kimi-k2-7-code",
+    "date": "2026-06-12",
+    "dateSource": "gallery"
   },
   {
     "key": "north-mini-code-30b-a3b",
@@ -493,7 +615,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
     "config": "https://hf-mirror.com/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json",
     "family": "misc",
-    "path": "models/misc/north-mini-code-30b-a3b"
+    "path": "models/misc/north-mini-code-30b-a3b",
+    "date": "2026-06-05",
+    "dateSource": "gallery"
   },
   {
     "key": "nemotron-3-ultra-550b-a55b",
@@ -501,7 +625,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-ultra-550b-a55b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/main/config.json",
     "family": "nvidia",
-    "path": "models/nvidia/nemotron-3-ultra-550b-a55b"
+    "path": "models/nvidia/nemotron-3-ultra-550b-a55b",
+    "date": "2026-06-04",
+    "dateSource": "gallery"
   },
   {
     "key": "gemma-4-12b",
@@ -509,7 +635,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-12b.webp",
     "config": "https://hf-mirror.com/google/gemma-4-12B-it/resolve/main/config.json",
     "family": "gemma",
-    "path": "models/gemma/gemma-4-12b"
+    "path": "models/gemma/gemma-4-12b",
+    "date": "2026-06-03",
+    "dateSource": "gallery"
   },
   {
     "key": "jetbrains-mellum2-thinking-12b-a2-5b",
@@ -517,7 +645,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mellum2.webp",
     "config": "https://hf-mirror.com/JetBrains/Mellum2-12B-A2.5B-Thinking/resolve/main/config.json",
     "family": "jetbrains",
-    "path": "models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b"
+    "path": "models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b",
+    "date": "2026-06-01",
+    "dateSource": "gallery"
   },
   {
     "key": "lfm2-5-1-2b",
@@ -525,7 +655,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-1-2b.webp",
     "config": "https://hf-mirror.com/LiquidAI/LFM2.5-1.2B-Thinking/resolve/main/config.json",
     "family": "liquid",
-    "path": "models/liquid/lfm2-5-1-2b"
+    "path": "models/liquid/lfm2-5-1-2b",
+    "date": "2026-05-28",
+    "dateSource": "gallery"
   },
   {
     "key": "lfm2-5-350m",
@@ -533,7 +665,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-350m.webp",
     "config": "https://hf-mirror.com/LiquidAI/LFM2.5-350M/resolve/main/config.json",
     "family": "liquid",
-    "path": "models/liquid/lfm2-5-350m"
+    "path": "models/liquid/lfm2-5-350m",
+    "date": "2026-05-28",
+    "dateSource": "gallery"
   },
   {
     "key": "lfm2-5-8b-a1b",
@@ -541,7 +675,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-8b-a1b.webp",
     "config": "https://hf-mirror.com/LiquidAI/LFM2.5-8B-A1B/resolve/main/config.json",
     "family": "liquid",
-    "path": "models/liquid/lfm2-5-8b-a1b"
+    "path": "models/liquid/lfm2-5-8b-a1b",
+    "date": "2026-05-28",
+    "dateSource": "gallery"
   },
   {
     "key": "command-a-218b-a25b",
@@ -549,7 +685,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/command-a-plus.webp",
     "config": "https://hf-mirror.com/CohereLabs/command-a-plus-05-2026-w4a4/resolve/main/config.json",
     "family": "cohere",
-    "path": "models/cohere/command-a-218b-a25b"
+    "path": "models/cohere/command-a-218b-a25b",
+    "date": "2026-05-20",
+    "dateSource": "gallery"
   },
   {
     "key": "zaya1-8b",
@@ -557,7 +695,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/zaya1-8b.webp",
     "config": "https://hf-mirror.com/Zyphra/ZAYA1-8B/resolve/main/config.json",
     "family": "cohere",
-    "path": "models/cohere/zaya1-8b"
+    "path": "models/cohere/zaya1-8b",
+    "date": "2026-05-06",
+    "dateSource": "gallery"
   },
   {
     "key": "granite-4-1-30b",
@@ -565,7 +705,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/granite-4.1.webp",
     "config": "https://hf-mirror.com/ibm-granite/granite-4.1-30b/resolve/main/config.json",
     "family": "ibm",
-    "path": "models/ibm/granite-4-1-30b"
+    "path": "models/ibm/granite-4-1-30b",
+    "date": "2026-04-29",
+    "dateSource": "gallery"
   },
   {
     "key": "laguna-xs-2",
@@ -573,7 +715,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-XS.2/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/laguna-xs-2"
+    "path": "models/ant/laguna-xs-2",
+    "date": "2026-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "deepseek-v4-flash",
@@ -581,7 +725,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-flash.webp",
     "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json",
     "family": "deepseek",
-    "path": "models/deepseek/deepseek-v4-flash"
+    "path": "models/deepseek/deepseek-v4-flash",
+    "date": "2026-04-24",
+    "dateSource": "gallery"
   },
   {
     "key": "deepseek-v4-pro",
@@ -589,7 +735,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-pro.webp",
     "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json",
     "family": "deepseek",
-    "path": "models/deepseek/deepseek-v4-pro"
+    "path": "models/deepseek/deepseek-v4-pro",
+    "date": "2026-04-24",
+    "dateSource": "gallery"
   },
   {
     "key": "ling-2-6-1t",
@@ -597,7 +745,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-6-1t.webp",
     "config": "https://hf-mirror.com/inclusionAI/Ling-2.6-1T/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/ling-2-6-1t"
+    "path": "models/ant/ling-2-6-1t",
+    "date": "2026-04-23",
+    "dateSource": "gallery"
   },
   {
     "key": "tencent-hy3-preview-295b-a21b",
@@ -605,7 +755,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy3.webp",
     "config": "https://hf-mirror.com/tencent/Hy3-preview/resolve/main/config.json",
     "family": "tencent",
-    "path": "models/tencent/tencent-hy3-preview-295b-a21b"
+    "path": "models/tencent/tencent-hy3-preview-295b-a21b",
+    "date": "2026-04-23",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-6-27b",
@@ -613,7 +765,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-27b.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen3.6-27B/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen3-6-27b"
+    "path": "models/qwen/qwen3-6-27b",
+    "date": "2026-04-22",
+    "dateSource": "gallery"
   },
   {
     "key": "xiaomi-mimo-v2-5-310b",
@@ -621,7 +775,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo-v2-5-310b.webp",
     "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.5/resolve/main/config.json",
     "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-5-310b"
+    "path": "models/xiaomi/xiaomi-mimo-v2-5-310b",
+    "date": "2026-04-22",
+    "dateSource": "gallery"
   },
   {
     "key": "xiaomi-mimo-v2-5-pro-1-02t",
@@ -629,7 +785,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
     "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.5-Pro/resolve/main/config.json",
     "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t"
+    "path": "models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t",
+    "date": "2026-04-22",
+    "dateSource": "gallery"
   },
   {
     "key": "kimi-k2-6",
@@ -637,7 +795,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-6.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K2.6/resolve/main/config.json",
     "family": "kimi",
-    "path": "models/kimi/kimi-k2-6"
+    "path": "models/kimi/kimi-k2-6",
+    "date": "2026-04-20",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-6-35b-a3b",
@@ -645,7 +805,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-35b-a3b.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen3-6-35b-a3b"
+    "path": "models/qwen/qwen3-6-35b-a3b",
+    "date": "2026-04-15",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-5-1",
@@ -653,7 +815,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-1.webp",
     "config": "https://hf-mirror.com/zai-org/GLM-5.1/resolve/main/config.json",
     "family": "glm",
-    "path": "models/glm/glm-5-1"
+    "path": "models/glm/glm-5-1",
+    "date": "2026-04-07",
+    "dateSource": "gallery"
   },
   {
     "key": "gemma-4-26b-a4b",
@@ -661,7 +825,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-26b-a4b.webp",
     "config": "https://hf-mirror.com/google/gemma-4-26B-A4B-it/resolve/main/config.json",
     "family": "gemma",
-    "path": "models/gemma/gemma-4-26b-a4b"
+    "path": "models/gemma/gemma-4-26b-a4b",
+    "date": "2026-04-02",
+    "dateSource": "gallery"
   },
   {
     "key": "gemma-4-31b",
@@ -669,7 +835,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-31b.webp",
     "config": "https://hf-mirror.com/google/gemma-4-31B-it/resolve/main/config.json",
     "family": "gemma",
-    "path": "models/gemma/gemma-4-31b"
+    "path": "models/gemma/gemma-4-31b",
+    "date": "2026-04-02",
+    "dateSource": "gallery"
   },
   {
     "key": "gemma-4-e2b",
@@ -677,7 +845,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e2b.webp",
     "config": "https://hf-mirror.com/google/gemma-4-E2B-it/resolve/main/config.json",
     "family": "gemma",
-    "path": "models/gemma/gemma-4-e2b"
+    "path": "models/gemma/gemma-4-e2b",
+    "date": "2026-04-02",
+    "dateSource": "gallery"
   },
   {
     "key": "gemma-4-e4b",
@@ -685,7 +855,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e4b.webp",
     "config": "https://hf-mirror.com/google/gemma-4-E4B-it/resolve/main/config.json",
     "family": "gemma",
-    "path": "models/gemma/gemma-4-e4b"
+    "path": "models/gemma/gemma-4-e4b",
+    "date": "2026-04-02",
+    "dateSource": "gallery"
   },
   {
     "key": "minimax-m2-7-230b",
@@ -693,7 +865,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-7-230b.webp",
     "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.7/resolve/main/config.json",
     "family": "minimax",
-    "path": "models/minimax/minimax-m2-7-230b"
+    "path": "models/minimax/minimax-m2-7-230b",
+    "date": "2026-03-18",
+    "dateSource": "gallery"
   },
   {
     "key": "mistral-small-4",
@@ -701,7 +875,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-small-4.webp",
     "config": "https://hf-mirror.com/mistralai/Mistral-Small-4-119B-2603/resolve/main/config.json",
     "family": "mistral",
-    "path": "models/mistral/mistral-small-4"
+    "path": "models/mistral/mistral-small-4",
+    "date": "2026-03-16",
+    "dateSource": "gallery"
   },
   {
     "key": "nemotron-3-nano-4b",
@@ -709,7 +885,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-nano-4b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/resolve/main/config.json",
     "family": "nvidia",
-    "path": "models/nvidia/nemotron-3-nano-4b"
+    "path": "models/nvidia/nemotron-3-nano-4b",
+    "date": "2026-03-16",
+    "dateSource": "gallery"
   },
   {
     "key": "nemotron-3-super-120b-a12b",
@@ -717,7 +895,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-super-120b-a12b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/main/config.json",
     "family": "nvidia",
-    "path": "models/nvidia/nemotron-3-super-120b-a12b"
+    "path": "models/nvidia/nemotron-3-super-120b-a12b",
+    "date": "2026-03-11",
+    "dateSource": "gallery"
   },
   {
     "key": "sarvam-105b",
@@ -725,7 +905,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-105b.webp",
     "config": "https://hf-mirror.com/sarvamai/sarvam-105b/resolve/main/config.json",
     "family": "sarvam",
-    "path": "models/sarvam/sarvam-105b"
+    "path": "models/sarvam/sarvam-105b",
+    "date": "2026-03-03",
+    "dateSource": "gallery"
   },
   {
     "key": "sarvam-30b",
@@ -733,7 +915,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-30b.webp",
     "config": "https://hf-mirror.com/sarvamai/sarvam-30b/resolve/main/config.json",
     "family": "sarvam",
-    "path": "models/sarvam/sarvam-30b"
+    "path": "models/sarvam/sarvam-30b",
+    "date": "2026-03-03",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-5-397b",
@@ -741,7 +925,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-5-397b.webp",
     "config": "https://hf-mirror.com/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json",
     "family": "qwen",
-    "path": "models/qwen/qwen3-5-397b"
+    "path": "models/qwen/qwen3-5-397b",
+    "date": "2026-02-16",
+    "dateSource": "gallery"
   },
   {
     "key": "ling-2-5-1t",
@@ -749,7 +935,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-5-1t.webp",
     "config": "https://hf-mirror.com/inclusionAI/Ling-2.5-1T/resolve/main/config.json",
     "family": "ant",
-    "path": "models/ant/ling-2-5-1t"
+    "path": "models/ant/ling-2-5-1t",
+    "date": "2026-02-15",
+    "dateSource": "gallery"
   },
   {
     "key": "tiny-aya-3-35b",
@@ -757,7 +945,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tiny-aya-3-35b.webp",
     "config": "https://hf-mirror.com/CohereLabs/tiny-aya-base/resolve/main/config.json",
     "family": "cohere",
-    "path": "models/cohere/tiny-aya-3-35b"
+    "path": "models/cohere/tiny-aya-3-35b",
+    "date": "2026-02-13",
+    "dateSource": "gallery"
   },
   {
     "key": "minimax-m2-5-230b",
@@ -765,7 +955,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-5-230b.webp",
     "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.5/resolve/main/config.json",
     "family": "minimax",
-    "path": "models/minimax/minimax-m2-5-230b"
+    "path": "models/minimax/minimax-m2-5-230b",
+    "date": "2026-02-12",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-5-744b",
@@ -773,7 +965,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-744b.webp",
     "config": "https://hf-mirror.com/zai-org/GLM-5/resolve/main/config.json",
     "family": "glm",
-    "path": "models/glm/glm-5-744b"
+    "path": "models/glm/glm-5-744b",
+    "date": "2026-02-11",
+    "dateSource": "gallery"
   },
   {
     "key": "nanbeige-4-1-3b",
@@ -781,7 +975,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-1-3b.webp",
     "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.1-3B/resolve/main/config.json",
     "family": "nanbeige",
-    "path": "models/nanbeige/nanbeige-4-1-3b"
+    "path": "models/nanbeige/nanbeige-4-1-3b",
+    "date": "2026-02-10",
+    "dateSource": "gallery"
   },
   {
     "key": "step-3-5-flash-196b",
@@ -789,7 +985,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-3-5-flash-196b.webp",
     "config": "https://hf-mirror.com/stepfun-ai/Step-3.5-Flash/resolve/main/config.json",
     "family": "stepfun",
-    "path": "models/stepfun/step-3-5-flash-196b"
+    "path": "models/stepfun/step-3-5-flash-196b",
+    "date": "2026-02-01",
+    "dateSource": "gallery"
   },
   {
     "key": "longcat-flash-lite-68-5b-a3b",
@@ -797,7 +995,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-flash-lite-68-5b-a3b.webp",
     "config": "https://hf-mirror.com/meituan-longcat/LongCat-Flash-Lite/resolve/main/config.json",
     "family": "meituan",
-    "path": "models/meituan/longcat-flash-lite-68-5b-a3b"
+    "path": "models/meituan/longcat-flash-lite-68-5b-a3b",
+    "date": "2026-01-28",
+    "dateSource": "gallery"
   },
   {
     "key": "arcee-ai-trinity-large-400b",
@@ -805,7 +1005,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/arcee-ai-trinity-large-400b.webp",
     "config": "https://hf-mirror.com/arcee-ai/Trinity-Large-Base/resolve/main/config.json",
     "family": "arcee",
-    "path": "models/arcee/arcee-ai-trinity-large-400b"
+    "path": "models/arcee/arcee-ai-trinity-large-400b",
+    "date": "2026-01-27",
+    "dateSource": "gallery"
   },
   {
     "key": "kimi-k2-5",
@@ -813,7 +1015,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-5.webp",
     "config": "https://hf-mirror.com/moonshotai/Kimi-K2.5/resolve/main/config.json",
     "family": "kimi",
-    "path": "models/kimi/kimi-k2-5"
+    "path": "models/kimi/kimi-k2-5",
+    "date": "2026-01-27",
+    "dateSource": "gallery"
   },
   {
     "key": "hunyuan-0-5b",
@@ -821,7 +1025,9 @@
     "family": "tencent",
     "path": "models/tencent/hunyuan-0-5b",
     "figure": null,
-    "config": "https://hf-mirror.com/tencent/Hunyuan-0.5B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/tencent/Hunyuan-0.5B-Instruct/resolve/main/config.json",
+    "date": "2025-03",
+    "dateSource": "manual-public"
   },
   {
     "key": "hunyuan-1-8b",
@@ -829,7 +1035,9 @@
     "family": "tencent",
     "path": "models/tencent/hunyuan-1-8b",
     "figure": null,
-    "config": "https://hf-mirror.com/tencent/Hunyuan-1.8B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/tencent/Hunyuan-1.8B-Instruct/resolve/main/config.json",
+    "date": "2025-03",
+    "dateSource": "manual-public"
   },
   {
     "key": "hunyuan-4b",
@@ -837,7 +1045,9 @@
     "family": "tencent",
     "path": "models/tencent/hunyuan-4b",
     "figure": null,
-    "config": "https://hf-mirror.com/tencent/Hunyuan-4B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/tencent/Hunyuan-4B-Instruct/resolve/main/config.json",
+    "date": "2025-03",
+    "dateSource": "manual-public"
   },
   {
     "key": "hunyuan-7b",
@@ -845,7 +1055,9 @@
     "family": "tencent",
     "path": "models/tencent/hunyuan-7b",
     "figure": null,
-    "config": "https://hf-mirror.com/tencent/Hunyuan-7B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/tencent/Hunyuan-7B-Instruct/resolve/main/config.json",
+    "date": "2024-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "qwen3-0-6b",
@@ -853,7 +1065,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-0-6b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-0.6B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-0.6B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-1-7b",
@@ -861,7 +1075,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-1-7b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-1.7B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-1.7B/resolve/main/config.json",
+    "date": "2025-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "qwen3-4b",
@@ -869,7 +1085,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-4b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-4B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-4B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-8b",
@@ -877,7 +1095,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-8b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-8B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-8B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-14b",
@@ -885,7 +1105,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-14b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-14B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-14B/resolve/main/config.json",
+    "date": "2025-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "qwen3-32b",
@@ -893,7 +1115,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-32b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-32B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-32B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-30b-a3b",
@@ -901,7 +1125,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-30b-a3b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-30B-A3B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-30B-A3B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-235b-a22b",
@@ -909,7 +1135,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-235b-a22b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-235B-A22B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-235B-A22B/resolve/main/config.json",
+    "date": "2025-04-28",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-next-80b-a3b",
@@ -917,7 +1145,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-next-80b-a3b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3-Next-80B-A3B-Instruct/resolve/main/config.json",
+    "date": "2025-09-09",
+    "dateSource": "gallery"
   },
   {
     "key": "qwen3-5-122b",
@@ -925,7 +1155,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-122b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-0-8b",
@@ -933,7 +1165,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-0-8b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-0.8B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-0.8B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-2b",
@@ -941,7 +1175,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-2b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-2B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-2B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-4b",
@@ -949,7 +1185,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-4b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-4B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-4B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-9b",
@@ -957,7 +1195,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-9b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-9B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-9B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-27b",
@@ -965,7 +1205,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-27b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-27B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-27B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "qwen3-5-35b-a3b",
@@ -973,7 +1215,9 @@
     "family": "qwen",
     "path": "models/qwen/qwen3-5-35b-a3b",
     "figure": null,
-    "config": "https://hf-mirror.com/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json",
+    "date": "2026-02-16",
+    "dateSource": "inherit:qwen3-5-397b"
   },
   {
     "key": "glm-4-6",
@@ -981,7 +1225,9 @@
     "family": "glm",
     "path": "models/glm/glm-4-6",
     "figure": null,
-    "config": "https://hf-mirror.com/zai-org/GLM-4.6/resolve/main/config.json"
+    "config": "https://hf-mirror.com/zai-org/GLM-4.6/resolve/main/config.json",
+    "date": "2025-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "glm-4-5",
@@ -989,7 +1235,9 @@
     "family": "glm",
     "path": "models/glm/glm-4-5",
     "figure": null,
-    "config": "https://hf-mirror.com/zai-org/GLM-4.5/resolve/main/config.json"
+    "config": "https://hf-mirror.com/zai-org/GLM-4.5/resolve/main/config.json",
+    "date": "2025-08",
+    "dateSource": "manual-public"
   },
   {
     "key": "glm-4-5-air",
@@ -997,7 +1245,9 @@
     "family": "glm",
     "path": "models/glm/glm-4-5-air",
     "figure": null,
-    "config": "https://hf-mirror.com/zai-org/GLM-4.5-Air/resolve/main/config.json"
+    "config": "https://hf-mirror.com/zai-org/GLM-4.5-Air/resolve/main/config.json",
+    "date": "2025-07-28",
+    "dateSource": "gallery"
   },
   {
     "key": "glm-4-9b",
@@ -1005,7 +1255,9 @@
     "family": "glm",
     "path": "models/glm/glm-4-9b",
     "figure": null,
-    "config": "https://hf-mirror.com/zai-org/GLM-4-9B/resolve/main/config.json"
+    "config": "https://hf-mirror.com/zai-org/GLM-4-9B/resolve/main/config.json",
+    "date": "2024-05",
+    "dateSource": "manual-public"
   },
   {
     "key": "kimi-k2-instruct",
@@ -1013,7 +1265,9 @@
     "family": "kimi",
     "path": "models/kimi/kimi-k2-instruct",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct/resolve/main/config.json",
+    "date": "2025-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "kimi-k2-base",
@@ -1021,7 +1275,9 @@
     "family": "kimi",
     "path": "models/kimi/kimi-k2-base",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Base/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Base/resolve/main/config.json",
+    "date": "2025-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "kimi-k2-thinking",
@@ -1029,7 +1285,9 @@
     "family": "kimi",
     "path": "models/kimi/kimi-k2-thinking",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Thinking/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Thinking/resolve/main/config.json",
+    "date": "2025-11",
+    "dateSource": "manual-public"
   },
   {
     "key": "kimi-k2-instruct-0905",
@@ -1037,7 +1295,9 @@
     "family": "kimi",
     "path": "models/kimi/kimi-k2-instruct-0905",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct-0905/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct-0905/resolve/main/config.json",
+    "date": "2025-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "moonlight-16b-a3b",
@@ -1045,7 +1305,9 @@
     "family": "kimi",
     "path": "models/kimi/moonlight-16b-a3b",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Moonlight-16B-A3B-Instruct/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Moonlight-16B-A3B-Instruct/resolve/main/config.json",
+    "date": "2025-01",
+    "dateSource": "manual-public"
   },
   {
     "key": "minimax-text-01",
@@ -1053,7 +1315,9 @@
     "family": "minimax",
     "path": "models/minimax/minimax-text-01",
     "figure": null,
-    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-Text-01/resolve/main/config.json"
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-Text-01/resolve/main/config.json",
+    "date": "2025-01",
+    "dateSource": "manual-public"
   },
   {
     "key": "minimax-m2",
@@ -1061,7 +1325,9 @@
     "family": "minimax",
     "path": "models/minimax/minimax-m2",
     "figure": null,
-    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2/resolve/main/config.json"
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2/resolve/main/config.json",
+    "date": "2025-10",
+    "dateSource": "manual-public"
   },
   {
     "key": "minimax-m2-1",
@@ -1069,7 +1335,9 @@
     "family": "minimax",
     "path": "models/minimax/minimax-m2-1",
     "figure": null,
-    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.1/resolve/main/config.json",
+    "date": "2025-12",
+    "dateSource": "manual-public"
   },
   {
     "key": "deepseek-v3",
@@ -1077,7 +1345,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-v3",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3/resolve/main/config.json",
+    "date": "2024-12-26",
+    "dateSource": "gallery"
   },
   {
     "key": "deepseek-v3-base",
@@ -1085,7 +1355,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-v3-base",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3-Base/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3-Base/resolve/main/config.json",
+    "date": "2024-12",
+    "dateSource": "manual-public"
   },
   {
     "key": "deepseek-r1",
@@ -1093,7 +1365,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-r1",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-R1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-R1/resolve/main/config.json",
+    "date": "2025-01-20",
+    "dateSource": "gallery"
   },
   {
     "key": "deepseek-v2",
@@ -1101,7 +1375,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-v2",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V2/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V2/resolve/main/config.json",
+    "date": "2024-05",
+    "dateSource": "manual-public"
   },
   {
     "key": "deepseek-v3-1",
@@ -1109,7 +1385,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-v3-1",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3.1/resolve/main/config.json",
+    "date": "2025-08",
+    "dateSource": "manual-public"
   },
   {
     "key": "deepseek-v3-2-exp",
@@ -1117,7 +1395,9 @@
     "family": "deepseek",
     "path": "models/deepseek/deepseek-v3-2-exp",
     "figure": null,
-    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3.2-Exp/resolve/main/config.json"
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V3.2-Exp/resolve/main/config.json",
+    "date": "2025-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "mimo-7b-rl",
@@ -1125,7 +1405,9 @@
     "family": "xiaomi",
     "path": "models/xiaomi/mimo-7b-rl",
     "figure": null,
-    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-7B-RL/resolve/main/config.json"
+    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-7B-RL/resolve/main/config.json",
+    "date": "2025-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-2-7b",
@@ -1133,7 +1415,9 @@
     "family": "llama",
     "path": "models/llama/llama-2-7b",
     "figure": null,
-    "config": "https://modelscope.cn/models/modelscope/Llama-2-7b-ms/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/modelscope/Llama-2-7b-ms/resolve/master/config.json",
+    "date": "2023-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-2-13b",
@@ -1141,7 +1425,9 @@
     "family": "llama",
     "path": "models/llama/llama-2-13b",
     "figure": null,
-    "config": "https://modelscope.cn/models/modelscope/Llama-2-13b-ms/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/modelscope/Llama-2-13b-ms/resolve/master/config.json",
+    "date": "2023-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-2-70b",
@@ -1149,7 +1435,9 @@
     "family": "llama",
     "path": "models/llama/llama-2-70b",
     "figure": null,
-    "config": "https://modelscope.cn/models/modelscope/Llama-2-70b-ms/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/modelscope/Llama-2-70b-ms/resolve/master/config.json",
+    "date": "2023-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3-8b",
@@ -1157,7 +1445,9 @@
     "family": "llama",
     "path": "models/llama/llama-3-8b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3-8B/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3-8B/resolve/master/config.json",
+    "date": "2024-04-18",
+    "dateSource": "gallery"
   },
   {
     "key": "llama-3-70b",
@@ -1165,7 +1455,9 @@
     "family": "llama",
     "path": "models/llama/llama-3-70b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3-70B/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3-70B/resolve/master/config.json",
+    "date": "2024-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.1-8b",
@@ -1173,7 +1465,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.1-8b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-8B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-8B-Instruct/resolve/master/config.json",
+    "date": "2024-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.1-70b",
@@ -1181,7 +1475,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.1-70b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-70B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-70B-Instruct/resolve/master/config.json",
+    "date": "2024-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.1-405b",
@@ -1189,7 +1485,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.1-405b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-405B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-405B-Instruct/resolve/master/config.json",
+    "date": "2024-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.2-1b",
@@ -1197,7 +1495,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.2-1b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.2-1B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.2-1B-Instruct/resolve/master/config.json",
+    "date": "2024-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.2-3b",
@@ -1205,7 +1505,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.2-3b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.2-3B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.2-3B-Instruct/resolve/master/config.json",
+    "date": "2024-09",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-3.3-70b",
@@ -1213,7 +1515,9 @@
     "family": "llama",
     "path": "models/llama/llama-3.3-70b",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.3-70B-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Llama-3.3-70B-Instruct/resolve/master/config.json",
+    "date": "2024-12",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-4-scout",
@@ -1221,7 +1525,9 @@
     "family": "llama",
     "path": "models/llama/llama-4-scout",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Llama-4-Scout-17B-16E-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Llama-4-Scout-17B-16E-Instruct/resolve/master/config.json",
+    "date": "2025-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "llama-4-maverick",
@@ -1229,7 +1535,9 @@
     "family": "llama",
     "path": "models/llama/llama-4-maverick",
     "figure": null,
-    "config": "https://modelscope.cn/models/LLM-Research/Llama-4-Maverick-17B-128E-Instruct/resolve/master/config.json"
+    "config": "https://modelscope.cn/models/LLM-Research/Llama-4-Maverick-17B-128E-Instruct/resolve/master/config.json",
+    "date": "2025-04-05",
+    "dateSource": "gallery"
   },
   {
     "key": "gpt-oss-20b",
@@ -1237,7 +1545,9 @@
     "family": "openai",
     "path": "models/openai/gpt-oss-20b",
     "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-20b/resolve/main/config.json"
+    "config": "https://hf-mirror.com/openai/gpt-oss-20b/resolve/main/config.json",
+    "date": "2025-08-04",
+    "dateSource": "gallery"
   },
   {
     "key": "gpt-oss-120b",
@@ -1245,7 +1555,9 @@
     "family": "openai",
     "path": "models/openai/gpt-oss-120b",
     "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-120b/resolve/main/config.json"
+    "config": "https://hf-mirror.com/openai/gpt-oss-120b/resolve/main/config.json",
+    "date": "2025-08-04",
+    "dateSource": "gallery"
   },
   {
     "key": "gpt-oss-safeguard-20b",
@@ -1253,7 +1565,9 @@
     "family": "openai",
     "path": "models/openai/gpt-oss-safeguard-20b",
     "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-20b/resolve/main/config.json"
+    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-20b/resolve/main/config.json",
+    "date": "2025-10",
+    "dateSource": "manual-public"
   },
   {
     "key": "gpt-oss-safeguard-120b",
@@ -1261,7 +1575,9 @@
     "family": "openai",
     "path": "models/openai/gpt-oss-safeguard-120b",
     "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-120b/resolve/main/config.json"
+    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-120b/resolve/main/config.json",
+    "date": "2025-10",
+    "dateSource": "manual-public"
   },
   {
     "key": "mistral-7b-v0.1",
@@ -1269,7 +1585,9 @@
     "family": "mistral",
     "path": "models/mistral/mistral-7b-v0.1",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mistral-7B-v0.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-v0.1/resolve/main/config.json",
+    "date": "2023-06",
+    "dateSource": "manual-public"
   },
   {
     "key": "mistral-7b-instruct-v0.2",
@@ -1277,7 +1595,9 @@
     "family": "mistral",
     "path": "models/mistral/mistral-7b-instruct-v0.2",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.2/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.2/resolve/main/config.json",
+    "date": "2023-12",
+    "dateSource": "manual-public"
   },
   {
     "key": "mistral-7b-instruct-v0.3",
@@ -1285,7 +1605,9 @@
     "family": "mistral",
     "path": "models/mistral/mistral-7b-instruct-v0.3",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/config.json",
+    "date": "2024-05",
+    "dateSource": "manual-public"
   },
   {
     "key": "mixtral-8x7b",
@@ -1293,7 +1615,9 @@
     "family": "mistral",
     "path": "models/mistral/mixtral-8x7b",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-v0.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-v0.1/resolve/main/config.json",
+    "date": "2023-12",
+    "dateSource": "manual-public"
   },
   {
     "key": "mixtral-8x7b-instruct",
@@ -1301,7 +1625,9 @@
     "family": "mistral",
     "path": "models/mistral/mixtral-8x7b-instruct",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-Instruct-v0.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-Instruct-v0.1/resolve/main/config.json",
+    "date": "2024-05",
+    "dateSource": "manual-public"
   },
   {
     "key": "mixtral-8x22b",
@@ -1309,7 +1635,9 @@
     "family": "mistral",
     "path": "models/mistral/mixtral-8x22b",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mixtral-8x22B-v0.1/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x22B-v0.1/resolve/main/config.json",
+    "date": "2024-04",
+    "dateSource": "manual-public"
   },
   {
     "key": "mistral-nemo-base-2407",
@@ -1317,7 +1645,9 @@
     "family": "mistral",
     "path": "models/mistral/mistral-nemo-base-2407",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mistral-Nemo-Base-2407/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mistral-Nemo-Base-2407/resolve/main/config.json",
+    "date": "2024-07",
+    "dateSource": "manual-public"
   },
   {
     "key": "ministral-8b-instruct-2410",
@@ -1325,7 +1655,9 @@
     "family": "mistral",
     "path": "models/mistral/ministral-8b-instruct-2410",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Ministral-8B-Instruct-2410/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Ministral-8B-Instruct-2410/resolve/main/config.json",
+    "date": "2024-10",
+    "dateSource": "manual-public"
   },
   {
     "key": "devstral-small-2505",
@@ -1333,7 +1665,9 @@
     "family": "mistral",
     "path": "models/mistral/devstral-small-2505",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Devstral-Small-2505/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Devstral-Small-2505/resolve/main/config.json",
+    "date": "2025-05",
+    "dateSource": "manual-public"
   },
   {
     "key": "mistral-small-3.2-24b",
@@ -1341,7 +1675,9 @@
     "family": "mistral",
     "path": "models/mistral/mistral-small-3.2-24b",
     "figure": null,
-    "config": "https://hf-mirror.com/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/config.json"
+    "config": "https://hf-mirror.com/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/config.json",
+    "date": "2025-06",
+    "dateSource": "manual-public"
   },
   {
     "key": "kimi-linear-48b-a3b",
@@ -1349,6 +1685,8 @@
     "family": "kimi",
     "path": "models/kimi/kimi-linear-48b-a3b",
     "figure": null,
-    "config": "https://hf-mirror.com/moonshotai/Kimi-Linear-48B-A3B-Base/resolve/main/config.json"
+    "config": "https://hf-mirror.com/moonshotai/Kimi-Linear-48B-A3B-Base/resolve/main/config.json",
+    "date": "2025-10-30",
+    "dateSource": "gallery"
   }
 ]

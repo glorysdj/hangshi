@@ -10,7 +10,7 @@
     --surface-1: #ffffff; --page: #f9f9f9;
     --text-primary: #191919; --text-secondary: #666666;
     --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
-    --dense: #257de0; --moe: #f47230;
+    --dense: #257de0; --moe: #f47230; --dim: #b9b9b9;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
@@ -18,7 +18,7 @@
       --surface-1: #191919; --page: #0b0b0b;
       --text-primary: #efefef; --text-secondary: #9c9c9c;
       --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
-      --dense: #338ced; --moe: #e76624;
+      --dense: #338ced; --moe: #e76624; --dim: #555555;
     }
   }
   * { box-sizing: border-box; }
@@ -62,7 +62,9 @@
   <span><span class="mark dot"></span>Dense</span>
   <span><span class="mark dia"></span>MoE</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
-  <span>横轴：总参数量（0B→3T 等距刻度）· 悬停看详情</span>
+  <span>横轴：总参数量（0B→3T 等距刻度）</span>
+  <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span>高亮 = 每家族最新几款（2026+）</span>
+  <span><span class="mark dot" style="width:8px;height:8px;background:var(--dim);opacity:.8"></span>灰色小点 = 2026 年以前</span>
 </div>
 <div id="chartwrap"><svg id="chart"></svg></div>
 <div id="tip"></div>
@@ -117,6 +119,16 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   // baseline
   svg.appendChild(el('line',{x1:L+seg*(TICKS.length-1),y1:T-10,x2:L+seg*(TICKS.length-1),y2:H-BOT+6,stroke:'var(--axis)'}));
 
+  // dim pre-2026, highlight latest 3 per family (2026+)
+  const NEWER = '2026-01-01';
+  placed.forEach(r => { r.dim = !!r.date && r.date < NEWER; });
+  const byFam0 = {};
+  placed.forEach(r => (byFam0[r.family] ??= []).push(r));
+  Object.values(byFam0).forEach(list => {
+    list.filter(r => !r.dim).sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        .slice(0, 3).forEach(r => r.hl = true);
+  });
+
   // jitter within family rows to avoid overlap
   const byFam={};
   placed.forEach(r=>{ (byFam[r.family]??=[]).push(r); });
@@ -138,7 +150,8 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     tip.innerHTML = `<b>${r.label}</b>
       <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${fmtB(r.activeB)}`:''}</div>
-      <div class="row">${cfg} · <a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
+      <div class="row">发布 ${r.date||'?'}${r.hl?' · 家族最新':''}</div>
+      <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
     tip.style.display='block'; move(ev);
   };
   const move=ev=>{
@@ -146,14 +159,17 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     tip.style.left=x+'px'; tip.style.top=y+'px';
   };
   placed.forEach(r=>{
-    const cls = r.moe?'moe':'dense';
+    const fill = r.dim ? 'var(--dim)' : (r.moe?'var(--moe)':'var(--dense)');
     let m;
     if(r.moe){
-      m=el('rect',{x:r.dx-5.5,y:r.dy-5.5,width:11,height:11,fill:'var(--moe)',stroke:'var(--surface-1)','stroke-width':2,transform:`rotate(45 ${r.dx} ${r.dy})`});
+      const s = r.dim ? 7 : (r.hl ? 14 : 11); const h = s/2;
+      m=el('rect',{x:r.dx-h,y:r.dy-h,width:s,height:s,fill,stroke:'var(--surface-1)','stroke-width':2,transform:`rotate(45 ${r.dx} ${r.dy})`});
     } else {
-      m=el('circle',{cx:r.dx,cy:r.dy,r:6,fill:'var(--dense)',stroke:'var(--surface-1)','stroke-width':2});
+      m=el('circle',{cx:r.dx,cy:r.dy,r: r.dim ? 3.5 : (r.hl ? 7.5 : 6),fill,stroke:'var(--surface-1)','stroke-width':2});
     }
-    if(!r.hasConfig) m.setAttribute('opacity','.45');
+    if(r.dim) m.setAttribute('opacity','.6');
+    else if(!r.hasConfig) m.setAttribute('opacity','.45');
+    if(r.hl) svg.appendChild(el('circle',{cx:r.dx,cy:r.dy,r:(r.dim?6:12),fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
     svg.appendChild(m);
     const hit=el('circle',{cx:r.dx,cy:r.dy,r:13,fill:'transparent'});
     hit.addEventListener('mouseenter',ev=>show(ev,r));
@@ -164,9 +180,9 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
 
   // table view
   const t=document.createElement('table');
-  t.innerHTML='<tr><th>模型</th><th>家族</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th>config</th></tr>'+
-    placed.sort((a,b)=>a.family.localeCompare(b.family)||a.totalB-b.totalB)
-      .map(r=>`<tr><td>${r.label}</td><td>${r.familyName}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+  t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th>config</th></tr>'+
+    placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
+      .map(r=>`<tr><td>${r.label}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
 });
 
