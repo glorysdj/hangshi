@@ -2698,5 +2698,65 @@
       "likes": 679,
       "src": "hf"
     }
+  },
+  {
+    "key": "ernie-5-5-flash-preview",
+    "label": "ERNIE 5.5 Flash-Preview (280B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/baidu/ERNIE-5.5-Flash-Preview/resolve/main/config.json",
+    "family": "baidu",
+    "path": "models/baidu/ernie-5-5-flash-preview",
+    "date": "2026-11-23",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 12838,
+      "likes": 430,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "flint-v1-1",
+    "label": "Recursive Flint v1.1 (40B-A2.5B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/RecursiveSI/flint-v1.1/resolve/main/config.json",
+    "family": "misc",
+    "path": "models/misc/flint-v1-1",
+    "date": "2026-12-02",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 2085,
+      "likes": 207,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "infix-v1-base",
+    "label": "InfiX-V1 (209B-A14B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/InfiX-ai/InfiX-V1-base/resolve/main/config.json",
+    "family": "misc",
+    "path": "models/misc/infix-v1-base",
+    "date": "2026-11-20",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 4667,
+      "likes": 330,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "flung-8b",
+    "label": "FLUNG (9B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/black-forest-labs/flung-8b/resolve/main/config.json",
+    "family": "misc",
+    "path": "models/misc/flung-8b",
+    "date": "2026-12-04",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 621,
+      "likes": 149,
+      "src": "hf"
+    }
   }
 ]
