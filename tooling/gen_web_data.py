@@ -71,6 +71,13 @@ def main():
                 'hasConfig': (d / 'config.json').exists(),
                 'figure': f"{cat_dir.name}/{e['path']}/architecture.webp" if (d / 'architecture.webp').exists() else None,
             })
+    # display-only fold: families with <=2 models (and misc) become "Other"
+    from collections import Counter
+    cnt = Counter(r['family'] for r in rows)
+    for r in rows:
+        if r['family'] == 'misc' or cnt[r['family']] <= 2:
+            r['family'] = 'other'
+            r['familyName'] = 'Other'
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'models.json').write_text(json.dumps(rows, ensure_ascii=False))
     print('wrote', len(rows), 'rows;', sum(1 for r in rows if r['totalB'] is None), 'without size')
