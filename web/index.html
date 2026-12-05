@@ -108,23 +108,30 @@ Promise.all([
   // curated families pinned on top; the rest below; both groups newest-first
   const TOP = new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
     'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
-    'openai','llama']);
-  const fams = [...new Set(placed.map(r=>r.family))].sort((a,b)=>{
-    const ta=TOP.has(a)?0:1, tb=TOP.has(b)?0:1;
-    if(ta!==tb) return ta-tb;
-    return (famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b);
-  });
+    'openai','llama','thinkingmachines','minicpm']);
+  const inTop = r => TOP.has(r.family);
+  // pinned families get own rows (newest first); everything else shares one
+  // "Other" band 5 rows tall, labels prefixed "Family/"
+  const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
+    .sort((a,b)=>(famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b));
+  const fams = placed.some(r=>!inTop(r)) ? topFams.concat(['other']) : topFams;
+  const RH = f => f==='other' ? 5*ROW : ROW;
+  const bandTop = i => T + fams.slice(0,i).reduce((s,f)=>s+RH(f), 0);
+  const bandIdx = f => fams.indexOf(TOP.has(f) ? f : 'other');
   const FAMNM = {};
   placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
+  const prefOf = r => (r.familyName && r.familyName!=='Misc' && r.familyName!=='Other')
+    ? r.familyName : r.label.replace(/\s*\([^)]*\)\s*$/,'').trim();
+  const fullName = r => inTop(r) ? dispName(r) : prefOf(r)+'/'+dispName(r);
   const L=170, R=30, T=34, BOT=44, ROW=44, seg=118, segT=200;
   const segQ = segT;                     // 2026 quarterly segment
   const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
-  const yrow = i => T + i*ROW + ROW/2;
+  const yrow = i => bandTop(i) + RH(fams[i])/2;
   for(const axis of ['size','time']) drawAxis(mode, axis);
 
   function drawAxis(mode, axis){
   const span = axis==='size' ? seg*(TICKS.length-1) : spanT;
-  const W = L+span+R, H = T+fams.length*ROW+BOT;
+  const W = L+span+R, H = T + fams.reduce((s,f)=>s+RH(f),0) + BOT;
   const svg = document.getElementById(axis==='size'?'chart':'chart-time');
   svg.innerHTML='';
   svg.setAttribute('width',W); svg.setAttribute('height',H);
@@ -152,14 +159,14 @@ Promise.all([
   });
   // family rows
   fams.forEach((f,i)=>{
-    const y=yrow(i);
-    if(i%2===0) svg.appendChild(el('rect',{x:L-6,y:y-ROW/2+1,width:W-L-R+12,height:ROW-2,fill:'var(--grid)',opacity:.35}));
+    const y=yrow(i), h=RH(f);
+    if(i%2===0) svg.appendChild(el('rect',{x:L-6,y:bandTop(i)+1,width:W-L-R+12,height:h-2,fill:'var(--grid)',opacity:.35}));
     const b=BRANDS[f];
     if(b&&b.logo) svg.appendChild(el('image',{href:'logos/'+b.logo,x:L-32,y:y-8,width:16,height:16}));
     const ft=el('text',{x:b&&b.logo?L-40:L-14,y:y+4,'text-anchor':'end',class:'fam'});
     ft.textContent=FAMNM[f]||famName(f); svg.appendChild(ft);
     const c=el('text',{x:10,y:y+4,class:'famc'});
-    c.textContent=placed.filter(r=>r.family===f).length; svg.appendChild(c);
+    c.textContent=placed.filter(r=> f==='other' ? !inTop(r) : r.family===f).length; svg.appendChild(c);
   });
   // baseline (right edge)
   svg.appendChild(el('line',{x1:L+span,y1:T-10,x2:L+span,y2:H-BOT+6,stroke:'var(--axis)'}));
@@ -207,31 +214,38 @@ Promise.all([
     : 1;
   const byFam={};
   placed.forEach(r=>{ (byFam[r.family]??=[]).push(r); });
-  Object.values(byFam).forEach(list=>{
-    const yi = fams.indexOf(list[0].family);
+  const laneAssign = (list, band)=>{
+    const yi = bandIdx(list[0].family);
+    const nL = band ? 9 : 3;
     const xs = new Map(list.map(r=>[r, xOf(r)]));
     list.sort((a,b)=>xs.get(a)-xs.get(b));
-    const lastX=[-99,-99,-99], lastF=[0,0,0];
+    const lastX=Array(nL).fill(-99), lastF=Array(nL).fill(0);
     list.forEach(r=>{
       const x=xs.get(r), f=szfOf(r);
       r.mr = f*(r.hl? 7.5 : 6);
       let lv=0, best=-1e9;
-      for(let k=0;k<3;k++){
+      for(let k=0;k<nL;k++){
         const gap = x - lastX[k] - (f+lastF[k])*9;
         if(gap>best){ best=gap; lv=k; }
       }
       lastX[lv]=x; lastF[lv]=f;
-      r.level=lv; r.dx=x; r.dy=yrow(yi) + (lv-1)*11;
+      r.level=lv; r.dx=x;
+      r.dy = band ? bandTop(yi)+12+lv*24 : yrow(yi) + (lv-1)*11;
     });
-  });
+  };
+  // pinned families: lanes within their own row; the Other band picks lanes
+  // globally across all its models so marks from different families stagger
+  Object.entries(byFam).forEach(([fam,list])=>{ if(TOP.has(fam)) laneAssign(list, false); });
+  const bandModels = placed.filter(r=>!inTop(r));
+  if(bandModels.length) laneAssign(bandModels, true);
 
   const tip=document.getElementById('tip');
   const show=(ev,r)=>{
     const cfg = r.hasConfig
       ? 'config ✓' : 'config ✗';
     const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
-    tip.innerHTML = `<b>${dispName(r)}</b>
-      <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
+    tip.innerHTML = `<b>${fullName(r)}</b>
+      <div class="row">${prefOf(r)} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
       <div class="row">${statsLine(r)}</div>
@@ -270,8 +284,9 @@ Promise.all([
   const placedRects = [];   // label boxes claimed so far
   const rightEdge = L + span;
   Object.entries(byF).forEach(([fam,list])=>{
-    const names = list.map(dispName);
-    const marks = placed.filter(r=>r.family===fam)
+    const names = list.map(fullName);
+    const fi = bandIdx(fam);
+    const marks = placed.filter(r=>bandIdx(r.family)===fi)
                         .map(r=>({x:r.dx, y:r.dy, mr:r.mr||7.5, self:r}));
     list.map((r,i)=>({r,name:names[i]}))
         .sort((a,b)=>(b.r.hl?1:0)-(a.r.hl?1:0) ||
@@ -290,12 +305,11 @@ Promise.all([
           const rectOf = c => c.anchor==='end'
             ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
           let best = null;
-          const fi = fams.indexOf(fam);
           for(const c of cand.sort((a,b)=>a.d-b.d)){
             if(c.anchor==='start' && c.x + w > rightEdge + 14) continue;
             if(c.anchor==='end'   && c.x - w < L - 60) continue;
             const [x0,y0,x1,y1] = rectOf(c);
-            if(y0 < T + fi*ROW - 4 || y1 > T + (fi+1)*ROW + 6) continue; // stay in row band
+            if(y0 < bandTop(fi) - 4 || y1 > bandTop(fi) + RH(fams[fi]) + 6) continue; // stay in row band
             let ok = true;
             for(const m of marks){
               if(m.self===r) continue;
@@ -311,7 +325,20 @@ Promise.all([
           // plain labels are dropped — newer ones claimed the slots first
           if(!best){
             if(!r.hl) return;
-            best = {x: dx+10, y: dy+3.5, anchor:'start'};
+            // forced hl label: still try several spots to dodge other labels
+            const cands=[[dx+10,'start'],[dx-10,'end']];
+            for(const [cx,anchor] of cands){
+              for(const oy of [0,-13,13,-26,26,-39,39]){
+                const c={x:cx, y:dy+oy+3.5, anchor};
+                const [bx0,by0,bx1,by1] = rectOf(c);
+                if(bx0 < L-60 || bx1 > rightEdge+14) continue;
+                if(by0 < bandTop(fi)-4 || by1 > bandTop(fi)+RH(fams[fi])+6) continue;
+                if(placedRects.some(q=>q[2]>bx0-4 && q[0]<bx1+4 && q[3]>by0-2 && q[1]<by1+2)) continue;
+                best = c; break;
+              }
+              if(best) break;
+            }
+            if(!best) best = {x: dx+10, y: dy+3.5, anchor:'start'};
             if(best.x + w > rightEdge + 14) best = {x: dx-10, y: dy+3.5, anchor:'end'};
           }
           const [x0,y0,x1,y1] = rectOf(best);
@@ -336,7 +363,7 @@ Promise.all([
   const t=document.createElement('table');
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${dispName(r)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
@@ -354,7 +381,7 @@ Promise.all([
   setMode(location.hash==='#pop' ? 'pop' : 'date');
 });
 
-const FAM={ant:'Ant (Ling/Inkling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tencent',openai:'OpenAI',llama:'Llama',liquid:'Liquid AI',misc:'其它',community:'社区',meituan:'LongCat',stepfun:'StepFun',jetbrains:'JetBrains'};
+const FAM={ant:'Ant (Ling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tencent',openai:'OpenAI',llama:'Llama',liquid:'Liquid AI',misc:'其它',community:'社区',meituan:'LongCat',stepfun:'StepFun',jetbrains:'JetBrains'};
 const famName=f=>FAM[f]||f[0].toUpperCase()+f.slice(1);
 const fmtB=v=>v>=1000?(v/1000).toFixed(v%1000?1:0)+'T':(v<10&&v%1?v.toFixed(1):Math.round(v))+'B';
 const dash=s=>s.replace(/\s+/g,'-');
