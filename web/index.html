@@ -197,16 +197,28 @@ Promise.all([
     }
   });
 
-  // jitter within family rows to avoid overlap
+  // jitter within family rows: pick the lane whose previous mark is farthest
+  // away, taking each mark's actual radius into account (time axis varies)
+  const szfOf = r => axis==='time'
+    ? Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)))
+    : 1;
   const byFam={};
   placed.forEach(r=>{ (byFam[r.family]??=[]).push(r); });
   Object.values(byFam).forEach(list=>{
-    list.sort((a,b)=>a.totalB-b.totalB);
-    let lastX=-99, level=0;
+    const yi = fams.indexOf(list[0].family);
+    const xs = new Map(list.map(r=>[r, xOf(r)]));
+    list.sort((a,b)=>xs.get(a)-xs.get(b));
+    const lastX=[-99,-99,-99], lastF=[0,0,0];
     list.forEach(r=>{
-      const x=xOf(r);
-      if(x-lastX<16){ level=(level+1)%3; } else if(x-lastX<26){ level=(level+1)%2; } else level=0;
-      lastX=x; r.level=level; r.dx=x; r.dy=yrow(fams.indexOf(r.family)) + (level-1)*11;
+      const x=xs.get(r), f=szfOf(r);
+      r.mr = f*(r.moe? 8 : 7.5);
+      let lv=0, best=-1e9;
+      for(let k=0;k<3;k++){
+        const gap = x - lastX[k] - (f+lastF[k])*9;
+        if(gap>best){ best=gap; lv=k; }
+      }
+      lastX[lv]=x; lastF[lv]=f;
+      r.level=lv; r.dx=x; r.dy=yrow(yi) + (lv-1)*11;
     });
   });
 
@@ -235,9 +247,7 @@ Promise.all([
   drawOrder.forEach(r=>{
     const fill = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
     // on the time axis, mark AREA is proportional to total params (sqrt scaling)
-    const szf = axis==='time'
-      ? Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)))
-      : 1;
+    const szf = szfOf(r);
     let m;
     if(r.moe){
       const s = (r.hl ? 14 : 11)*szf; const h = s/2;
@@ -270,7 +280,7 @@ Promise.all([
   Object.entries(byF).forEach(([fam,list])=>{
     const names = list.map(withSize);
     const marks = placed.filter(r=>r.family===fam)
-                        .map(r=>({x:r.dx, y:r.dy, self:r}));
+                        .map(r=>({x:r.dx, y:r.dy, mr:r.mr||7.5, self:r}));
     list.map((r,i)=>({r,name:names[i]}))
         .sort((a,b)=>(b.r.hl?1:0)-(a.r.hl?1:0) ||
                      (b.r.date||'').localeCompare(a.r.date||''))  // hl & newest claim first
@@ -297,7 +307,8 @@ Promise.all([
             let ok = true;
             for(const m of marks){
               if(m.self===r) continue;
-              if(m.x+9 > x0-4 && m.x-9 < x1+4 && m.y+9 > y0-2 && m.y-9 < y1+2){ ok=false; break; }
+              const mrr=m.mr+2;
+              if(m.x+mrr > x0-4 && m.x-mrr < x1+4 && m.y+mrr > y0-2 && m.y-mrr < y1+2){ ok=false; break; }
             }
             if(ok) for(const q of placedRects){
               if(q[2] > x0-4 && q[0] < x1+4 && q[3] > y0-2 && q[1] < y1+2){ ok=false; break; }
@@ -318,7 +329,7 @@ Promise.all([
           const vdx = tx-dx, vdy = ty-dy, len = Math.hypot(vdx, vdy);
           if(len > 20){
             svg.appendChild(el('line',{
-              x1: dx + vdx/len*13, y1: dy + vdy/len*13,
+              x1: dx + vdx/len*(r.mr+4), y1: dy + vdy/len*(r.mr+4),
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
