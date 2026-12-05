@@ -130,8 +130,16 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   const byFam0 = {};
   placed.forEach(r => (byFam0[r.family] ??= []).push(r));
   Object.values(byFam0).forEach(list => {
-    list.filter(r => !r.dim).sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-        .slice(0, 3).forEach(r => r.hl = true);
+    // newest-first; skip same-size (±5%) duplicates of an already-picked highlight
+    const cand = list.filter(r => !r.dim)
+                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const acc = [];
+    for(const r of cand){
+      if(acc.length >= 3) break;
+      if(acc.some(a => Math.abs(a.totalB - r.totalB) /
+                       Math.max(a.totalB, r.totalB) < 0.05)) continue;
+      acc.push(r); r.hl = true;
+    }
   });
 
   // jitter within family rows to avoid overlap
