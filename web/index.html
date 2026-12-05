@@ -97,6 +97,9 @@
   #fw-ctl input { width:72px; font:inherit; font-size:13px; padding:3px 6px;
                   border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
                   color:var(--text-primary); font-variant-numeric:tabular-nums; }
+  #fw-ctl select { font:inherit; font-size:13px; padding:3px 6px;
+                  border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
+                  color:var(--text-primary); font-variant-numeric:tabular-nums; }
   #fw-grid { display:grid; grid-template-columns:minmax(430px,1.15fr) minmax(300px,430px);
              gap:16px; align-items:start; }
   @media (max-width:980px){ #fw-grid { grid-template-columns:1fr; } }
@@ -885,11 +888,15 @@ function upd(){
 <tr><td>对照：无 GQA（32 KV 头）会是</td><td class="num">${pb(C.CTX*C.L*2*C.NH*C.HD*C.DT)}（×4）</td></tr>`;
 }
 function ctl(){
+  const OPT=[1024,4096,8192,16384,32768,65536,131072,262144];
+  const lab=v=>(v/1024)+'k';
+  const sel=(id,cur)=>`<select id="${id}">`+OPT.map(v=>
+    `<option value="${v}"${v===cur?' selected':''}>${lab(v)} = ${v.toLocaleString('en-US')}</option>`).join('')+`</select>`;
   document.getElementById('fw-ctl').innerHTML=
     `<span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
     `<label>B <input id="fwB" type="number" value="1" min="1" max="512"></label>`+
-    `<label>预填充 S <input id="fwS" type="number" value="4096" min="1" max="131072" step="512"></label>`+
-    `<label>已生成 S′ <input id="fwSP" type="number" value="4096" min="1" max="131072" step="512"></label>`;
+    `<label>预填充 S ${sel('fwS',st.S)}</label>`+
+    `<label>已生成 S′ ${sel('fwSP',st.SP)}</label>`;
   const bind=(id,f)=>document.getElementById(id).addEventListener('input',e=>{
     const v=Math.max(1,Math.floor(+e.target.value||1)); f(v); flow(); upd();});
   bind('fwB',v=>st.B=v); bind('fwS',v=>st.S=v); bind('fwSP',v=>st.SP=v);
