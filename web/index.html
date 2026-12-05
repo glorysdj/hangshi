@@ -100,6 +100,10 @@
   #fw-ctl select { font:inherit; font-size:13px; padding:3px 6px;
                   border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
                   color:var(--text-primary); font-variant-numeric:tabular-nums; }
+  .fw-tabs { display:inline-flex; gap:6px; margin-right:6px; }
+  .fw-tabs button { font:inherit; font-size:12.5px; padding:4px 12px; border:1px solid var(--axis);
+                  background:var(--surface-1); color:var(--text-secondary); border-radius:6px; cursor:pointer; }
+  .fw-tabs button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   #fw-grid { display:grid; grid-template-columns:minmax(430px,1.15fr) minmax(300px,430px);
              gap:16px; align-items:start; }
   @media (max-width:980px){ #fw-grid { grid-template-columns:1fr; } }
@@ -123,6 +127,13 @@
   .fw-layers { border:1px dashed var(--axis); border-radius:10px; padding:10px;
                background:var(--surface-1); }
   .fw-layers .fw-head { font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:8px; }
+  .fw-layers.sub { padding:8px 8px 4px; }
+  .fw-layers.sub-p, .fw-layers.sub-o { border-color:#3f7fc1; }
+  .fw-layers.sub-p .fw-head, .fw-layers.sub-o .fw-head { color:#3f7fc1; }
+  .fw-layers.sub-a { border-color:#6f5fc4; }
+  .fw-layers.sub-a .fw-head { color:#6f5fc4; }
+  .fw-layers.sub-f { border-color:#c2579b; }
+  .fw-layers.sub-f .fw-head { color:#c2579b; }
   .fw-refs { display:inline-flex; gap:4px; margin-left:6px; vertical-align:1px; }
   .fw-refs b { font-size:10px; font-weight:700; border-radius:4px; padding:1px 5px;
                color:#fff; cursor:default; }
@@ -731,6 +742,11 @@ function llamaModel(){
   chips:['H=4096','layers=32','heads=32','KV heads=8（GQA 4:1）','head_dim=128','inter=14336（=3.5H）',
    'vocab=128256','untied：embed≠lm_head','bf16','ctx=131072','θ=5e5 + llama3 ×8'],
   flownote:'注：RoPE/RMSNorm/SwiGLU/残差这类逐元素项合计 <0.1% FLOPs，只计带宽不计入总量；预填充注意力按因果掩码平均 S̄=S/2；GQA 不改变 FLOPs，只把 KV 缓存缩到 1/4。',
+  bands:[
+   {cls:'p',n:3,h:`输入 norm + QKV 投影（GEMM）· q=${p(WQ)} · k+v=${p(2*WK)}`},
+   {cls:'a',n:3,h:'Attention 核心（RoPE · KV cache · QKᵀ→softmax→×V）'},
+   {cls:'o',n:2,h:`输出投影 o_proj ${p(WQ)} + residual`},
+   {cls:'f',n:5,h:`FFN 子层 · SwiGLU · 每层 3×H×14336 = ${p(3*WF)}`}],
   head:st=>`Transformer 层 × ${C.L} · 每层 matmul 参数 ${p(PL)} · `+
     (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
   rows(st){
@@ -851,6 +867,11 @@ function dsModel(){
    'nope 128 + rope 64','experts=256（8+1 激活）','moe_inter=2048','dense inter=18432',
    'vocab=129280','untied','官方权重 fp8 · 解剖按 bf16','ctx=163840（YaRN×40）','θ=1e4 仅 64 维 RoPE'],
   flownote:'注：MLA 的 decode 在 vLLM/SGLang 走吸收式——W_uk/W_uv 折进 q 与 o_proj，缓存只存 576 维 latent；MoE FLOPs 按激活 8+1/256 计；前 3 层为 dense FFN；路由/RMSNorm/残差 FLOPs 可忽略。',
+  bands:[
+   {cls:'p',n:4,h:`输入 norm + MLA 压缩投影 · q_a ${p(WQA)} · q_b ${p(WQB)} · kv_a ${p(WKA)}`},
+   {cls:'a',n:4,h:`Attention 核心（partial RoPE 64 · latent cache 576 · kv_b ${p(WKB)} 展开 · QKᵀ→×V）`},
+   {cls:'o',n:2,h:`输出投影 o_proj ${p(WO)} + residual（吸收式 W_uv 折进这里）`},
+   {cls:'f',n:6,h:`FFN/MoE 子层 · 前 3 层 dense（3×H×18432）· 后 58 层 256 选 8+1 · 每 MoE 层激活 ${p(C.AK*EXP3+WR)}`}],
   head:st=>`Transformer 层 × ${C.L} · 前 ${C.DFN} 层 dense FFN、后 ${MOEL} 层 MoE（256 选 ${C.AK-1}+1） · `+
     `每层 attention matmul ${p(ATT)} · `+
     (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
@@ -988,7 +1009,11 @@ function flow(){
   document.getElementById('fw-flow').innerHTML =
     chain(pre)+`<div class="fw-arrow">↓</div>`+
     `<div class="fw-layers"><div class="fw-head">${cur.head(st)}</div>`+
-    chain(L)+`</div>`+`<div class="fw-arrow">↓</div>`+chain(post);
+    cur.bands.map((b,bi)=>(bi?'<div class="fw-arrow">↓</div>':'')+
+      `<div class="fw-layers sub sub-${b.cls}"><div class="fw-head">${b.h}</div>`+
+      chain(L.slice(cur.bands.slice(0,bi).reduce((s,x)=>s+x.n,0),
+                    cur.bands.slice(0,bi+1).reduce((s,x)=>s+x.n,0)))+`</div>`).join('')+
+    `</div>`+`<div class="fw-arrow">↓</div>`+chain(post);
   document.querySelectorAll('#fw-flow .fw-refs b').forEach(b=>{
     b.addEventListener('mouseenter',ev=>{
       const k=b.dataset.k, R=cur.REF[k];
@@ -1041,8 +1066,12 @@ function ctl(){
   const lab=v=>(v/1024)+'k';
   const sel=(id,cur)=>`<select id="${id}">`+OPT.map(v=>
     `<option value="${v}"${v===cur?' selected':''}>${lab(v)} = ${v.toLocaleString('en-US')}</option>`).join('')+`</select>`;
+  const setModel=k=>{cur=MODELS[k];
+    document.querySelectorAll('#fw-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
+    side(); flow(); upd();};
   document.getElementById('fw-ctl').innerHTML=
-    `<label>模型 <select id="fwM">${Object.entries(MODELS).map(([k,m])=>`<option value="${k}">${m.name}</option>`).join('')}</select></label>`+
+    `<span class="fw-tabs" id="fw-tabs">${Object.entries(MODELS).map(([k,m])=>
+      `<button data-m="${k}"${MODELS[k]===cur?' class="on"':''}>${m.name}</button>`).join('')}</span>`+
     `<span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
     `<label>B <input id="fwB" type="number" value="1" min="1" max="512"></label>`+
     `<label>预填充 S ${sel('fwS',st.S)}</label>`+
@@ -1050,8 +1079,8 @@ function ctl(){
   const bind=(id,f)=>document.getElementById(id).addEventListener('input',e=>{
     const v=Math.max(1,Math.floor(+e.target.value||1)); f(v); flow(); upd();});
   bind('fwB',v=>st.B=v); bind('fwS',v=>st.S=v); bind('fwSP',v=>st.SP=v);
-  document.getElementById('fwM').addEventListener('change',e=>{
-    cur=MODELS[e.target.value]; side(); flow(); upd();});
+  document.getElementById('fw-tabs').addEventListener('click',e=>{
+    const k=e.target&&e.target.dataset&&e.target.dataset.m; if(k) setModel(k);});
   const bp=document.getElementById('fw-pre'), bd=document.getElementById('fw-dec');
   const setM=m=>{st.mode=m; bp.classList.toggle('on',m==='prefill'); bd.classList.toggle('on',m==='decode'); flow();};
   bp.onclick=()=>setM('prefill'); bd.onclick=()=>setM('decode');
