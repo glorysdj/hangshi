@@ -142,11 +142,11 @@
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
 </div>
-<h2 class="cap">时间轴 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量</h2>
+<h2 class="cap">时间谱 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量</h2>
 <div id="chartwrap2"><svg id="chart-time"></svg></div>
-<h2 class="cap">尺寸轴 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
+<h2 class="cap">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
 <div id="chartwrap"><svg id="chart"></svg></div>
-<h2 class="cap" id="cap-score">性能轴 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量</h2>
+<h2 class="cap" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量</h2>
 <div id="chartwrap2"><svg id="chart-score"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
@@ -524,7 +524,7 @@ Promise.all([
     svg.innerHTML='';
     const scored = placed.filter(r=>elo(r));
     document.getElementById('cap-score').textContent =
-      `性能轴 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
+      `性能谱 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
       `图示面积 ∝ 总参数量 · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
     const L2=52, R=30, T=20, B=44, HH=420;
     const W=L2+spanT+R, H=T+HH+B;
