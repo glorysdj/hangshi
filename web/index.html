@@ -149,9 +149,9 @@ Promise.all([
     'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
     'openai','llama','thinkingmachines','minicpm']);
   const inTop = r => TOP.has(r.family);
-  const NOW3M = new Date(Date.now()-92*864e5).toISOString().slice(0,10);
-  // chip codes: 0 none, 1 yellow (pinned-family highlight), 2 green ("Flash" models released within 3 months)
-  const chipOf = r => /flash/i.test(r.label) && (r.date||'')>=NOW3M ? 2
+  const NOW6M = new Date(Date.now()-183*864e5).toISOString().slice(0,10);
+  // chip codes: 0 none, 1 yellow (pinned-family highlight), 2 green ("Flash" models released within 6 months)
+  const chipOf = r => /flash/i.test(r.label) && (r.date||'')>=NOW6M ? 2
                     : (r.hl && inTop(r)) ? 1 : 0;
   // pinned families get own rows (newest first); everything else shares one
   // "Other" band 8 rows tall, labels prefixed "Family/"
