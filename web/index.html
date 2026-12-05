@@ -39,7 +39,7 @@
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
-  .hllab { fill: var(--text-primary); font-size:11px; }
+  .hllab { fill: var(--text-primary); font-size:11px; font-weight:700; }
   #tip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-radius:8px;
          padding:10px 12px; font-size:13px; max-width:300px;
@@ -164,9 +164,15 @@ Promise.all([
     const acc = [];
     for(const r of cand){
       if(acc.length >= (mode === 'pop' ? 3 : 6)) break;
-      // same-size (±30%) within a family: only the newest one gets picked/labeled
-      if(acc.some(a => Math.abs(a.totalB - r.totalB) /
-                       Math.max(a.totalB, r.totalB) < 0.30)) continue;
+      // same-size (±30%) within a family: the label goes on the newest generation
+      const dup = acc.find(a => Math.abs(a.totalB - r.totalB) /
+                                Math.max(a.totalB, r.totalB) < 0.30);
+      if(dup){
+        if((r.date||'') > (dup.date||'')){   // newer takes over the slot
+          dup.hl = false; acc[acc.indexOf(dup)] = r; r.hl = true;
+        }
+        continue;
+      }
       acc.push(r); r.hl = true;
     }
   });
@@ -244,7 +250,7 @@ Promise.all([
     list.map((r,i)=>({r,name:names[i]}))
         .sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''))  // newest labels claim first
         .forEach(({r,name})=>{
-          const w = name.length*6.3 + 6;
+          const w = name.length*6.8 + 8;
           const dy = r.dy, dx = r.dx;
           // candidates ordered by distance from the dot: right first, then left, then up/down
           const cand = [];
@@ -287,6 +293,10 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
+          // background chip in the family color behind the bold label
+          const ccol = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
+          svg.appendChild(el('rect',{x:x0+1,y:y0+1,width:x1-x0-2,height:y1-y0-2,
+            rx:3, fill:ccol,'fill-opacity':.16}));
           const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor, class:'hllab'});
           t.textContent = name; svg.appendChild(t);
         });
