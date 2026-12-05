@@ -1262,5 +1262,85 @@
     "path": "models/openai/gpt-oss-safeguard-120b",
     "figure": null,
     "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-120b/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-7b-v0.1",
+    "label": "Mistral-7B v0.1",
+    "family": "mistral",
+    "path": "models/mistral/mistral-7b-v0.1",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-v0.1/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-7b-instruct-v0.2",
+    "label": "Mistral-7B-Instruct v0.2",
+    "family": "mistral",
+    "path": "models/mistral/mistral-7b-instruct-v0.2",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.2/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-7b-instruct-v0.3",
+    "label": "Mistral-7B-Instruct v0.3",
+    "family": "mistral",
+    "path": "models/mistral/mistral-7b-instruct-v0.3",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mistral-7B-Instruct-v0.3/resolve/main/config.json"
+  },
+  {
+    "key": "mixtral-8x7b",
+    "label": "Mixtral-8x7B v0.1",
+    "family": "mistral",
+    "path": "models/mistral/mixtral-8x7b",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-v0.1/resolve/main/config.json"
+  },
+  {
+    "key": "mixtral-8x7b-instruct",
+    "label": "Mixtral-8x7B-Instruct v0.1",
+    "family": "mistral",
+    "path": "models/mistral/mixtral-8x7b-instruct",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x7B-Instruct-v0.1/resolve/main/config.json"
+  },
+  {
+    "key": "mixtral-8x22b",
+    "label": "Mixtral-8x22B v0.1",
+    "family": "mistral",
+    "path": "models/mistral/mixtral-8x22b",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mixtral-8x22B-v0.1/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-nemo-base-2407",
+    "label": "Mistral Nemo Base 2407",
+    "family": "mistral",
+    "path": "models/mistral/mistral-nemo-base-2407",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mistral-Nemo-Base-2407/resolve/main/config.json"
+  },
+  {
+    "key": "ministral-8b-instruct-2410",
+    "label": "Ministral-8B-Instruct 2410",
+    "family": "mistral",
+    "path": "models/mistral/ministral-8b-instruct-2410",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Ministral-8B-Instruct-2410/resolve/main/config.json"
+  },
+  {
+    "key": "devstral-small-2505",
+    "label": "Devstral-Small 2505",
+    "family": "mistral",
+    "path": "models/mistral/devstral-small-2505",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Devstral-Small-2505/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-small-3.2-24b",
+    "label": "Mistral Small 3.2 24B",
+    "family": "mistral",
+    "path": "models/mistral/mistral-small-3.2-24b",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/config.json"
   }
 ]
