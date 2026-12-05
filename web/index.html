@@ -40,6 +40,7 @@
   .fam  { fill: var(--text-primary); font-size:12px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
   .hllab { fill: var(--text-primary); font-size:11px; font-weight:700; }
+  .modelab { fill: var(--text-secondary); font-size:9.5px; }
   #tip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-radius:8px;
          padding:10px 12px; font-size:13px; max-width:300px;
@@ -109,7 +110,7 @@ Promise.all([
   });
   const FAMNM = {};
   placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
-  const L=170, R=30, T=34, BOT=44, ROW=38, seg=118;
+  const L=170, R=30, T=34, BOT=44, ROW=44, seg=118;
   const W = L+seg*(TICKS.length-1)+R, H = T+fams.length*ROW+BOT;
   const svg = document.getElementById('chart');
   svg.innerHTML='';
@@ -238,9 +239,9 @@ Promise.all([
     const m = r.label.match(/\(\s*(~?\d+(?:\.\d+)?\s*[BT](?:\s*-\s*A\d+(?:\.\d+)?\s*[BT])?)\s*\)\s*$/);
     return dash(`${r.label.replace(/\s*\([^)]*\)\s*$/, '')}-${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`);
   };
-  const hl = placed.filter(r=>r.hl);
+  // every model gets a label: highlights first (chip+bold), then plain small ones
   const byF = {};
-  hl.forEach(r => (byF[r.family] ??= []).push(r));
+  placed.forEach(r => (byF[r.family] ??= []).push(r));
   const placedRects = [];   // label boxes claimed so far
   const rightEdge = L + seg*(TICKS.length-1);
   Object.entries(byF).forEach(([fam,list])=>{
@@ -248,19 +249,21 @@ Promise.all([
     const marks = placed.filter(r=>r.family===fam)
                         .map(r=>({x:r.dx, y:r.dy, self:r}));
     list.map((r,i)=>({r,name:names[i]}))
-        .sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''))  // newest labels claim first
+        .sort((a,b)=>(b.r.hl?1:0)-(a.r.hl?1:0) ||
+                     (b.r.date||'').localeCompare(a.r.date||''))  // hl & newest claim first
         .forEach(({r,name})=>{
-          const w = name.length*6.8 + 8;
+          const w = r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5;
           const dy = r.dy, dx = r.dx;
           // candidates ordered by distance from the dot: right first, then left, then up/down
           const cand = [];
           for(const [sx,anchor] of [[10,'start'],[-10,'end']])
-            for(const oy of [0,-11,11,-20,20])
+            for(const oy of [0,-13,13,-26,26])
               for(const step of [0,20,45,75])
                 cand.push({x: dx + sx + (sx>0? step : -step), y: dy + oy + 3.5,
                            anchor, d: Math.abs(sx+ (sx>0?step:-step)) + Math.abs(oy)});
+          const hh = r.hl ? [9,3] : [7.5,2.5];
           const rectOf = c => c.anchor==='end'
-            ? [c.x-w, c.y-9, c.x, c.y+3] : [c.x, c.y-9, c.x+w, c.y+3];
+            ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
           let best = null;
           const fi = fams.indexOf(fam);
           for(const c of cand.sort((a,b)=>a.d-b.d)){
@@ -293,11 +296,13 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          // background chip in the family color behind the bold label
-          const ccol = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
-          svg.appendChild(el('rect',{x:x0+1,y:y0+1,width:x1-x0-2,height:y1-y0-2,
-            rx:3, fill:ccol,'fill-opacity':.16}));
-          const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor, class:'hllab'});
+          if(r.hl){  // background chip in the family color behind the bold label
+            const ccol = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
+            svg.appendChild(el('rect',{x:x0+1,y:y0+1,width:x1-x0-2,height:y1-y0-2,
+              rx:3, fill:ccol,'fill-opacity':.16}));
+          }
+          const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor,
+            class: r.hl ? 'hllab' : 'modelab'});
           t.textContent = name; svg.appendChild(t);
         });
   });
