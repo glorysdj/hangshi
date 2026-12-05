@@ -974,5 +974,37 @@
     "path": "models/qwen/qwen3-5-35b-a3b",
     "figure": null,
     "config": "https://hf-mirror.com/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json"
+  },
+  {
+    "key": "glm-4-6",
+    "label": "GLM-4.6",
+    "family": "glm",
+    "path": "models/glm/glm-4-6",
+    "figure": null,
+    "config": "https://hf-mirror.com/zai-org/GLM-4.6/resolve/main/config.json"
+  },
+  {
+    "key": "glm-4-5",
+    "label": "GLM-4.5",
+    "family": "glm",
+    "path": "models/glm/glm-4-5",
+    "figure": null,
+    "config": "https://hf-mirror.com/zai-org/GLM-4.5/resolve/main/config.json"
+  },
+  {
+    "key": "glm-4-5-air",
+    "label": "GLM-4.5-Air",
+    "family": "glm",
+    "path": "models/glm/glm-4-5-air",
+    "figure": null,
+    "config": "https://hf-mirror.com/zai-org/GLM-4.5-Air/resolve/main/config.json"
+  },
+  {
+    "key": "glm-4-9b",
+    "label": "GLM-4-9B",
+    "family": "glm",
+    "path": "models/glm/glm-4-9b",
+    "figure": null,
+    "config": "https://hf-mirror.com/zai-org/GLM-4-9B/resolve/main/config.json"
   }
 ]

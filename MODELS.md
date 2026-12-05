@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（122）
+## category: text-gen（126）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -35,6 +35,10 @@
 | Gemma 4 (E2B) | gemma | `models/gemma/gemma-4-e2b` | ✓ |
 | Gemma 4 (E4B) | gemma | `models/gemma/gemma-4-e4b` | ✓ |
 | GigaChat 4 (708B-A41B) | gigachat | `models/gigachat/gigachat-4-708b-a41b` | ✓ |
+| GLM-4-9B | glm | `models/glm/glm-4-9b` | ✓ |
+| GLM-4.5 | glm | `models/glm/glm-4-5` | ✓ |
+| GLM-4.5-Air | glm | `models/glm/glm-4-5-air` | ✓ |
+| GLM-4.6 | glm | `models/glm/glm-4-6` | ✓ |
 | GLM-5 (744B) | glm | `models/glm/glm-5-744b` | ✓ |
 | GLM-5.1 (744B) | glm | `models/glm/glm-5-1` | ✓ |
 | GLM-5.2 (744B) | glm | `models/glm/glm-5-2` | ✓ |
@@ -129,4 +133,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, ant×10, tencent×8, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, ant×10, glm×9, tencent×8, gemma×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
