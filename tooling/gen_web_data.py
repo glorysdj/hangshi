@@ -73,13 +73,28 @@ def main():
                 'hasConfig': (d / 'config.json').exists(),
                 'figure': f"{cat_dir.name}/{e['path']}/architecture.webp" if (d / 'architecture.webp').exists() else None,
             })
-    # display-only fold: families with <=2 models (and misc) become "Other"
+    # display-only fold: small families become "Other", but any family whose
+    # models have a gallery figure keeps its own row (misc ones get a row each)
     from collections import Counter
     cnt = Counter(r['family'] for r in rows)
+    hasfig = {}
     for r in rows:
-        if r['family'] == 'misc' or cnt[r['family']] <= 2:
-            r['family'] = 'other'
-            r['familyName'] = 'Other'
+        if r['figure']:
+            hasfig[r['family']] = True
+    small_of = {id(r): (r['family'] == 'misc' or cnt[r['family']] <= 2)
+                for r in rows}
+    for r in rows:
+        small = small_of[id(r)]
+        if not small:
+            continue
+        if r['family'] == 'misc':
+            if r['figure']:  # misc model with a gallery figure: own row
+                r['family'] = r['key']
+                r['familyName'] = re.sub(r'\s*\([^)]*\)\s*$', '', r['label'])
+            else:
+                r['family'], r['familyName'] = 'other', 'Other'
+        elif not hasfig.get(r['family']):
+            r['family'], r['familyName'] = 'other', 'Other'
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'models.json').write_text(json.dumps(rows, ensure_ascii=False))
     print('wrote', len(rows), 'rows;', sum(1 for r in rows if r['totalB'] is None), 'without size')

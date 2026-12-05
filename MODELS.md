@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（169）
+## category: text-gen（170）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -35,6 +35,7 @@
 | DeepSeek V4-Pro (1.6T) | deepseek | `models/deepseek/deepseek-v4-pro` | ✓ |
 | DeepSeek V4.1-Flash (552B) | deepseek | `models/deepseek/deepseek-v4-1-flash` | ✓ |
 | Antares (1B) | fdtn | `models/fdtn/antares-1b` | ✓ |
+| DiffusionGemma-it (26B-A4B) | gemma | `models/gemma/diffusion-gemma-26b-a4b-it` | — |
 | Gemma 4 (12B) | gemma | `models/gemma/gemma-4-12b` | ✓ |
 | Gemma 4 (26B-A4B) | gemma | `models/gemma/gemma-4-26b-a4b` | ✓ |
 | Gemma 4 (31B) | gemma | `models/gemma/gemma-4-31b` | ✓ |
@@ -176,4 +177,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, llama×13, mistral×12, kimi×11, ant×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, llama×13, mistral×12, kimi×11, ant×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×6, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1

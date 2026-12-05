@@ -20,7 +20,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 33535,
-      "likes": 4500,
+      "likes": 4536,
       "src": "hf"
     }
   },
@@ -50,7 +50,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 17772,
-      "likes": 2270,
+      "likes": 2273,
       "src": "hf"
     }
   },
@@ -120,7 +120,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 326255,
-      "likes": 3977,
+      "likes": 3981,
       "src": "hf"
     }
   },
@@ -325,7 +325,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 2697,
-      "likes": 4,
+      "likes": 5,
       "src": "hf"
     }
   },
@@ -595,7 +595,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 667255,
-      "likes": 7068,
+      "likes": 7069,
       "src": "hf"
     }
   },
@@ -610,7 +610,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 404249,
-      "likes": 845,
+      "likes": 846,
       "src": "hf"
     }
   },
@@ -625,7 +625,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 4519554,
-      "likes": 20993,
+      "likes": 20994,
       "src": "hf"
     }
   },
@@ -1225,7 +1225,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 4003671,
-      "likes": 1805,
+      "likes": 1806,
       "src": "hf"
     }
   },
@@ -2109,7 +2109,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 34755,
+      "downloadsTotal": 34757,
       "stars": 75,
       "src": "modelscope"
     }
@@ -2154,7 +2154,7 @@
     "date": "2024-04-18",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 91581,
+      "downloadsTotal": 91582,
       "stars": 76,
       "src": "modelscope"
     }
@@ -2184,7 +2184,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 587166,
+      "downloadsTotal": 587173,
       "stars": 164,
       "src": "modelscope"
     }
@@ -2229,7 +2229,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 130660,
+      "downloadsTotal": 130665,
       "stars": 53,
       "src": "modelscope"
     }
@@ -2274,7 +2274,7 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 53699,
+      "downloadsTotal": 53700,
       "stars": 14,
       "src": "modelscope"
     }
@@ -2320,7 +2320,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 2120200,
-      "likes": 5461,
+      "likes": 5462,
       "src": "hf"
     }
   },
@@ -2516,6 +2516,21 @@
     "stats": {
       "downloads30d": 3540,
       "likes": 86,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "diffusion-gemma-26b-a4b-it",
+    "label": "DiffusionGemma-it (26B-A4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/google/diffusiongemma-26B-A4B-it/resolve/main/config.json",
+    "family": "gemma",
+    "path": "models/gemma/diffusion-gemma-26b-a4b-it",
+    "date": "2026-06",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 316119,
+      "likes": 1347,
       "src": "hf"
     }
   }
