@@ -362,8 +362,8 @@
   {
     "key": "dory1-0-4b",
     "label": "Dory1.0 (4B)",
-    "family": "misc",
-    "path": "models/misc/dory1-0-4b",
+    "family": "nvidia",
+    "path": "models/nvidia/dory1-0-4b",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dory-1-0-4b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/resolve/main/config.json",
     "date": "2026-10-16",
