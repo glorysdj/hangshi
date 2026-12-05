@@ -2,62 +2,44 @@
 
 <img src="web/logo.png" alt="行什" width="72">
 
-整理所有开源模型的架构信息。🐻‍❄️
+整理所有开源模型的架构信息，配一张可交互的谱系图。🐻‍❄️
 
-按 **category → 家族 → 模型** 三级组织：目前只有 text-generation，后续扩 image/video/3D/world/TTS/ASR。
+行什是故宫脊兽里排最后的那只猴形神兽——这个项目收的也是各家模型谱系里"最新一代"的那些。
 
-## 目录结构
+## 三张图
+
+**图一 · 时间轴** — 横轴 = 发布时间（2023–2025 按年，2026 按季度），图示面积 ∝ 总参数量，颜色 = 家族品牌色（取自官方 logo）。🐻‍❄️
+
+![时间轴](assets/chart-time.png)
+
+**图二 · 尺寸轴** — 横轴 = 总参数（0B→3T 等距刻度）。🐻‍❄️
+
+![尺寸轴](assets/chart-size.png)
+
+**图三 · 性能轴** — 纵轴 = llm-stats 综合 Elo（reasoning 类别，mu ± 95% CI），灰色竖线是置信区间。🐻‍❄️
+
+![性能轴](assets/chart-score.png)
+
+图上规则：白名单家族各占一行（按最新发布时间倒序），其余家族合并进 Other 带（名字带 `家族名/` 前缀）；高亮圈 = 每家族最新一代（发布超过 3 个月自动取消）；hover 任意模型看参数、激活、下载量、Elo、单科分。🐻‍❄️
+
+本地预览：`cd web && python3 -m http.server 8021`，打开 http://127.0.0.1:8021/ 🐻‍❄️
+
+## 数据
+
+- 191 个模型 / 50+ 家族，全部带参数量（Dense 标总量，MoE 标 `-A激活`，估算值带 `~`）🐻‍❄️
+- 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/) 🐻‍❄️
+- config.json：官方仓库经 hf-mirror / ModelScope 抓取（国内直连）🐻‍❄️
+- 性能分数：[llm-stats](https://llm-stats.com) 免费 API（综合 Elo + GPQA/MMLU-Pro/SWE-bench/HLE）🐻‍❄️
+
+## 更新
+
+GitHub Actions 每周一自动：重抓图库、比对上游 config（sha256 变了才重下）、刷日期与热度、重新生成数据并自动提交。本地工具：`tooling/discover_new.py`（org 巡检新模型）、`tooling/fetch_perf.py`（性能分）、`tooling/check_sizes.py`（参数审计）。🐻‍❄️
 
 ```
-categories/<category>/
-  models/<family>/<model>/
-    ├── architecture.webp   架构图
-    ├── config.json         官方 config（镜像抓取）
-    └── card.md             架构卡片（逐步补）
-  data/manifest.json        该 category 的模型索引
-MODELS.md                   全量清单（脚本自动生成）
-templates/model-card.md     卡片模板
-components/                 跨模型组件笔记（MLA、MoE 路由……）
-tooling/                    抓取/更新/清单生成脚本
-.github/workflows/          每周自动更新
+categories/<category>/models/<family>/<model>/   # config.json + architecture.webp + source.md
+categories/<category>/data/manifest.json          # 模型索引
+web/index.html                                    # 三图一站（纯静态）
+tooling/                                          # 抓取/巡检/生成脚本
 ```
 
-已填卡片：[DeepSeek V4-Pro](categories/text-gen/models/deepseek/deepseek-v4-pro/card.md)
-
-## 定时更新（HF / ModelScope）
-
-三层机制：
-
-1. **GitHub Actions 自动**（主）：每周一 03:30 UTC 跑 `update-models.yml` —— 重抓图库发现新模型、逐模型比对上游 config 的 sha256（变了才重下，hf-mirror → ModelScope 兜底）、重新生成 MODELS.md，有变化就自动 commit push。🐻‍❄️
-2. **本地手动**：`python3 -I tooling/update_configs.py`（只更新有变化的 config）；`python3 -I tooling/scrape_gallery.py`（发现图库新模型）。🐻‍❄️
-3. **本地定时（备用）**：crontab 示例，国内网络跑 update_configs 更快：🐻‍❄️
-   ```
-   0 10 * * 1 cd ~/workspace/github/hangshi && python3 -I tooling/update_configs.py
-   ```
-
-已知缺口：6 个模型 config 拿不到（Reflection/Soofi/Step gated 无镜像；Datology/GLM-5.4/MiniMax-M4 官方未放链接），记录在各自 `config-fetch-error.txt`，脚本每轮会自动重试 gated 的。🐻‍❄️
-
-## 路线图（category）
-
-| category | 状态 | 来源候选 |
-|---|---|---|
-| text-gen | ✅ 102 模型 | Raschka LLM Architecture Gallery |
-| image-gen | 待建 | 待调研图库（如 nathan bering 的 diffusion 汇总 / HF 各模型 config） |
-| video-gen | 待建 | 同上 |
-| 3D-gen | 待建 | |
-| world | 待建 | |
-| TTS / ASR | 待建 | HF config 直接可抓（Whisper/CosyVoice 系） |
-
-每个新 category 复制 `categories/text-gen/` 的骨架 + 写对应抓取脚本即可，`gen_models_md.py` 会自动把它并入 MODELS.md。🐻‍❄️
-
-## text-gen 数据来源
-
-- 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/)（© Ahead of AI，个人学习存档）🐻‍❄️
-- config.json：HuggingFace 原链，经 hf-mirror / ModelScope 抓取 🐻‍❄️
-- 图库只收 2025 底后的新架构；Llama 2/3、Mistral v1 等经典架构待另建条目 🐻‍❄️
-
-## 约定
-
-- 当前优先级：确认模型清单 + 抓全 config；技术报告等以后再说。🐻‍❄️
-- 数字只信官方 config / 报告，卡片末尾附来源；拿不准标 `?`，不编造。🐻‍❄️
-- 组件级设计写进 `components/`，卡片只引用。🐻‍❄️
+原则：数字只信官方 config / 模型卡，估算值一律标 `~`，拿不准标 `?`，不编造。🐻‍❄️

@@ -76,10 +76,10 @@
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
 </div>
-<h2 class="cap">尺寸轴 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
-<div id="chartwrap"><svg id="chart"></svg></div>
 <h2 class="cap">时间轴 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量</h2>
 <div id="chartwrap2"><svg id="chart-time"></svg></div>
+<h2 class="cap">尺寸轴 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
+<div id="chartwrap"><svg id="chart"></svg></div>
 <h2 class="cap" id="cap-score">性能轴 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量</h2>
 <div id="chartwrap2"><svg id="chart-score"></svg></div>
 <div id="tip"></div>
@@ -128,7 +128,14 @@ Promise.all([
   placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
   const prefOf = r => (r.familyName && r.familyName!=='Misc' && r.familyName!=='Other')
     ? r.familyName : r.label.replace(/\s*\([^)]*\)\s*$/,'').trim();
-  const fullName = r => inTop(r) ? dispName(r) : prefOf(r)+'/'+dispName(r);
+  const fullName = r => {
+    const n = dispName(r);
+    if (inTop(r)) return n;
+    const p = prefOf(r);
+    // skip the prefix when the model name already carries the family
+    const strip = s => s.toLowerCase().replace(/[\s\/-]/g,'');
+    return strip(n).includes(strip(p)) ? n : p+'/'+n;
+  };
   const L=170, R=30, T=34, BOT=44, ROW=44, seg=118, segT=200;
   const segQ = segT;                     // 2026 quarterly segment
   const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
@@ -343,9 +350,10 @@ Promise.all([
           if(!best){
             if(!r.hl) return;
             // forced hl label: still try several spots to dodge other labels
-            const cands=[[dx+10,'start'],[dx-10,'end']];
+            const cands=[];
+            for(const sx of [10,28,50]){ cands.push([dx+sx,'start']); cands.push([dx-sx,'end']); }
             for(const [cx,anchor] of cands){
-              for(const oy of [0,-13,13,-26,26,-39,39]){
+              for(const oy of [0,-13,13,-26,26,-39,39,-52,52]){
                 const c={x:cx, y:dy+oy+3.5, anchor};
                 const [bx0,by0,bx1,by1] = rectOf(c);
                 if(bx0 < L-60 || bx1 > rightEdge+14) continue;
