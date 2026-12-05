@@ -1,8 +1,9 @@
 name: update-models
-# Weekly refresh: new gallery entries + upstream config changes, auto-committed.
+# Daily refresh: gallery entries + upstream configs + perf scores auto-committed;
+# org-watch candidates reported in the run summary (never auto-added).
 on:
   schedule:
-    - cron: '30 3 * * 1'   # Mondays 03:30 UTC (Beijing ~11:30 Mon)
+    - cron: '30 3 * * *'   # daily 03:30 UTC (Beijing ~11:30)
   workflow_dispatch:
 
 jobs:
@@ -27,13 +28,23 @@ jobs:
         run: python3 -I tooling/gen_models_md.py
       - name: Regenerate web data
         run: python3 -I tooling/gen_web_data.py
+      - name: Refresh llm-stats perf scores
+        continue-on-error: true
+        run: python3 -I tooling/fetch_perf.py
+      - name: Org-watch for new models (summary only)
+        continue-on-error: true
+        run: |
+          echo '## New-model candidates (not yet in catalog)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 -I tooling/discover_new.py >> "$GITHUB_STEP_SUMMARY" || echo "org-watch failed" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Commit if anything changed
         run: |
           git config user.name "hangshi-updater"
           git config user.email "hangshi-updater@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
-            git commit -m "auto: weekly model/config refresh"
+            git commit -m "auto: daily model/config/perf refresh"
             git push
           else
             echo "no changes"
