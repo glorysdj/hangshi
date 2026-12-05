@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（131）
+## category: text-gen（141）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -25,6 +25,12 @@
 | Tiny Aya (3.35B) | cohere | `models/cohere/tiny-aya-3-35b` | ✓ |
 | ZAYA1-8B (8.4B) | cohere | `models/cohere/zaya1-8b` | ✓ |
 | Marin Mochi (535B-A23B) | community | `models/community/marin-mochi-535b-a23b` | ✓ |
+| DeepSeek R1 | deepseek | `models/deepseek/deepseek-r1` | ✓ |
+| DeepSeek V2 | deepseek | `models/deepseek/deepseek-v2` | ✓ |
+| DeepSeek V3 | deepseek | `models/deepseek/deepseek-v3` | ✓ |
+| DeepSeek V3-Base | deepseek | `models/deepseek/deepseek-v3-base` | ✓ |
+| DeepSeek V3.1 | deepseek | `models/deepseek/deepseek-v3-1` | ✓ |
+| DeepSeek V3.2-Exp | deepseek | `models/deepseek/deepseek-v3-2-exp` | ✓ |
 | DeepSeek V4-Flash (284B) | deepseek | `models/deepseek/deepseek-v4-flash` | ✓ |
 | DeepSeek V4-Pro (1.6T) | deepseek | `models/deepseek/deepseek-v4-pro` | ✓ |
 | DeepSeek V4.1-Flash (552B) | deepseek | `models/deepseek/deepseek-v4-1-flash` | ✓ |
@@ -64,11 +70,14 @@
 | LongCat-Flash-Lite (68.5B-A3B) | meituan | `models/meituan/longcat-flash-lite-68-5b-a3b` | ✓ |
 | Muse Glimmer (30B) | meta | `models/meta/muse-glimmer-30b` | ✓ |
 | Muse Spark Open (816B-A42B) | meta | `models/meta/muse-spark-open-816b-a42b` | ✓ |
+| MiniMax M2 | minimax | `models/minimax/minimax-m2` | ✓ |
+| MiniMax M2.1 | minimax | `models/minimax/minimax-m2-1` | ✓ |
 | MiniMax M2.7 (230B) | minimax | `models/minimax/minimax-m2-7-230b` | ✓ |
 | MiniMax M3 (428B) | minimax | `models/minimax/minimax-m3-428b` | ✓ |
 | MiniMax M3.1-Flash (428B) | minimax | `models/minimax/minimax-m3-1-flash-428b` | ✓ |
 | MiniMax M4 (2.74T-A66B) | minimax | `models/minimax/minimax-m4-2-74t-a66b` | — |
 | MiniMax-M2.5 (230B) | minimax | `models/minimax/minimax-m2-5-230b` | ✓ |
+| MiniMax-Text-01 | minimax | `models/minimax/minimax-text-01` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | misc | `models/misc/aliceai-foundation-80b-a3b-base` | ✓ |
 | BTL-3 (27B) | misc | `models/misc/btl-3-27b` | ✓ |
 | Datology XL (30B-A3B) | misc | `models/misc/datology-xl-30b-a3b` | — |
@@ -133,9 +142,10 @@
 | Tencent Hy4-preview (770B-A49B) | tencent | `models/tencent/tencent-hy4-preview-770b-a49b` | ✓ |
 | Solar Open 2 (250B) | upstage | `models/upstage/solar-open-2` | ✓ |
 | VibeThinker-3B (3B) | weibo | `models/weibo/vibethinker-3b` | ✓ |
+| MiMo-7B-RL | xiaomi | `models/xiaomi/mimo-7b-rl` | ✓ |
 | Xiaomi MiMo-V2.5 (310B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-5-310b` | ✓ |
 | Xiaomi MiMo-V2.5-Pro (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t` | ✓ |
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, ant×10, kimi×10, glm×9, tencent×8, gemma×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
