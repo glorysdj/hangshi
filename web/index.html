@@ -42,10 +42,13 @@
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
   .fade { opacity:.45; }
-  #chartwrap, #chartwrap2 { background:var(--surface-1); border:1px solid var(--ring);
+  #chartwrap, #chartwrap2, #chartwrap3 { background:var(--surface-1); border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
   .cap { font-family:var(--serif); font-size:13.5px; font-weight:600; color:var(--text-primary);
          margin:20px 4px 8px; border-left:3px solid var(--gold); padding-left:9px; }
+  .cap.t-time  { border-left-color:var(--axis); }
+  .cap.t-size  { border-left-color:var(--dense); }
+  .cap.t-score { border-left-color:var(--gold); }
   svg text { font-family: inherit; }
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
@@ -142,12 +145,12 @@
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
 </div>
-<h2 class="cap">时间谱 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量</h2>
+<h2 class="cap t-time">时间谱 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量 · 色系 = 家族品牌色原味</h2>
 <div id="chartwrap2"><svg id="chart-time"></svg></div>
-<h2 class="cap">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
+<h2 class="cap t-size">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 冷青蓝（家族色映射入窗）</h2>
 <div id="chartwrap"><svg id="chart"></svg></div>
-<h2 class="cap" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量</h2>
-<div id="chartwrap2"><svg id="chart-score"></svg></div>
+<h2 class="cap t-score" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗）</h2>
+<div id="chartwrap3"><svg id="chart-score"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 </section>
@@ -210,7 +213,6 @@ Promise.all([
     (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
 
   // families with no brand color: stable hue hashed from the slug
-  // (same family keeps the same color across all three charts)
   const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
                    '#6f5fc4','#c2579b','#8a6d3b','#4fae7f','#b8452e','#5b6ee1'];
   const colorOf = f => {
@@ -219,6 +221,27 @@ Promise.all([
     if(c && c.toLowerCase() !== '#8a8a8a') return c;
     let h = 0; for(const ch of f) h = (h*31 + ch.charCodeAt(0)) >>> 0;
     return PALETTE[h % PALETTE.length];
+  };
+  // 三谱色系：时间谱=品牌色原味；尺寸谱=家族色相映射进冷青蓝窗；性能谱=映射进暖金窗。
+  // 家族按原色相排序后进窗 → 同两幅映射图里家族的相对顺序一致；s/l 钳位保证明暗双主题对比度。
+  const HEX2HSL = c => {
+    const n = parseInt(c.slice(1),16), r=(n>>16&255)/255, g=(n>>8&255)/255, b=(n&255)/255;
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b), dl=mx-mn;
+    let h=0;
+    if(dl) h = mx===r ? (g-b)/dl+(g<b?6:0) : mx===g ? (b-r)/dl+2 : (r-g)/dl+4;
+    const l=(mx+mn)/2, s=dl?dl/(1-Math.abs(2*l-1)):0;
+    return [h*60, s*100, l*100];
+  };
+  const FAMS = [...new Set(placed.map(r=>r.family))]
+    .sort((a,b)=>HEX2HSL(colorOf(a))[0]-HEX2HSL(colorOf(b))[0]);
+  const TINT = { size:[168,262], score:[10,58] };
+  const fillFor = (fam, chart) => {
+    if(chart==='time') return colorOf(fam);
+    const i=FAMS.indexOf(fam), n=FAMS.length-1;
+    const [w0,w1]=TINT[chart], [h,s,l]=HEX2HSL(colorOf(fam));
+    return `hsl(${(w0+(w1-w0)*(n?i/n:0)).toFixed(0)},`+
+           `${Math.round(Math.min(80,Math.max(34,s)))}%,`+
+           `${Math.round(Math.min(64,Math.max(41,l)))}%)`;
   };
 
   let mode = 'date';
@@ -404,7 +427,7 @@ Promise.all([
     return rank(a)-rank(b) || (a.date||'').localeCompare(b.date||'');
   });
   drawOrder.forEach(r=>{
-    const fill = colorOf(r.family);
+    const fill = fillFor(r.family, axis==='size'?'size':'time');
     // on the time axis, mark AREA is proportional to total params (sqrt scaling)
     const szf = szfOf(r);
     // one shape for all models (MoE is told apart by the -AxxB in its name)
@@ -525,7 +548,7 @@ Promise.all([
     const scored = placed.filter(r=>elo(r));
     document.getElementById('cap-score').textContent =
       `性能谱 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
-      `图示面积 ∝ 总参数量 · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
+      `图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗） · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
     const L2=52, R=30, T=20, B=44, HH=420;
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
@@ -568,7 +591,7 @@ Promise.all([
         stroke:'#8a8a8a','stroke-width':2,'stroke-opacity':.3}));
     });
     [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
-      const fill=colorOf(r.family);
+      const fill=fillFor(r.family,'score');
       const f=szf(r);
       const m=el('circle',{cx:r.sx,cy:r.sy,r:(r.hl?7.5:6)*f,fill,
         stroke:'var(--surface-1)','stroke-width':2});
