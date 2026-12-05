@@ -19,8 +19,14 @@ jobs:
         run: python3 -I tooling/scrape_gallery.py
       - name: Update configs on change
         run: python3 -I tooling/update_configs.py
+      - name: Fill release dates
+        run: python3 -I tooling/fill_dates.py
+      - name: Fill popularity stats
+        run: python3 -I tooling/fill_stats.py
       - name: Regenerate inventory
         run: python3 -I tooling/gen_models_md.py
+      - name: Regenerate web data
+        run: python3 -I tooling/gen_web_data.py
       - name: Commit if anything changed
         run: |
           git config user.name "hangshi-updater"
