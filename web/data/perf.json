@@ -1,594 +1,2904 @@
 {
  "minimax-m4-2-74t-a66b": {
-  "mu": 47.95,
-  "lo": 43.77,
-  "hi": 52.13,
-  "games": 6,
-  "llm": "MiniMax M4",
-  "cat": "general"
+  "general": {
+   "mu": 47.95,
+   "lo": 43.77,
+   "hi": 52.13,
+   "games": 6
+  },
+  "reasoning": {
+   "mu": 51.78,
+   "lo": 44.75,
+   "hi": 58.8,
+   "games": 2
+  },
+  "code": {
+   "mu": 37.28,
+   "lo": 32.2,
+   "hi": 42.37,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 18.59,
+   "lo": 6.24,
+   "hi": 30.94,
+   "games": 1
+  },
+  "agents": {
+   "mu": 34.96,
+   "lo": 30.37,
+   "hi": 39.54,
+   "games": 5
+  },
+  "llm": "MiniMax M4"
  },
  "qwen4-35b-a3b": {
-  "mu": 46.15,
-  "lo": 42.9,
-  "hi": 49.41,
-  "games": 8,
-  "llm": "Qwen4-35B-A3B",
-  "cat": "general"
+  "general": {
+   "mu": 46.15,
+   "lo": 42.9,
+   "hi": 49.41,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 44.94,
+   "lo": 40.74,
+   "hi": 49.14,
+   "games": 5
+  },
+  "code": {
+   "mu": 35.27,
+   "lo": 29.54,
+   "hi": 40.99,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 32.15,
+   "lo": 23.57,
+   "hi": 40.73,
+   "games": 1
+  },
+  "agents": {
+   "mu": 35.23,
+   "lo": 31.24,
+   "hi": 39.22,
+   "games": 5
+  },
+  "bench": {
+   "gpqa": 0.869
+  },
+  "llm": "Qwen4-35B-A3B"
  },
  "inkling-2-mini": {
-  "mu": 42.24,
-  "lo": 40.3,
-  "hi": 44.18,
-  "games": 29,
-  "llm": "Inkling 2 Mini",
-  "cat": "general"
+  "general": {
+   "mu": 42.24,
+   "lo": 40.3,
+   "hi": 44.18,
+   "games": 29
+  },
+  "reasoning": {
+   "mu": 41.57,
+   "lo": 39.47,
+   "hi": 43.67,
+   "games": 23
+  },
+  "math": {
+   "mu": 46.01,
+   "lo": 36.68,
+   "hi": 55.34,
+   "games": 1
+  },
+  "code": {
+   "mu": 33.67,
+   "lo": 30.36,
+   "hi": 36.98,
+   "games": 8
+  },
+  "tool_calling": {
+   "mu": 26.28,
+   "lo": 21.82,
+   "hi": 30.75,
+   "games": 4
+  },
+  "agents": {
+   "mu": 29.45,
+   "lo": 26.48,
+   "hi": 32.42,
+   "games": 13
+  },
+  "bench": {
+   "swe-bench-verified": 0.792
+  },
+  "llm": "Inkling 2 Mini"
  },
  "inkling-2-small": {
-  "mu": 50.77,
-  "lo": 48.08,
-  "hi": 53.45,
-  "games": 11,
-  "llm": "Inkling 2 Small",
-  "cat": "general"
+  "general": {
+   "mu": 50.77,
+   "lo": 48.08,
+   "hi": 53.45,
+   "games": 11
+  },
+  "reasoning": {
+   "mu": 51.62,
+   "lo": 48.82,
+   "hi": 54.42,
+   "games": 10
+  },
+  "math": {
+   "mu": 41.7,
+   "lo": 34.17,
+   "hi": 49.24,
+   "games": 1
+  },
+  "code": {
+   "mu": 44.91,
+   "lo": 39.09,
+   "hi": 50.73,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 38.16,
+   "lo": 31.61,
+   "hi": 44.7,
+   "games": 2
+  },
+  "agents": {
+   "mu": 38.94,
+   "lo": 34.76,
+   "hi": 43.13,
+   "games": 5
+  },
+  "bench": {
+   "gpqa": 0.93,
+   "swe-bench-verified": 0.822,
+   "humanity's-last-exam": 0.441
+  },
+  "llm": "Inkling 2 Small"
  },
  "kimi-k3-1-pro": {
-  "mu": 56.68,
-  "lo": 54.84,
-  "hi": 58.53,
-  "games": 30,
-  "llm": "Kimi K3.1 Pro",
-  "cat": "general"
+  "general": {
+   "mu": 56.68,
+   "lo": 54.84,
+   "hi": 58.53,
+   "games": 30
+  },
+  "reasoning": {
+   "mu": 55.84,
+   "lo": 53.86,
+   "hi": 57.83,
+   "games": 25
+  },
+  "math": {
+   "mu": 47.95,
+   "lo": 41.53,
+   "hi": 54.37,
+   "games": 2
+  },
+  "code": {
+   "mu": 45.23,
+   "lo": 42.16,
+   "hi": 48.3,
+   "games": 10
+  },
+  "tool_calling": {
+   "mu": 38.04,
+   "lo": 33.43,
+   "hi": 42.65,
+   "games": 4
+  },
+  "agents": {
+   "mu": 43.82,
+   "lo": 41.31,
+   "hi": 46.32,
+   "games": 16
+  },
+  "bench": {
+   "gpqa": 0.942,
+   "humanity's-last-exam": 0.511
+  },
+  "llm": "Kimi K3.1 Pro"
  },
  "longcat-2-5-1-6t-a48b": {
-  "mu": 52.07,
-  "lo": 49.87,
-  "hi": 54.27,
-  "games": 19,
-  "llm": "LongCat-2.5",
-  "cat": "general"
+  "general": {
+   "mu": 52.07,
+   "lo": 49.87,
+   "hi": 54.27,
+   "games": 19
+  },
+  "reasoning": {
+   "mu": 51.97,
+   "lo": 48.94,
+   "hi": 55.01,
+   "games": 9
+  },
+  "math": {
+   "mu": 46.99,
+   "lo": 40.38,
+   "hi": 53.61,
+   "games": 2
+  },
+  "code": {
+   "mu": 41.03,
+   "lo": 38.19,
+   "hi": 43.86,
+   "games": 11
+  },
+  "tool_calling": {
+   "mu": 35.59,
+   "lo": 31.56,
+   "hi": 39.62,
+   "games": 5
+  },
+  "agents": {
+   "mu": 38.54,
+   "lo": 36.01,
+   "hi": 41.08,
+   "games": 14
+  },
+  "llm": "LongCat-2.5"
  },
  "mistral-large-4": {
-  "mu": 49.27,
-  "lo": 46.63,
-  "hi": 51.9,
-  "games": 14,
-  "llm": "Mistral Large 4",
-  "cat": "general"
+  "general": {
+   "mu": 49.27,
+   "lo": 46.63,
+   "hi": 51.9,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 48.5,
+   "lo": 45.44,
+   "hi": 51.56,
+   "games": 10
+  },
+  "math": {
+   "mu": 49.29,
+   "lo": 40.1,
+   "hi": 58.47,
+   "games": 1
+  },
+  "code": {
+   "mu": 40.33,
+   "lo": 36.6,
+   "hi": 44.06,
+   "games": 7
+  },
+  "tool_calling": {
+   "mu": 38.75,
+   "lo": 32.92,
+   "hi": 44.58,
+   "games": 2
+  },
+  "agents": {
+   "mu": 37.34,
+   "lo": 34.43,
+   "hi": 40.25,
+   "games": 11
+  },
+  "llm": "Mistral Large 4"
  },
  "minimax-m3-1-flash-428b": {
-  "mu": 51.03,
-  "lo": 48.52,
-  "hi": 53.54,
-  "games": 13,
-  "llm": "MiniMax M3.1 Flash",
-  "cat": "general"
+  "general": {
+   "mu": 51.03,
+   "lo": 48.52,
+   "hi": 53.54,
+   "games": 13
+  },
+  "reasoning": {
+   "mu": 49.18,
+   "lo": 46.03,
+   "hi": 52.32,
+   "games": 8
+  },
+  "math": {
+   "mu": 35.67,
+   "lo": 27.6,
+   "hi": 43.74,
+   "games": 1
+  },
+  "code": {
+   "mu": 42.17,
+   "lo": 38.31,
+   "hi": 46.02,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 34.24,
+   "lo": 29.55,
+   "hi": 38.93,
+   "games": 4
+  },
+  "agents": {
+   "mu": 39.12,
+   "lo": 36.11,
+   "hi": 42.13,
+   "games": 9
+  },
+  "llm": "MiniMax M3.1 Flash"
  },
  "muse-spark-open-816b-a42b": {
-  "mu": 47.78,
-  "lo": 45.53,
-  "hi": 50.03,
-  "games": 17,
-  "llm": "Muse Spark Open",
-  "cat": "general"
+  "general": {
+   "mu": 47.78,
+   "lo": 45.53,
+   "hi": 50.03,
+   "games": 17
+  },
+  "reasoning": {
+   "mu": 48.47,
+   "lo": 45.79,
+   "hi": 51.15,
+   "games": 12
+  },
+  "math": {
+   "mu": 42.21,
+   "lo": 35.89,
+   "hi": 48.53,
+   "games": 2
+  },
+  "code": {
+   "mu": 38.46,
+   "lo": 34.54,
+   "hi": 42.38,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 33.02,
+   "lo": 27.71,
+   "hi": 38.33,
+   "games": 3
+  },
+  "agents": {
+   "mu": 34.44,
+   "lo": 31.2,
+   "hi": 37.67,
+   "games": 8
+  },
+  "bench": {
+   "gpqa": 0.89
+  },
+  "llm": "Muse Spark Open"
  },
  "nemotron-3-5-super-vl-120b-a12b": {
-  "mu": 37.08,
-  "lo": 35.02,
-  "hi": 39.15,
-  "games": 19,
-  "llm": "Nemotron 3.5 Super VL (120B A12B)",
-  "cat": "general"
+  "general": {
+   "mu": 37.08,
+   "lo": 35.02,
+   "hi": 39.15,
+   "games": 19
+  },
+  "reasoning": {
+   "mu": 38.66,
+   "lo": 36.34,
+   "hi": 40.99,
+   "games": 14
+  },
+  "math": {
+   "mu": 34.86,
+   "lo": 30.08,
+   "hi": 39.63,
+   "games": 3
+  },
+  "code": {
+   "mu": 26.28,
+   "lo": 22.51,
+   "hi": 30.05,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 19.52,
+   "lo": 13.62,
+   "hi": 25.42,
+   "games": 2
+  },
+  "agents": {
+   "mu": 20.72,
+   "lo": 17.13,
+   "hi": 24.31,
+   "games": 6
+  },
+  "bench": {
+   "gpqa": 0.8952,
+   "swe-bench-verified": 0.711,
+   "humanity's-last-exam": 0.3179
+  },
+  "llm": "Nemotron 3.5 Super VL (120B A12B)"
  },
  "ember-1": {
-  "mu": 48.13,
-  "lo": 43.9,
-  "hi": 52.35,
-  "games": 4,
-  "llm": "Ember-1",
-  "cat": "general"
+  "general": {
+   "mu": 48.13,
+   "lo": 43.9,
+   "hi": 52.35,
+   "games": 4
+  },
+  "reasoning": {
+   "mu": 45.39,
+   "lo": 40.54,
+   "hi": 50.24,
+   "games": 3
+  },
+  "code": {
+   "mu": 42.83,
+   "lo": 37.97,
+   "hi": 47.7,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 25.3,
+   "lo": 19.42,
+   "hi": 31.18,
+   "games": 2
+  },
+  "agents": {
+   "mu": 36.77,
+   "lo": 31.02,
+   "hi": 42.51,
+   "games": 2
+  },
+  "bench": {
+   "swe-bench-verified": 0.922
+  },
+  "llm": "Ember-1"
  },
  "deepseek-v4-1-flash": {
-  "mu": 51.3,
-  "lo": 49.2,
-  "hi": 53.41,
-  "games": 20,
-  "llm": "DeepSeek-V4.1-Flash",
-  "cat": "general"
+  "general": {
+   "mu": 51.3,
+   "lo": 49.2,
+   "hi": 53.41,
+   "games": 20
+  },
+  "reasoning": {
+   "mu": 50.03,
+   "lo": 47.53,
+   "hi": 52.53,
+   "games": 14
+  },
+  "math": {
+   "mu": 41.14,
+   "lo": 37.03,
+   "hi": 45.26,
+   "games": 5
+  },
+  "code": {
+   "mu": 42.91,
+   "lo": 39.86,
+   "hi": 45.96,
+   "games": 9
+  },
+  "tool_calling": {
+   "mu": 37.49,
+   "lo": 33.33,
+   "hi": 41.66,
+   "games": 5
+  },
+  "agents": {
+   "mu": 40.3,
+   "lo": 37.55,
+   "hi": 43.04,
+   "games": 11
+  },
+  "bench": {
+   "gpqa": 0.909,
+   "humanity's-last-exam": 0.368
+  },
+  "llm": "DeepSeek-V4.1-Flash"
  },
  "glm-5-3-flash": {
-  "mu": 51.2,
-  "lo": 48.75,
-  "hi": 53.65,
-  "games": 15,
-  "llm": "GLM-5.3-Flash",
-  "cat": "general"
+  "general": {
+   "mu": 51.2,
+   "lo": 48.75,
+   "hi": 53.65,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 50.89,
+   "lo": 48.12,
+   "hi": 53.67,
+   "games": 12
+  },
+  "math": {
+   "mu": 48.92,
+   "lo": 41.35,
+   "hi": 56.49,
+   "games": 1
+  },
+  "code": {
+   "mu": 37.31,
+   "lo": 32.54,
+   "hi": 42.07,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 34.9,
+   "lo": 30.55,
+   "hi": 39.24,
+   "games": 4
+  },
+  "agents": {
+   "mu": 37.47,
+   "lo": 34.36,
+   "hi": 40.57,
+   "games": 8
+  },
+  "bench": {
+   "humanity's-last-exam": 0.553
+  },
+  "llm": "GLM-5.3-Flash"
  },
  "qwen3-8-flash-next-125b-a6b": {
-  "mu": 49.79,
-  "lo": 47.81,
-  "hi": 51.78,
-  "games": 22,
-  "llm": "Qwen3.8-Flash-Next",
-  "cat": "general"
+  "general": {
+   "mu": 49.79,
+   "lo": 47.81,
+   "hi": 51.78,
+   "games": 22
+  },
+  "reasoning": {
+   "mu": 51.38,
+   "lo": 48.73,
+   "hi": 54.03,
+   "games": 11
+  },
+  "math": {
+   "mu": 40.92,
+   "lo": 35.13,
+   "hi": 46.7,
+   "games": 2
+  },
+  "code": {
+   "mu": 37.25,
+   "lo": 33.58,
+   "hi": 40.92,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 38.12,
+   "lo": 32.32,
+   "hi": 43.91,
+   "games": 2
+  },
+  "agents": {
+   "mu": 35.35,
+   "lo": 32.57,
+   "hi": 38.13,
+   "games": 11
+  },
+  "bench": {
+   "gpqa": 0.917,
+   "humanity's-last-exam": 0.359
+  },
+  "llm": "Qwen3.8-Flash-Next"
  },
  "qwen3-8-27b": {
-  "mu": 46.01,
-  "lo": 44.03,
-  "hi": 47.99,
-  "games": 23,
-  "llm": "Qwen3.8-27B",
-  "cat": "general"
+  "general": {
+   "mu": 46.01,
+   "lo": 44.03,
+   "hi": 47.99,
+   "games": 23
+  },
+  "reasoning": {
+   "mu": 46.57,
+   "lo": 44.08,
+   "hi": 49.06,
+   "games": 13
+  },
+  "math": {
+   "mu": 39.01,
+   "lo": 33.25,
+   "hi": 44.77,
+   "games": 2
+  },
+  "code": {
+   "mu": 33.39,
+   "lo": 29.82,
+   "hi": 36.96,
+   "games": 7
+  },
+  "tool_calling": {
+   "mu": 29.22,
+   "lo": 23.43,
+   "hi": 35.01,
+   "games": 2
+  },
+  "agents": {
+   "mu": 31.96,
+   "lo": 29.2,
+   "hi": 34.72,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.892,
+   "humanity's-last-exam": 0.308
+  },
+  "llm": "Qwen3.8-27B"
  },
  "nemotron-3-5-lightning-30b-a3b": {
-  "mu": 24.73,
-  "lo": 22.26,
-  "hi": 27.21,
-  "games": 13,
-  "llm": "Nemotron 3.5 Lightning (30B A3B)",
-  "cat": "general"
+  "general": {
+   "mu": 24.73,
+   "lo": 22.26,
+   "hi": 27.21,
+   "games": 13
+  },
+  "reasoning": {
+   "mu": 23.11,
+   "lo": 20.43,
+   "hi": 25.8,
+   "games": 11
+  },
+  "math": {
+   "mu": 24.82,
+   "lo": 20.04,
+   "hi": 29.61,
+   "games": 3
+  },
+  "code": {
+   "mu": 13.67,
+   "lo": 9.71,
+   "hi": 17.64,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 8.53,
+   "lo": 2.13,
+   "hi": 14.93,
+   "games": 2
+  },
+  "agents": {
+   "mu": 10.91,
+   "lo": 6.33,
+   "hi": 15.48,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.7544,
+   "mmlu-pro": 0.8194,
+   "swe-bench-verified": 0.5156,
+   "humanity's-last-exam": 0.1172
+  },
+  "llm": "Nemotron 3.5 Lightning (30B A3B)"
  },
  "muse-glimmer-30b": {
-  "mu": 37.0,
-  "lo": 35.16,
-  "hi": 38.83,
-  "games": 26,
-  "llm": "Muse Glimmer-30B",
-  "cat": "general"
+  "general": {
+   "mu": 37.0,
+   "lo": 35.16,
+   "hi": 38.83,
+   "games": 26
+  },
+  "reasoning": {
+   "mu": 36.9,
+   "lo": 34.88,
+   "hi": 38.93,
+   "games": 20
+  },
+  "math": {
+   "mu": 34.83,
+   "lo": 30.62,
+   "hi": 39.04,
+   "games": 4
+  },
+  "code": {
+   "mu": 27.32,
+   "lo": 23.93,
+   "hi": 30.71,
+   "games": 7
+  },
+  "tool_calling": {
+   "mu": 24.68,
+   "lo": 21.03,
+   "hi": 28.32,
+   "games": 6
+  },
+  "agents": {
+   "mu": 20.4,
+   "lo": 17.41,
+   "hi": 23.39,
+   "games": 10
+  },
+  "bench": {
+   "gpqa": 0.835,
+   "swe-bench-verified": 0.76,
+   "humanity's-last-exam": 0.22
+  },
+  "llm": "Muse Glimmer-30B"
  },
  "ling-3-0-flash": {
-  "mu": 37.67,
-  "lo": 35.55,
-  "hi": 39.8,
-  "games": 19,
-  "llm": "Ling 3.0 Flash",
-  "cat": "general"
+  "general": {
+   "mu": 37.67,
+   "lo": 35.55,
+   "hi": 39.8,
+   "games": 19
+  },
+  "reasoning": {
+   "mu": 37.27,
+   "lo": 34.93,
+   "hi": 39.6,
+   "games": 15
+  },
+  "math": {
+   "mu": 36.95,
+   "lo": 32.06,
+   "hi": 41.84,
+   "games": 3
+  },
+  "code": {
+   "mu": 28.94,
+   "lo": 25.31,
+   "hi": 32.58,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 22.86,
+   "lo": 18.47,
+   "hi": 27.26,
+   "games": 4
+  },
+  "agents": {
+   "mu": 22.43,
+   "lo": 19.47,
+   "hi": 25.39,
+   "games": 10
+  },
+  "llm": "Ling 3.0 Flash"
  },
  "kimi-k3": {
-  "mu": 52.48,
-  "lo": 50.67,
-  "hi": 54.3,
-  "games": 30,
-  "llm": "Kimi K3",
-  "cat": "general"
+  "general": {
+   "mu": 52.48,
+   "lo": 50.67,
+   "hi": 54.3,
+   "games": 30
+  },
+  "reasoning": {
+   "mu": 52.39,
+   "lo": 50.32,
+   "hi": 54.46,
+   "games": 21
+  },
+  "math": {
+   "mu": 51.95,
+   "lo": 45.4,
+   "hi": 58.5,
+   "games": 2
+  },
+  "code": {
+   "mu": 43.06,
+   "lo": 40.06,
+   "hi": 46.07,
+   "games": 10
+  },
+  "tool_calling": {
+   "mu": 36.01,
+   "lo": 32.02,
+   "hi": 40.01,
+   "games": 5
+  },
+  "agents": {
+   "mu": 38.91,
+   "lo": 36.69,
+   "hi": 41.14,
+   "games": 19
+  },
+  "bench": {
+   "gpqa": 0.935,
+   "humanity's-last-exam": 0.56
+  },
+  "llm": "Kimi K3"
  },
  "laguna-s-2-1": {
-  "mu": 43.32,
-  "lo": 39.83,
-  "hi": 46.81,
-  "games": 6,
-  "llm": "Laguna S 2.1",
-  "cat": "general"
+  "general": {
+   "mu": 43.32,
+   "lo": 39.83,
+   "hi": 46.81,
+   "games": 6
+  },
+  "reasoning": {
+   "mu": 45.14,
+   "lo": 40.99,
+   "hi": 49.3,
+   "games": 4
+  },
+  "code": {
+   "mu": 32.88,
+   "lo": 29.04,
+   "hi": 36.72,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 24.42,
+   "lo": 18.62,
+   "hi": 30.21,
+   "games": 2
+  },
+  "agents": {
+   "mu": 27.18,
+   "lo": 23.33,
+   "hi": 31.03,
+   "games": 5
+  },
+  "llm": "Laguna S 2.1"
  },
  "inkling": {
-  "mu": 39.67,
-  "lo": 37.27,
-  "hi": 42.07,
-  "games": 16,
-  "llm": "Inkling",
-  "cat": "general"
+  "general": {
+   "mu": 39.67,
+   "lo": 37.27,
+   "hi": 42.07,
+   "games": 16
+  },
+  "reasoning": {
+   "mu": 39.36,
+   "lo": 36.87,
+   "hi": 41.85,
+   "games": 15
+  },
+  "math": {
+   "mu": 35.85,
+   "lo": 30.63,
+   "hi": 41.07,
+   "games": 3
+  },
+  "code": {
+   "mu": 32.33,
+   "lo": 27.59,
+   "hi": 37.07,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 23.04,
+   "lo": 18.17,
+   "hi": 27.9,
+   "games": 3
+  },
+  "agents": {
+   "mu": 24.62,
+   "lo": 20.34,
+   "hi": 28.9,
+   "games": 4
+  },
+  "bench": {
+   "swe-bench-verified": 0.776
+  },
+  "llm": "Inkling"
  },
  "laguna-xs-2-1": {
-  "mu": 30.08,
-  "lo": 25.89,
-  "hi": 34.27,
-  "games": 4,
-  "llm": "Laguna XS 2.1",
-  "cat": "general"
+  "general": {
+   "mu": 30.08,
+   "lo": 25.89,
+   "hi": 34.27,
+   "games": 4
+  },
+  "reasoning": {
+   "mu": 30.14,
+   "lo": 25.95,
+   "hi": 34.33,
+   "games": 4
+  },
+  "code": {
+   "mu": 20.6,
+   "lo": 16.35,
+   "hi": 24.84,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 11.5,
+   "lo": 3.37,
+   "hi": 19.62,
+   "games": 1
+  },
+  "agents": {
+   "mu": 11.76,
+   "lo": 5.85,
+   "hi": 17.67,
+   "games": 2
+  },
+  "bench": {
+   "swe-bench-verified": 0.709
+  },
+  "llm": "Laguna XS 2.1"
  },
  "glm-5-2": {
-  "mu": 46.75,
-  "lo": 44.68,
-  "hi": 48.83,
-  "games": 19,
-  "llm": "GLM-5.2",
-  "cat": "general"
+  "general": {
+   "mu": 46.75,
+   "lo": 44.68,
+   "hi": 48.83,
+   "games": 19
+  },
+  "reasoning": {
+   "mu": 47.43,
+   "lo": 44.87,
+   "hi": 49.99,
+   "games": 12
+  },
+  "math": {
+   "mu": 46.71,
+   "lo": 43.02,
+   "hi": 50.4,
+   "games": 6
+  },
+  "code": {
+   "mu": 35.96,
+   "lo": 33.27,
+   "hi": 38.66,
+   "games": 11
+  },
+  "tool_calling": {
+   "mu": 27.2,
+   "lo": 22.39,
+   "hi": 32.02,
+   "games": 3
+  },
+  "agents": {
+   "mu": 31.17,
+   "lo": 28.58,
+   "hi": 33.75,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.912,
+   "humanity's-last-exam": 0.547
+  },
+  "llm": "GLM-5.2"
  },
  "minimax-m3-428b": {
-  "mu": 43.11,
-  "lo": 41.14,
-  "hi": 45.08,
-  "games": 25,
-  "llm": "MiniMax M3",
-  "cat": "general"
+  "general": {
+   "mu": 43.11,
+   "lo": 41.14,
+   "hi": 45.08,
+   "games": 25
+  },
+  "reasoning": {
+   "mu": 43.46,
+   "lo": 41.22,
+   "hi": 45.7,
+   "games": 18
+  },
+  "math": {
+   "mu": 34.81,
+   "lo": 28.3,
+   "hi": 41.33,
+   "games": 2
+  },
+  "code": {
+   "mu": 33.52,
+   "lo": 30.71,
+   "hi": 36.34,
+   "games": 11
+  },
+  "tool_calling": {
+   "mu": 27.13,
+   "lo": 22.22,
+   "hi": 32.04,
+   "games": 4
+  },
+  "agents": {
+   "mu": 28.4,
+   "lo": 26.06,
+   "hi": 30.73,
+   "games": 18
+  },
+  "bench": {
+   "swe-bench-verified": 0.805
+  },
+  "llm": "MiniMax M3"
  },
  "kimi-k2-7-code": {
-  "mu": 42.7,
-  "lo": 39.23,
-  "hi": 46.17,
-  "games": 8,
-  "llm": "Kimi K2.7 Code",
-  "cat": "general"
+  "general": {
+   "mu": 42.7,
+   "lo": 39.23,
+   "hi": 46.17,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 39.71,
+   "lo": 35.01,
+   "hi": 44.4,
+   "games": 4
+  },
+  "math": {
+   "mu": 30.43,
+   "lo": 22.76,
+   "hi": 38.1,
+   "games": 1
+  },
+  "code": {
+   "mu": 33.3,
+   "lo": 29.25,
+   "hi": 37.35,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 32.24,
+   "lo": 25.87,
+   "hi": 38.62,
+   "games": 2
+  },
+  "agents": {
+   "mu": 30.28,
+   "lo": 26.46,
+   "hi": 34.11,
+   "games": 7
+  },
+  "llm": "Kimi K2.7 Code"
  },
  "nemotron-3-ultra-550b-a55b": {
-  "mu": 38.33,
-  "lo": 36.39,
-  "hi": 40.27,
-  "games": 26,
-  "llm": "Nemotron 3 Ultra (550B A55B)",
-  "cat": "general"
+  "general": {
+   "mu": 38.33,
+   "lo": 36.39,
+   "hi": 40.27,
+   "games": 26
+  },
+  "reasoning": {
+   "mu": 37.97,
+   "lo": 35.91,
+   "hi": 40.03,
+   "games": 23
+  },
+  "math": {
+   "mu": 41.28,
+   "lo": 37.67,
+   "hi": 44.9,
+   "games": 6
+  },
+  "code": {
+   "mu": 25.14,
+   "lo": 21.28,
+   "hi": 29.0,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 11.5,
+   "lo": 4.95,
+   "hi": 18.05,
+   "games": 2
+  },
+  "agents": {
+   "mu": 16.65,
+   "lo": 12.91,
+   "hi": 20.39,
+   "games": 8
+  },
+  "bench": {
+   "gpqa": 0.87,
+   "mmlu-pro": 0.868,
+   "swe-bench-verified": 0.707,
+   "humanity's-last-exam": 0.374
+  },
+  "llm": "Nemotron 3 Ultra (550B A55B)"
  },
  "gemma-4-12b": {
-  "mu": 24.58,
-  "lo": 22.21,
-  "hi": 26.95,
-  "games": 15,
-  "llm": "Gemma 4 12B",
-  "cat": "general"
+  "general": {
+   "mu": 24.58,
+   "lo": 22.21,
+   "hi": 26.95,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 25.8,
+   "lo": 23.19,
+   "hi": 28.4,
+   "games": 12
+  },
+  "math": {
+   "mu": 23.52,
+   "lo": 19.93,
+   "hi": 27.1,
+   "games": 6
+  },
+  "bench": {
+   "gpqa": 0.788,
+   "mmlu-pro": 0.772,
+   "humanity's-last-exam": 0.052
+  },
+  "llm": "Gemma 4 12B"
  },
  "command-a-218b-a25b": {
-  "mu": 27.3,
-  "lo": 24.56,
-  "hi": 30.04,
-  "games": 10,
-  "llm": "Command A+",
-  "cat": "general"
+  "general": {
+   "mu": 27.3,
+   "lo": 24.56,
+   "hi": 30.04,
+   "games": 10
+  },
+  "reasoning": {
+   "mu": 25.7,
+   "lo": 22.48,
+   "hi": 28.93,
+   "games": 7
+  },
+  "math": {
+   "mu": 30.88,
+   "lo": 26.06,
+   "hi": 35.69,
+   "games": 3
+  },
+  "code": {
+   "mu": 18.88,
+   "lo": 11.16,
+   "hi": 26.61,
+   "games": 1
+  },
+  "tool_calling": {
+   "mu": 21.46,
+   "lo": 13.67,
+   "hi": 29.24,
+   "games": 1
+  },
+  "llm": "Command A+"
  },
  "qwen3-6-27b": {
-  "mu": 36.64,
-  "lo": 35.11,
-  "hi": 38.17,
-  "games": 43,
-  "llm": "Qwen3.6-27B",
-  "cat": "general"
+  "general": {
+   "mu": 36.64,
+   "lo": 35.11,
+   "hi": 38.17,
+   "games": 43
+  },
+  "reasoning": {
+   "mu": 37.93,
+   "lo": 36.13,
+   "hi": 39.73,
+   "games": 26
+  },
+  "math": {
+   "mu": 37.95,
+   "lo": 35.29,
+   "hi": 40.61,
+   "games": 11
+  },
+  "code": {
+   "mu": 29.21,
+   "lo": 26.03,
+   "hi": 32.39,
+   "games": 8
+  },
+  "tool_calling": {
+   "mu": 27.93,
+   "lo": 20.11,
+   "hi": 35.75,
+   "games": 1
+  },
+  "agents": {
+   "mu": 20.35,
+   "lo": 16.72,
+   "hi": 23.98,
+   "games": 7
+  },
+  "bench": {
+   "gpqa": 0.878,
+   "mmlu-pro": 0.862,
+   "swe-bench-verified": 0.772,
+   "humanity's-last-exam": 0.24
+  },
+  "llm": "Qwen3.6-27B"
  },
  "kimi-k2-6": {
-  "mu": 45.15,
-  "lo": 43.38,
-  "hi": 46.92,
-  "games": 28,
-  "llm": "Kimi K2.6",
-  "cat": "general"
+  "general": {
+   "mu": 45.15,
+   "lo": 43.38,
+   "hi": 46.92,
+   "games": 28
+  },
+  "reasoning": {
+   "mu": 45.67,
+   "lo": 43.77,
+   "hi": 47.58,
+   "games": 23
+  },
+  "math": {
+   "mu": 41.37,
+   "lo": 38.1,
+   "hi": 44.64,
+   "games": 7
+  },
+  "code": {
+   "mu": 37.38,
+   "lo": 34.04,
+   "hi": 40.71,
+   "games": 7
+  },
+  "tool_calling": {
+   "mu": 28.64,
+   "lo": 23.65,
+   "hi": 33.64,
+   "games": 3
+  },
+  "agents": {
+   "mu": 29.55,
+   "lo": 26.93,
+   "hi": 32.17,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.905,
+   "swe-bench-verified": 0.802,
+   "humanity's-last-exam": 0.364
+  },
+  "llm": "Kimi K2.6"
  },
  "qwen3-6-35b-a3b": {
-  "mu": 33.49,
-  "lo": 32.01,
-  "hi": 34.96,
-  "games": 49,
-  "llm": "Qwen3.6-35B-A3B",
-  "cat": "general"
+  "general": {
+   "mu": 33.49,
+   "lo": 32.01,
+   "hi": 34.96,
+   "games": 49
+  },
+  "reasoning": {
+   "mu": 34.56,
+   "lo": 32.86,
+   "hi": 36.27,
+   "games": 30
+  },
+  "math": {
+   "mu": 34.78,
+   "lo": 32.02,
+   "hi": 37.54,
+   "games": 10
+  },
+  "code": {
+   "mu": 23.25,
+   "lo": 20.04,
+   "hi": 26.46,
+   "games": 9
+  },
+  "tool_calling": {
+   "mu": 16.97,
+   "lo": 12.8,
+   "hi": 21.14,
+   "games": 5
+  },
+  "agents": {
+   "mu": 14.92,
+   "lo": 12.12,
+   "hi": 17.71,
+   "games": 13
+  },
+  "bench": {
+   "gpqa": 0.86,
+   "mmlu-pro": 0.852,
+   "swe-bench-verified": 0.734,
+   "humanity's-last-exam": 0.214
+  },
+  "llm": "Qwen3.6-35B-A3B"
  },
  "glm-5-1": {
-  "mu": 41.2,
-  "lo": 39.1,
-  "hi": 43.3,
-  "games": 18,
-  "llm": "GLM-5.1",
-  "cat": "general"
+  "general": {
+   "mu": 41.2,
+   "lo": 39.1,
+   "hi": 43.3,
+   "games": 18
+  },
+  "reasoning": {
+   "mu": 41.57,
+   "lo": 39.21,
+   "hi": 43.94,
+   "games": 14
+  },
+  "math": {
+   "mu": 38.64,
+   "lo": 35.1,
+   "hi": 42.18,
+   "games": 6
+  },
+  "code": {
+   "mu": 33.61,
+   "lo": 30.11,
+   "hi": 37.1,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 25.86,
+   "lo": 21.44,
+   "hi": 30.29,
+   "games": 4
+  },
+  "agents": {
+   "mu": 26.83,
+   "lo": 24.11,
+   "hi": 29.54,
+   "games": 11
+  },
+  "bench": {
+   "gpqa": 0.862,
+   "humanity's-last-exam": 0.523
+  },
+  "llm": "GLM-5.1"
  },
  "gemma-4-26b-a4b": {
-  "mu": 32.49,
-  "lo": 29.93,
-  "hi": 35.04,
-  "games": 12,
-  "llm": "Gemma 4 26B-A4B",
-  "cat": "general"
+  "general": {
+   "mu": 32.49,
+   "lo": 29.93,
+   "hi": 35.04,
+   "games": 12
+  },
+  "reasoning": {
+   "mu": 32.31,
+   "lo": 29.64,
+   "hi": 34.98,
+   "games": 11
+  },
+  "math": {
+   "mu": 30.82,
+   "lo": 27.04,
+   "hi": 34.59,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 24.09,
+   "lo": 16.14,
+   "hi": 32.03,
+   "games": 1
+  },
+  "agents": {
+   "mu": 23.56,
+   "lo": 15.64,
+   "hi": 31.47,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.823,
+   "mmlu-pro": 0.826,
+   "humanity's-last-exam": 0.172
+  },
+  "llm": "Gemma 4 26B-A4B"
  },
  "gemma-4-31b": {
-  "mu": 35.63,
-  "lo": 33.29,
-  "hi": 37.96,
-  "games": 15,
-  "llm": "Gemma 4 31B",
-  "cat": "general"
+  "general": {
+   "mu": 35.63,
+   "lo": 33.29,
+   "hi": 37.96,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 36.49,
+   "lo": 33.97,
+   "hi": 39.01,
+   "games": 13
+  },
+  "math": {
+   "mu": 34.88,
+   "lo": 31.11,
+   "hi": 38.66,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 25.12,
+   "lo": 17.15,
+   "hi": 33.1,
+   "games": 1
+  },
+  "agents": {
+   "mu": 24.6,
+   "lo": 16.65,
+   "hi": 32.54,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.843,
+   "mmlu-pro": 0.852,
+   "humanity's-last-exam": 0.265
+  },
+  "llm": "Gemma 4 31B"
  },
  "minimax-m2-7-230b": {
-  "mu": 39.72,
-  "lo": 36.56,
-  "hi": 42.87,
-  "games": 8,
-  "llm": "MiniMax M2.7",
-  "cat": "general"
+  "general": {
+   "mu": 39.72,
+   "lo": 36.56,
+   "hi": 42.87,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 39.32,
+   "lo": 35.69,
+   "hi": 42.96,
+   "games": 6
+  },
+  "code": {
+   "mu": 32.56,
+   "lo": 28.59,
+   "hi": 36.52,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 23.87,
+   "lo": 18.06,
+   "hi": 29.68,
+   "games": 2
+  },
+  "agents": {
+   "mu": 20.54,
+   "lo": 16.63,
+   "hi": 24.45,
+   "games": 5
+  },
+  "llm": "MiniMax M2.7"
  },
  "mistral-small-4": {
-  "mu": 22.26,
-  "lo": 19.36,
-  "hi": 25.15,
-  "games": 9,
-  "llm": "Mistral Small 4",
-  "cat": "general"
+  "general": {
+   "mu": 22.26,
+   "lo": 19.36,
+   "hi": 25.15,
+   "games": 9
+  },
+  "reasoning": {
+   "mu": 23.42,
+   "lo": 20.39,
+   "hi": 26.44,
+   "games": 8
+  },
+  "math": {
+   "mu": 27.64,
+   "lo": 22.0,
+   "hi": 33.29,
+   "games": 2
+  },
+  "code": {
+   "mu": 21.95,
+   "lo": 14.34,
+   "hi": 29.57,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.712,
+   "mmlu-pro": 0.78
+  },
+  "llm": "Mistral Small 4"
  },
  "nemotron-3-nano-4b": {
-  "mu": 23.51,
-  "lo": 21.23,
-  "hi": 25.79,
-  "games": 15,
-  "llm": "Nemotron 3 Nano (30B A3B)",
-  "cat": "general"
+  "general": {
+   "mu": 23.51,
+   "lo": 21.23,
+   "hi": 25.79,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 22.32,
+   "lo": 19.97,
+   "hi": 24.68,
+   "games": 14
+  },
+  "math": {
+   "mu": 27.51,
+   "lo": 23.71,
+   "hi": 31.31,
+   "games": 5
+  },
+  "code": {
+   "mu": 8.27,
+   "lo": 3.23,
+   "hi": 13.31,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 5.54,
+   "lo": 0.0,
+   "hi": 11.09,
+   "games": 3
+  },
+  "agents": {
+   "mu": 5.5,
+   "lo": -3.19,
+   "hi": 14.2,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.75,
+   "mmlu-pro": 0.783,
+   "swe-bench-verified": 0.388,
+   "humanity's-last-exam": 0.155
+  },
+  "llm": "Nemotron 3 Nano (30B A3B)"
  },
  "nemotron-3-super-120b-a12b": {
-  "mu": 28.54,
-  "lo": 26.64,
-  "hi": 30.43,
-  "games": 23,
-  "llm": "Nemotron 3 Super (120B A12B)",
-  "cat": "general"
+  "general": {
+   "mu": 28.54,
+   "lo": 26.64,
+   "hi": 30.43,
+   "games": 23
+  },
+  "reasoning": {
+   "mu": 27.06,
+   "lo": 25.04,
+   "hi": 29.08,
+   "games": 20
+  },
+  "math": {
+   "mu": 35.05,
+   "lo": 31.6,
+   "hi": 38.5,
+   "games": 6
+  },
+  "code": {
+   "mu": 18.08,
+   "lo": 14.55,
+   "hi": 21.61,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 9.13,
+   "lo": 4.54,
+   "hi": 13.71,
+   "games": 4
+  },
+  "agents": {
+   "mu": 5.95,
+   "lo": 0.83,
+   "hi": 11.07,
+   "games": 3
+  },
+  "bench": {
+   "gpqa": 0.827,
+   "mmlu-pro": 0.8373,
+   "swe-bench-verified": 0.5373,
+   "humanity's-last-exam": 0.2282
+  },
+  "llm": "Nemotron 3 Super (120B A12B)"
  },
  "sarvam-105b": {
-  "mu": 28.05,
-  "lo": 25.72,
-  "hi": 30.38,
-  "games": 14,
-  "llm": "Sarvam-105B",
-  "cat": "general"
+  "general": {
+   "mu": 28.05,
+   "lo": 25.72,
+   "hi": 30.38,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 28.99,
+   "lo": 26.37,
+   "hi": 31.61,
+   "games": 11
+  },
+  "math": {
+   "mu": 33.55,
+   "lo": 30.44,
+   "hi": 36.65,
+   "games": 8
+  },
+  "code": {
+   "mu": 9.37,
+   "lo": 1.72,
+   "hi": 17.02,
+   "games": 1
+  },
+  "agents": {
+   "mu": 15.39,
+   "lo": 7.65,
+   "hi": 23.14,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.787,
+   "mmlu-pro": 0.817,
+   "swe-bench-verified": 0.45,
+   "humanity's-last-exam": 0.112
+  },
+  "llm": "Sarvam-105B"
  },
  "sarvam-30b": {
-  "mu": 22.17,
-  "lo": 19.76,
-  "hi": 24.57,
-  "games": 14,
-  "llm": "Sarvam-30B",
-  "cat": "general"
+  "general": {
+   "mu": 22.17,
+   "lo": 19.76,
+   "hi": 24.57,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 22.28,
+   "lo": 19.68,
+   "hi": 24.89,
+   "games": 12
+  },
+  "math": {
+   "mu": 28.57,
+   "lo": 25.25,
+   "hi": 31.9,
+   "games": 7
+  },
+  "code": {
+   "mu": 14.05,
+   "lo": 8.24,
+   "hi": 19.87,
+   "games": 2
+  },
+  "agents": {
+   "mu": 9.11,
+   "lo": 1.19,
+   "hi": 17.03,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.665,
+   "mmlu-pro": 0.8,
+   "swe-bench-verified": 0.34
+  },
+  "llm": "Sarvam-30B"
  },
  "minimax-m2-5-230b": {
-  "mu": 42.18,
-  "lo": 38.0,
-  "hi": 46.35,
-  "games": 5,
-  "llm": "MiniMax M2.5",
-  "cat": "general"
+  "general": {
+   "mu": 42.18,
+   "lo": 38.0,
+   "hi": 46.35,
+   "games": 5
+  },
+  "reasoning": {
+   "mu": 42.19,
+   "lo": 38.02,
+   "hi": 46.35,
+   "games": 5
+  },
+  "code": {
+   "mu": 34.1,
+   "lo": 29.04,
+   "hi": 39.15,
+   "games": 3
+  },
+  "agents": {
+   "mu": 25.04,
+   "lo": 19.3,
+   "hi": 30.79,
+   "games": 2
+  },
+  "bench": {
+   "swe-bench-verified": 0.802
+  },
+  "llm": "MiniMax M2.5"
  },
  "glm-5-744b": {
-  "mu": 41.56,
-  "lo": 37.81,
-  "hi": 45.32,
-  "games": 5,
-  "llm": "GLM-5",
-  "cat": "general"
+  "general": {
+   "mu": 41.56,
+   "lo": 37.81,
+   "hi": 45.32,
+   "games": 5
+  },
+  "reasoning": {
+   "mu": 41.93,
+   "lo": 38.16,
+   "hi": 45.69,
+   "games": 5
+  },
+  "code": {
+   "mu": 32.05,
+   "lo": 27.32,
+   "hi": 36.78,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 24.9,
+   "lo": 19.97,
+   "hi": 29.82,
+   "games": 3
+  },
+  "agents": {
+   "mu": 24.69,
+   "lo": 20.45,
+   "hi": 28.93,
+   "games": 4
+  },
+  "bench": {
+   "swe-bench-verified": 0.778
+  },
+  "llm": "GLM-5"
  },
  "step-3-5-flash-196b": {
-  "mu": 40.94,
-  "lo": 37.63,
-  "hi": 44.25,
-  "games": 7,
-  "llm": "Step-3.5-Flash",
-  "cat": "general"
+  "general": {
+   "mu": 40.94,
+   "lo": 37.63,
+   "hi": 44.25,
+   "games": 7
+  },
+  "reasoning": {
+   "mu": 40.99,
+   "lo": 37.68,
+   "hi": 44.31,
+   "games": 7
+  },
+  "math": {
+   "mu": 42.58,
+   "lo": 36.85,
+   "hi": 48.32,
+   "games": 2
+  },
+  "code": {
+   "mu": 28.6,
+   "lo": 22.92,
+   "hi": 34.27,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 23.29,
+   "lo": 16.54,
+   "hi": 30.04,
+   "games": 2
+  },
+  "agents": {
+   "mu": 22.11,
+   "lo": 16.79,
+   "hi": 27.43,
+   "games": 3
+  },
+  "bench": {
+   "swe-bench-verified": 0.744
+  },
+  "llm": "Step-3.5-Flash"
  },
  "longcat-flash-lite-68-5b-a3b": {
-  "mu": 21.42,
-  "lo": 19.02,
-  "hi": 23.83,
-  "games": 13,
-  "llm": "LongCat-Flash-Lite",
-  "cat": "general"
+  "general": {
+   "mu": 21.42,
+   "lo": 19.02,
+   "hi": 23.83,
+   "games": 13
+  },
+  "reasoning": {
+   "mu": 21.67,
+   "lo": 19.26,
+   "hi": 24.08,
+   "games": 13
+  },
+  "math": {
+   "mu": 22.86,
+   "lo": 19.14,
+   "hi": 26.58,
+   "games": 5
+  },
+  "code": {
+   "mu": 14.05,
+   "lo": 9.16,
+   "hi": 18.94,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 16.16,
+   "lo": 11.24,
+   "hi": 21.08,
+   "games": 3
+  },
+  "agents": {
+   "mu": 14.95,
+   "lo": 7.02,
+   "hi": 22.89,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.6678,
+   "mmlu-pro": 0.7829,
+   "swe-bench-verified": 0.544
+  },
+  "llm": "LongCat-Flash-Lite"
  },
  "kimi-k2-5": {
-  "mu": 40.11,
-  "lo": 38.49,
-  "hi": 41.74,
-  "games": 39,
-  "llm": "Kimi K2.5",
-  "cat": "general"
+  "general": {
+   "mu": 40.11,
+   "lo": 38.49,
+   "hi": 41.74,
+   "games": 39
+  },
+  "reasoning": {
+   "mu": 40.37,
+   "lo": 38.58,
+   "hi": 42.16,
+   "games": 28
+  },
+  "math": {
+   "mu": 41.02,
+   "lo": 38.09,
+   "hi": 43.96,
+   "games": 9
+  },
+  "code": {
+   "mu": 28.84,
+   "lo": 25.59,
+   "hi": 32.09,
+   "games": 8
+  },
+  "tool_calling": {
+   "mu": 20.06,
+   "lo": 12.23,
+   "hi": 27.89,
+   "games": 1
+  },
+  "agents": {
+   "mu": 22.29,
+   "lo": 18.88,
+   "hi": 25.7,
+   "games": 8
+  },
+  "bench": {
+   "gpqa": 0.876,
+   "mmlu-pro": 0.871,
+   "swe-bench-verified": 0.768,
+   "humanity's-last-exam": 0.502
+  },
+  "llm": "Kimi K2.5"
  },
  "qwen3-14b": {
-  "mu": 20.7,
-  "lo": 18.37,
-  "hi": 23.02,
-  "games": 17,
-  "llm": "Qwen3 14B",
-  "cat": "general"
+  "general": {
+   "mu": 20.7,
+   "lo": 18.37,
+   "hi": 23.02,
+   "games": 17
+  },
+  "reasoning": {
+   "mu": 22.6,
+   "lo": 20.02,
+   "hi": 25.17,
+   "games": 14
+  },
+  "math": {
+   "mu": 26.41,
+   "lo": 23.02,
+   "hi": 29.8,
+   "games": 7
+  },
+  "tool_calling": {
+   "mu": 18.83,
+   "lo": 10.87,
+   "hi": 26.79,
+   "games": 1
+  },
+  "agents": {
+   "mu": 20.52,
+   "lo": 12.61,
+   "hi": 28.44,
+   "games": 1
+  },
+  "llm": "Qwen3 14B"
  },
  "qwen3-32b": {
-  "mu": 22.3,
-  "lo": 19.17,
-  "hi": 25.43,
-  "games": 8,
-  "llm": "Qwen3 32B",
-  "cat": "general"
+  "general": {
+   "mu": 22.3,
+   "lo": 19.17,
+   "hi": 25.43,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 22.63,
+   "lo": 19.49,
+   "hi": 25.76,
+   "games": 8
+  },
+  "math": {
+   "mu": 27.6,
+   "lo": 23.4,
+   "hi": 31.8,
+   "games": 4
+  },
+  "code": {
+   "mu": 18.35,
+   "lo": 11.92,
+   "hi": 24.78,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 25.0,
+   "lo": 15.79,
+   "hi": 34.21,
+   "games": 1
+  },
+  "llm": "Qwen3 32B"
  },
  "qwen3-30b-a3b": {
-  "mu": 20.96,
-  "lo": 17.94,
-  "hi": 23.97,
-  "games": 8,
-  "llm": "Qwen3 30B A3B",
-  "cat": "general"
+  "general": {
+   "mu": 20.96,
+   "lo": 17.94,
+   "hi": 23.97,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 21.41,
+   "lo": 18.39,
+   "hi": 24.43,
+   "games": 8
+  },
+  "math": {
+   "mu": 26.88,
+   "lo": 22.15,
+   "hi": 31.6,
+   "games": 3
+  },
+  "code": {
+   "mu": 21.1,
+   "lo": 13.48,
+   "hi": 28.71,
+   "games": 1
+  },
+  "tool_calling": {
+   "mu": 23.14,
+   "lo": 13.9,
+   "hi": 32.38,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.658
+  },
+  "llm": "Qwen3 30B A3B"
  },
  "qwen3-235b-a22b": {
-  "mu": 17.86,
-  "lo": 15.85,
-  "hi": 19.86,
-  "games": 21,
-  "llm": "Qwen3 235B A22B",
-  "cat": "general"
+  "general": {
+   "mu": 17.86,
+   "lo": 15.85,
+   "hi": 19.86,
+   "games": 21
+  },
+  "reasoning": {
+   "mu": 18.69,
+   "lo": 16.6,
+   "hi": 20.79,
+   "games": 19
+  },
+  "math": {
+   "mu": 24.79,
+   "lo": 22.26,
+   "hi": 27.32,
+   "games": 12
+  },
+  "code": {
+   "mu": 20.59,
+   "lo": 14.88,
+   "hi": 26.29,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 26.86,
+   "lo": 17.62,
+   "hi": 36.1,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.4747,
+   "mmlu-pro": 0.6818
+  },
+  "llm": "Qwen3 235B A22B"
  },
  "qwen3-5-122b": {
-  "mu": 35.86,
-  "lo": 34.5,
-  "hi": 37.22,
-  "games": 81,
-  "llm": "Qwen3.5-122B-A10B",
-  "cat": "general"
+  "general": {
+   "mu": 35.86,
+   "lo": 34.5,
+   "hi": 37.22,
+   "games": 81
+  },
+  "reasoning": {
+   "mu": 36.69,
+   "lo": 35.21,
+   "hi": 38.18,
+   "games": 53
+  },
+  "math": {
+   "mu": 39.71,
+   "lo": 37.25,
+   "hi": 42.17,
+   "games": 13
+  },
+  "code": {
+   "mu": 27.55,
+   "lo": 22.51,
+   "hi": 32.59,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 18.84,
+   "lo": 14.24,
+   "hi": 23.43,
+   "games": 4
+  },
+  "agents": {
+   "mu": 18.66,
+   "lo": 15.88,
+   "hi": 21.45,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.866,
+   "mmlu-pro": 0.867,
+   "swe-bench-verified": 0.72,
+   "humanity's-last-exam": 0.475
+  },
+  "llm": "Qwen3.5-122B-A10B"
  },
  "qwen3-5-2b": {
-  "mu": 6.67,
-  "lo": 4.23,
-  "hi": 9.11,
-  "games": 20,
-  "llm": "Qwen3.5-2B",
-  "cat": "general"
+  "general": {
+   "mu": 6.67,
+   "lo": 4.23,
+   "hi": 9.11,
+   "games": 20
+  },
+  "reasoning": {
+   "mu": 8.83,
+   "lo": 5.98,
+   "hi": 11.68,
+   "games": 13
+  },
+  "math": {
+   "mu": 9.65,
+   "lo": 5.7,
+   "hi": 13.61,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 8.77,
+   "lo": 2.44,
+   "hi": 15.1,
+   "games": 2
+  },
+  "agents": {
+   "mu": 8.09,
+   "lo": 1.77,
+   "hi": 14.4,
+   "games": 2
+  },
+  "bench": {
+   "gpqa": 0.516,
+   "mmlu-pro": 0.665
+  },
+  "llm": "Qwen3.5-2B"
  },
  "qwen3-5-4b": {
-  "mu": 21.47,
-  "lo": 19.5,
-  "hi": 23.43,
-  "games": 25,
-  "llm": "Qwen3.5-4B",
-  "cat": "general"
+  "general": {
+   "mu": 21.47,
+   "lo": 19.5,
+   "hi": 23.43,
+   "games": 25
+  },
+  "reasoning": {
+   "mu": 22.23,
+   "lo": 19.86,
+   "hi": 24.6,
+   "games": 16
+  },
+  "math": {
+   "mu": 24.27,
+   "lo": 21.21,
+   "hi": 27.33,
+   "games": 8
+  },
+  "tool_calling": {
+   "mu": 15.03,
+   "lo": 9.03,
+   "hi": 21.02,
+   "games": 2
+  },
+  "agents": {
+   "mu": 10.54,
+   "lo": 5.71,
+   "hi": 15.37,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.762,
+   "mmlu-pro": 0.791
+  },
+  "llm": "Qwen3.5-4B"
  },
  "qwen3-5-9b": {
-  "mu": 26.38,
-  "lo": 24.5,
-  "hi": 28.27,
-  "games": 25,
-  "llm": "Qwen3.5-9B",
-  "cat": "general"
+  "general": {
+   "mu": 26.38,
+   "lo": 24.5,
+   "hi": 28.27,
+   "games": 25
+  },
+  "reasoning": {
+   "mu": 26.82,
+   "lo": 24.54,
+   "hi": 29.1,
+   "games": 16
+  },
+  "math": {
+   "mu": 28.42,
+   "lo": 25.37,
+   "hi": 31.47,
+   "games": 8
+  },
+  "tool_calling": {
+   "mu": 18.35,
+   "lo": 12.45,
+   "hi": 24.25,
+   "games": 2
+  },
+  "agents": {
+   "mu": 14.22,
+   "lo": 9.73,
+   "hi": 18.72,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.817,
+   "mmlu-pro": 0.825
+  },
+  "llm": "Qwen3.5-9B"
  },
  "qwen3-5-27b": {
-  "mu": 34.67,
-  "lo": 33.32,
-  "hi": 36.01,
-  "games": 82,
-  "llm": "Qwen3.5-27B",
-  "cat": "general"
+  "general": {
+   "mu": 34.67,
+   "lo": 33.32,
+   "hi": 36.01,
+   "games": 82
+  },
+  "reasoning": {
+   "mu": 35.82,
+   "lo": 34.35,
+   "hi": 37.29,
+   "games": 53
+  },
+  "math": {
+   "mu": 38.74,
+   "lo": 36.28,
+   "hi": 41.2,
+   "games": 13
+  },
+  "code": {
+   "mu": 23.8,
+   "lo": 18.94,
+   "hi": 28.67,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 18.33,
+   "lo": 13.78,
+   "hi": 22.89,
+   "games": 4
+  },
+  "agents": {
+   "mu": 17.64,
+   "lo": 14.89,
+   "hi": 20.39,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.855,
+   "mmlu-pro": 0.861,
+   "swe-bench-verified": 0.724,
+   "humanity's-last-exam": 0.485
+  },
+  "llm": "Qwen3.5-27B"
  },
  "qwen3-5-35b-a3b": {
-  "mu": 31.67,
-  "lo": 30.3,
-  "hi": 33.05,
-  "games": 81,
-  "llm": "Qwen3.5-35B-A3B",
-  "cat": "general"
+  "general": {
+   "mu": 31.67,
+   "lo": 30.3,
+   "hi": 33.05,
+   "games": 81
+  },
+  "reasoning": {
+   "mu": 33.15,
+   "lo": 31.65,
+   "hi": 34.65,
+   "games": 53
+  },
+  "math": {
+   "mu": 36.34,
+   "lo": 33.9,
+   "hi": 38.78,
+   "games": 13
+  },
+  "code": {
+   "mu": 19.01,
+   "lo": 13.91,
+   "hi": 24.11,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 18.08,
+   "lo": 13.54,
+   "hi": 22.61,
+   "games": 4
+  },
+  "agents": {
+   "mu": 15.81,
+   "lo": 12.98,
+   "hi": 18.64,
+   "games": 12
+  },
+  "bench": {
+   "gpqa": 0.842,
+   "mmlu-pro": 0.853,
+   "swe-bench-verified": 0.692,
+   "humanity's-last-exam": 0.474
+  },
+  "llm": "Qwen3.5-35B-A3B"
  },
  "glm-4-6": {
-  "mu": 32.67,
-  "lo": 29.51,
-  "hi": 35.83,
-  "games": 7,
-  "llm": "GLM-4.6",
-  "cat": "general"
+  "general": {
+   "mu": 32.67,
+   "lo": 29.51,
+   "hi": 35.83,
+   "games": 7
+  },
+  "reasoning": {
+   "mu": 32.64,
+   "lo": 29.48,
+   "hi": 35.8,
+   "games": 7
+  },
+  "math": {
+   "mu": 32.73,
+   "lo": 27.1,
+   "hi": 38.36,
+   "games": 2
+  },
+  "code": {
+   "mu": 23.24,
+   "lo": 17.49,
+   "hi": 28.99,
+   "games": 2
+  },
+  "agents": {
+   "mu": 16.66,
+   "lo": 10.74,
+   "hi": 22.58,
+   "games": 2
+  },
+  "bench": {
+   "gpqa": 0.81,
+   "swe-bench-verified": 0.68,
+   "humanity's-last-exam": 0.172
+  },
+  "llm": "GLM-4.6"
  },
  "glm-4-5": {
-  "mu": 30.34,
-  "lo": 27.96,
-  "hi": 32.71,
-  "games": 14,
-  "llm": "GLM-4.5",
-  "cat": "general"
+  "general": {
+   "mu": 30.34,
+   "lo": 27.96,
+   "hi": 32.71,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 29.95,
+   "lo": 27.53,
+   "hi": 32.38,
+   "games": 13
+  },
+  "math": {
+   "mu": 32.24,
+   "lo": 28.44,
+   "hi": 36.04,
+   "games": 5
+  },
+  "code": {
+   "mu": 22.01,
+   "lo": 17.82,
+   "hi": 26.2,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 29.56,
+   "lo": 23.92,
+   "hi": 35.2,
+   "games": 3
+  },
+  "agents": {
+   "mu": 16.48,
+   "lo": 11.33,
+   "hi": 21.63,
+   "games": 3
+  },
+  "bench": {
+   "gpqa": 0.791,
+   "mmlu-pro": 0.846,
+   "swe-bench-verified": 0.642,
+   "humanity's-last-exam": 0.144
+  },
+  "llm": "GLM-4.5"
  },
  "glm-4-5-air": {
-  "mu": 26.89,
-  "lo": 24.53,
-  "hi": 29.24,
-  "games": 14,
-  "llm": "GLM-4.5-Air",
-  "cat": "general"
+  "general": {
+   "mu": 26.89,
+   "lo": 24.53,
+   "hi": 29.24,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 26.46,
+   "lo": 24.05,
+   "hi": 28.87,
+   "games": 13
+  },
+  "math": {
+   "mu": 27.58,
+   "lo": 23.8,
+   "hi": 31.36,
+   "games": 5
+  },
+  "code": {
+   "mu": 17.24,
+   "lo": 13.04,
+   "hi": 21.45,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 28.07,
+   "lo": 22.64,
+   "hi": 33.51,
+   "games": 3
+  },
+  "agents": {
+   "mu": 12.63,
+   "lo": 7.46,
+   "hi": 17.8,
+   "games": 3
+  },
+  "bench": {
+   "gpqa": 0.75,
+   "mmlu-pro": 0.814,
+   "swe-bench-verified": 0.576,
+   "humanity's-last-exam": 0.106
+  },
+  "llm": "GLM-4.5-Air"
  },
  "kimi-k2-instruct": {
-  "mu": 23.53,
-  "lo": 21.79,
-  "hi": 25.27,
-  "games": 30,
-  "llm": "Kimi K2 Instruct",
-  "cat": "general"
+  "general": {
+   "mu": 23.53,
+   "lo": 21.79,
+   "hi": 25.27,
+   "games": 30
+  },
+  "reasoning": {
+   "mu": 23.98,
+   "lo": 22.08,
+   "hi": 25.87,
+   "games": 24
+  },
+  "math": {
+   "mu": 25.99,
+   "lo": 23.44,
+   "hi": 28.54,
+   "games": 12
+  },
+  "code": {
+   "mu": 18.45,
+   "lo": 14.15,
+   "hi": 22.76,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 13.17,
+   "lo": 8.2,
+   "hi": 18.14,
+   "games": 3
+  },
+  "agents": {
+   "mu": 10.1,
+   "lo": 2.07,
+   "hi": 18.13,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.751,
+   "mmlu-pro": 0.811,
+   "humanity's-last-exam": 0.047
+  },
+  "llm": "Kimi K2 Instruct"
  },
  "kimi-k2-base": {
-  "mu": 16.57,
-  "lo": 13.91,
-  "hi": 19.24,
-  "games": 12,
-  "llm": "Kimi K2 Base",
-  "cat": "general"
+  "general": {
+   "mu": 16.57,
+   "lo": 13.91,
+   "hi": 19.24,
+   "games": 12
+  },
+  "reasoning": {
+   "mu": 15.88,
+   "lo": 13.11,
+   "hi": 18.64,
+   "games": 11
+  },
+  "math": {
+   "mu": 20.06,
+   "lo": 16.31,
+   "hi": 23.81,
+   "games": 5
+  },
+  "code": {
+   "mu": 29.8,
+   "lo": 16.92,
+   "hi": 42.67,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.481,
+   "mmlu-pro": 0.692
+  },
+  "llm": "Kimi K2 Base"
  },
  "kimi-k2-instruct-0905": {
-  "mu": 23.28,
-  "lo": 21.51,
-  "hi": 25.06,
-  "games": 27,
-  "llm": "Kimi K2-Instruct-0905",
-  "cat": "general"
+  "general": {
+   "mu": 23.28,
+   "lo": 21.51,
+   "hi": 25.06,
+   "games": 27
+  },
+  "reasoning": {
+   "mu": 23.84,
+   "lo": 21.92,
+   "hi": 25.75,
+   "games": 22
+  },
+  "math": {
+   "mu": 25.44,
+   "lo": 22.8,
+   "hi": 28.08,
+   "games": 11
+  },
+  "code": {
+   "mu": 15.26,
+   "lo": 11.42,
+   "hi": 19.11,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 13.2,
+   "lo": 8.23,
+   "hi": 18.18,
+   "games": 3
+  },
+  "agents": {
+   "mu": 7.45,
+   "lo": -0.87,
+   "hi": 15.76,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.751,
+   "mmlu-pro": 0.811,
+   "swe-bench-verified": 0.658,
+   "humanity's-last-exam": 0.047
+  },
+  "llm": "Kimi K2-Instruct-0905"
  },
  "minimax-m2": {
-  "mu": 29.34,
-  "lo": 27.03,
-  "hi": 31.65,
-  "games": 15,
-  "llm": "MiniMax M2",
-  "cat": "general"
+  "general": {
+   "mu": 29.34,
+   "lo": 27.03,
+   "hi": 31.65,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 29.16,
+   "lo": 26.8,
+   "hi": 31.53,
+   "games": 14
+  },
+  "math": {
+   "mu": 25.55,
+   "lo": 21.4,
+   "hi": 29.7,
+   "games": 4
+  },
+  "code": {
+   "mu": 23.25,
+   "lo": 19.65,
+   "hi": 26.85,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 18.78,
+   "lo": 12.51,
+   "hi": 25.06,
+   "games": 2
+  },
+  "agents": {
+   "mu": 15.76,
+   "lo": 10.55,
+   "hi": 20.97,
+   "games": 3
+  },
+  "bench": {
+   "gpqa": 0.78,
+   "mmlu-pro": 0.82,
+   "swe-bench-verified": 0.694,
+   "humanity's-last-exam": 0.125
+  },
+  "llm": "MiniMax M2"
  },
  "minimax-m2-1": {
-  "mu": 34.04,
-  "lo": 31.78,
-  "hi": 36.29,
-  "games": 15,
-  "llm": "MiniMax M2.1",
-  "cat": "general"
+  "general": {
+   "mu": 34.04,
+   "lo": 31.78,
+   "hi": 36.29,
+   "games": 15
+  },
+  "reasoning": {
+   "mu": 34.59,
+   "lo": 32.27,
+   "hi": 36.92,
+   "games": 14
+  },
+  "math": {
+   "mu": 33.19,
+   "lo": 29.02,
+   "hi": 37.36,
+   "games": 4
+  },
+  "code": {
+   "mu": 27.06,
+   "lo": 23.47,
+   "hi": 30.65,
+   "games": 6
+  },
+  "tool_calling": {
+   "mu": 21.62,
+   "lo": 15.82,
+   "hi": 27.42,
+   "games": 2
+  },
+  "agents": {
+   "mu": 24.08,
+   "lo": 19.05,
+   "hi": 29.1,
+   "games": 3
+  },
+  "bench": {
+   "gpqa": 0.81,
+   "mmlu-pro": 0.88,
+   "swe-bench-verified": 0.67,
+   "humanity's-last-exam": 0.22
+  },
+  "llm": "MiniMax M2.1"
  },
  "deepseek-v3": {
-  "mu": 18.08,
-  "lo": 15.84,
-  "hi": 20.32,
-  "games": 19,
-  "llm": "DeepSeek-V3",
-  "cat": "general"
+  "general": {
+   "mu": 18.08,
+   "lo": 15.84,
+   "hi": 20.32,
+   "games": 19
+  },
+  "reasoning": {
+   "mu": 17.68,
+   "lo": 15.18,
+   "hi": 20.19,
+   "games": 14
+  },
+  "math": {
+   "mu": 23.19,
+   "lo": 19.78,
+   "hi": 26.6,
+   "games": 7
+  },
+  "code": {
+   "mu": 12.32,
+   "lo": 7.91,
+   "hi": 16.74,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.591,
+   "mmlu-pro": 0.759,
+   "swe-bench-verified": 0.42
+  },
+  "llm": "DeepSeek-V3"
  },
  "deepseek-v3-1": {
-  "mu": 24.38,
-  "lo": 22.19,
-  "hi": 26.57,
-  "games": 16,
-  "llm": "DeepSeek-V3.1",
-  "cat": "general"
+  "general": {
+   "mu": 24.38,
+   "lo": 22.19,
+   "hi": 26.57,
+   "games": 16
+  },
+  "reasoning": {
+   "mu": 24.85,
+   "lo": 22.53,
+   "hi": 27.16,
+   "games": 14
+  },
+  "math": {
+   "mu": 23.41,
+   "lo": 20.16,
+   "hi": 26.66,
+   "games": 7
+  },
+  "code": {
+   "mu": 17.91,
+   "lo": 14.11,
+   "hi": 21.71,
+   "games": 5
+  },
+  "agents": {
+   "mu": 8.05,
+   "lo": 2.02,
+   "hi": 14.08,
+   "games": 2
+  },
+  "bench": {
+   "gpqa": 0.749,
+   "mmlu-pro": 0.837,
+   "swe-bench-verified": 0.66,
+   "humanity's-last-exam": 0.159
+  },
+  "llm": "DeepSeek-V3.1"
  },
  "deepseek-v3-2-exp": {
-  "mu": 30.66,
-  "lo": 28.33,
-  "hi": 33.0,
-  "games": 14,
-  "llm": "DeepSeek-V3.2-Exp",
-  "cat": "general"
+  "general": {
+   "mu": 30.66,
+   "lo": 28.33,
+   "hi": 33.0,
+   "games": 14
+  },
+  "reasoning": {
+   "mu": 30.84,
+   "lo": 28.33,
+   "hi": 33.34,
+   "games": 12
+  },
+  "math": {
+   "mu": 31.81,
+   "lo": 28.04,
+   "hi": 35.58,
+   "games": 5
+  },
+  "code": {
+   "mu": 22.79,
+   "lo": 18.98,
+   "hi": 26.6,
+   "games": 5
+  },
+  "agents": {
+   "mu": 13.42,
+   "lo": 7.49,
+   "hi": 19.36,
+   "games": 2
+  },
+  "bench": {
+   "gpqa": 0.799,
+   "mmlu-pro": 0.85,
+   "swe-bench-verified": 0.678,
+   "humanity's-last-exam": 0.198
+  },
+  "llm": "DeepSeek-V3.2-Exp"
  },
  "llama-3.1-8b": {
-  "mu": 1.0,
-  "lo": -1.8,
-  "hi": 3.79,
-  "games": 16,
-  "llm": "Llama 3.1 8B Instruct",
-  "cat": "general"
+  "general": {
+   "mu": 1.0,
+   "lo": -1.8,
+   "hi": 3.79,
+   "games": 16
+  },
+  "reasoning": {
+   "mu": 0.39,
+   "lo": -2.62,
+   "hi": 3.41,
+   "games": 13
+  },
+  "math": {
+   "mu": 4.45,
+   "lo": -0.05,
+   "hi": 8.94,
+   "games": 6
+  },
+  "code": {
+   "mu": 8.22,
+   "lo": 1.1,
+   "hi": 15.33,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 27.43,
+   "lo": 20.45,
+   "hi": 34.41,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.304,
+   "mmlu-pro": 0.483
+  },
+  "llm": "Llama 3.1 8B Instruct"
  },
  "llama-3.1-70b": {
-  "mu": 10.98,
-  "lo": 8.3,
-  "hi": 13.65,
-  "games": 16,
-  "llm": "Llama 3.1 70B Instruct",
-  "cat": "general"
+  "general": {
+   "mu": 10.98,
+   "lo": 8.3,
+   "hi": 13.65,
+   "games": 16
+  },
+  "reasoning": {
+   "mu": 10.13,
+   "lo": 7.23,
+   "hi": 13.02,
+   "games": 13
+  },
+  "math": {
+   "mu": 17.87,
+   "lo": 13.66,
+   "hi": 22.08,
+   "games": 6
+  },
+  "code": {
+   "mu": 13.8,
+   "lo": 6.92,
+   "hi": 20.67,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 34.51,
+   "lo": 27.84,
+   "hi": 41.19,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.417,
+   "mmlu-pro": 0.664
+  },
+  "llm": "Llama 3.1 70B Instruct"
  },
  "llama-3.1-405b": {
-  "mu": 18.06,
-  "lo": 15.42,
-  "hi": 20.71,
-  "games": 17,
-  "llm": "Llama 3.1 405B Instruct",
-  "cat": "general"
+  "general": {
+   "mu": 18.06,
+   "lo": 15.42,
+   "hi": 20.71,
+   "games": 17
+  },
+  "reasoning": {
+   "mu": 17.51,
+   "lo": 14.68,
+   "hi": 20.34,
+   "games": 14
+  },
+  "math": {
+   "mu": 24.93,
+   "lo": 21.28,
+   "hi": 28.58,
+   "games": 7
+  },
+  "code": {
+   "mu": 22.09,
+   "lo": 14.9,
+   "hi": 29.28,
+   "games": 2
+  },
+  "tool_calling": {
+   "mu": 42.86,
+   "lo": 34.84,
+   "hi": 50.89,
+   "games": 4
+  },
+  "bench": {
+   "gpqa": 0.507,
+   "mmlu-pro": 0.733
+  },
+  "llm": "Llama 3.1 405B Instruct"
  },
  "llama-3.2-3b": {
-  "mu": -2.24,
-  "lo": -5.14,
-  "hi": 0.66,
-  "games": 10,
-  "llm": "Llama 3.2 3B Instruct",
-  "cat": "general"
+  "general": {
+   "mu": -2.24,
+   "lo": -5.14,
+   "hi": 0.66,
+   "games": 10
+  },
+  "reasoning": {
+   "mu": -2.5,
+   "lo": -5.62,
+   "hi": 0.63,
+   "games": 8
+  },
+  "math": {
+   "mu": 2.93,
+   "lo": -1.31,
+   "hi": 7.16,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 19.58,
+   "lo": 9.63,
+   "hi": 29.53,
+   "games": 2
+  },
+  "bench": {
+   "gpqa": 0.328
+  },
+  "llm": "Llama 3.2 3B Instruct"
  },
  "llama-3.3-70b": {
-  "mu": 17.76,
-  "lo": 14.67,
-  "hi": 20.85,
-  "games": 8,
-  "llm": "Llama 3.3 70B Instruct",
-  "cat": "general"
+  "general": {
+   "mu": 17.76,
+   "lo": 14.67,
+   "hi": 20.85,
+   "games": 8
+  },
+  "reasoning": {
+   "mu": 16.04,
+   "lo": 12.76,
+   "hi": 19.33,
+   "games": 7
+  },
+  "math": {
+   "mu": 23.89,
+   "lo": 19.72,
+   "hi": 28.05,
+   "games": 4
+  },
+  "code": {
+   "mu": 20.54,
+   "lo": 12.89,
+   "hi": 28.19,
+   "games": 1
+  },
+  "tool_calling": {
+   "mu": 34.01,
+   "lo": 21.66,
+   "hi": 46.36,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.505,
+   "mmlu-pro": 0.689
+  },
+  "llm": "Llama 3.3 70B Instruct"
  },
  "gpt-oss-20b": {
-  "mu": 22.08,
-  "lo": 18.7,
-  "hi": 25.47,
-  "games": 7,
-  "llm": "GPT OSS 20B",
-  "cat": "general"
+  "general": {
+   "mu": 22.08,
+   "lo": 18.7,
+   "hi": 25.47,
+   "games": 7
+  },
+  "reasoning": {
+   "mu": 20.4,
+   "lo": 16.59,
+   "hi": 24.22,
+   "games": 5
+  },
+  "math": {
+   "mu": 23.81,
+   "lo": 19.03,
+   "hi": 28.6,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 9.97,
+   "lo": 1.5,
+   "hi": 18.44,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.715,
+   "humanity's-last-exam": 0.109
+  },
+  "llm": "GPT OSS 20B"
  },
  "gpt-oss-120b": {
-  "mu": 32.71,
-  "lo": 29.48,
-  "hi": 35.94,
-  "games": 7,
-  "llm": "GPT OSS 120B",
-  "cat": "general"
+  "general": {
+   "mu": 32.71,
+   "lo": 29.48,
+   "hi": 35.94,
+   "games": 7
+  },
+  "reasoning": {
+   "mu": 27.84,
+   "lo": 24.1,
+   "hi": 31.59,
+   "games": 5
+  },
+  "math": {
+   "mu": 30.16,
+   "lo": 25.39,
+   "hi": 34.92,
+   "games": 3
+  },
+  "tool_calling": {
+   "mu": 17.04,
+   "lo": 9.0,
+   "hi": 25.08,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.801,
+   "humanity's-last-exam": 0.149
+  },
+  "llm": "GPT OSS 120B"
  },
  "minicpm-sala": {
-  "mu": 17.84,
-  "lo": 15.14,
-  "hi": 20.55,
-  "games": 12,
-  "llm": "MiniCPM-SALA",
-  "cat": "general"
+  "general": {
+   "mu": 17.84,
+   "lo": 15.14,
+   "hi": 20.55,
+   "games": 12
+  },
+  "reasoning": {
+   "mu": 19.43,
+   "lo": 16.58,
+   "hi": 22.27,
+   "games": 11
+  },
+  "math": {
+   "mu": 20.61,
+   "lo": 16.4,
+   "hi": 24.82,
+   "games": 4
+  },
+  "code": {
+   "mu": 36.91,
+   "lo": 26.16,
+   "hi": 47.66,
+   "games": 1
+  },
+  "bench": {
+   "mmlu-pro": 0.6704
+  },
+  "llm": "MiniCPM-SALA"
  }
 }

@@ -136,16 +136,23 @@ Promise.all([
     if(y < 2026) return Lb + (y-2023)*segT + frac/12*segT;
     return Lb + 3*segT + Math.min(frac, 11.99)/3*segQ; };
   const tip=document.getElementById('tip');
+  const elo = r => { const p=PERF[r.key]; return p ? (p.general||p.reasoning) : null; };
+  const CN={general:'综合',reasoning:'推理',math:'数学',code:'代码',tool_calling:'工具',agents:'智能体'};
+  const BN={'gpqa':'GPQA','mmlu-pro':'MMLU-Pro','swe-bench-verified':'SWE-bench',"humanity's-last-exam":'HLE'};
   const show=(ev,r)=>{
     const cfg = r.hasConfig
       ? 'config ✓' : 'config ✗';
     const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
-    const p = PERF[r.key];
+    const p = PERF[r.key], e = elo(r);
+    const cats = p ? Object.keys(CN).filter(c=>p[c]).map(c=>`${CN[c]} ${p[c].mu}`).join(' · ') : '';
+    const bench = p&&p.bench ? Object.entries(p.bench).map(([b,v])=>`${BN[b]||b} ${(v*100).toFixed(1)}%`).join(' · ') : '';
     tip.innerHTML = `<b>${fullName(r)}</b>
       <div class="row">${prefOf(r)} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
-      <div class="row">综合Elo ${p?`${p.mu}（CI ${p.lo}–${p.hi} · ${p.games}局）`:'—'}</div>
+      ${e?`<div class="row">Elo（${p.general?'general':'reasoning'}）${e.mu}（CI ${e.lo}–${e.hi} · ${e.games}局）</div>`:''}
+      ${cats?`<div class="row">${cats}</div>`:''}
+      ${bench?`<div class="row">${bench}</div>`:''}
       <div class="row">${statsLine(r)}</div>
       <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
     tip.style.display='block'; move(ev);
@@ -368,9 +375,9 @@ Promise.all([
   // table view (built once, from the size-axis pass)
   if(axis==='size'){
   const t=document.createElement('table');
-  t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th class="num">Elo</th><th>config</th></tr>'+
+  t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th class="num">综合Elo</th><th class="num">推理</th><th class="num">代码</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td class="num">${PERF[r.key]?PERF[r.key].mu:'—'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td class="num">${(PERF[r.key]&&PERF[r.key].general)?PERF[r.key].general.mu:'—'}</td><td class="num">${(PERF[r.key]&&PERF[r.key].reasoning)?PERF[r.key].reasoning.mu:'—'}</td><td class="num">${(PERF[r.key]&&PERF[r.key].code)?PERF[r.key].code.mu:'—'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
@@ -379,15 +386,15 @@ Promise.all([
   function drawScore(){
     const svg=document.getElementById('chart-score');
     svg.innerHTML='';
-    const scored = placed.filter(r=>PERF[r.key]);
+    const scored = placed.filter(r=>elo(r));
     document.getElementById('cap-score').textContent =
-      `性能轴 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · ` +
+      `性能轴 · 纵轴 = llm-stats 综合 Elo（general，缺失用 reasoning，mu ± 95% CI）· 横轴 = 发布时间 · ` +
       `图示面积 ∝ 总参数量 · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
     const L2=52, R=30, T=20, B=44, HH=420;
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const mus=scored.map(r=>PERF[r.key].mu);
+    const mus=scored.map(r=>elo(r).mu);
     const yMin=Math.floor(Math.min(...mus)-3), yMax=Math.ceil(Math.max(...mus)+3);
     const yOf=s=> T + (yMax-s)/(yMax-yMin)*HH;
     for(let v=Math.ceil(yMin/10)*10; v<=yMax; v+=10){
@@ -406,10 +413,10 @@ Promise.all([
     });
     const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)));
     const spots=[];
-    [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || PERF[b.key].mu-PERF[a.key].mu)
+    [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || elo(b).mu-elo(a).mu)
       .forEach(r=>{
         const f=szf(r); r.smr=f*(r.hl?7.5:6);
-        const x=xTimeAt(r,L2), y0=yOf(PERF[r.key].mu);
+        const x=xTimeAt(r,L2), y0=yOf(elo(r).mu);
         r.sx=x; r.sy=y0;
         for(const [ox,oy] of [[0,0],[0,-12],[0,12],[0,-24],[0,24],[-9,0],[9,0],[-9,-12],[9,12]]){
           if(y0+oy < T+4 || y0+oy > T+HH-4) continue;
@@ -420,8 +427,8 @@ Promise.all([
       });
     // 95% CI error bars under the marks
     scored.forEach(r=>{
-      const p=PERF[r.key];
-      svg.appendChild(el('line',{x1:r.sx,y1:yOf(p.hi),x2:r.sx,y2:yOf(p.lo),
+      const e=elo(r);
+      svg.appendChild(el('line',{x1:r.sx,y1:yOf(e.hi),x2:r.sx,y2:yOf(e.lo),
         stroke:'#8a8a8a','stroke-width':2,'stroke-opacity':.3}));
     });
     [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{

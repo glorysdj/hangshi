@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Attach llm-stats composite Elo scores (general category) to our catalog.
+"""Attach llm-stats scores to our catalog -> web/data/perf.json.
 
-Fetches the compact index (arena-style Elo with 95% CI), matches models to
-web/data/models.json by normalized name, and writes web/data/perf.json.
-Matching is strict: exact normalized name (incl. size tokens), or size-stripped
-name only when the mapping is unique on both sides. Free + reachable in CN:
-https://api.llm-stats.com/leaderboard/indexes/compact
+Two free sources (reachable in CN):
+  * /leaderboard/indexes/compact  arena-style composite Elo per category
+    (mu + 95% CI + games played) — kept for CATS below
+  * /leaderboard/benchmarks/matrix  raw per-benchmark scores — kept for BENCH
+Matching is strict: exact normalized name (label size tokens glued in), or
+size-stripped name only when the mapping is unique on both sides.
 Run: python3 -I tooling/fetch_perf.py
 """
 import json
@@ -14,7 +15,14 @@ import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CAT = 'general'
+CATS = ['general', 'reasoning', 'math', 'code', 'tool_calling', 'agents']
+BENCH = ['gpqa', 'mmlu-pro', 'swe-bench-verified', "humanity's-last-exam"]
+
+
+def curl(url):
+    out = subprocess.run(['curl', '-sL', '--max-time', '90', url],
+                         capture_output=True)
+    return json.loads(out.stdout)
 
 
 def norm(s):
@@ -29,54 +37,69 @@ def de_size(s):
     return SIZE_TOK.sub('', s)
 
 
-def norm_paren(s):
-    return ' '.join(re.findall(r'\(([^)]*)\)', s or '')).lower()
+def paren_sizes(lab):
+    return ''.join(SIZE_TOK.findall(
+        ' '.join(re.findall(r'\(([^)]*)\)', lab or '')).lower()))
+
+
+def matcher(pool, ours):
+    exact, base = {}, {}
+    for m in pool:
+        exact.setdefault(norm(m['model_name']), []).append(m)
+        base.setdefault(de_size(norm(m['model_name'])), []).append(m)
+    obase = {}
+    for r in ours:
+        obase.setdefault(de_size(norm(r['label'])), []).append(r['key'])
+
+    def find(label):
+        for key in (norm(label) + paren_sizes(label), norm(label)):
+            hits = exact.get(key) or []
+            if len(hits) == 1:
+                return hits[0]
+        b = obase.get(de_size(norm(label)), [])
+        bh = base.get(de_size(norm(label)), [])
+        if len(b) == 1 and len(bh) == 1:
+            return bh[0]
+        return None
+    return find
 
 
 def main():
-    out = subprocess.run(['curl', '-sL', '--max-time', '60',
-                          'https://api.llm-stats.com/leaderboard/indexes/compact'],
-                         capture_output=True)
-    idx = json.loads(out.stdout)
-    ms = idx[CAT]['models']
-    exact = {}
-    for m in ms:
-        exact.setdefault(norm(m['model_name']), []).append(m)
-    base = {}
-    for m in ms:
-        base.setdefault(de_size(norm(m['model_name'])), []).append(m)
-
+    idx = curl('https://api.llm-stats.com/leaderboard/indexes/compact')
+    matrix = curl('https://api.llm-stats.com/leaderboard/benchmarks/matrix')
     ours = json.load(open(ROOT / 'web' / 'data' / 'models.json'))
-    ours_base = {}
-    for r in ours:
-        ours_base.setdefault(de_size(norm(r['label'])), []).append(r['key'])
+
+    find = {c: matcher(idx.get(c, {}).get('models', []), ours) for c in CATS}
+    mb = {}
+    for m in matrix['models']:
+        mb.setdefault(norm(m['name']), []).append(m)
 
     perf = {}
     for r in ours:
-        m = None
-        # our sizes live in the label's parentheses; llm-stats writes sizes
-        # inline, so first try "name + paren sizes" glued together
-        lab = r['label']
-        paren = ''.join(SIZE_TOK.findall(norm_paren(lab)))
-        for key in (norm(lab) + paren, norm(lab)):
-            hits = exact.get(key) or []
-            if len(hits) == 1:
-                m = hits[0]
-                break
-        if not m:
-            b = ours_base.get(de_size(norm(r['label'])), [])
-            bh = base.get(de_size(norm(r['label'])), [])
-            if len(b) == 1 and len(bh) == 1:
-                m = bh[0]
-        if m:
-            perf[r['key']] = {'mu': m['mu'], 'lo': m['ci_lower'],
-                              'hi': m['ci_upper'], 'games': m['games_played'],
-                              'llm': m['model_name'], 'cat': CAT}
+        rec = {}
+        llm = None
+        for c in CATS:
+            m = find[c](r['label'])
+            if m:
+                rec[c] = {'mu': m['mu'], 'lo': m['ci_lower'],
+                          'hi': m['ci_upper'], 'games': m['games_played']}
+                llm = llm or m['model_name']
+        hits = mb.get(norm(llm or r['label']), [])
+        if hits and hits[0]['benchmark_scores']:
+            sc = hits[0]['benchmark_scores']
+            bench = {b: sc[b]['score'] for b in BENCH if b in sc}
+            if bench:
+                rec['bench'] = bench
+                llm = llm or hits[0]['name']
+        if rec:
+            rec['llm'] = llm
+            perf[r['key']] = rec
     (ROOT / 'web' / 'data' / 'perf.json').write_text(
         json.dumps(perf, ensure_ascii=False, indent=1))
-    print(f'matched {len(perf)}/{len(ours)} models with {CAT} Elo')
-    print('unmatched sample:',
-          [r['label'] for r in ours if r['key'] not in perf][:12])
+    n_c = sum(1 for p in perf.values() if 'general' in p)
+    n_b = sum(1 for p in perf.values() if 'bench' in p)
+    print(f'matched {len(perf)}/{len(ours)} models; '
+          f'general Elo {n_c}, bench scores {n_b}')
 
 
 if __name__ == '__main__':
