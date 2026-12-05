@@ -739,8 +739,8 @@
     "label": "Laguna S 2.1 (118B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-s-2-1.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-S-2.1/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/laguna-s-2-1",
+    "family": "poolside",
+    "path": "models/poolside/laguna-s-2-1",
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
@@ -829,8 +829,8 @@
     "label": "Laguna XS 2.1 (33B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs-2-1.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-XS-2.1/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/laguna-xs-2-1",
+    "family": "poolside",
+    "path": "models/poolside/laguna-xs-2-1",
     "date": "2026-07-02",
     "dateSource": "gallery",
     "stats": {
@@ -1054,8 +1054,8 @@
     "label": "Laguna XS.2 (33B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
     "config": "https://hf-mirror.com/poolside/Laguna-XS.2/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/laguna-xs-2",
+    "family": "poolside",
+    "path": "models/poolside/laguna-xs-2",
     "date": "2026-04-28",
     "dateSource": "gallery",
     "stats": {
@@ -2756,6 +2756,111 @@
     "stats": {
       "downloads30d": 621,
       "likes": 149,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "step-5-preview",
+    "label": "Step-5 Preview (~629B-A32B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/stepfun-ai/Step-5-Preview/resolve/main/config.json",
+    "family": "stepfun",
+    "path": "models/stepfun/step-5-preview",
+    "date": "2026-09-20",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 13265,
+      "likes": 168,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "nemotron-3-5-bolt-74b-a9b",
+    "label": "Nemotron 3.5 Bolt (74B-A9B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/resolve/main/config.json",
+    "family": "nvidia",
+    "path": "models/nvidia/nemotron-3-5-bolt-74b-a9b",
+    "date": "2026-10-09",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 7515,
+      "likes": 58,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "medgemma-2-e4b-it",
+    "label": "MedGemma 2 (E4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/google/medgemma-2-E4B-it/resolve/main/config.json",
+    "family": "gemma",
+    "path": "models/gemma/medgemma-2-e4b-it",
+    "date": "2026-12-01",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 1886,
+      "likes": 188,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "medgemma-2-26b-a4b-it",
+    "label": "MedGemma 2 (26B-A4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/google/medgemma-2-26B-A4B-it/resolve/main/config.json",
+    "family": "gemma",
+    "path": "models/gemma/medgemma-2-26b-a4b-it",
+    "date": "2026-12-01",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 2280,
+      "likes": 286,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "molmo3-8b",
+    "label": "Molmo3 (8B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/allenai/Molmo3-8B/resolve/main/config.json",
+    "family": "ai2",
+    "path": "models/ai2/molmo3-8b",
+    "date": "2026-12-02",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 4,
+      "likes": 35,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "molmo3-4b",
+    "label": "Molmo3 (4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/allenai/Molmo3-4B/resolve/main/config.json",
+    "family": "ai2",
+    "path": "models/ai2/molmo3-4b",
+    "date": "2026-11-24",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 1356,
+      "likes": 72,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "caveling-2-mini",
+    "label": "Caveling 2 Mini (~25B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/caveman-so/caveling-2-mini/resolve/main/config.json",
+    "family": "misc",
+    "path": "models/misc/caveling-2-mini",
+    "date": "2026-11-29",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 2139,
+      "likes": 251,
       "src": "hf"
     }
   }

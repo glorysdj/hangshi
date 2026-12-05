@@ -118,6 +118,11 @@
     "logo": "openai.svg",
     "colorSource": "known"
   },
+  "poolside": {
+    "color": "#4336fd",
+    "logo": "poolside.webp",
+    "colorSource": "logo-sample"
+  },
   "qwen": {
     "color": "#012cfc",
     "logo": "qwen.jpg",

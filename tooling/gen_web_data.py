@@ -15,7 +15,7 @@ FAM_NAME = {
  'xiaomi':'Xiaomi MiMo','liquid':'Liquid AI','cohere':'Cohere','nanbeige':'Nanbeige',
  'ai2':'AI2','meituan':'Meituan LongCat','meta':'Meta','stepfun':'StepFun',
  'sarvam':'Sarvam','amazon':'Amazon','arcee':'Arcee','baidu':'Baidu','community':'Community',
- 'thinkingmachines':'Thinking Machines','minicpm':'MiniCPM',
+ 'thinkingmachines':'Thinking Machines','minicpm':'MiniCPM','poolside':'Poolside',
  'fdtn':'FDTN','gigachat':'GigaChat','ibm':'IBM','jetbrains':'JetBrains',
  'reflection':'Reflection','upstage':'Upstage','weibo':'Weibo','misc':'Misc',
 }
@@ -58,9 +58,16 @@ EXPERT_KEYS = ('num_routed_experts', 'num_experts', 'n_routed_experts',
                'num_local_experts', 'moe_num_experts')
 
 
+def _flat(c):
+    # VL configs often nest the LLM under text_config
+    if not any(k in c for k in EXPERT_KEYS + ('hidden_size', 'num_hidden_layers')):
+        return c.get('text_config') or c
+    return c
+
+
 def cfg_moe(path):
     try:
-        c = json.loads(path.read_text())
+        c = _flat(json.loads(path.read_text()))
     except Exception:
         return False
     return any(isinstance(c.get(k), int) and c[k] > 1 for k in EXPERT_KEYS)
@@ -70,7 +77,7 @@ def cfg_sizes(path):
     """Estimate (totalB, activeB) from config structure; active counts only
     num_experts_per_tok routed experts. Rough for MLA/hybrid but indicative."""
     try:
-        c = json.loads(path.read_text())
+        c = _flat(json.loads(path.read_text()))
     except Exception:
         return None, None
 

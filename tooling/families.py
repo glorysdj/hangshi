@@ -5,7 +5,7 @@ FAMILIES = [
     ('deepseek', 'deepseek'), ('qwen', 'qwen'), ('kimi', 'kimi'), ('glm', 'glm'),
     ('minimax', 'minimax'), ('gemma', 'gemma'), ('mistral', 'mistral'),
     ('nemotron', 'nvidia'), ('inkling', 'thinkingmachines'),
-    ('ling', 'ant'), ('laguna', 'ant'),
+    ('laguna', 'poolside'), ('ling', 'ant'),
     ('lfm', 'liquid'), ('longcat', 'meituan'), ('mimo', 'xiaomi'),
     ('hy3', 'tencent'), ('hy4', 'tencent'), ('tencent', 'tencent'),
     ('ernie', 'baidu'), ('gigachat', 'gigachat'), ('sarvam', 'sarvam'),

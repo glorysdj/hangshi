@@ -2939,5 +2939,48 @@
    "games": 12
   },
   "llm": "ERNIE 5.5 Flash Preview"
+ },
+ "nemotron-3-5-bolt-74b-a9b": {
+  "general": {
+   "mu": 32.6,
+   "lo": 29.81,
+   "hi": 35.38,
+   "games": 10
+  },
+  "reasoning": {
+   "mu": 32.01,
+   "lo": 29.08,
+   "hi": 34.93,
+   "games": 9
+  },
+  "math": {
+   "mu": 31.77,
+   "lo": 26.08,
+   "hi": 37.46,
+   "games": 2
+  },
+  "code": {
+   "mu": 21.0,
+   "lo": 16.54,
+   "hi": 25.46,
+   "games": 4
+  },
+  "tool_calling": {
+   "mu": 12.69,
+   "lo": 7.56,
+   "hi": 17.82,
+   "games": 3
+  },
+  "agents": {
+   "mu": 16.58,
+   "lo": 12.62,
+   "hi": 20.54,
+   "games": 5
+  },
+  "bench": {
+   "gpqa": 0.8643,
+   "humanity's-last-exam": 0.253
+  },
+  "llm": "Nemotron 3.5 Bolt (74B A9B 24GB)"
  }
 }
