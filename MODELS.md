@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（158）
+## category: text-gen（168）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -108,8 +108,18 @@
 | Ornith 1.5 (35B-A3B) | misc | `models/misc/ornith-1-5-35b-a3b` | ✓ |
 | Recursive Flint (40B-A2.5B) | misc | `models/misc/recursive-flint-40b-a2-5b` | ✓ |
 | Soofi S (30B-A3B) | misc | `models/misc/soofi-s-30b-a3b` | — |
+| Devstral-Small 2505 | mistral | `models/mistral/devstral-small-2505` | ✓ |
+| Ministral-8B-Instruct 2410 | mistral | `models/mistral/ministral-8b-instruct-2410` | ✓ |
 | Mistral Large 4 (1T) | mistral | `models/mistral/mistral-large-4` | ✓ |
+| Mistral Nemo Base 2407 | mistral | `models/mistral/mistral-nemo-base-2407` | ✓ |
+| Mistral Small 3.2 24B | mistral | `models/mistral/mistral-small-3.2-24b` | ✓ |
 | Mistral Small 4 (119B) | mistral | `models/mistral/mistral-small-4` | ✓ |
+| Mistral-7B v0.1 | mistral | `models/mistral/mistral-7b-v0.1` | ✓ |
+| Mistral-7B-Instruct v0.2 | mistral | `models/mistral/mistral-7b-instruct-v0.2` | ✓ |
+| Mistral-7B-Instruct v0.3 | mistral | `models/mistral/mistral-7b-instruct-v0.3` | ✓ |
+| Mixtral-8x22B v0.1 | mistral | `models/mistral/mixtral-8x22b` | ✓ |
+| Mixtral-8x7B v0.1 | mistral | `models/mistral/mixtral-8x7b` | ✓ |
+| Mixtral-8x7B-Instruct v0.1 | mistral | `models/mistral/mixtral-8x7b-instruct` | ✓ |
 | Nanbeige 4.1 (3B) | nanbeige | `models/nanbeige/nanbeige-4-1-3b` | ✓ |
 | Nanbeige 4.2 (3B) | nanbeige | `models/nanbeige/nanbeige-4-2-3b` | ✓ |
 | Nanbeige 4.3 (33B) | nanbeige | `models/nanbeige/nanbeige-4-3-33b` | ✓ |
@@ -165,4 +175,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, llama×13, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, llama×13, mistral×12, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
