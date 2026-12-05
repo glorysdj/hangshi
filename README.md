@@ -4,7 +4,7 @@
 
 ## 两个 tab
 
-**谱系图** = 下面三张图。**Forward 解剖**（锚点 `#forward`）= 给代表模型做一次 forward，每个算子标注 `[B,S,·]` shape / FLOPs / 参数量，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B，其它架构陆续补。🐻‍❄️
+**谱系图** = 下面三张图。**Forward 解剖**（锚点 `#forward`）= 给代表模型做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B，其它架构陆续补。🐻‍❄️
 
 ## 三张图
 
