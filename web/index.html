@@ -88,11 +88,12 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     `${placed.length} 个模型 / ${new Set(placed.map(r=>r.family)).size} 个家族` +
     (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
 
-  const fams = [...new Set(placed.map(r=>r.family))]
-    .sort((a,b)=>{
-      const ca=placed.filter(r=>r.family===a).length, cb=placed.filter(r=>r.family===b).length;
-      return cb-ca || a.localeCompare(b);
-    });
+  const famLatest = {};
+  placed.forEach(r=>{ if(!famLatest[r.family] || (r.date||'') > famLatest[r.family]) famLatest[r.family]=r.date||''; });
+  const fams = [...new Set(placed.map(r=>r.family))].sort((a,b)=>{
+    if(a==='other') return 1; if(b==='other') return -1;
+    return (famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b);
+  });
   const L=170, R=30, T=34, BOT=44, ROW=26, seg=118;
   const W = L+seg*(TICKS.length-1)+R, H = T+fams.length*ROW+BOT;
   const svg = document.getElementById('chart');
