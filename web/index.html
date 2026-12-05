@@ -299,11 +299,6 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          if(r.hl){  // background chip in the family color behind the bold label
-            const ccol = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
-            svg.appendChild(el('rect',{x:x0+1,y:y0+1,width:x1-x0-2,height:y1-y0-2,
-              rx:3, fill:ccol,'fill-opacity':.16}));
-          }
           const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor,
             class: r.hl ? 'hllab' : 'modelab'});
           t.textContent = name; svg.appendChild(t);
