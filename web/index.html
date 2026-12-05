@@ -77,6 +77,8 @@
 <div id="chartwrap"><svg id="chart"></svg></div>
 <h2 class="cap">时间轴 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量</h2>
 <div id="chartwrap2"><svg id="chart-time"></svg></div>
+<h2 class="cap" id="cap-score">性能轴 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量</h2>
+<div id="chartwrap2"><svg id="chart-score"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 <script>
@@ -94,7 +96,8 @@ function xpos(v, x0, seg){
 Promise.all([
   fetch('data/models.json').then(r=>r.json()),
   fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
-]).then(([rows,BRANDS])=>{
+  fetch('data/perf.json').then(r=>r.json()).catch(()=>({})),
+]).then(([rows,BRANDS,PERF])=>{
   const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
   const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
   document.getElementById('meta').textContent =
@@ -127,7 +130,32 @@ Promise.all([
   const segQ = segT;                     // 2026 quarterly segment
   const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
   const yrow = i => bandTop(i) + RH(fams[i])/2;
+  const xTimeAt = (r, Lb) => { const d=r.date||'2023-01';
+    const y=+d.slice(0,4), mo=+(d.slice(5,7)||1), day=+(d.slice(8,10)||15);
+    const frac = Math.max(0, mo-1 + (day-15)/30);
+    if(y < 2026) return Lb + (y-2023)*segT + frac/12*segT;
+    return Lb + 3*segT + Math.min(frac, 11.99)/3*segQ; };
+  const tip=document.getElementById('tip');
+  const show=(ev,r)=>{
+    const cfg = r.hasConfig
+      ? 'config ✓' : 'config ✗';
+    const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
+    const p = PERF[r.key];
+    tip.innerHTML = `<b>${fullName(r)}</b>
+      <div class="row">${prefOf(r)} · ${r.moe?'MoE':'Dense'}</div>
+      <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
+      <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
+      <div class="row">综合Elo ${p?`${p.mu}（CI ${p.lo}–${p.hi} · ${p.games}局）`:'—'}</div>
+      <div class="row">${statsLine(r)}</div>
+      <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
+    tip.style.display='block'; move(ev);
+  };
+  const move=ev=>{
+    const x=Math.min(ev.clientX+14, innerWidth-320), y=Math.min(ev.clientY+14, innerHeight-260);
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  };
   for(const axis of ['size','time']) drawAxis(mode, axis);
+  drawScore();
 
   function drawAxis(mode, axis){
   const span = axis==='size' ? seg*(TICKS.length-1) : spanT;
@@ -138,11 +166,7 @@ Promise.all([
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const xOf = axis==='size'
     ? r => xpos(Math.min(r.totalB,3000), L, seg)
-    : r => { const d=r.date||'2023-01';
-             const y=+d.slice(0,4), mo=+(d.slice(5,7)||1), day=+(d.slice(8,10)||15);
-             const frac = Math.max(0, mo-1 + (day-15)/30);
-             if(y < 2026) return L + (y-2023)*segT + frac/12*segT;
-             return L + 3*segT + Math.min(frac, 11.99)/3*segQ; };
+    : r => xTimeAt(r, L);
   // gridlines + ticks
   const ticks = axis==='size'
     ? TICKS.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
@@ -239,23 +263,6 @@ Promise.all([
   const bandModels = placed.filter(r=>!inTop(r));
   if(bandModels.length) laneAssign(bandModels, true);
 
-  const tip=document.getElementById('tip');
-  const show=(ev,r)=>{
-    const cfg = r.hasConfig
-      ? 'config ✓' : 'config ✗';
-    const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
-    tip.innerHTML = `<b>${fullName(r)}</b>
-      <div class="row">${prefOf(r)} · ${r.moe?'MoE':'Dense'}</div>
-      <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
-      <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
-      <div class="row">${statsLine(r)}</div>
-      <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
-    tip.style.display='block'; move(ev);
-  };
-  const move=ev=>{
-    const x=Math.min(ev.clientX+14, innerWidth-320), y=Math.min(ev.clientY+14, innerHeight-260);
-    tip.style.left=x+'px'; tip.style.top=y+'px';
-  };
   // z-order: oldest/dimmest first, highlights last on top
   const drawOrder = [...placed].sort((a,b)=>{
     const rank = r => r.hl ? 2 : 1;
@@ -361,12 +368,100 @@ Promise.all([
   // table view (built once, from the size-axis pass)
   if(axis==='size'){
   const t=document.createElement('table');
-  t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
+  t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th class="num">Elo</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td class="num">${PERF[r.key]?PERF[r.key].mu:'—'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
+
+  // third chart: y = llm-stats composite Elo (general), x = release time
+  function drawScore(){
+    const svg=document.getElementById('chart-score');
+    svg.innerHTML='';
+    const scored = placed.filter(r=>PERF[r.key]);
+    document.getElementById('cap-score').textContent =
+      `性能轴 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · ` +
+      `图示面积 ∝ 总参数量 · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
+    const L2=52, R=30, T=20, B=44, HH=420;
+    const W=L2+spanT+R, H=T+HH+B;
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const mus=scored.map(r=>PERF[r.key].mu);
+    const yMin=Math.floor(Math.min(...mus)-3), yMax=Math.ceil(Math.max(...mus)+3);
+    const yOf=s=> T + (yMax-s)/(yMax-yMin)*HH;
+    for(let v=Math.ceil(yMin/10)*10; v<=yMax; v+=10){
+      const y=yOf(v);
+      svg.appendChild(el('line',{x1:L2,y1:y,x2:L2+spanT,y2:y,stroke:'var(--grid)'}));
+      const t=el('text',{x:L2-8,y:y+3.5,'text-anchor':'end',class:'tick'});
+      t.textContent=v; svg.appendChild(t);
+    }
+    const xt=Array.from({length:3},(_,i)=>({x:L2+segT*i, lab:String(23+i)}))
+      .concat(Array.from({length:4},(_,i)=>({x:L2+3*segT+i*segQ, lab:'26Q'+(i+1)})))
+      .concat([{x:L2+spanT, lab:'27'}]);
+    xt.forEach(({x,lab})=>{
+      svg.appendChild(el('line',{x1:x,y1:T,x2:x,y2:T+HH,stroke:'var(--grid)'}));
+      const t=el('text',{x,y:T+HH+22,'text-anchor':'middle',class:'tick'});
+      t.textContent=lab; svg.appendChild(t);
+    });
+    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)));
+    const spots=[];
+    [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || PERF[b.key].mu-PERF[a.key].mu)
+      .forEach(r=>{
+        const f=szf(r); r.smr=f*(r.hl?7.5:6);
+        const x=xTimeAt(r,L2), y0=yOf(PERF[r.key].mu);
+        r.sx=x; r.sy=y0;
+        for(const [ox,oy] of [[0,0],[0,-12],[0,12],[0,-24],[0,24],[-9,0],[9,0],[-9,-12],[9,12]]){
+          if(y0+oy < T+4 || y0+oy > T+HH-4) continue;
+          if(spots.some(p=>Math.hypot(p.x-x-ox, p.y-y0-oy) < p.mr+r.smr+2)) continue;
+          r.sx=x+ox; r.sy=y0+oy; break;
+        }
+        spots.push({x:r.sx,y:r.sy,mr:r.smr});
+      });
+    // 95% CI error bars under the marks
+    scored.forEach(r=>{
+      const p=PERF[r.key];
+      svg.appendChild(el('line',{x1:r.sx,y1:yOf(p.hi),x2:r.sx,y2:yOf(p.lo),
+        stroke:'#8a8a8a','stroke-width':2,'stroke-opacity':.3}));
+    });
+    [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
+      const fill=(BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
+      const f=szf(r);
+      const m=el('circle',{cx:r.sx,cy:r.sy,r:(r.hl?7.5:6)*f,fill,
+        stroke:'var(--surface-1)','stroke-width':2});
+      if(!r.hasConfig) m.setAttribute('opacity','.45');
+      if(r.hl) svg.appendChild(el('circle',{cx:r.sx,cy:r.sy,r:12*f,fill:'none',
+        stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
+      svg.appendChild(m);
+      const hit=el('circle',{cx:r.sx,cy:r.sy,r:Math.max(13,10*f+3),fill:'transparent'});
+      hit.addEventListener('mouseenter',ev=>show(ev,r));
+      hit.addEventListener('mousemove',move);
+      hit.addEventListener('mouseleave',()=>tip.style.display='none');
+      svg.appendChild(hit);
+    });
+    // labels: highlighted models only (latest gen per family), dodge-placed
+    const rects=[];
+    scored.filter(r=>r.hl).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+      .forEach(r=>{
+        const name=fullName(r), w=name.length*6.8+8;
+        for(const [sx,anchor] of [[10,'start'],[-10,'end']]){
+          let done=false;
+          for(const oy of [0,-14,14,-28,28]){
+            const cx=r.sx+sx, cy=r.sy+oy+3.5;
+            const x0=anchor==='start'?cx:cx-w, x1=anchor==='start'?cx+w:cx;
+            if(x1>L2+spanT+14 || x0<L2-6) continue;
+            const y0=cy-9, y1=cy+3;
+            if(rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2)) continue;
+            if(spots.some(p=>p.x+p.mr>x0-4 && p.x-p.mr<x1+4 && p.y+p.mr>y0-2 && p.y-p.mr<y1+2
+                             && Math.hypot(p.x-r.sx, p.y-r.sy)>p.mr+r.smr)) continue;
+            const t=el('text',{x:cx,y:cy,'text-anchor':anchor,class:'hllab'});
+            t.textContent=name; svg.appendChild(t);
+            rects.push([x0,y0,x1,y1]); done=true; break;
+          }
+          if(done) break;
+        }
+      });
+  }  // end drawScore
   }  // end render
 
   const bD=document.getElementById('m-date'), bP=document.getElementById('m-pop');
