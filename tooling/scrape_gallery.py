@@ -19,9 +19,13 @@ import re
 import sys
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import families  # noqa: E402
+
 BASE = "https://sebastianraschka.com"
 GALLERY = BASE + "/llm-architecture-gallery/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+CAT = ROOT / "categories" / "text-gen"   # this gallery archives text-gen only
 
 UA = {"User-Agent": "Mozilla/5.0 (hangshi arch-scraper; personal use)"}
 
@@ -53,9 +57,12 @@ def parse(page: str) -> list[dict]:
             m = re.match(r'https://huggingface\.co/([^"]+)/blob/(main|master)/(.+)', cfg.group(1))
             if m:
                 hf_cfg = f"https://hf-mirror.com/{m.group(1)}/resolve/main/{m.group(3)}"
+        fam = families.family(key)
         entries.append({
             "key": key,
             "label": title.group(1) if title else key,
+            "family": fam,
+            "path": f"models/{fam}/{key}",
             "figure": BASE + fig.group(1),
             "config": hf_cfg,
         })
@@ -63,7 +70,7 @@ def parse(page: str) -> list[dict]:
 
 
 def download(entry: dict) -> str:
-    d = ROOT / "models" / entry["key"]
+    d = CAT / entry["path"]
     d.mkdir(parents=True, exist_ok=True)
     done = []
     fig_path = d / "architecture.webp"
@@ -105,8 +112,8 @@ def main() -> None:
 
     entries = parse(page)
     print(f"parsed {len(entries)} architecture cards")
-    (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "manifest.json").write_text(
+    (CAT / "data").mkdir(exist_ok=True)
+    (CAT / "data" / "manifest.json").write_text(
         json.dumps(entries, indent=2, ensure_ascii=False))
 
     fails = 0
