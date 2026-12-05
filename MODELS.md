@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（126）
+## category: text-gen（131）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -46,11 +46,16 @@
 | GLM-5.4 (~750B) | glm | `models/glm/glm-5-4` | — |
 | Granite 4.1 (30B) | ibm | `models/ibm/granite-4-1-30b` | ✓ |
 | JetBrains Mellum2 Thinking (12B-A2.5B) | jetbrains | `models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b` | ✓ |
+| Kimi K2-Base | kimi | `models/kimi/kimi-k2-base` | ✓ |
+| Kimi K2-Instruct | kimi | `models/kimi/kimi-k2-instruct` | ✓ |
+| Kimi K2-Instruct-0905 | kimi | `models/kimi/kimi-k2-instruct-0905` | ✓ |
+| Kimi K2-Thinking | kimi | `models/kimi/kimi-k2-thinking` | ✓ |
 | Kimi K2.5 (1T) | kimi | `models/kimi/kimi-k2-5` | ✓ |
 | Kimi K2.6 (1T) | kimi | `models/kimi/kimi-k2-6` | ✓ |
 | Kimi K2.7 Code (1T) | kimi | `models/kimi/kimi-k2-7-code` | ✓ |
 | Kimi K3 (2.8T) | kimi | `models/kimi/kimi-k3` | ✓ |
 | Kimi K3.1 Pro (2.8T) | kimi | `models/kimi/kimi-k3-1-pro` | ✓ |
+| Moonlight (16B-A3B) | kimi | `models/kimi/moonlight-16b-a3b` | ✓ |
 | LFM2.5 (1.2B) | liquid | `models/liquid/lfm2-5-1-2b` | ✓ |
 | LFM2.5 (350M) | liquid | `models/liquid/lfm2-5-350m` | ✓ |
 | LFM2.5 (8B-A1B) | liquid | `models/liquid/lfm2-5-8b-a1b` | ✓ |
@@ -133,4 +138,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, ant×10, glm×9, tencent×8, gemma×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, ant×10, kimi×10, glm×9, tencent×8, gemma×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1

@@ -1006,5 +1006,45 @@
     "path": "models/glm/glm-4-9b",
     "figure": null,
     "config": "https://hf-mirror.com/zai-org/GLM-4-9B/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-instruct",
+    "label": "Kimi K2-Instruct",
+    "family": "kimi",
+    "path": "models/kimi/kimi-k2-instruct",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-base",
+    "label": "Kimi K2-Base",
+    "family": "kimi",
+    "path": "models/kimi/kimi-k2-base",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Base/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-thinking",
+    "label": "Kimi K2-Thinking",
+    "family": "kimi",
+    "path": "models/kimi/kimi-k2-thinking",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Thinking/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-instruct-0905",
+    "label": "Kimi K2-Instruct-0905",
+    "family": "kimi",
+    "path": "models/kimi/kimi-k2-instruct-0905",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2-Instruct-0905/resolve/main/config.json"
+  },
+  {
+    "key": "moonlight-16b-a3b",
+    "label": "Moonlight (16B-A3B)",
+    "family": "kimi",
+    "path": "models/kimi/moonlight-16b-a3b",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Moonlight-16B-A3B-Instruct/resolve/main/config.json"
   }
 ]
