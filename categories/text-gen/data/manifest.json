@@ -1230,5 +1230,37 @@
     "path": "models/llama/llama-4-maverick",
     "figure": null,
     "config": "https://modelscope.cn/models/LLM-Research/Llama-4-Maverick-17B-128E-Instruct/resolve/master/config.json"
+  },
+  {
+    "key": "gpt-oss-20b",
+    "label": "GPT-OSS 20B",
+    "family": "openai",
+    "path": "models/openai/gpt-oss-20b",
+    "figure": null,
+    "config": "https://hf-mirror.com/openai/gpt-oss-20b/resolve/main/config.json"
+  },
+  {
+    "key": "gpt-oss-120b",
+    "label": "GPT-OSS 120B",
+    "family": "openai",
+    "path": "models/openai/gpt-oss-120b",
+    "figure": null,
+    "config": "https://hf-mirror.com/openai/gpt-oss-120b/resolve/main/config.json"
+  },
+  {
+    "key": "gpt-oss-safeguard-20b",
+    "label": "GPT-OSS-Safeguard 20B",
+    "family": "openai",
+    "path": "models/openai/gpt-oss-safeguard-20b",
+    "figure": null,
+    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-20b/resolve/main/config.json"
+  },
+  {
+    "key": "gpt-oss-safeguard-120b",
+    "label": "GPT-OSS-Safeguard 120B",
+    "family": "openai",
+    "path": "models/openai/gpt-oss-safeguard-120b",
+    "figure": null,
+    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-120b/resolve/main/config.json"
   }
 ]

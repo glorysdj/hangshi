@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（154）
+## category: text-gen（158）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -118,6 +118,10 @@
 | Nemotron 3 Ultra (550B-A55B) | nvidia | `models/nvidia/nemotron-3-ultra-550b-a55b` | ✓ |
 | Nemotron 3.5 Lightning (30B-A3B) | nvidia | `models/nvidia/nemotron-3-5-lightning-30b-a3b` | ✓ |
 | Nemotron 3.5 Super VL (120B-A12B) | nvidia | `models/nvidia/nemotron-3-5-super-vl-120b-a12b` | ✓ |
+| GPT-OSS 120B | openai | `models/openai/gpt-oss-120b` | ✓ |
+| GPT-OSS 20B | openai | `models/openai/gpt-oss-20b` | ✓ |
+| GPT-OSS-Safeguard 120B | openai | `models/openai/gpt-oss-safeguard-120b` | ✓ |
+| GPT-OSS-Safeguard 20B | openai | `models/openai/gpt-oss-safeguard-20b` | ✓ |
 | Qwen3 (0.6B) | qwen | `models/qwen/qwen3-0-6b` | ✓ |
 | Qwen3 (1.7B) | qwen | `models/qwen/qwen3-1-7b` | ✓ |
 | Qwen3 (14B) | qwen | `models/qwen/qwen3-14b` | ✓ |
@@ -161,4 +165,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, llama×13, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, llama×13, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
