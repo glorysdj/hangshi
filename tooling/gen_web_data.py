@@ -60,6 +60,49 @@ def cfg_moe(path):
     return any(isinstance(c.get(k), int) and c[k] > 1 for k in EXPERT_KEYS)
 
 
+def cfg_sizes(path):
+    """Estimate (totalB, activeB) from config structure; active counts only
+    num_experts_per_tok routed experts. Rough for MLA/hybrid but indicative."""
+    try:
+        c = json.loads(path.read_text())
+    except Exception:
+        return None, None
+
+    def g(*keys, default=None):
+        for k in keys:
+            if isinstance(c.get(k), (int, float)):
+                return c[k]
+        return default
+
+    h = g('hidden_size', 'd_model', 'width', 'hidden_width')
+    L = g('num_hidden_layers', 'num_layers', 'n_layer')
+    V = g('vocab_size')
+    if not (h and L and V):
+        return None, None
+    heads = g('num_attention_heads', 'n_head', default=32)
+    hd = g('head_dim', default=h // heads)
+    kvh = g('num_key_value_heads', default=heads)
+    if 'num_key_value_groups' in c and 'num_key_value_heads' not in c:
+        kvh = max(1, heads // c['num_key_value_groups'])
+    attn = h * (heads * hd + 2 * kvh * hd + h)
+    ei = g('moe_intermediate_size', 'intermediate_size', 'ffn_dim', 'd_ff')
+    n_exp = max([c[k] for k in EXPERT_KEYS
+                 if isinstance(c.get(k), int)] or [0])
+    topk = g('num_experts_per_tok', 'n_active_experts', 'moe_top_k', default=0)
+    shared = g('shared_expert_intermediate_size', 'share_expert_dim')
+    n_shared = g('num_shared_experts', default=1 if shared else 0)
+    emb = V * h * (2 if c.get('tie_word_embeddings') is False else 1)
+    if n_exp > 1 and ei and topk:
+        ffn_t = n_exp * 3 * h * ei + n_shared * 3 * h * (shared or ei) + h * n_exp
+        ffn_a = topk * 3 * h * ei + n_shared * 3 * h * (shared or ei)
+        tot = (emb + L * (attn + ffn_t)) / 1e9
+        act = (emb + L * (attn + ffn_a)) / 1e9
+        return round(tot, 1), round(act, 1)
+    if ei:
+        return round((emb + L * (attn + 3 * h * ei)) / 1e9, 1), None
+    return None, None
+
+
 def main():
     rows = []
     for cat_dir in sorted((ROOT / 'categories').iterdir()):
@@ -91,6 +134,12 @@ def main():
                      or e['key'] in KNOWN_SIZE_B or e['key'] in OVERRIDE_SIZE_B)
             if not moe and cfg_moe(d / 'config.json'):
                 moe = True  # config declares experts even if the label omits -A
+            actApprox = False
+            if moe and active is None and total is not None:
+                est_t, est_a = cfg_sizes(d / 'config.json')
+                if est_a and est_t and 0.5 * total < est_t < 2.5 * total:
+                    active = est_a  # computed from config structure (approximate)
+                    actApprox = True
             rows.append({
                 'category': cat_dir.name, 'family': e['family'],
                 'familyName': FAM_NAME.get(e['family'], e['family']),
@@ -98,6 +147,7 @@ def main():
                 'date': e.get('date'), 'dateSource': e.get('dateSource'),
                 'stats': e.get('stats'),
                 'totalB': total, 'activeB': active, 'moe': bool(moe),
+                'actApprox': actApprox,
                 'hasConfig': (d / 'config.json').exists(),
                 'figure': f"{cat_dir.name}/{e['path']}/architecture.webp" if (d / 'architecture.webp').exists() else None,
             })

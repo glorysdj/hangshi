@@ -229,7 +229,7 @@ Promise.all([
     const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
     tip.innerHTML = `<b>${dispName(r)}</b>
       <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
-      <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${fmtB(r.activeB)}`:''}</div>
+      <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
       <div class="row">${statsLine(r)}</div>
       <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
@@ -338,7 +338,7 @@ Promise.all([
   const t=document.createElement('table');
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${dispName(r)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${dispName(r)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
