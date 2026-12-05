@@ -1342,5 +1342,13 @@
     "path": "models/mistral/mistral-small-3.2-24b",
     "figure": null,
     "config": "https://hf-mirror.com/mistralai/Mistral-Small-3.2-24B-Instruct-2506/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-linear-48b-a3b",
+    "label": "Kimi Linear (48B-A3B)",
+    "family": "kimi",
+    "path": "models/kimi/kimi-linear-48b-a3b",
+    "figure": null,
+    "config": "https://hf-mirror.com/moonshotai/Kimi-Linear-48B-A3B-Base/resolve/main/config.json"
   }
 ]

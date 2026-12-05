@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（168）
+## category: text-gen（169）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -61,6 +61,7 @@
 | Kimi K2.7 Code (1T) | kimi | `models/kimi/kimi-k2-7-code` | ✓ |
 | Kimi K3 (2.8T) | kimi | `models/kimi/kimi-k3` | ✓ |
 | Kimi K3.1 Pro (2.8T) | kimi | `models/kimi/kimi-k3-1-pro` | ✓ |
+| Kimi Linear (48B-A3B) | kimi | `models/kimi/kimi-linear-48b-a3b` | ✓ |
 | Moonlight (16B-A3B) | kimi | `models/kimi/moonlight-16b-a3b` | ✓ |
 | LFM2.5 (1.2B) | liquid | `models/liquid/lfm2-5-1-2b` | ✓ |
 | LFM2.5 (350M) | liquid | `models/liquid/lfm2-5-350m` | ✓ |
@@ -175,4 +176,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, llama×13, mistral×12, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, llama×13, mistral×12, kimi×11, ant×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, openai×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
