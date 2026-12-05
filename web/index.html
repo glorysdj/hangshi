@@ -10,6 +10,8 @@
     color-scheme: light;
     --serif: "Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
     --page: #f6f5f1; --surface-1: #fdfcf9;
+    --bg-time: #fdfcf9; --bg-size: #f1f5f7; --bg-score: #faf5e9;
+    --g-size: #dde4e8; --g-score: #eae3d0;
     --text-primary: #1d1f21; --text-secondary: #5c6066;
     --grid: #e5e3dc; --axis: #c4c1b8; --ring: rgba(29,31,33,.13);
     --accent: #14675f; --gold: #c89b3c;
@@ -19,6 +21,8 @@
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
       --page: #101317; --surface-1: #191d21;
+      --bg-time: #191d21; --bg-size: #16222b; --bg-score: #211d13;
+      --g-size: #232f38; --g-score: #2e2a1d;
       --text-primary: #e8e6df; --text-secondary: #9aa0a6;
       --grid: #262b30; --axis: #3c4248; --ring: rgba(255,255,255,.12);
       --accent: #46a396; --gold: #c9a24a;
@@ -42,8 +46,11 @@
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
   .fade { opacity:.45; }
-  #chartwrap, #chartwrap2, #chartwrap3 { background:var(--surface-1); border:1px solid var(--ring);
+  #chartwrap, #chartwrap2, #chartwrap3 { border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
+  #chartwrap2 { background:var(--bg-time); }
+  #chartwrap  { background:var(--bg-size); --surface-1:var(--bg-size); --grid:var(--g-size); }
+  #chartwrap3 { background:var(--bg-score); --surface-1:var(--bg-score); --grid:var(--g-score); }
   .cap { font-family:var(--serif); font-size:13.5px; font-weight:600; color:var(--text-primary);
          margin:20px 4px 8px; border-left:3px solid var(--gold); padding-left:9px; }
   .cap.t-time  { border-left-color:var(--axis); }
