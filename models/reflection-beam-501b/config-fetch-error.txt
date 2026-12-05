@@ -1,0 +1,2 @@
+https://hf-mirror.com/reflection/Beam-1.0-501B-A23B/resolve/main/config.json -> <HTTPError 503: 'Service Unavailable'>
+https://modelscope.cn/models/reflection/Beam-1.0-501B-A23B/resolve/master/config.json -> <HTTPError 404: 'Not Found'>

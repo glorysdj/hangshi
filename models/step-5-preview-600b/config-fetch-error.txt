@@ -1,0 +1,2 @@
+https://hf-mirror.com/SHSLab/Step-5-Preview-BF16/resolve/main/config.json -> <HTTPError 503: 'Service Unavailable'>
+https://modelscope.cn/models/SHSLab/Step-5-Preview-BF16/resolve/master/config.json -> <HTTPError 404: 'Not Found'>

@@ -2,35 +2,48 @@
 
 整理所有开源模型的架构信息。🐻‍❄️
 
-目标：把各家开源 LLM 的架构（结构、超参、设计决策）用统一的模板记录下来，方便横向对比。
+目标：把各家开源 LLM 的架构资料（config、架构图、技术报告、卡片笔记）按模型归档，方便横向对比。
 
 ## 目录结构
 
 ```
-models/       每个模型家族一张架构卡片（按 templates/model-card.md 填写）
-components/   跨模型的架构组件笔记（MoE、MLA、RoPE、滑窗注意力……）
-templates/    统一模板
+models/<model>/        一个模型一个文件夹
+  ├── architecture.webp   架构图（来源见下）
+  ├── config.json         官方 HF config（经镜像抓取）
+  └── card.md             架构卡片（按模板手写，逐步补）
+data/manifest.json     模型索引（key / label / 图 / config 来源）
+templates/model-card.md 卡片模板
+tooling/scrape_gallery.py 抓取脚本，可重复运行增量更新
 ```
 
-## 模型索引
+当前规模：**102 个模型**，102 张架构图，96 份 config.json（6 个缺失：3 个官方卡片未给链接、3 个 gated 无镜像，标在 `config-fetch-error.txt`）。🐻‍❄️
 
-> 卡片填好后再挂链接，不留死链。
+## 数据来源
 
-| 模型家族 | 卡片 | 架构关键词 | 状态 |
-|---|---|---|---|
-| Llama | — | Transformer + GQA + RoPE + RMSNorm + SwiGLU | 待填 |
-| Qwen | — | 待填 | 待填 |
-| DeepSeek | — | MoE + MLA | 待填 |
-| Mistral | — | 滑窗注意力 | 待填 |
-| Gemma | — | 待填 | 待填 |
-| Kimi | — | 待填 | 待填 |
-| GLM | — | 待填 | 待填 |
-| MiniMax | — | 待填 | 待填 |
+- 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/)（© Ahead of AI，此处仅个人学习存档）🐻‍❄️
+- config.json：HuggingFace 原链，经 hf-mirror / ModelScope 镜像抓取 🐻‍❄️
+- 图库只覆盖新一代模型；Llama 2/3、Mistral 1 等老架构的图需要从 GitHub/知乎另行补 🐻‍❄️
 
-> 索引会随填充进度更新；新增模型家族时在上表加一行即可。
+## 更新方法
+
+```sh
+python3 -I tooling/scrape_gallery.py   # 重抓页面，增量下载，已存在的跳过
+```
+
+## 核心家族速查（gallery 内最新条目）
+
+| 家族 | 条目 |
+|---|---|
+| DeepSeek | deepseek-v4-pro / deepseek-v4-flash / deepseek-v4-1-flash |
+| Qwen | qwen3-8-27b / qwen3-8-flash-next-125b-a6b / qwen4-35b-a3b |
+| Kimi | kimi-k3 / kimi-k2-7-code |
+| GLM | glm-5-744b / glm-5-2 |
+| MiniMax | minimax-m4-2-74t-a66b / minimax-m3-428b |
+| Gemma | gemma-4-31b / gemma-4-26b-a4b |
+| Mistral | mistral-large-4 / mistral-small-4 |
 
 ## 约定
 
-- 数据以官方技术报告 / config.json 为准，每张卡片末尾附来源链接。🐻‍❄️
-- 不确定的数字标 `?`，不编造。
-- 组件级设计（如 MLA、MoE 路由）单独放 `components/`，模型卡片里只引用。
+- 数字只信官方报告 / config.json，卡片末尾附来源；拿不准标 `?`，不编造。🐻‍❄️
+- 组件级设计（MLA、MoE 路由、MTP……）写进 `components/`，卡片只引用。🐻‍❄️
+- 技术报告 PDF 不默认入库（太大）；卡片里记 arXiv 链接，核心家族按需下载。🐻‍❄️
