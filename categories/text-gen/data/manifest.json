@@ -926,5 +926,53 @@
     "path": "models/qwen/qwen3-5-122b",
     "figure": null,
     "config": "https://hf-mirror.com/Qwen/Qwen3.5-122B-A10B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-0-8b",
+    "label": "Qwen3.5 (0.8B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-0-8b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-0.8B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-2b",
+    "label": "Qwen3.5 (2B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-2b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-2B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-4b",
+    "label": "Qwen3.5 (4B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-4b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-4B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-9b",
+    "label": "Qwen3.5 (9B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-9b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-9B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-27b",
+    "label": "Qwen3.5 (27B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-27b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-27B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-35b-a3b",
+    "label": "Qwen3.5 (35B-A3B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-5-35b-a3b",
+    "figure": null,
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-35B-A3B/resolve/main/config.json"
   }
 ]
