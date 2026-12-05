@@ -227,7 +227,7 @@ Promise.all([
     const cfg = r.hasConfig
       ? 'config ✓' : 'config ✗';
     const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
-    tip.innerHTML = `<b>${dash(r.label)}</b>
+    tip.innerHTML = `<b>${dispName(r)}</b>
       <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
@@ -265,20 +265,14 @@ Promise.all([
     svg.appendChild(hit);
   });
 
-  // direct labels on highlights (drawn last, above everything)
-  // name always carries params, e.g. "Qwen4 (35B-A3B)"
-  const sizeTag = r => `${fmtB(r.totalB)}${r.activeB? '-A'+fmtB(r.activeB) : ''}`;
-  const withSize = r => {
-    const m = r.label.match(/\(\s*(~?\d+(?:\.\d+)?\s*[BT](?:\s*-\s*A\d+(?:\.\d+)?\s*[BT])?)\s*\)\s*$/);
-    return dash(`${r.label.replace(/\s*\([^)]*\)\s*$/, '')}-${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`);
-  };
+  // direct labels (drawn last, above everything): canonical names via dispName()
   // every model gets a label: highlights first (chip+bold), then plain small ones
   const byF = {};
   placed.forEach(r => (byF[r.family] ??= []).push(r));
   const placedRects = [];   // label boxes claimed so far
   const rightEdge = L + span;
   Object.entries(byF).forEach(([fam,list])=>{
-    const names = list.map(withSize);
+    const names = list.map(dispName);
     const marks = placed.filter(r=>r.family===fam)
                         .map(r=>({x:r.dx, y:r.dy, mr:r.mr||7.5, self:r}));
     list.map((r,i)=>({r,name:names[i]}))
@@ -344,7 +338,7 @@ Promise.all([
   const t=document.createElement('table');
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${dash(r.label)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${dispName(r)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
@@ -366,6 +360,27 @@ const FAM={ant:'Ant (Ling/Inkling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tenc
 const famName=f=>FAM[f]||f[0].toUpperCase()+f.slice(1);
 const fmtB=v=>v>=1000?(v/1000).toFixed(v%1000?1:0)+'T':(v<10&&v%1?v.toFixed(1):Math.round(v))+'B';
 const dash=s=>s.replace(/\s+/g,'-');
+// canonical display name: Dense -> Name-Size, MoE -> Name-Size-AActive, no dupes
+function dispName(r){
+  const lab=r.label;
+  if(/E\d+(\.\d+)?B/.test(lab)) return dash(lab.replace(/\s*\(\s*(E\d+(?:\.\d+)?B)\s*\)$/,'$1'));
+  let s=dash(lab.replace(/\s*\([^)]*\)\s*$/,'').trim());
+  if(r.totalB==null) return s;
+  const tb=fmtB(r.totalB), esc=tb.replace('.','\\.');
+  const hasTot=new RegExp('(^|-)'+esc+'\\b','i').test(s);
+  const actStr=r.activeB?'A'+fmtB(r.activeB):null;
+  const hasAct=actStr&&new RegExp('(-)'+actStr.replace('.','\\.')+'\\b','i').test(s);
+  if(!hasTot){
+    // strip stray size tokens (keep '8x22B' style family tokens: experts x per-expert),
+    // and expert-count tokens like '16E'
+    s=s.replace(/(?<![xX])[-\s]\d+(?:\.\d+)?[BT]\b/g,'')
+       .replace(/[-\s]\d+E\b/g,'')
+       .replace(/-{2,}/g,'-').replace(/-$/,'');
+    s+='-'+tb;
+  }
+  if(actStr && !hasAct) s+='-'+actStr;
+  return s;
+}
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'k':String(v??0);
 const statsLine=r=>!r.stats?'热度 —':r.stats.downloads30d!=null
   ?`下载 ${fmtN(r.stats.downloads30d)}/30日 · 赞 ${fmtN(r.stats.likes||0)}`

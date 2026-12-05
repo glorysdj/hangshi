@@ -29,6 +29,14 @@ KNOWN_SIZE_B = {
  'deepseek-v3-1': (671.0, 37.0), 'deepseek-v3-2-exp': (671.0, 37.0),
  'mistral-nemo-base-2407': (12.2, None), 'devstral-small-2505': (24.0, None),
 }
+# authoritative (total, active) overriding any label-parsed size
+OVERRIDE_SIZE_B = {
+ 'llama-4-scout': (109.0, 17.0), 'llama-4-maverick': (400.0, 17.0),
+ 'gpt-oss-20b': (20.0, 3.6), 'gpt-oss-120b': (117.0, 5.1),
+ 'gpt-oss-safeguard-20b': (20.0, 3.6), 'gpt-oss-safeguard-120b': (117.0, 5.1),
+ 'mixtral-8x7b': (47.0, 13.0), 'mixtral-8x7b-instruct': (47.0, 13.0),
+ 'mixtral-8x22b': (141.0, 39.0),
+}
 # size must be a standalone token like "12B" / "1.6T": the trailing \b stops
 # the "2 T" in "Mellum2 Thinking" from parsing (T glued into "Thinking")
 TOTAL = re.compile(r'(\d+(?:\.\d+)?)\s*([BT])\b')
@@ -74,9 +82,13 @@ def main():
                 total, known_a = KNOWN_SIZE_B[e['key']]
                 if active is None:
                     active = known_a
+            if e['key'] in OVERRIDE_SIZE_B:
+                total, act2 = OVERRIDE_SIZE_B[e['key']]
+                if active is None:
+                    active = act2
             d = cat_dir / e['path']
             moe = active is not None and (label.count('A') >= 1 and re.search(r'A\s*\d', label) or '-a' in e['key']
-                     or e['key'] in KNOWN_SIZE_B)
+                     or e['key'] in KNOWN_SIZE_B or e['key'] in OVERRIDE_SIZE_B)
             if not moe and cfg_moe(d / 'config.json'):
                 moe = True  # config declares experts even if the label omits -A
             rows.append({
