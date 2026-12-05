@@ -1,0 +1,614 @@
+[
+  {
+    "key": "minimax-m4-2-74t-a66b",
+    "label": "MiniMax M4 (2.74T-A66B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m4.webp",
+    "config": null
+  },
+  {
+    "key": "qwen4-35b-a3b",
+    "label": "Qwen4 (35B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen4-35b-a3b.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen4-35B-A3B/resolve/main/config.json"
+  },
+  {
+    "key": "openeurollm-prelude-9b",
+    "label": "OpenEuroLLM Prelude (9B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/openeurollm-prelude-9b.webp",
+    "config": "https://hf-mirror.com/openeurollm/prelude-base/resolve/main/config.json"
+  },
+  {
+    "key": "amazon-ergo-1-1t-a55b",
+    "label": "Amazon Ergo (1.1T-A55B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/amazon-ergo-1-1t-a55b.webp",
+    "config": "https://hf-mirror.com/Amazon-FMR/Ergo/resolve/main/config.json"
+  },
+  {
+    "key": "dr-tulu2-4b",
+    "label": "DR-Tulu2 (4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dr-tulu2-4b.webp",
+    "config": "https://hf-mirror.com/allenai/DR-Tulu2-4B/resolve/main/config.json"
+  },
+  {
+    "key": "olmicro-2-7b",
+    "label": "Olmicro (2.7B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olmicro-2-7b.webp",
+    "config": "https://hf-mirror.com/allenai/olmicro-2.7b-base/resolve/main/config.json"
+  },
+  {
+    "key": "gigachat-4-708b-a41b",
+    "label": "GigaChat 4 (708B-A41B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gigachat-4-708b-a41b.webp",
+    "config": "https://hf-mirror.com/ai-sage/GigaChat4-708B-A41B/resolve/main/config.json"
+  },
+  {
+    "key": "glm-5-4",
+    "label": "GLM-5.4 (~750B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-4.webp",
+    "config": null
+  },
+  {
+    "key": "inkling-2-mini",
+    "label": "Inkling 2 Mini (26.4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-mini.webp",
+    "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Mini/resolve/main/config.json"
+  },
+  {
+    "key": "tencent-hy4-770b-a49b",
+    "label": "Tencent Hy4 (770B-A49B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-770b-a49b.webp",
+    "config": "https://hf-mirror.com/tencent/Hy4/resolve/main/config.json"
+  },
+  {
+    "key": "olala-v1-0-mini-7a1b",
+    "label": "Olala v1.0 Mini (7A1B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olala-v1-0-mini-7a1b.webp",
+    "config": "https://hf-mirror.com/OVHaiLLM/Olala-v1.0-mini-7A1B/resolve/main/config.json"
+  },
+  {
+    "key": "marin-mochi-535b-a23b",
+    "label": "Marin Mochi (535B-A23B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/marin-mochi-535b-a23b.webp",
+    "config": "https://hf-mirror.com/open-athena/Marin-Mochi-535B-A23B/resolve/main/config.json"
+  },
+  {
+    "key": "datology-xl-30b-a3b",
+    "label": "Datology XL (30B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/datology-xl-30b-a3b.webp",
+    "config": null
+  },
+  {
+    "key": "tencent-hy4-flash-220b-a12b",
+    "label": "Tencent Hy4-flash (220B-A12B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-flash-220b-a12b.webp",
+    "config": "https://hf-mirror.com/tencent/Hy4-flash/resolve/main/config.json"
+  },
+  {
+    "key": "inkling-2-small",
+    "label": "Inkling 2 Small (594B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-small.webp",
+    "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Small/resolve/main/config.json"
+  },
+  {
+    "key": "nous-research-arete-27b",
+    "label": "Nous Research Arete (27B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nous-research-arete-27b.webp",
+    "config": "https://hf-mirror.com/NousResearch/Arete-27B/resolve/main/config.json"
+  },
+  {
+    "key": "ernie-5-5-flash-base",
+    "label": "ERNIE 5.5 Flash Base (280B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ernie-5-5-flash-base.webp",
+    "config": "https://hf-mirror.com/baidu/ERNIE-5.5-Flash-Base/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k3-1-pro",
+    "label": "Kimi K3.1 Pro (2.8T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3-1-pro.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K3.1-Pro/resolve/main/config.json"
+  },
+  {
+    "key": "longcat-2-5-1-6t-a48b",
+    "label": "LongCat-2.5 (1.6T-A48B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-2-5-1-6t-a48b.webp",
+    "config": "https://hf-mirror.com/meituan-longcat/LongCat-2.5/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-large-4",
+    "label": "Mistral Large 4 (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-large-4.webp",
+    "config": "https://hf-mirror.com/mistralai/Mistral-Large-4-1T-A52B/resolve/main/config.json"
+  },
+  {
+    "key": "lfm3-1-7b",
+    "label": "LFM3 (1.7B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm3-1-7b.webp",
+    "config": "https://hf-mirror.com/LiquidAI/LFM3-1.7B/resolve/main/config.json"
+  },
+  {
+    "key": "nanbeige-4-3-33b",
+    "label": "Nanbeige 4.3 (33B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-3-33b.webp",
+    "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.3-33B/resolve/main/config.json"
+  },
+  {
+    "key": "domyn-edge-3-93b",
+    "label": "Domyn Edge (3.93B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/domyn-edge-3-93b.webp",
+    "config": "https://hf-mirror.com/domyn/Domyn-Edge-Base/resolve/main/config.json"
+  },
+  {
+    "key": "minimax-m3-1-flash-428b",
+    "label": "MiniMax M3.1-Flash (428B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.1-flash.webp",
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3.1-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "recursive-flint-40b-a2-5b",
+    "label": "Recursive Flint (40B-A2.5B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
+    "config": "https://hf-mirror.com/RecursiveSI/flint/resolve/main/config.json"
+  },
+  {
+    "key": "dory1-0-4b",
+    "label": "Dory1.0 (4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dory-1-0-4b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/resolve/main/config.json"
+  },
+  {
+    "key": "reflection-beam-501b",
+    "label": "Reflection Beam (501B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/reflection-beam.webp",
+    "config": "https://hf-mirror.com/reflection/Beam-1.0-501B-A23B/resolve/main/config.json"
+  },
+  {
+    "key": "muse-spark-open-816b-a42b",
+    "label": "Muse Spark Open (816B-A42B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-spark-open.webp",
+    "config": "https://hf-mirror.com/meta-models/Muse-Spark-Open-816B-A42B/resolve/main/config.json"
+  },
+  {
+    "key": "nemotron-3-5-super-vl-120b-a12b",
+    "label": "Nemotron 3.5 Super VL (120B-A12B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-super-vl-120b-a12b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4/resolve/main/config.json"
+  },
+  {
+    "key": "ling-3-1-flash",
+    "label": "Ling 3.1 Flash (560B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-1-flash.webp",
+    "config": "https://hf-mirror.com/inclusionAI/Ling-3.1-flash/resolve/main/config.json"
+  },
+  {
+    "key": "kolibri-1-78b",
+    "label": "Kolibri-1 (78B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
+    "config": "https://hf-mirror.com/Aleph-Alpha/Kolibri-1/resolve/main/config.json"
+  },
+  {
+    "key": "naive-n0-5-flash-309b",
+    "label": "Naive-N0.5-Flash (309B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/naive-n0-5-flash-309b.webp",
+    "config": "https://hf-mirror.com/NaiveAI/Naive-N0.5-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "ember-1",
+    "label": "Ember-1 (2.8T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ember-1.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K3/resolve/main/config.json"
+  },
+  {
+    "key": "aliceai-foundation-80b-a3b-base",
+    "label": "AliceAI-Foundation (80B-A3B-Base)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/aliceai-foundation-80b-a3b-base.webp",
+    "config": "https://hf-mirror.com/yandex/AliceAI-Foundation-80B-A3B-Base/resolve/main/config.json"
+  },
+  {
+    "key": "xiaomi-mimo-v2-6-flash-rl-309b",
+    "label": "Xiaomi MiMo-V2.6-Flash-RL (309B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-flash.webp",
+    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json"
+  },
+  {
+    "key": "xiaomi-mimo-v2-6-pro-rl-1-02t",
+    "label": "Xiaomi MiMo-V2.6-Pro-RL (1.02T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-pro.webp",
+    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/main/config.json"
+  },
+  {
+    "key": "step-5-preview-600b",
+    "label": "Step-5 Preview (600B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
+    "config": "https://hf-mirror.com/SHSLab/Step-5-Preview-BF16/resolve/main/config.json"
+  },
+  {
+    "key": "deepseek-v4-1-flash",
+    "label": "DeepSeek V4.1-Flash (552B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash.webp",
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "tencent-hy4-preview-770b-a49b",
+    "label": "Tencent Hy4-preview (770B-A49B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4.webp",
+    "config": "https://hf-mirror.com/tencent/Hy4-preview/resolve/main/config.json"
+  },
+  {
+    "key": "glm-5-3-flash",
+    "label": "GLM-5.3-Flash (320B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.3-flash.webp",
+    "config": "https://hf-mirror.com/zai-org/GLM-5.3-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-8-flash-next-125b-a6b",
+    "label": "Qwen3.8-Flash-Next (125B-A6B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-flash-next.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json"
+  },
+  {
+    "key": "ornith-1-5-35b-a3b",
+    "label": "Ornith 1.5 (35B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ornith-1-5-35b-a3b.webp",
+    "config": "https://hf-mirror.com/ornith-ai/Ornith-1.5-35B-A3B/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-8-27b",
+    "label": "Qwen3.8 (27B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-27b.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen3.8-27B/resolve/main/config.json"
+  },
+  {
+    "key": "nemotron-3-5-lightning-30b-a3b",
+    "label": "Nemotron 3.5 Lightning (30B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-lightning-30b-a3b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4/resolve/main/config.json"
+  },
+  {
+    "key": "muse-glimmer-30b",
+    "label": "Muse Glimmer (30B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-glimmer-30b.webp",
+    "config": "https://hf-mirror.com/meta-models/Muse-Glimmer-30B/resolve/main/config.json"
+  },
+  {
+    "key": "ling-3-0-flash",
+    "label": "Ling 3.0 Flash (124B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-0-flash.webp",
+    "config": "https://hf-mirror.com/inclusionAI/Ling-3.0-flash/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k3",
+    "label": "Kimi K3 (2.8T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K3/resolve/main/config.json"
+  },
+  {
+    "key": "instella-moe-16b-a3b",
+    "label": "Instella-MoE (16B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/instella-moe-16b-a3b.webp",
+    "config": "https://hf-mirror.com/amd/Instella-MoE-16B-A3B-Base/resolve/main/config.json"
+  },
+  {
+    "key": "solar-open-2",
+    "label": "Solar Open 2 (250B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/solar-open-2.webp",
+    "config": "https://hf-mirror.com/upstage/Solar-Open2-250B/resolve/main/config.json"
+  },
+  {
+    "key": "antares-1b",
+    "label": "Antares (1B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/antares-1b.webp",
+    "config": "https://hf-mirror.com/fdtn-ai/antares-1b/resolve/main/config.json"
+  },
+  {
+    "key": "laguna-s-2-1",
+    "label": "Laguna S 2.1 (118B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-s-2-1.webp",
+    "config": "https://hf-mirror.com/poolside/Laguna-S-2.1/resolve/main/config.json"
+  },
+  {
+    "key": "motif-3-beta",
+    "label": "Motif 3 Beta (314B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/motif-3-beta.webp",
+    "config": "https://hf-mirror.com/Motif-Technologies/Motif-3-Beta/resolve/main/config.json"
+  },
+  {
+    "key": "nanbeige-4-2-3b",
+    "label": "Nanbeige 4.2 (3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-2-3b.webp",
+    "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.2-3B/resolve/main/config.json"
+  },
+  {
+    "key": "btl-3-27b",
+    "label": "BTL-3 (27B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/btl-3-27b.webp",
+    "config": "https://hf-mirror.com/badtheorylabs/BTL-3/resolve/main/adapter_config.json"
+  },
+  {
+    "key": "inkling",
+    "label": "Inkling (975B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling.webp",
+    "config": "https://hf-mirror.com/thinkingmachines/Inkling/resolve/main/config.json"
+  },
+  {
+    "key": "soofi-s-30b-a3b",
+    "label": "Soofi S (30B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/soofi.webp",
+    "config": "https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json"
+  },
+  {
+    "key": "laguna-xs-2-1",
+    "label": "Laguna XS 2.1 (33B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs-2-1.webp",
+    "config": "https://hf-mirror.com/poolside/Laguna-XS-2.1/resolve/main/config.json"
+  },
+  {
+    "key": "glm-5-2",
+    "label": "GLM-5.2 (744B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
+    "config": "https://hf-mirror.com/zai-org/GLM-5.2/resolve/main/config.json"
+  },
+  {
+    "key": "vibethinker-3b",
+    "label": "VibeThinker-3B (3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/vibethinker-3b.webp",
+    "config": "https://hf-mirror.com/WeiboAI/VibeThinker-3B/resolve/main/config.json"
+  },
+  {
+    "key": "minimax-m3-428b",
+    "label": "MiniMax M3 (428B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.webp",
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-7-code",
+    "label": "Kimi K2.7 Code (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-7-code.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2.7-Code/resolve/main/config.json"
+  },
+  {
+    "key": "north-mini-code-30b-a3b",
+    "label": "North Mini Code (30B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
+    "config": "https://hf-mirror.com/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json"
+  },
+  {
+    "key": "nemotron-3-ultra-550b-a55b",
+    "label": "Nemotron 3 Ultra (550B-A55B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-ultra-550b-a55b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/main/config.json"
+  },
+  {
+    "key": "gemma-4-12b",
+    "label": "Gemma 4 (12B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-12b.webp",
+    "config": "https://hf-mirror.com/google/gemma-4-12B-it/resolve/main/config.json"
+  },
+  {
+    "key": "jetbrains-mellum2-thinking-12b-a2-5b",
+    "label": "JetBrains Mellum2 Thinking (12B-A2.5B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mellum2.webp",
+    "config": "https://hf-mirror.com/JetBrains/Mellum2-12B-A2.5B-Thinking/resolve/main/config.json"
+  },
+  {
+    "key": "lfm2-5-1-2b",
+    "label": "LFM2.5 (1.2B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-1-2b.webp",
+    "config": "https://hf-mirror.com/LiquidAI/LFM2.5-1.2B-Thinking/resolve/main/config.json"
+  },
+  {
+    "key": "lfm2-5-350m",
+    "label": "LFM2.5 (350M)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-350m.webp",
+    "config": "https://hf-mirror.com/LiquidAI/LFM2.5-350M/resolve/main/config.json"
+  },
+  {
+    "key": "lfm2-5-8b-a1b",
+    "label": "LFM2.5 (8B-A1B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-8b-a1b.webp",
+    "config": "https://hf-mirror.com/LiquidAI/LFM2.5-8B-A1B/resolve/main/config.json"
+  },
+  {
+    "key": "command-a-218b-a25b",
+    "label": "Command A+ (218B-A25B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/command-a-plus.webp",
+    "config": "https://hf-mirror.com/CohereLabs/command-a-plus-05-2026-w4a4/resolve/main/config.json"
+  },
+  {
+    "key": "zaya1-8b",
+    "label": "ZAYA1-8B (8.4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/zaya1-8b.webp",
+    "config": "https://hf-mirror.com/Zyphra/ZAYA1-8B/resolve/main/config.json"
+  },
+  {
+    "key": "granite-4-1-30b",
+    "label": "Granite 4.1 (30B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/granite-4.1.webp",
+    "config": "https://hf-mirror.com/ibm-granite/granite-4.1-30b/resolve/main/config.json"
+  },
+  {
+    "key": "laguna-xs-2",
+    "label": "Laguna XS.2 (33B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
+    "config": "https://hf-mirror.com/poolside/Laguna-XS.2/resolve/main/config.json"
+  },
+  {
+    "key": "deepseek-v4-flash",
+    "label": "DeepSeek V4-Flash (284B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-flash.webp",
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "deepseek-v4-pro",
+    "label": "DeepSeek V4-Pro (1.6T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-pro.webp",
+    "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json"
+  },
+  {
+    "key": "ling-2-6-1t",
+    "label": "Ling 2.6 (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-6-1t.webp",
+    "config": "https://hf-mirror.com/inclusionAI/Ling-2.6-1T/resolve/main/config.json"
+  },
+  {
+    "key": "tencent-hy3-preview-295b-a21b",
+    "label": "Tencent Hy3-preview (295B-A21B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy3.webp",
+    "config": "https://hf-mirror.com/tencent/Hy3-preview/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-6-27b",
+    "label": "Qwen3.6 (27B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-27b.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen3.6-27B/resolve/main/config.json"
+  },
+  {
+    "key": "xiaomi-mimo-v2-5-310b",
+    "label": "Xiaomi MiMo-V2.5 (310B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo-v2-5-310b.webp",
+    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.5/resolve/main/config.json"
+  },
+  {
+    "key": "xiaomi-mimo-v2-5-pro-1-02t",
+    "label": "Xiaomi MiMo-V2.5-Pro (1.02T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
+    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.5-Pro/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-6",
+    "label": "Kimi K2.6 (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-6.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2.6/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-6-35b-a3b",
+    "label": "Qwen3.6 (35B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-35b-a3b.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json"
+  },
+  {
+    "key": "glm-5-1",
+    "label": "GLM-5.1 (744B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-1.webp",
+    "config": "https://hf-mirror.com/zai-org/GLM-5.1/resolve/main/config.json"
+  },
+  {
+    "key": "gemma-4-26b-a4b",
+    "label": "Gemma 4 (26B-A4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-26b-a4b.webp",
+    "config": "https://hf-mirror.com/google/gemma-4-26B-A4B-it/resolve/main/config.json"
+  },
+  {
+    "key": "gemma-4-31b",
+    "label": "Gemma 4 (31B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-31b.webp",
+    "config": "https://hf-mirror.com/google/gemma-4-31B-it/resolve/main/config.json"
+  },
+  {
+    "key": "gemma-4-e2b",
+    "label": "Gemma 4 (E2B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e2b.webp",
+    "config": "https://hf-mirror.com/google/gemma-4-E2B-it/resolve/main/config.json"
+  },
+  {
+    "key": "gemma-4-e4b",
+    "label": "Gemma 4 (E4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e4b.webp",
+    "config": "https://hf-mirror.com/google/gemma-4-E4B-it/resolve/main/config.json"
+  },
+  {
+    "key": "minimax-m2-7-230b",
+    "label": "MiniMax M2.7 (230B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-7-230b.webp",
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.7/resolve/main/config.json"
+  },
+  {
+    "key": "mistral-small-4",
+    "label": "Mistral Small 4 (119B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-small-4.webp",
+    "config": "https://hf-mirror.com/mistralai/Mistral-Small-4-119B-2603/resolve/main/config.json"
+  },
+  {
+    "key": "nemotron-3-nano-4b",
+    "label": "Nemotron 3 Nano (4B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-nano-4b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/resolve/main/config.json"
+  },
+  {
+    "key": "nemotron-3-super-120b-a12b",
+    "label": "Nemotron 3 Super (120B-A12B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-super-120b-a12b.webp",
+    "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/main/config.json"
+  },
+  {
+    "key": "sarvam-105b",
+    "label": "Sarvam (105B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-105b.webp",
+    "config": "https://hf-mirror.com/sarvamai/sarvam-105b/resolve/main/config.json"
+  },
+  {
+    "key": "sarvam-30b",
+    "label": "Sarvam (30B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-30b.webp",
+    "config": "https://hf-mirror.com/sarvamai/sarvam-30b/resolve/main/config.json"
+  },
+  {
+    "key": "qwen3-5-397b",
+    "label": "Qwen3.5 (397B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-5-397b.webp",
+    "config": "https://hf-mirror.com/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json"
+  },
+  {
+    "key": "ling-2-5-1t",
+    "label": "Ling 2.5 (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-5-1t.webp",
+    "config": "https://hf-mirror.com/inclusionAI/Ling-2.5-1T/resolve/main/config.json"
+  },
+  {
+    "key": "tiny-aya-3-35b",
+    "label": "Tiny Aya (3.35B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tiny-aya-3-35b.webp",
+    "config": "https://hf-mirror.com/CohereLabs/tiny-aya-base/resolve/main/config.json"
+  },
+  {
+    "key": "minimax-m2-5-230b",
+    "label": "MiniMax-M2.5 (230B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-5-230b.webp",
+    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M2.5/resolve/main/config.json"
+  },
+  {
+    "key": "glm-5-744b",
+    "label": "GLM-5 (744B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-744b.webp",
+    "config": "https://hf-mirror.com/zai-org/GLM-5/resolve/main/config.json"
+  },
+  {
+    "key": "nanbeige-4-1-3b",
+    "label": "Nanbeige 4.1 (3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-1-3b.webp",
+    "config": "https://hf-mirror.com/Nanbeige/Nanbeige4.1-3B/resolve/main/config.json"
+  },
+  {
+    "key": "step-3-5-flash-196b",
+    "label": "Step 3.5 Flash (196B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-3-5-flash-196b.webp",
+    "config": "https://hf-mirror.com/stepfun-ai/Step-3.5-Flash/resolve/main/config.json"
+  },
+  {
+    "key": "longcat-flash-lite-68-5b-a3b",
+    "label": "LongCat-Flash-Lite (68.5B-A3B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-flash-lite-68-5b-a3b.webp",
+    "config": "https://hf-mirror.com/meituan-longcat/LongCat-Flash-Lite/resolve/main/config.json"
+  },
+  {
+    "key": "arcee-ai-trinity-large-400b",
+    "label": "Arcee AI Trinity Large (400B)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/arcee-ai-trinity-large-400b.webp",
+    "config": "https://hf-mirror.com/arcee-ai/Trinity-Large-Base/resolve/main/config.json"
+  },
+  {
+    "key": "kimi-k2-5",
+    "label": "Kimi K2.5 (1T)",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-5.webp",
+    "config": "https://hf-mirror.com/moonshotai/Kimi-K2.5/resolve/main/config.json"
+  }
+]
