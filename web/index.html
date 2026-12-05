@@ -201,7 +201,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   const sizeTag = r => `${fmtB(r.totalB)}${r.activeB? '-A'+fmtB(r.activeB) : ''}`;
   const withSize = r => {
     const m = r.label.match(/\(\s*(~?\d+(?:\.\d+)?\s*[BT](?:\s*-\s*A\d+(?:\.\d+)?\s*[BT])?)\s*\)\s*$/);
-    return `${r.label.replace(/\s*\([^)]*\)\s*$/, '')} - ${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`;
+    return `${r.label.replace(/\s*\([^)]*\)\s*$/, '')}-${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`;
   };
   const hl = placed.filter(r=>r.hl);
   const byF = {};
