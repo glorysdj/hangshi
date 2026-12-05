@@ -12,7 +12,8 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOGOS = ROOT / 'web' / 'logos'
 # widely documented official brand hexes (no raster logo to sample)
-KNOWN = {'openai': '#10A37F', 'nvidia': '#76B900', 'xiaomi': '#FF6900'}
+KNOWN = {'openai': '#10A37F', 'nvidia': '#76B900', 'xiaomi': '#FF6900',
+         'meta': '#0668E1', 'amazon': '#FF9900', 'ibm': '#0f62fe'}
 
 
 def lum(rgb):

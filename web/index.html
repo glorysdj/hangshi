@@ -73,7 +73,6 @@
   <span class="modes">
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
-  <span><span class="mark dot" style="width:8px;height:8px;background:var(--dim);opacity:.8"></span>灰色小点 = 2026 年以前</span>
 </div>
 <div id="chartwrap"><svg id="chart"></svg></div>
 <div id="tip"></div>
@@ -108,6 +107,8 @@ Promise.all([
     if(a==='other') return 1; if(b==='other') return -1;
     return (famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b);
   });
+  const FAMNM = {};
+  placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
   const L=170, R=30, T=34, BOT=44, ROW=38, seg=118;
   const W = L+seg*(TICKS.length-1)+R, H = T+fams.length*ROW+BOT;
   const svg = document.getElementById('chart');
@@ -133,31 +134,39 @@ Promise.all([
     const b=BRANDS[f];
     if(b&&b.logo) svg.appendChild(el('image',{href:'logos/'+b.logo,x:L-32,y:y-8,width:16,height:16}));
     const ft=el('text',{x:b&&b.logo?L-40:L-14,y:y+4,'text-anchor':'end',class:'fam'});
-    ft.textContent=famName(f); svg.appendChild(ft);
+    ft.textContent=FAMNM[f]||famName(f); svg.appendChild(ft);
     const c=el('text',{x:10,y:y+4,class:'famc'});
     c.textContent=placed.filter(r=>r.family===f).length; svg.appendChild(c);
   });
   // baseline
   svg.appendChild(el('line',{x1:L+seg*(TICKS.length-1),y1:T-10,x2:L+seg*(TICKS.length-1),y2:H-BOT+6,stroke:'var(--axis)'}));
 
-  // dim pre-2026, highlight latest 3 per family (2026+)
-  const NEWER = '2026-01-01';
-  placed.forEach(r => { r.dim = !!r.date && r.date < NEWER; });
+  // highlight: each family's latest generation (date mode) or hottest models,
+  // never for models released more than 3 months ago
+  const isoD = d => d.toISOString().slice(0,10);
+  const CUTOFF = isoD(new Date(Date.now() - 90*864e5));
   const byFam0 = {};
   placed.forEach(r => (byFam0[r.family] ??= []).push(r));
   placed.forEach(r => r.hl = false);
   const pop = r => (r.stats && (r.stats.downloads30d || r.stats.downloadsTotal))
                  || (r.stats && r.stats.likes ? r.stats.likes * 1000 : 0);
   Object.values(byFam0).forEach(list => {
-    // newest-first (or hottest); skip same-size (±5%) duplicates of an already-picked highlight
-    const cand = list.filter(r => mode === 'pop' ? pop(r) > 0 : !r.dim)
-                     .sort((a, b) => mode === 'pop' ? pop(b) - pop(a)
-                                                    : (b.date || '').localeCompare(a.date || ''));
+    let cand;
+    if(mode === 'pop'){
+      cand = list.filter(r => pop(r) > 0 && (r.date||'0') >= CUTOFF)
+                 .sort((a, b) => pop(b) - pop(a));
+    } else {
+      const latest = list.map(r => r.date||'').sort().pop();
+      const genStart = latest ? isoD(new Date(new Date(latest).getTime() - 45*864e5)) : '9999';
+      cand = list.filter(r => (r.date||'0') >= CUTOFF && r.date >= genStart)
+                 .sort((a, b) => b.date.localeCompare(a.date));
+    }
     const acc = [];
     for(const r of cand){
-      if(acc.length >= 3) break;
+      if(acc.length >= (mode === 'pop' ? 3 : 6)) break;
+      // same-size (±30%) within a family: only the newest one gets picked/labeled
       if(acc.some(a => Math.abs(a.totalB - r.totalB) /
-                       Math.max(a.totalB, r.totalB) < 0.05)) continue;
+                       Math.max(a.totalB, r.totalB) < 0.30)) continue;
       acc.push(r); r.hl = true;
     }
   });
@@ -183,7 +192,7 @@ Promise.all([
     tip.innerHTML = `<b>${dash(r.label)}</b>
       <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${fmtB(r.activeB)}`:''}</div>
-      <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新'):''}</div>
+      <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
       <div class="row">${statsLine(r)}</div>
       <div class="row">${cfg} ·<a href="https://github.com/glorysdj/hangshi/blob/main/categories/${r.category}/${r.path}" target="_blank">模型目录</a></div>${fig}`;
     tip.style.display='block'; move(ev);
@@ -194,22 +203,20 @@ Promise.all([
   };
   // z-order: oldest/dimmest first, highlights last on top
   const drawOrder = [...placed].sort((a,b)=>{
-    const rank = r => r.hl ? 2 : (r.dim ? 0 : 1);
+    const rank = r => r.hl ? 2 : 1;
     return rank(a)-rank(b) || (a.date||'').localeCompare(b.date||'');
   });
   drawOrder.forEach(r=>{
-    const faded = r.dim && !r.hl;
-    const fill = faded ? 'var(--dim)' : ((BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a');
+    const fill = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
     let m;
     if(r.moe){
-      const s = faded ? 7 : (r.hl ? 14 : 11); const h = s/2;
+      const s = r.hl ? 14 : 11; const h = s/2;
       m=el('rect',{x:r.dx-h,y:r.dy-h,width:s,height:s,fill,stroke:'var(--surface-1)','stroke-width':2,transform:`rotate(45 ${r.dx} ${r.dy})`});
     } else {
-      m=el('circle',{cx:r.dx,cy:r.dy,r: faded ? 3.5 : (r.hl ? 7.5 : 6),fill,stroke:'var(--surface-1)','stroke-width':2});
+      m=el('circle',{cx:r.dx,cy:r.dy,r: r.hl ? 7.5 : 6,fill,stroke:'var(--surface-1)','stroke-width':2});
     }
-    if(faded) m.setAttribute('opacity','.6');
-    else if(!r.hasConfig) m.setAttribute('opacity','.45');
-    if(r.hl) svg.appendChild(el('circle',{cx:r.dx,cy:r.dy,r:(faded?6:12),fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
+    if(!r.hasConfig) m.setAttribute('opacity','.45');
+    if(r.hl) svg.appendChild(el('circle',{cx:r.dx,cy:r.dy,r:12,fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
     svg.appendChild(m);
     const hit=el('circle',{cx:r.dx,cy:r.dy,r:13,fill:'transparent'});
     hit.addEventListener('mouseenter',ev=>show(ev,r));
@@ -271,6 +278,15 @@ Promise.all([
           }
           const [x0,y0,x1,y1] = rectOf(best);
           placedRects.push([x0,y0,x1,y1]);
+          // leader line from the marker to the label edge
+          const tx = best.anchor === 'start' ? x0 : x1, ty = (y0+y1)/2;
+          const vdx = tx-dx, vdy = ty-dy, len = Math.hypot(vdx, vdy);
+          if(len > 20){
+            svg.appendChild(el('line',{
+              x1: dx + vdx/len*13, y1: dy + vdy/len*13,
+              x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
+              stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
+          }
           const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor, class:'hllab'});
           t.textContent = name; svg.appendChild(t);
         });
@@ -289,7 +305,7 @@ Promise.all([
   function setMode(m){
     mode = m;
     bD.classList.toggle('on', m==='date'); bP.classList.toggle('on', m==='pop');
-    legend.textContent = m==='pop' ? '高亮 = 每家族热度Top3（下载量）' : '高亮 = 每家族最新几款（2026+）';
+    legend.textContent = m==='pop' ? '高亮 = 家族热度Top3（3 个月内）' : '高亮 = 家族最新一代（3 个月内）';
     render(m);
   }
   bD.onclick=()=>setMode('date'); bP.onclick=()=>setMode('pop');

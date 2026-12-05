@@ -1,7 +1,27 @@
 {
+  "ai2": {
+    "color": "#093234",
+    "logo": "ai2.webp",
+    "colorSource": "logo-sample"
+  },
+  "amazon": {
+    "color": "#FF9900",
+    "logo": "amazon.svg",
+    "colorSource": "known"
+  },
   "ant": {
     "color": "#256bfa",
     "logo": "ant.png",
+    "colorSource": "logo-sample"
+  },
+  "arcee": {
+    "color": "#8a8a8a",
+    "logo": "arcee.webp",
+    "colorSource": "none"
+  },
+  "baidu": {
+    "color": "#2931e2",
+    "logo": "baidu.png",
     "colorSource": "logo-sample"
   },
   "cohere": {
@@ -14,15 +34,34 @@
     "logo": "deepseek.jpg",
     "colorSource": "logo-sample"
   },
+  "fdtn": {
+    "color": "#d54d68",
+    "logo": "fdtn.webp",
+    "colorSource": "logo-sample"
+  },
   "gemma": {
     "color": "#4186f3",
     "logo": "gemma.png",
     "colorSource": "logo-sample"
   },
+  "gigachat": {
+    "color": "#8a8a8a",
+    "logo": null
+  },
   "glm": {
     "color": "#8a8a8a",
     "logo": "glm.webp",
     "colorSource": "none"
+  },
+  "ibm": {
+    "color": "#0f62fe",
+    "logo": "ibm.svg",
+    "colorSource": "known"
+  },
+  "jetbrains": {
+    "color": "#f1088f",
+    "logo": "jetbrains.png",
+    "colorSource": "logo-sample"
   },
   "kimi": {
     "color": "#8a8a8a",
@@ -38,6 +77,16 @@
     "color": "#304773",
     "logo": "llama.jpg",
     "colorSource": "logo-sample"
+  },
+  "meituan": {
+    "color": "#29e354",
+    "logo": "meituan.webp",
+    "colorSource": "logo-sample"
+  },
+  "meta": {
+    "color": "#0668E1",
+    "logo": "meta.svg",
+    "colorSource": "known"
   },
   "minimax": {
     "color": "#f8514a",
@@ -69,9 +118,33 @@
     "logo": "qwen.jpg",
     "colorSource": "logo-sample"
   },
+  "reflection": {
+    "color": "#8a8a8a",
+    "logo": null
+  },
+  "sarvam": {
+    "color": "#8a8a8a",
+    "logo": "sarvam.png",
+    "colorSource": "none"
+  },
+  "stepfun": {
+    "color": "#8a8a8a",
+    "logo": "stepfun.png",
+    "colorSource": "none"
+  },
   "tencent": {
     "color": "#0051d8",
     "logo": "tencent.png",
+    "colorSource": "logo-sample"
+  },
+  "upstage": {
+    "color": "#7a5bf4",
+    "logo": "upstage.webp",
+    "colorSource": "logo-sample"
+  },
+  "weibo": {
+    "color": "#f55307",
+    "logo": "weibo.png",
     "colorSource": "logo-sample"
   },
   "xiaomi": {
