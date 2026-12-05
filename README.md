@@ -46,4 +46,14 @@ python3 -I tooling/scrape_gallery.py   # 重抓页面，增量下载，已存在
 
 - 数字只信官方报告 / config.json，卡片末尾附来源；拿不准标 `?`，不编造。🐻‍❄️
 - 组件级设计（MLA、MoE 路由、MTP……）写进 `components/`，卡片只引用。🐻‍❄️
-- 技术报告 PDF 不默认入库（太大）；卡片里记 arXiv 链接，核心家族按需下载。🐻‍❄️
+- 技术报告 PDF 不入库，只记链接（见下表）。🐻‍❄️
+
+## 技术报告（只存链接）
+
+| 模型 | 报告 |
+|---|---|
+| Kimi K3 | arXiv [2607.24653](https://arxiv.org/abs/2607.24653) |
+| GLM-5 | arXiv [2602.15763](https://arxiv.org/abs/2602.15763) |
+| DeepSeek V4 系 | 暂无官方 arXiv 报告（只有第三方分析），待官方发布后补链接 |
+| Qwen3.8 / Qwen4 | 同上 |
+| MiniMax M3 / M4 | 同上 |
