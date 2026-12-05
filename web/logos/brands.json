@@ -78,6 +78,11 @@
     "logo": "llama.jpg",
     "colorSource": "logo-sample"
   },
+  "marin": {
+    "color": "#528b90",
+    "logo": "marin.png",
+    "colorSource": "logo-sample"
+  },
   "meituan": {
     "color": "#29e354",
     "logo": "meituan.webp",

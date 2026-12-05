@@ -16,6 +16,7 @@ FAM_NAME = {
  'ai2':'AI2','meituan':'Meituan LongCat','meta':'Meta','stepfun':'StepFun',
  'sarvam':'Sarvam','amazon':'Amazon','arcee':'Arcee','baidu':'Baidu','community':'Community',
  'thinkingmachines':'Thinking Machines','minicpm':'MiniCPM','poolside':'Poolside',
+ 'marin':'Marin',
  'fdtn':'FDTN','gigachat':'GigaChat','ibm':'IBM','jetbrains':'JetBrains',
  'reflection':'Reflection','upstage':'Upstage','weibo':'Weibo','misc':'Misc',
 }

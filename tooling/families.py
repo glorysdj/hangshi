@@ -13,7 +13,7 @@ FAMILIES = [
     ('trinity', 'arcee'), ('mellum', 'jetbrains'), ('ergo', 'amazon'),
     ('tulu', 'ai2'), ('olmicro', 'ai2'), ('antares', 'fdtn'), ('solar', 'upstage'),
     ('muse', 'meta'), ('beam', 'reflection'), ('step', 'stepfun'),
-    ('vibethinker', 'weibo'), ('nanbeige', 'nanbeige'), ('marin', 'community'),
+    ('vibethinker', 'weibo'), ('nanbeige', 'nanbeige'), ('marin', 'marin'),
 ]
 
 
