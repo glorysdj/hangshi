@@ -39,6 +39,7 @@
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
+  .hllab { fill: var(--text-primary); font-size:11px; }
   #tip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-radius:8px;
          padding:10px 12px; font-size:13px; max-width:300px;
@@ -94,7 +95,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     if(a==='other') return 1; if(b==='other') return -1;
     return (famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b);
   });
-  const L=170, R=30, T=34, BOT=44, ROW=26, seg=118;
+  const L=170, R=30, T=34, BOT=44, ROW=38, seg=118;
   const W = L+seg*(TICKS.length-1)+R, H = T+fams.length*ROW+BOT;
   const svg = document.getElementById('chart');
   svg.setAttribute('width',W); svg.setAttribute('height',H);
@@ -139,7 +140,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     list.forEach(r=>{
       const x=xpos(Math.min(r.totalB,3000), L, seg);
       if(x-lastX<16){ level=(level+1)%3; } else if(x-lastX<26){ level=(level+1)%2; } else level=0;
-      lastX=x; r.dx=x; r.dy=yrow(fams.indexOf(r.family)) + (level-1)*7;
+      lastX=x; r.level=level; r.dx=x; r.dy=yrow(fams.indexOf(r.family)) + (level-1)*11;
     });
   });
 
@@ -182,6 +183,37 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     hit.addEventListener('mousemove',move);
     hit.addEventListener('mouseleave',()=>tip.style.display='none');
     svg.appendChild(hit);
+  });
+
+  // direct labels on highlights (drawn last, above everything)
+  const shorten = list => {
+    const shorts = list.map(r => r.label.replace(/\s*\([^)]*\)\s*$/, ''));
+    return list.map((r,i) => shorts.filter(s=>s===shorts[i]).length>1 ? r.label : shorts[i]);
+  };
+  const hl = placed.filter(r=>r.hl);
+  const byF = {};
+  hl.forEach(r => (byF[r.family] ??= []).push(r));
+  Object.entries(byF).forEach(([fam,list])=>{
+    const names = shorten(list);
+    const bandTop = T + fams.indexOf(fam)*ROW + 3;
+    const tiers = [[], [], []];   // occupied x-ranges per label lane
+    list.map((r,i)=>({r,name:names[i]}))
+        .sort((a,b)=>a.r.dx-b.r.dx)
+        .forEach(({r,name})=>{
+          const w = name.length*6.3 + 6;
+          let tier = 0;
+          for(; tier<3; tier++){
+            const clash = tiers[tier].some(([a,b])=> r.dx < b+10 && r.dx+w > a-10);
+            if(!clash) break;
+          }
+          tier = Math.min(tier,2);
+          tiers[tier].push([r.dx, r.dx+w]);
+          const nearRight = r.dx + w > L + seg*(TICKS.length-1);
+          const t = el('text', nearRight
+            ? {x:r.dx, y:bandTop+tier*12+9, 'text-anchor':'end', class:'hllab'}
+            : {x:r.dx, y:bandTop+tier*12+9, 'text-anchor':'start', class:'hllab'});
+          t.textContent = name; svg.appendChild(t);
+        });
   });
 
   // table view
