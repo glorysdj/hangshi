@@ -30,6 +30,8 @@ tooling/scrape_gallery.py 抓取脚本，可重复运行增量更新
 python3 -I tooling/scrape_gallery.py   # 重抓页面，增量下载，已存在的跳过
 ```
 
+已填卡片：[DeepSeek V4-Pro](models/deepseek-v4-pro/card.md)
+
 ## 核心家族速查（gallery 内最新条目）
 
 | 家族 | 条目 |
