@@ -1,0 +1,82 @@
+{
+  "ant": {
+    "color": "#256bfa",
+    "logo": "ant.png",
+    "colorSource": "logo-sample"
+  },
+  "cohere": {
+    "color": "#4f6ee6",
+    "logo": "cohere.webp",
+    "colorSource": "logo-sample"
+  },
+  "deepseek": {
+    "color": "#4f6bf9",
+    "logo": "deepseek.jpg",
+    "colorSource": "logo-sample"
+  },
+  "gemma": {
+    "color": "#4186f3",
+    "logo": "gemma.png",
+    "colorSource": "logo-sample"
+  },
+  "glm": {
+    "color": "#8a8a8a",
+    "logo": "glm.webp",
+    "colorSource": "none"
+  },
+  "kimi": {
+    "color": "#8a8a8a",
+    "logo": "kimi.png",
+    "colorSource": "none"
+  },
+  "liquid": {
+    "color": "#8a8a8a",
+    "logo": "liquid.jpg",
+    "colorSource": "none"
+  },
+  "llama": {
+    "color": "#304773",
+    "logo": "llama.jpg",
+    "colorSource": "logo-sample"
+  },
+  "minimax": {
+    "color": "#f8514a",
+    "logo": "minimax.jpg",
+    "colorSource": "logo-sample"
+  },
+  "mistral": {
+    "color": "#e10500",
+    "logo": "mistral.png",
+    "colorSource": "logo-sample"
+  },
+  "nanbeige": {
+    "color": "#6c8579",
+    "logo": "nanbeige.png",
+    "colorSource": "logo-sample"
+  },
+  "nvidia": {
+    "color": "#76B900",
+    "logo": "nvidia.svg",
+    "colorSource": "known"
+  },
+  "openai": {
+    "color": "#10A37F",
+    "logo": "openai.svg",
+    "colorSource": "known"
+  },
+  "qwen": {
+    "color": "#012cfc",
+    "logo": "qwen.jpg",
+    "colorSource": "logo-sample"
+  },
+  "tencent": {
+    "color": "#0051d8",
+    "logo": "tencent.png",
+    "colorSource": "logo-sample"
+  },
+  "xiaomi": {
+    "color": "#FF6900",
+    "logo": "xiaomi.png",
+    "colorSource": "known"
+  }
+}
