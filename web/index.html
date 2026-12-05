@@ -30,8 +30,8 @@
   .legend { display:flex; gap:18px; align-items:center; font-size:13px;
             color:var(--text-secondary); margin-bottom:10px; flex-wrap:wrap; }
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
-  .dot { width:12px; height:12px; border-radius:50%; background:var(--dense); }
-  .dia { width:11px; height:11px; background:var(--moe); transform:rotate(45deg); }
+  .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
+  .dia { width:11px; height:11px; background:var(--text-secondary); transform:rotate(45deg); }
   .fade { opacity:.45; }
   #chartwrap { background:var(--surface-1); border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
@@ -67,6 +67,7 @@
   <span><span class="mark dot"></span>Dense</span>
   <span><span class="mark dia"></span>MoE</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
+  <span>颜色 = 家族品牌色（取自官方 logo）</span>
   <span>横轴：总参数量（0B→3T 等距刻度）</span>
   <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
   <span class="modes">
@@ -89,7 +90,10 @@ function xpos(v, x0, seg){
   return x0+seg*(TICKS.length-1);
 }
 
-fetch('data/models.json').then(r=>r.json()).then(rows=>{
+Promise.all([
+  fetch('data/models.json').then(r=>r.json()),
+  fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
+]).then(([rows,BRANDS])=>{
   const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
   const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
   document.getElementById('meta').textContent =
@@ -126,7 +130,9 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   fams.forEach((f,i)=>{
     const y=yrow(i);
     if(i%2===0) svg.appendChild(el('rect',{x:L-6,y:y-ROW/2+1,width:W-L-R+12,height:ROW-2,fill:'var(--grid)',opacity:.35}));
-    const ft=el('text',{x:L-14,y:y+4,'text-anchor':'end',class:'fam'});
+    const b=BRANDS[f];
+    if(b&&b.logo) svg.appendChild(el('image',{href:'logos/'+b.logo,x:L-32,y:y-8,width:16,height:16}));
+    const ft=el('text',{x:b&&b.logo?L-40:L-14,y:y+4,'text-anchor':'end',class:'fam'});
     ft.textContent=famName(f); svg.appendChild(ft);
     const c=el('text',{x:10,y:y+4,class:'famc'});
     c.textContent=placed.filter(r=>r.family===f).length; svg.appendChild(c);
@@ -174,7 +180,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
     const cfg = r.hasConfig
       ? 'config ✓' : 'config ✗';
     const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
-    tip.innerHTML = `<b>${r.label}</b>
+    tip.innerHTML = `<b>${dash(r.label)}</b>
       <div class="row">${r.familyName} · ${r.moe?'MoE':'Dense'}</div>
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新'):''}</div>
@@ -193,7 +199,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   });
   drawOrder.forEach(r=>{
     const faded = r.dim && !r.hl;
-    const fill = faded ? 'var(--dim)' : (r.moe?'var(--moe)':'var(--dense)');
+    const fill = faded ? 'var(--dim)' : ((BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a');
     let m;
     if(r.moe){
       const s = faded ? 7 : (r.hl ? 14 : 11); const h = s/2;
@@ -217,7 +223,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   const sizeTag = r => `${fmtB(r.totalB)}${r.activeB? '-A'+fmtB(r.activeB) : ''}`;
   const withSize = r => {
     const m = r.label.match(/\(\s*(~?\d+(?:\.\d+)?\s*[BT](?:\s*-\s*A\d+(?:\.\d+)?\s*[BT])?)\s*\)\s*$/);
-    return `${r.label.replace(/\s*\([^)]*\)\s*$/, '')}-${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`;
+    return dash(`${r.label.replace(/\s*\([^)]*\)\s*$/, '')}-${m ? m[1].replace(/\s+/g,'') : sizeTag(r)}`);
   };
   const hl = placed.filter(r=>r.hl);
   const byF = {};
@@ -274,7 +280,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   const t=document.createElement('table');
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr><td>${r.label}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
+      .map(r=>`<tr><td>${dash(r.label)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
   }  // end render
 
@@ -293,6 +299,7 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
 const FAM={ant:'Ant (Ling/Inkling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tencent',openai:'OpenAI',llama:'Llama',liquid:'Liquid AI',misc:'其它',community:'社区',meituan:'LongCat',stepfun:'StepFun',jetbrains:'JetBrains'};
 const famName=f=>FAM[f]||f[0].toUpperCase()+f.slice(1);
 const fmtB=v=>v>=1000?(v/1000).toFixed(v%1000?1:0)+'T':(v<10&&v%1?v.toFixed(1):Math.round(v))+'B';
+const dash=s=>s.replace(/\s+/g,'-');
 const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'k':String(v??0);
 const statsLine=r=>!r.stats?'热度 —':r.stats.downloads30d!=null
   ?`下载 ${fmtN(r.stats.downloads30d)}/30日 · 赞 ${fmtN(r.stats.likes||0)}`
