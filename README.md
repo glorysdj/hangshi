@@ -2,60 +2,60 @@
 
 整理所有开源模型的架构信息。🐻‍❄️
 
-目标：把各家开源 LLM 的架构资料（config、架构图、技术报告、卡片笔记）按模型归档，方便横向对比。
+按 **category → 家族 → 模型** 三级组织：目前只有 text-generation，后续扩 image/video/3D/world/TTS/ASR。
 
 ## 目录结构
 
 ```
-models/<model>/        一个模型一个文件夹
-  ├── architecture.webp   架构图（来源见下）
-  ├── config.json         官方 HF config（经镜像抓取）
-  └── card.md             架构卡片（按模板手写，逐步补）
-data/manifest.json     模型索引（key / label / 图 / config 来源）
-templates/model-card.md 卡片模板
-tooling/scrape_gallery.py 抓取脚本，可重复运行增量更新
+categories/<category>/
+  models/<family>/<model>/
+    ├── architecture.webp   架构图
+    ├── config.json         官方 config（镜像抓取）
+    └── card.md             架构卡片（逐步补）
+  data/manifest.json        该 category 的模型索引
+MODELS.md                   全量清单（脚本自动生成）
+templates/model-card.md     卡片模板
+components/                 跨模型组件笔记（MLA、MoE 路由……）
+tooling/                    抓取/更新/清单生成脚本
+.github/workflows/          每周自动更新
 ```
 
-当前规模：**102 个模型**，102 张架构图，96 份 config.json（6 个缺失：3 个官方卡片未给链接、3 个 gated 无镜像，标在 `config-fetch-error.txt`）。🐻‍❄️
+已填卡片：[DeepSeek V4-Pro](categories/text-gen/models/deepseek/deepseek-v4-pro/card.md)
 
-## 数据来源
+## 定时更新（HF / ModelScope）
 
-- 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/)（© Ahead of AI，此处仅个人学习存档）🐻‍❄️
-- config.json：HuggingFace 原链，经 hf-mirror / ModelScope 镜像抓取 🐻‍❄️
-- 图库只覆盖新一代模型；Llama 2/3、Mistral 1 等老架构的图需要从 GitHub/知乎另行补 🐻‍❄️
+三层机制：
 
-## 更新方法
+1. **GitHub Actions 自动**（主）：每周一 03:30 UTC 跑 `update-models.yml` —— 重抓图库发现新模型、逐模型比对上游 config 的 sha256（变了才重下，hf-mirror → ModelScope 兜底）、重新生成 MODELS.md，有变化就自动 commit push。🐻‍❄️
+2. **本地手动**：`python3 -I tooling/update_configs.py`（只更新有变化的 config）；`python3 -I tooling/scrape_gallery.py`（发现图库新模型）。🐻‍❄️
+3. **本地定时（备用）**：crontab 示例，国内网络跑 update_configs 更快：🐻‍❄️
+   ```
+   0 10 * * 1 cd ~/workspace/github/hangshi && python3 -I tooling/update_configs.py
+   ```
 
-```sh
-python3 -I tooling/scrape_gallery.py   # 重抓页面，增量下载，已存在的跳过
-```
+已知缺口：6 个模型 config 拿不到（Reflection/Soofi/Step gated 无镜像；Datology/GLM-5.4/MiniMax-M4 官方未放链接），记录在各自 `config-fetch-error.txt`，脚本每轮会自动重试 gated 的。🐻‍❄️
 
-已填卡片：[DeepSeek V4-Pro](models/deepseek-v4-pro/card.md)
+## 路线图（category）
 
-## 核心家族速查（gallery 内最新条目）
+| category | 状态 | 来源候选 |
+|---|---|---|
+| text-gen | ✅ 102 模型 | Raschka LLM Architecture Gallery |
+| image-gen | 待建 | 待调研图库（如 nathan bering 的 diffusion 汇总 / HF 各模型 config） |
+| video-gen | 待建 | 同上 |
+| 3D-gen | 待建 | |
+| world | 待建 | |
+| TTS / ASR | 待建 | HF config 直接可抓（Whisper/CosyVoice 系） |
 
-| 家族 | 条目 |
-|---|---|
-| DeepSeek | deepseek-v4-pro / deepseek-v4-flash / deepseek-v4-1-flash |
-| Qwen | qwen3-8-27b / qwen3-8-flash-next-125b-a6b / qwen4-35b-a3b |
-| Kimi | kimi-k3 / kimi-k2-7-code |
-| GLM | glm-5-744b / glm-5-2 |
-| MiniMax | minimax-m4-2-74t-a66b / minimax-m3-428b |
-| Gemma | gemma-4-31b / gemma-4-26b-a4b |
-| Mistral | mistral-large-4 / mistral-small-4 |
+每个新 category 复制 `categories/text-gen/` 的骨架 + 写对应抓取脚本即可，`gen_models_md.py` 会自动把它并入 MODELS.md。🐻‍❄️
+
+## text-gen 数据来源
+
+- 架构图：[Sebastian Raschka — LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/)（© Ahead of AI，个人学习存档）🐻‍❄️
+- config.json：HuggingFace 原链，经 hf-mirror / ModelScope 抓取 🐻‍❄️
+- 图库只收 2025 底后的新架构；Llama 2/3、Mistral v1 等经典架构待另建条目 🐻‍❄️
 
 ## 约定
 
-- 数字只信官方报告 / config.json，卡片末尾附来源；拿不准标 `?`，不编造。🐻‍❄️
-- 组件级设计（MLA、MoE 路由、MTP……）写进 `components/`，卡片只引用。🐻‍❄️
-- 技术报告 PDF 不入库，只记链接（见下表）。🐻‍❄️
-
-## 技术报告（只存链接）
-
-| 模型 | 报告 |
-|---|---|
-| Kimi K3 | arXiv [2607.24653](https://arxiv.org/abs/2607.24653) |
-| GLM-5 | arXiv [2602.15763](https://arxiv.org/abs/2602.15763) |
-| DeepSeek V4 系 | 暂无官方 arXiv 报告（只有第三方分析），待官方发布后补链接 |
-| Qwen3.8 / Qwen4 | 同上 |
-| MiniMax M3 / M4 | 同上 |
+- 当前优先级：确认模型清单 + 抓全 config；技术报告等以后再说。🐻‍❄️
+- 数字只信官方 config / 报告，卡片末尾附来源；拿不准标 `?`，不编造。🐻‍❄️
+- 组件级设计写进 `components/`，卡片只引用。🐻‍❄️

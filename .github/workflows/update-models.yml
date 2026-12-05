@@ -1,0 +1,34 @@
+name: update-models
+# Weekly refresh: new gallery entries + upstream config changes, auto-committed.
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # Mondays 03:30 UTC (Beijing ~11:30 Mon)
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scrape gallery (new models/figures)
+        run: python3 -I tooling/scrape_gallery.py
+      - name: Update configs on change
+        run: python3 -I tooling/update_configs.py
+      - name: Regenerate inventory
+        run: python3 -I tooling/gen_models_md.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "hangshi-updater"
+          git config user.email "hangshi-updater@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "auto: weekly model/config refresh"
+            git push
+          else
+            echo "no changes"
+          fi
