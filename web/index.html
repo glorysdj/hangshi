@@ -106,8 +106,11 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   TICKS.forEach((t,i)=>{
     const x=L+seg*i;
     svg.appendChild(el('line',{x1:x,y1:T-10,x2:x,y2:H-BOT+6,stroke:'var(--grid)'}));
+    const lab = t>=1000? (t/1000)+'T':t+'B';
     const tx=el('text',{x, y:H-BOT+22, 'text-anchor':'middle', class:'tick'});
-    tx.textContent=t>=1000? (t/1000)+'T':t+'B'; svg.appendChild(tx);
+    tx.textContent=lab; svg.appendChild(tx);
+    const tt=el('text',{x, y:T-18, 'text-anchor':'middle', class:'tick'});
+    tt.textContent=lab; svg.appendChild(tt);
   });
   // family rows
   fams.forEach((f,i)=>{
@@ -195,23 +198,60 @@ fetch('data/models.json').then(r=>r.json()).then(rows=>{
   hl.forEach(r => (byF[r.family] ??= []).push(r));
   Object.entries(byF).forEach(([fam,list])=>{
     const names = shorten(list);
-    const bandTop = T + fams.indexOf(fam)*ROW + 3;
-    const tiers = [[], [], []];   // occupied x-ranges per label lane
+    const fi = fams.indexOf(fam);
+    const bandTop = T + fi*ROW + 3;
+    const marks = placed.filter(r=>r.family===fam).map(r=>({x:r.dx, y:r.dy}));
+    const tiers = [[], [], []];   // occupied label x-ranges per lane
+    const laneY = tier => bandTop + tier*12 + 9;
     list.map((r,i)=>({r,name:names[i]}))
         .sort((a,b)=>a.r.dx-b.r.dx)
         .forEach(({r,name})=>{
           const w = name.length*6.3 + 6;
-          let tier = 0;
-          for(; tier<3; tier++){
-            const clash = tiers[tier].some(([a,b])=> r.dx < b+10 && r.dx+w > a-10);
-            if(!clash) break;
+          let placedOk = false, cx=0, tier=0;
+          for(tier=0; tier<3 && !placedOk; tier++){
+            const ly = laneY(tier);
+            // vertical overlap with markers: |ly - marker.dy| <= 9
+            const vMarks = marks.filter(m => Math.abs(ly-m.y) <= 9)
+                                 .sort((a,b)=>a.x-b.x);
+            const vLabels = tiers[tier].sort((a,b)=>a[0]-b[0]);
+            cx = r.dx;
+            for(let k=0; k<24; k++){
+              let hit = null;
+              for(const m of vMarks){
+                if(m.x > cx-6 && m.x < cx+w+6){ hit = m.x + 12; break; }
+              }
+              if(hit===null) for(const [a,b] of vLabels){
+                if(b > cx-10 && a < cx+w+10){ hit = b + 12; break; }
+              }
+              if(hit===null){ placedOk = true; break; }
+              cx = hit;
+              if(cx + w > L + seg*(TICKS.length-1) + 20) break; // no room rightward
+            }
           }
-          tier = Math.min(tier,2);
-          tiers[tier].push([r.dx, r.dx+w]);
-          const nearRight = r.dx + w > L + seg*(TICKS.length-1);
-          const t = el('text', nearRight
-            ? {x:r.dx, y:bandTop+tier*12+9, 'text-anchor':'end', class:'hllab'}
-            : {x:r.dx, y:bandTop+tier*12+9, 'text-anchor':'start', class:'hllab'});
+          let ly, anchorRight = false, x0 = cx;
+          if(cx + w > L + seg*(TICKS.length-1) + 20){
+            // right-edge fallback: end-anchored label to the left of the dot,
+            // stacked over the three lanes with marker/label avoidance
+            anchorRight = true;
+            const lx = r.dx - 11;          // right end of label
+            let done = false;
+            for(tier=0; tier<3; tier++){
+              ly = laneY(tier);
+              const vMarks = marks.filter(m => Math.abs(ly-m.y) <= 9);
+              let clash = vMarks.some(m => m.x > lx-w-6 && m.x < lx+6);
+              if(!clash) clash = tiers[tier].some(([a,b]) => lx-w < b+10 && lx > a-10);
+              if(!clash){ done = true; break; }
+            }
+            if(!done){ tier = 2; ly = laneY(2); }
+            x0 = Math.max(lx, L+4+w);
+            tiers[tier].push([x0-w, x0]);
+          } else {
+            ly = laneY(Math.min(tier,2));
+            tiers[Math.min(tier,2)].push([cx, cx+w]);
+          }
+          const t = el('text', anchorRight
+            ? {x:x0, y:ly, 'text-anchor':'end', class:'hllab'}
+            : {x:x0, y:ly, 'text-anchor':'start', class:'hllab'});
           t.textContent = name; svg.appendChild(t);
         });
   });
