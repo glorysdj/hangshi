@@ -14,6 +14,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAT = ROOT / 'categories' / 'text-gen'
 GALLERY = 'https://sebastianraschka.com/llm-architecture-gallery/'
+CACHE = ROOT / '.cache' / 'gallery.html'
+UA = {"User-Agent": "Mozilla/5.0 (hangshi arch-scraper; personal use)"}
 
 # Manual (non-gallery) entries — public release dates, kept coarse where unsure.
 MANUAL = {
@@ -57,8 +59,17 @@ def main() -> None:
     ents = json.loads(mf.read_text())
     by_key = {e['key']: e for e in ents}
 
-    page = pathlib.Path(args.page).read_text() if args.page and pathlib.Path(args.page).exists() \
-        else urllib.request.urlopen(GALLERY, timeout=30).read().decode()
+    page = ''
+    if args.page and pathlib.Path(args.page).exists():
+        page = pathlib.Path(args.page).read_text()
+    elif CACHE.exists():
+        page = CACHE.read_text()          # scrape_gallery.py just saved it
+    else:
+        try:  # bare urllib gets 403 from the CDN: send a UA, and never hard-fail
+            req = urllib.request.Request(GALLERY, headers=UA)
+            page = urllib.request.urlopen(req, timeout=30).read().decode()
+        except Exception as e:
+            print(f'WARN gallery page unavailable ({e}); manual/inherit dates only')
     n_gallery = 0
     for m in re.finditer(r'data-sort-key="([^"]+)"[^>]*data-sort-date="([0-9-]{10})"', page):
         key, date = m.group(1), m.group(2)

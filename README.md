@@ -1,6 +1,4 @@
-# 行什 hangshi
-
-<img src="web/logo.png" alt="行什" width="72">
+# <img src="web/logo.png" alt="行什" width="40" align="absmiddle"> 行什 hangshi
 
 整理所有开源模型的架构信息，配一张可交互的谱系图。🐻‍❄️
 

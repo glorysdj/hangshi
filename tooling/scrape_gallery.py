@@ -109,6 +109,9 @@ def main() -> None:
         page = pathlib.Path(args.page).read_text()
     else:
         page = fetch(GALLERY).decode("utf-8")
+        cache = ROOT / ".cache"
+        cache.mkdir(exist_ok=True)
+        (cache / "gallery.html").write_text(page)
 
     entries = parse(page)
     print(f"parsed {len(entries)} architecture cards")
