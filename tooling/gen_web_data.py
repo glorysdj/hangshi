@@ -29,13 +29,27 @@ KNOWN_SIZE_B = {
  'deepseek-v3-1': (671.0, 37.0), 'deepseek-v3-2-exp': (671.0, 37.0),
  'mistral-nemo-base-2407': (12.2, None), 'devstral-small-2505': (24.0, None),
 }
-TOTAL = re.compile(r'(\d+(?:\.\d+)?)\s*([BT])')
-ACTIVE = re.compile(r'A\s*(\d+(?:\.\d+)?)\s*([BT])')
+# size must be a standalone token like "12B" / "1.6T": the trailing \b stops
+# the "2 T" in "Mellum2 Thinking" from parsing (T glued into "Thinking")
+TOTAL = re.compile(r'(\d+(?:\.\d+)?)\s*([BT])\b')
+ACTIVE = re.compile(r'A\s*(\d+(?:\.\d+)?)\s*([BT])\b')
 KEY_SIZE = re.compile(r'(\d+(?:\.\d+)?)b\b')
 
 
 def to_b(num, unit):
     return float(num) * (1000 if unit == 'T' else 1)
+
+
+EXPERT_KEYS = ('num_routed_experts', 'num_experts', 'n_routed_experts',
+               'num_local_experts', 'moe_num_experts')
+
+
+def cfg_moe(path):
+    try:
+        c = json.loads(path.read_text())
+    except Exception:
+        return False
+    return any(isinstance(c.get(k), int) and c[k] > 1 for k in EXPERT_KEYS)
 
 
 def main():
@@ -60,9 +74,11 @@ def main():
                 total, known_a = KNOWN_SIZE_B[e['key']]
                 if active is None:
                     active = known_a
+            d = cat_dir / e['path']
             moe = active is not None and (label.count('A') >= 1 and re.search(r'A\s*\d', label) or '-a' in e['key']
                      or e['key'] in KNOWN_SIZE_B)
-            d = cat_dir / e['path']
+            if not moe and cfg_moe(d / 'config.json'):
+                moe = True  # config declares experts even if the label omits -A
             rows.append({
                 'category': cat_dir.name, 'family': e['family'],
                 'familyName': FAM_NAME.get(e['family'], e['family']),
