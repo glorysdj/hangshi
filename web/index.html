@@ -105,8 +105,13 @@ Promise.all([
   function render(mode){
   const famLatest = {};
   placed.forEach(r=>{ if(!famLatest[r.family] || (r.date||'') > famLatest[r.family]) famLatest[r.family]=r.date||''; });
+  // curated families pinned on top; the rest below; both groups newest-first
+  const TOP = new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
+    'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
+    'openai','llama']);
   const fams = [...new Set(placed.map(r=>r.family))].sort((a,b)=>{
-    if(a==='other') return 1; if(b==='other') return -1;
+    const ta=TOP.has(a)?0:1, tb=TOP.has(b)?0:1;
+    if(ta!==tb) return ta-tb;
     return (famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b);
   });
   const FAMNM = {};
