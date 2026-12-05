@@ -4,7 +4,7 @@
 
 ## 两个 tab
 
-**谱系图** = 下面三张图。**模型图**（锚点 `#forward`）= 附上代表模型的架构图（Raschka 图库），并给它做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B，其它架构陆续补。🐻‍❄️
+**谱系图** = 下面三张图。**模型图**（锚点 `#forward`）= 附上代表模型的架构图（Raschka 图库），并给它做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B（GQA dense）与 DeepSeek V3（MLA + MoE，671B-A37B），其它架构陆续补。🐻‍❄️
 
 ## 三张图
 

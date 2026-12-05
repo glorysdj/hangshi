@@ -167,7 +167,7 @@
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 </section>
 <section id="tab-forward" hidden>
-  <h2 class="cap">Llama-3.1-8B · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
+  <h2 class="cap" id="cap-fw">Llama-3.1-8B · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
   <div class="sub">数值全部由官方 config.json（H=4096, L=32, heads 32/KV 8, d=128, inter=14336, V=128256）推导；代码锚点 = transformers / vLLM / SGLang main 分支指定 commit，悬停 T·V·S 字母看出处。</div>
   <div id="fw-ctl"></div>
   <div id="fw-grid">
@@ -687,28 +687,16 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
   :r.stats.downloadsTotal!=null?fmtN(r.stats.downloadsTotal):'—';
 </script>
 <script>
-/* ================= Tab 2 · 模型图（架构图 + forward 解剖）：Llama-3.1-8B =================
+/* ================= Tab 2 · 模型图（架构图 + forward 解剖）=================
    方法沿用 InfoQ《如何定量分析 Llama 3》：matmul FLOPs = 2·M·K·N，shape 记 [B,S,H]。
    代码锚点（抓取自各仓库 main 分支，行号按此 commit 核对）：
-     T = transformers @bdc94eee (2026-11-25) src/transformers/models/llama/modeling_llama.py
-     V = vLLM         @b936e142 (2026-11-09) vllm/model_executor/models/llama.py
-     S = SGLang       @486ba57c (2026-12-03) python/sglang/srt/models/llama.py       */
+     Llama-3.1-8B  T transformers @bdc94eee (2026-11-25) models/llama/modeling_llama.py
+                   V vLLM         @b936e142 (2026-11-09) model_executor/models/llama.py
+                   S SGLang       @486ba57c (2026-12-03) sglang/srt/models/llama.py
+     DeepSeek V3   T transformers @08641c5b (2026-12-04) models/deepseek_v3/modeling_deepseek_v3.py
+                   V vLLM         @f3698f2c (2026-12-05) model_executor/models/deepseek_v2.py（V3 与 V2 同文件）
+                   S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py                */
 (()=>{
-const C={H:4096,L:32,NH:32,NKV:8,HD:128,I:14336,V:128256,DT:2,CTX:131072};
-const WQ=C.H*C.H, WK=C.H*C.H*C.NKV/C.NH, WF=C.H*C.I;      // 16.78M / 4.19M / 58.72M
-const PL=WQ*2+WK*2+WF*3;                                   // 每层 matmul 参数 218.10M
-const LIN=C.L*PL+C.V*C.H;                                  // 全部 matmul 参数（含 lm_head，不含 embedding）
-const TOT=C.L*(PL+2*C.H)+2*C.V*C.H+C.H;                    // 8,030,261,248
-const REFC={T:'#3f9d5c',V:'#3f7fc1',S:'#e08214'};
-const REF={
-  T:{f:'transformers:src/transformers/models/llama/modeling_llama.py',sha:'bdc94eee 2026-11-25'},
-  V:{f:'vllm:vllm/model_executor/models/llama.py',sha:'b936e142 2026-11-09'},
-  S:{f:'sglang:python/sglang/srt/models/llama.py',sha:'486ba57c 2026-12-03'}};
-const KIND={
-  io:{c:'#8a6d3b',t:'输入/输出'}, lookup:{c:'#3f9d5c',t:'查表'},
-  rope:{c:'#2fa39a',t:'RoPE'}, norm:{c:'#9a9a9a',t:'RMSNorm'},
-  proj:{c:'#3f7fc1',t:'线性投影 (GEMM)'}, attn:{c:'#6f5fc4',t:'注意力/KV'},
-  elem:{c:'#c9a227',t:'逐元素'}, head:{c:'#f47230',t:'输出头'}};
 const st={mode:'prefill',B:1,S:4096,SP:4096};
 const p =n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':String(n);
 const pf=x=>x>=1e12?(x/1e12).toFixed(2)+' TFLOP':x>=1e9?(x/1e9).toFixed(2)+' GFLOP'
@@ -719,8 +707,33 @@ const tip=document.getElementById('tip');
 const showTip=(html,ev)=>{tip.innerHTML=html;tip.style.display='block';moveTip(ev);};
 const moveTip=ev=>{tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px';
   tip.style.top=Math.min(ev.clientY+14,innerHeight-260)+'px';};
+const KIND={
+  io:{c:'#8a6d3b',t:'输入/输出'}, lookup:{c:'#3f9d5c',t:'查表'},
+  rope:{c:'#2fa39a',t:'RoPE'}, norm:{c:'#9a9a9a',t:'RMSNorm'},
+  proj:{c:'#3f7fc1',t:'线性投影 (GEMM)'}, attn:{c:'#6f5fc4',t:'注意力/KV'},
+  elem:{c:'#c9a227',t:'逐元素'}, head:{c:'#f47230',t:'输出头'},
+  moe:{c:'#c2579b',t:'MoE 路由/专家'}};
 
-function rows(){
+function llamaModel(){
+ const C={H:4096,L:32,NH:32,NKV:8,HD:128,I:14336,V:128256,DT:2,CTX:131072};
+ const WQ=C.H*C.H, WK=C.H*C.H*C.NKV/C.NH, WF=C.H*C.I;
+ const PL=WQ*2+WK*2+WF*3, LIN=C.L*PL+C.V*C.H, TOT=C.L*(PL+2*C.H)+2*C.V*C.H+C.H;
+ return {
+  name:'Llama-3.1-8B', C, LIN, TOT, wBytes:TOT*C.DT, wLabel:'读权重（每步，batch 共享）',
+  kvTokTot:C.L*2*C.NKV*C.HD*C.DT,
+  attFlops:(B,Q,sq)=>C.L*4*B*Q*sq*C.H,
+  attLabel:'注意力（因果平均 S̄=S/2）',
+  arch:{img:'arch/llama-3-1-8b.webp',
+   note:'图源 Sebastian Raschka — LLM Architecture Gallery「Llama 3 8B」条目；3.1 与其架构相同，仅扩 ctx + RoPE 缩放。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/llama-3-8b/" target="_blank" rel="noopener">原条目</a>'},
+  REF:{T:{f:'transformers:src/transformers/models/llama/modeling_llama.py',sha:'bdc94eee 2026-11-25'},
+       V:{f:'vllm:vllm/model_executor/models/llama.py',sha:'b936e142 2026-11-09'},
+       S:{f:'sglang:python/sglang/srt/models/llama.py',sha:'486ba57c 2026-12-03'}},
+  chips:['H=4096','layers=32','heads=32','KV heads=8（GQA 4:1）','head_dim=128','inter=14336（=3.5H）',
+   'vocab=128256','untied：embed≠lm_head','bf16','ctx=131072','θ=5e5 + llama3 ×8'],
+  flownote:'注：RoPE/RMSNorm/SwiGLU/残差这类逐元素项合计 <0.1% FLOPs，只计带宽不计入总量；预填充注意力按因果掩码平均 S̄=S/2；GQA 不改变 FLOPs，只把 KV 缓存缩到 1/4。',
+  head:st=>`Transformer 层 × ${C.L} · 每层 matmul 参数 ${p(PL)} · `+
+    (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
+  rows(st){
   const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
   const B=st.B, b=q=>`[${B},${q},${C.H}]`;
   const R=(g,kind,nm,calc,shp,fl,rf,note)=>({g,kind,nm,calc,shp,fl,rf,note});
@@ -797,14 +810,170 @@ function rows(){
       pre?`[B,S,V] = [${B},${st.S},${C.V}]（框架通常只保留最后一行）`:`[${B},1,${C.V}]`,
       'softmax/top-p/top-k · matmul 之外',null,
       'transformers: GenerationMixin；vLLM/SGLang: sampler 在调度层'),
-  ];
+  ];},
+  paramTable(){return `
+<tr><td>Embedding V×H</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td>每层 Q,O proj（2×H²）</td><td class="num">${p(2*WQ)}</td></tr>
+<tr><td>每层 K,V proj（2×H×1024）</td><td class="num">${p(2*WK)}</td></tr>
+<tr><td>每层 gate,up,down（3×H×14336）</td><td class="num">${p(3*WF)}</td></tr>
+<tr><td>× 32 层小计（含 norm γ）</td><td class="num">${p(C.L*(PL+2*C.H))}</td></tr>
+<tr><td>lm_head H×V</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td><b>总参数</b></td><td class="num"><b>${(TOT/1e9).toFixed(3)}B</b></td></tr>
+<tr><td>权重显存（bf16）</td><td class="num">${pb(TOT*C.DT)}</td></tr>`;},
+  kvTable(st){return `
+<tr><td>每层每 token 2·KV头·d·bf16</td><td class="num">${pb(2*C.NKV*C.HD*C.DT)}</td></tr>
+<tr><td>全模型 32 层</td><td class="num">${pb(this.kvTokTot)}/token</td></tr>
+<tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*this.kvTokTot)}</td></tr>
+<tr><td>拉满 ctx=${C.CTX}</td><td class="num">${pb(C.CTX*this.kvTokTot)}/条序列</td></tr>
+<tr><td>对照：无 GQA（32 KV 头）会是</td><td class="num">${pb(C.CTX*C.L*2*C.NH*C.HD*C.DT)}（×4）</td></tr>`;}
+ };
 }
+
+function dsModel(){
+ const C={H:7168,L:61,NH:128,NHD:192,VHD:128,QLO:1536,KVLO:512,PE:64,DI:18432,EI:2048,
+          E:256,AK:9,DFN:3,V:129280,DT:2,CTX:163840};
+ const WQA=C.H*C.QLO, WQB=C.QLO*C.NH*C.NHD, WKA=C.H*(C.KVLO+C.PE),
+       WKB=C.KVLO*C.NH*(C.NHD-C.PE+C.VHD), WO=C.NH*C.VHD*C.H;
+ const ATT=WQA+WQB+WKA+WKB+WO, WR=C.H*C.E, EXP3=3*C.H*C.EI, DFF=3*C.H*C.DI;
+ const MOEL=(C.L-C.DFN);
+ const LIN=C.L*ATT+C.DFN*DFF+MOEL*(C.AK*EXP3+WR)+C.H*C.V;
+ const TOT=2*C.H*C.V+C.L*ATT+C.DFN*DFF+MOEL*((C.E+1)*EXP3+WR);
+ return {
+  name:'DeepSeek V3（671B-A37B）', C, LIN, TOT, wBytes:LIN*C.DT, wLabel:'读权重（只读激活专家）',
+  kvTokTot:C.L*(C.KVLO+C.PE)*C.DT,
+  attFlops:(B,Q,sq)=>C.L*2*B*Q*sq*(C.NH*C.NHD+C.NH*C.VHD),
+  arch:{img:null,
+   note:'Raschka 图库暂未收录 V3 架构图（只有 V4）；结构图见 <a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">DeepSeek-V3 技术报告</a>。本页 pipeline 与右侧卡片按官方 config 完整展开。'},
+  REF:{T:{f:'transformers:src/transformers/models/deepseek_v3/modeling_deepseek_v3.py',sha:'08641c5b 2026-12-04'},
+       V:{f:'vllm:vllm/model_executor/models/deepseek_v2.py（V3 与 V2 同文件）',sha:'f3698f2c 2026-12-05'},
+       S:{f:'sglang:python/sglang/srt/models/deepseek_v2.py',sha:'4d2b0aea 2026-12-05'}},
+  chips:['H=7168','layers=61','前 3 层 dense FFN','heads=128','q_lora=1536','kv_lora=512+64',
+   'nope 128 + rope 64','experts=256（8+1 激活）','moe_inter=2048','dense inter=18432',
+   'vocab=129280','untied','官方权重 fp8 · 解剖按 bf16','ctx=163840（YaRN×40）','θ=1e4 仅 64 维 RoPE'],
+  flownote:'注：MLA 的 decode 在 vLLM/SGLang 走吸收式——W_uk/W_uv 折进 q 与 o_proj，缓存只存 576 维 latent；MoE FLOPs 按激活 8+1/256 计；前 3 层为 dense FFN；路由/RMSNorm/残差 FLOPs 可忽略。',
+  head:st=>`Transformer 层 × ${C.L} · 前 ${C.DFN} 层 dense FFN、后 ${MOEL} 层 MoE（256 选 ${C.AK-1}+1） · `+
+    `每层 attention matmul ${p(ATT)} · `+
+    (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
+  rows(st){
+  const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
+  const B=st.B, b=q=>`[${B},${q},${C.H}]`;
+  const R=(g,kind,nm,calc,shp,fl,rf,note)=>({g,kind,nm,calc,shp,fl,rf,note});
+  return [
+    R('pre','io','input_ids','',
+      pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
+      'tokenize 之后 · 无 matmul',null,
+      '每行一条序列，取值 0..129279（config.vocab_size）'),
+    R('pre','lookup','Embedding 查表','eₜ = E[t]（按 token id 取第 t 行）',
+      `[B,${Q}] → ${b(Q)}`,
+      `w = ${C.V}×${C.H} = ${p(C.V*C.H)} · gather 查表，无 matmul FLOPs`,
+      {T:'586 embed_tokens(input_ids)',V:'1403 VocabParallelEmbedding',S:'3159 VocabParallelEmbedding'},
+      'config untied：lm_head 与 Embedding 不共享；官方权重 fp8 块量化，解剖按 bf16 口径'),
+    R('pre','rope','RoPE cos/sin 预计算','θᵢ = 10000^(−2i/64) · YaRN factor=40',
+      `[B,${Q},64] ×2（cos,sin）`,
+      '4096→163840 · FLOPs 可忽略，循环外一次算好',
+      {T:'69 yarn 初始化 / 604 rotary_emb(…)',V:'555 deepseek_yarn 参数构造块',S:'2305 get_rope_wrapper(…)'},
+      '只给 64 维 rope 部分生成旋转角；nope 128 维不带位置信息'),
+    R('L','norm','input RMSNorm','y = x·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,
+      `γ 参数 ${C.H} 个 · 逐元素`,
+      {T:'497 self.input_layernorm(hidden_states)',V:'1540 fused add+RMSNorm（层边界）',S:'2996 attn_boundary.prepare'},
+      'eps=1e-6（rms_norm_eps）'),
+    R('L','proj','q_a_proj + RMSNorm','q̂ = x·W_qaᵀ → RMSNorm(q̂)',`[B,${Q},7168] → [B,${Q},1536]`,
+      `w = 7168×1536 = ${p(WQA)} · FLOPs ${pf(2*B*Sq*WQA)}`,
+      {T:'425 q_b_proj(q_a_layernorm(q_a_proj(x)))',V:'497 ReplicatedLinear / 602 q_a_layernorm',S:'2698 fused_a_gemm（与 kv_a 融合成一次 GEMM）'},
+      '先把 7168 压到 1536 再做 128 头展开——省 q_b 的输入宽'),
+    R('L','proj','q_b_proj','q = q̂·W_qbᵀ',`[B,${Q},1536] → [B,${Q},${C.NH*C.NHD}]（128 头 ×192）`,
+      `w = 1536×24576 = ${p(WQB)} · FLOPs ${pf(2*B*Sq*WQB)}`,
+      {T:'425（同一行链）',V:'505 ColumnParallelLinear',S:'2742 q_b_proj'},
+      '每头 192 = nope 128 + rope 64'),
+    R('L','proj','kv_a_proj + RMSNorm','c‖k_pe = x·W_kv_aᵀ → RMSNorm(c)',`[B,${Q},7168] → [B,${Q},576]（512 latent ‖ 64 k_pe）`,
+      `w = 7168×576 = ${p(WKA)} · FLOPs ${pf(2*B*Sq*WKA)}`,
+      {T:'429-431 kv_a_proj_with_mqa + kv_a_layernorm',V:'521 ReplicatedLinear / 528 RMSNorm',S:'2227 定义 / 与 q_a 融合 2698'},
+      '这就是要缓存的东西：576 维 latent，不是展开后的 K/V'),
+    R('L','rope','k_pe,q_pe 施加 RoPE','k_pe′ = k_pe·cos + rot(k_pe)·sin',
+      `[B,128,${Q},64] / [B,1,${Q},64] · 只转 64 维`,
+      'FLOPs 可忽略 · 带宽操作',
+      {T:'439-440 apply_rotary_pos_emb(q_rot,k_rot)',V:'618 rotary_emb(positions,q_pe,k_pe)',S:'get_rope 结果在 attn 内施加'},
+      'partial RoPE：192 维里只有 64 维参与位置'),
+    R('L','attn','latent KV cache 追加','cache[s] ← (c, k_pe)（576 维 · 单头）',
+      `[B,1,${Q},512] + [B,1,${Q},64] → 缓存 [B,1,S′,576]`,
+      pre?'预填充：整段写入缓存':`decode：每步只追加 1 行（576×2B/层）`,
+      {T:'444 cache.update(kv_nope,k_rot,…)',V:'610 latent_cache.split([512,64])',S:'2321 attn_mqa = RadixAttention(MLA latent)'},
+      '与 GQA 对照：Llama 每层每 token 4096B，这里 1152B；展开缓存对照见右侧 KV 卡'),
+    R('L','proj','kv_b_proj（展开）','k,v = c·W_kv_bᵀ（128 头 nope128 + v128）',`[B,${Q},512] → [B,${C.NH},${Q},128] ×2`,
+      `w = 512×32768 = ${p(WKB)} · FLOPs ${pf(2*B*Sq*WKB)}`,
+      {T:'391-400 expand_kv(…)',V:'613 kv_b_proj(…)',S:'2279 kv_b_proj / 2550 attn_mha.kv_b_proj'},
+      'transformers 显式展开；vLLM/SGLang 的 decode 走吸收式：W_uk/W_uv 折进 q 与 o_proj，不展开'),
+    R('L','attn','Attention：QKᵀ → softmax → ×V','A = softmax(QKᵀ/√192 · mscale + causal_mask) · O = A·V',
+      `[B,${C.NH},${Q},192] × [B,${C.NH},S′,192]ᵀ → [B,${C.NH},${Q},S′] → [B,${C.NH},${Q},128]`,
+      `FLOPs 2·B·${Q}·S̄·128·(192+128) = ${pf(2*B*Sq*Sbar*(C.NH*C.NHD+C.NH*C.VHD))}（S̄：因果预填充取 S/2，decode 取 S′）`,
+      {T:'450-454 attention_interface（eager 236）',V:'633 self.attn(q,k,v) MLA 后端',S:'2321 attn_mqa（吸收式 decode）/ 2364 attn_mha（展开 prefill）'},
+      '吸收式下 decode 直接对 576 维 latent 点积：Q̂=q·W_uk，头维从 192 变 576，FLOPs 等价'),
+    R('L','proj','o_proj','o = a·W_oᵀ',`[B,${Q},${C.NH*C.VHD}] → ${b(Q)}`,
+      `w = 16384×7168 = ${p(WO)} · FLOPs ${pf(2*B*Sq*WO)}`,
+      {T:'466 attn_output = self.o_proj(…)',V:'637 RowParallelLinear',S:'2288 RowParallelLinear'},
+      '吸收式框架里 o_proj 输入再加宽 64 维（W_uv 的 rope 部分折进来）'),
+    R('L','elem','residual add','x₂ = x + o',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      `逐元素 ${B*Sq*C.H} 次加法`,
+      {T:'508 residual + hidden_states',V:'1540 已融进下一个 RMSNorm',S:'3028 attn_boundary.finish'},null),
+    R('L','norm','post-attention RMSNorm','y = x₂·γ / √(mean(x₂²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      {T:'512 post_attention_layernorm(…)',V:'层边界 fused add+RMSNorm',S:'3029 ffn_boundary.prepare'},null),
+    R('L','moe','MoE 路由（sigmoid + noaux_tc）','s = σ(x·W_r) · 组 top-4/8 → 选 top-8 · w×2.5',`[B,${Q},7168] → logits [B,${Q},256] → idx/w top-8`,
+      `w = 7168×256 = ${p(WR)}/层 · FLOPs 可忽略（不是大 matmul）`,
+      {T:'126-157 DeepseekV3TopkRouter.forward',V:'324 GateLinear / 331 e_score_correction_bias',S:'758 MoEGate / 860 TopK'},
+      'n_group=8、topk_group=4；无辅助损失，靠 bias 校正负载均衡'),
+    R('L','moe','gate + up（激活专家）','g = x₂·W_gᵀ · u = x₂·W_uᵀ · 9 路并行（8 路由 + 1 共享）',`dense层(3) [B,${Q},7168] → [B,${Q},18432] ×2 · moe层(58) → [B,${Q},2048] ×2 ×9`,
+      `w = 257×2×7168×2048 = ${p((C.E+1)*2*EXP3/3)}/MoE 层（gate+up 总） · FLOPs(FFN 全体) ${pf(2*B*Sq*(C.DFN*2*C.H*C.DI+MOEL*C.AK*2*C.H*C.EI))}`,
+      {T:'169 gate_up_proj[expert] / 191 按选中专家循环',V:'264 dense MergedColumnParallelLinear / 377 FusedMoE',S:'785 fused experts / 2839 dense MLP'},
+      '前 3 层是普通 dense FFN（inter=18432）；每 MoE 层 256 路由专家 + 1 共享，token 只走 8+1 个'),
+    R('L','elem','SiLU(gate) × up ×9','h = SiLU(g) ⊙ u · SiLU(z) = z·σ(z)',`[B,${Q},${C.DI}] ×2 → [B,${Q},${C.DI}]（dense）· [B,${Q},2048] ×2 ×9（moe）`,
+      `逐元素`,
+      {T:'191 SiLU(gate)·up',V:'285 SiluAndMul',S:'融合进 FusedMoE（785）'},null),
+    R('L','moe','down ×9 · 路由加权求和','m = Σᵢ wᵢ·(hᵢ·W_dᵀ)',`moe层 [B,${Q},2048] ×9 → [B,${Q},7168]（dense层 18432 → 7168）`,
+      `w = 257×7168×2048 = ${p((C.E+1)*EXP3/3)}/MoE 层（down 总） · FLOPs ${pf(2*B*Sq*(C.DFN*C.H*C.DI+MOEL*C.AK*C.H*C.EI))}`,
+      {T:'191 down_proj',V:'272 / 377（FusedMoE 内含）',S:'785'},
+      '激活 9/257 专家是 A37B 的来源：每 token 只读 9 份 FFN 权重'),
+    R('L','elem','residual add','x₃ = x₂ + m',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      '逐元素',{T:'514 residual + hidden_states',V:'层边界 fused',S:'3048 mlp 调用后 ffn_boundary'},null),
+    R('post','norm','final RMSNorm','y = x₃·γ / √(mean(x₃²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      {T:'617 hidden_states = self.norm(…)',V:'1540 self.norm(hidden,residual)',S:'3224 RMSNorm（模型末端）'},null),
+    R('post','head','lm_head','logits = x₃·W_lmᵀ',`${b(Q)} → [B,${Q},${C.V}]`,
+      `w = ${C.H}×${C.V} = ${p(C.H*C.V)} · FLOPs ${pf(2*B*Sq*C.H*C.V)}`,
+      {T:'686 logits = lm_head(hidden_states)',V:'1852 ParallelLMHead / 1860 LogitsProcessor',S:'3511 ParallelLMHead / 3521 LogitsProcessor'},
+      '官方 MTP 模块（num_nextn_predict_layers=1）训练用，推理解剖不计'),
+    R('post','io','logits → 采样','p = softmax(logits/T) · top-k/top-p 重采样',
+      pre?`[B,S,V] = [${B},${st.S},${C.V}]（框架通常只保留最后一行）`:`[${B},1,${C.V}]`,
+      'softmax/top-p/top-k · matmul 之外',null,
+      'transformers: GenerationMixin；vLLM/SGLang: sampler 在调度层'),
+  ];},
+  paramTable(){return `
+<tr><td>Embedding V×H</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td>每层 attention（q_a+q_b+kv_a+kv_b+o）</td><td class="num">${p(ATT)}</td></tr>
+<tr><td>× 61 层小计</td><td class="num">${p(C.L*ATT)}</td></tr>
+<tr><td>前 3 层 dense FFN（3×H×18432）</td><td class="num">${p(C.DFN*DFF)}</td></tr>
+<tr><td>每 MoE 层：256 路由+1 共享+路由网络</td><td class="num">${p((C.E+1)*EXP3+WR)}</td></tr>
+<tr><td>× 58 层小计</td><td class="num">${p(MOEL*((C.E+1)*EXP3+WR))}</td></tr>
+<tr><td>lm_head H×V</td><td class="num">${p(C.H*C.V)}</td></tr>
+<tr><td><b>总参数（与模型卡 671B 一致）</b></td><td class="num"><b>${(TOT/1e9).toFixed(2)}B</b></td></tr>
+<tr><td>激活参数（含 embed，对官方 37B）</td><td class="num">${p(LIN+C.H*C.V)}</td></tr>
+<tr><td>权重显存（bf16）</td><td class="num">${pb(TOT*C.DT)}</td></tr>`;},
+  kvTable(st){const ex=C.L*C.NH*(C.NHD+C.VHD)*C.DT;return `
+<tr><td>每层每 token (512+64)·bf16</td><td class="num">${pb((C.KVLO+C.PE)*C.DT)}</td></tr>
+<tr><td>全模型 61 层</td><td class="num">${pb(this.kvTokTot)}/token</td></tr>
+<tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*this.kvTokTot)}</td></tr>
+<tr><td>拉满 ctx=${C.CTX}</td><td class="num">${pb(C.CTX*this.kvTokTot)}/条序列</td></tr>
+<tr><td>对照：若展开缓存（128 头 K192+V128）</td><td class="num">${pb(ex)}/token（×${Math.round(ex/this.kvTokTot)}）</td></tr>`;}
+ };
+}
+
+const MODELS={llama31:llamaModel(), dsv3:dsModel()};
+let cur=MODELS.llama31;
 
 function badge(rf){
   if(!rf) return '';
   return '<span class="fw-refs">'+['T','V','S'].filter(k=>rf[k]).map(
-    k=>`<b style="background:${REFC[k]}" data-k="${k}" data-l="${rf[k]}">${k}</b>`).join('')+'</span>';
+    k=>`<b style="background:${KINDC[k]}" data-k="${k}" data-l="${rf[k]}">${k}</b>`).join('')+'</span>';
 }
+const KINDC={T:'#3f9d5c',V:'#3f7fc1',S:'#e08214'};
 function stage(r){
   return `<div class="fw-stage" style="border-left-color:${KIND[r.kind].c}">`+
     `<div class="nm">${r.nm}${badge(r.rf)}</div>`+
@@ -814,78 +983,58 @@ function stage(r){
 }
 const chain=a=>a.map(stage).join('<div class="fw-arrow">↓</div>');
 function flow(){
-  const rs=rows();
+  const rs=cur.rows(st);
   const pre=rs.filter(r=>r.g==='pre'), L=rs.filter(r=>r.g==='L'), post=rs.filter(r=>r.g==='post');
   document.getElementById('fw-flow').innerHTML =
     chain(pre)+`<div class="fw-arrow">↓</div>`+
-    `<div class="fw-layers"><div class="fw-head">Transformer 层 × ${C.L} · 每层 matmul 参数 ${p(PL)} · ${st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`}</div>`+
+    `<div class="fw-layers"><div class="fw-head">${cur.head(st)}</div>`+
     chain(L)+`</div>`+`<div class="fw-arrow">↓</div>`+chain(post);
   document.querySelectorAll('#fw-flow .fw-refs b').forEach(b=>{
     b.addEventListener('mouseenter',ev=>{
-      const k=b.dataset.k;
-      showTip(`<b>${k} = ${REF[k].f}</b><div class="row">commit @${REF[k].sha}</div>`+
+      const k=b.dataset.k, R=cur.REF[k];
+      showTip(`<b>${k} = ${R.f}</b><div class="row">commit @${R.sha}</div>`+
               `<div class="row">:${b.dataset.l}</div>`,ev);});
     b.addEventListener('mousemove',moveTip);
     b.addEventListener('mouseleave',()=>tip.style.display='none');
   });
-  document.getElementById('fw-flownote').textContent =
-    '注：RoPE/RMSNorm/SwiGLU/残差这类逐元素项合计 <0.1% FLOPs，只计带宽不计入总量；预填充注意力按因果掩码平均 S̄=S/2；GQA 不改变 FLOPs，只把 KV 缓存缩到 1/4。';
+  document.getElementById('fw-flownote').textContent = cur.flownote;
 }
-
-// ---- legend ----
-document.getElementById('fw-legend').innerHTML = Object.values(KIND).map(
-  k=>`<span><span class="sw" style="background:${k.c}"></span>${k.t}</span>`).join('');
-
-// ---- side cards ----
-document.getElementById('fw-side').innerHTML=`
-<div class="fw-card"><h3>架构图 · Llama-3.1-8B</h3>
-<img src="arch/llama-3-1-8b.webp" alt="Llama-3.1-8B 架构图">
-<div class="fw-note">图源 Sebastian Raschka — LLM Architecture Gallery「Llama 3 8B」条目；3.1 与其架构相同，仅扩 ctx + RoPE 缩放。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/llama-3-8b/" target="_blank" rel="noopener">原条目</a></div></div>
-<div class="fw-card"><h3>config.json（官方，直译）</h3><div>
-${['H=4096','layers=32','heads=32','KV heads=8（GQA 4:1）','head_dim=128','inter=14336（=3.5H）',
-   'vocab=128256','untied：embed≠lm_head','bf16','ctx=131072','θ=5e5 + llama3 ×8']
-  .map(c=>`<span class="fw-chip">${c}</span>`).join('')}
-</div></div>
-<div class="fw-card"><h3>参数量拆解（与 HF 模型卡 8.03B 一致）</h3><table>
-<tr><td>Embedding V×H</td><td class="num">${p(C.V*C.H)}</td></tr>
-<tr><td>每层 Q,O proj（2×H²）</td><td class="num">${p(2*WQ)}</td></tr>
-<tr><td>每层 K,V proj（2×H×1024）</td><td class="num">${p(2*WK)}</td></tr>
-<tr><td>每层 gate,up,down（3×H×14336）</td><td class="num">${p(3*WF)}</td></tr>
-<tr><td>× 32 层小计（含 norm γ）</td><td class="num">${p(C.L*(PL+2*C.H))}</td></tr>
-<tr><td>lm_head H×V</td><td class="num">${p(C.V*C.H)}</td></tr>
-<tr><td><b>总参数</b></td><td class="num"><b>${(TOT/1e9).toFixed(3)}B</b></td></tr>
-<tr><td>权重显存（bf16）</td><td class="num">${pb(TOT*C.DT)}</td></tr>
-</table></div>
-<div class="fw-card"><h3 id="hPre">预填充</h3><table id="tPre"></table></div>
-<div class="fw-card"><h3 id="hDec">decode · 每个 token</h3><table id="tDec"></table></div>
-<div class="fw-card"><h3>KV cache</h3><table id="tKv"></table></div>`;
+function side(){
+  const m=cur;
+  document.getElementById('cap-fw').textContent =
+    `${m.name} · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N`;
+  const archCard = m.arch.img
+    ? `<div class="fw-card"><h3>架构图 · ${m.name}</h3><img src="${m.arch.img}" alt="${m.name} 架构图"><div class="fw-note">${m.arch.note}</div></div>`
+    : `<div class="fw-card"><h3>架构图 · ${m.name}</h3><div class="fw-note">${m.arch.note}</div></div>`;
+  document.getElementById('fw-side').innerHTML = archCard
+    +`<div class="fw-card"><h3>config.json（官方，直译）</h3><div>${m.chips.map(c=>`<span class="fw-chip">${c}</span>`).join('')}</div></div>`
+    +`<div class="fw-card"><h3>参数量拆解</h3><table>${m.paramTable()}</table></div>`
+    +`<div class="fw-card"><h3 id="hPre">预填充</h3><table id="tPre"></table></div>`
+    +`<div class="fw-card"><h3 id="hDec">decode · 每个 token</h3><table id="tDec"></table></div>`
+    +`<div class="fw-card"><h3>KV cache</h3><table id="tKv"></table></div>`;
+}
 function upd(){
-  const B=st.B, S=st.S, SP=st.SP;
+  const B=st.B, S=st.S, SP=st.SP, m=cur;
   document.getElementById('hPre').textContent=`预填充 · B=${B}, S=${S}`;
   document.getElementById('hDec').textContent=`decode · 每 token · B=${B}, 已生成 S′=${SP}`;
-  const linP=2*B*S*LIN, attP=C.L*4*B*S*(S/2)*C.H, totP=linP+attP;
+  const linP=2*B*S*m.LIN, attP=m.attFlops(B,S,S/2), totP=linP+attP;
   document.getElementById('tPre').innerHTML=`
 <tr><td>token 数 B·S</td><td class="num">${(B*S).toLocaleString()}</td></tr>
-<tr><td>线性投影 2·B·S·${p(LIN)}</td><td class="num">${pf(linP)}</td></tr>
-<tr><td>注意力 ${C.L}×4·B·S·(S/2)·H</td><td class="num">${pf(attP)}</td></tr>
+<tr><td>线性投影 2·B·S·${p(m.LIN)}</td><td class="num">${pf(linP)}</td></tr>
+<tr><td>注意力（因果平均 S̄=S/2）</td><td class="num">${pf(attP)}</td></tr>
 <tr><td><b>合计</b></td><td class="num"><b>${pf(totP)}</b></td></tr>
 <tr><td>A800(312TF) 理想 / ≈MFU50%</td><td class="num">≈${(totP/312e12).toFixed(2)}s / ≈${(totP/156e12).toFixed(2)}s</td></tr>`;
-  const linD=2*B*LIN, attD=C.L*4*B*SP*C.H, totD=linD+attD;
-  const wB=TOT*C.DT, kvB=B*SP*C.L*2*C.NKV*C.HD*C.DT;
+  const linD=2*B*m.LIN, attD=m.attFlops(B,1,SP), totD=linD+attD;
+  const wB=m.wBytes, kvB=B*SP*m.kvTokTot;
   document.getElementById('tDec').innerHTML=`
-<tr><td>线性投影 2·B·${p(LIN)}</td><td class="num">${pf(linD)}</td></tr>
-<tr><td>注意力 ${C.L}×4·B·S′·H</td><td class="num">${pf(attD)}</td></tr>
-<tr><td><b>每 token 合计 ≈ 2N</b></td><td class="num"><b>${pf(totD)}</b></td></tr>
-<tr><td>读权重（每步，batch 共享）</td><td class="num">${pb(wB)}</td></tr>
-<tr><td>读 KV B·S′·128KB</td><td class="num">${pb(kvB)}</td></tr>
+<tr><td>线性投影 2·B·${p(m.LIN)}</td><td class="num">${pf(linD)}</td></tr>
+<tr><td>注意力（对 S′）</td><td class="num">${pf(attD)}</td></tr>
+<tr><td><b>每 token 合计 ≈ 2N（激活）</b></td><td class="num"><b>${pf(totD)}</b></td></tr>
+<tr><td>${m.wLabel}</td><td class="num">${pb(wB)}</td></tr>
+<tr><td>读 KV B·S′·${pb(m.kvTokTot)}/token</td><td class="num">${pb(kvB)}</td></tr>
 <tr><td>访存下限 @2TB/s · 算力 @312TF</td><td class="num">≈${((wB+kvB)/2e12*1e3).toFixed(1)}ms · ${(totD/312e12*1e3).toFixed(2)}ms</td></tr>
 <tr><td>结论</td><td class="num">慢 ${Math.round((wB+kvB)/2e12/(totD/312e12))}× → 带宽受限</td></tr>`;
-  document.getElementById('tKv').innerHTML=`
-<tr><td>每层每 token 2·KV头·d·bf16</td><td class="num">${pb(2*C.NKV*C.HD*C.DT)}</td></tr>
-<tr><td>全模型 32 层</td><td class="num">${pb(C.L*2*C.NKV*C.HD*C.DT)}/token</td></tr>
-<tr><td>S′=${SP} 时</td><td class="num">${pb(SP*C.L*2*C.NKV*C.HD*C.DT)}</td></tr>
-<tr><td>拉满 ctx=131072</td><td class="num">${pb(C.CTX*C.L*2*C.NKV*C.HD*C.DT)}/条序列</td></tr>
-<tr><td>对照：无 GQA（32 KV 头）会是</td><td class="num">${pb(C.CTX*C.L*2*C.NH*C.HD*C.DT)}（×4）</td></tr>`;
+  document.getElementById('tKv').innerHTML=m.kvTable(st);
 }
 function ctl(){
   const OPT=[1024,4096,8192,16384,32768,65536,131072,262144];
@@ -893,6 +1042,7 @@ function ctl(){
   const sel=(id,cur)=>`<select id="${id}">`+OPT.map(v=>
     `<option value="${v}"${v===cur?' selected':''}>${lab(v)} = ${v.toLocaleString('en-US')}</option>`).join('')+`</select>`;
   document.getElementById('fw-ctl').innerHTML=
+    `<label>模型 <select id="fwM">${Object.entries(MODELS).map(([k,m])=>`<option value="${k}">${m.name}</option>`).join('')}</select></label>`+
     `<span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
     `<label>B <input id="fwB" type="number" value="1" min="1" max="512"></label>`+
     `<label>预填充 S ${sel('fwS',st.S)}</label>`+
@@ -900,11 +1050,14 @@ function ctl(){
   const bind=(id,f)=>document.getElementById(id).addEventListener('input',e=>{
     const v=Math.max(1,Math.floor(+e.target.value||1)); f(v); flow(); upd();});
   bind('fwB',v=>st.B=v); bind('fwS',v=>st.S=v); bind('fwSP',v=>st.SP=v);
+  document.getElementById('fwM').addEventListener('change',e=>{
+    cur=MODELS[e.target.value]; side(); flow(); upd();});
   const bp=document.getElementById('fw-pre'), bd=document.getElementById('fw-dec');
   const setM=m=>{st.mode=m; bp.classList.toggle('on',m==='prefill'); bd.classList.toggle('on',m==='decode'); flow();};
   bp.onclick=()=>setM('prefill'); bd.onclick=()=>setM('decode');
 }
-ctl(); flow(); upd();
+side(); ctl(); flow(); upd();
+
 
 // ---- tab switching ----
 const tc=document.getElementById('tab-charts'), tf=document.getElementById('tab-forward');
