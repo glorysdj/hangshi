@@ -33,8 +33,9 @@
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
   .dia { width:11px; height:11px; background:var(--text-secondary); transform:rotate(45deg); }
   .fade { opacity:.45; }
-  #chartwrap { background:var(--surface-1); border:1px solid var(--ring);
+  #chartwrap, #chartwrap2 { background:var(--surface-1); border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
+  .cap { font-size:13px; font-weight:600; color:var(--text-secondary); margin:18px 4px 6px; }
   svg text { font-family: inherit; }
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
@@ -69,13 +70,15 @@
   <span><span class="mark dia"></span>MoE</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
   <span>颜色 = 家族品牌色（取自官方 logo）</span>
-  <span>横轴：总参数量（0B→3T 等距刻度）</span>
   <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
   <span class="modes">
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
 </div>
+<h2 class="cap">尺寸轴 · 横轴 = 总参数（0B→3T 等距刻度）</h2>
 <div id="chartwrap"><svg id="chart"></svg></div>
+<h2 class="cap">时间轴 · 横轴 = 发布时间（2023 → 2027）</h2>
+<div id="chartwrap2"><svg id="chart-time"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 <script>
@@ -110,19 +113,30 @@ Promise.all([
   });
   const FAMNM = {};
   placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
-  const L=170, R=30, T=34, BOT=44, ROW=44, seg=118;
-  const W = L+seg*(TICKS.length-1)+R, H = T+fams.length*ROW+BOT;
-  const svg = document.getElementById('chart');
+  const L=170, R=30, T=34, BOT=44, ROW=44, seg=118, segT=140;
+  const TIME0 = Date.UTC(2023,0,1), TIME1 = Date.UTC(2027,0,1);
+  const spanT = segT*7;
+  const yrow = i => T + i*ROW + ROW/2;
+  for(const axis of ['size','time']) drawAxis(mode, axis);
+
+  function drawAxis(mode, axis){
+  const span = axis==='size' ? seg*(TICKS.length-1) : spanT;
+  const W = L+span+R, H = T+fams.length*ROW+BOT;
+  const svg = document.getElementById(axis==='size'?'chart':'chart-time');
   svg.innerHTML='';
   svg.setAttribute('width',W); svg.setAttribute('height',H);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-
-  const yrow = i => T + i*ROW + ROW/2;
+  const xOf = axis==='size'
+    ? r => xpos(Math.min(r.totalB,3000), L, seg)
+    : r => { const d=r.date||'2023-01'; const t=Date.parse(d.length===7? d+'-15' : d);
+             return L + (Math.min(Math.max(t,TIME0),TIME1)-TIME0)/(TIME1-TIME0)*spanT; };
   // gridlines + ticks
-  TICKS.forEach((t,i)=>{
-    const x=L+seg*i;
+  const ticks = axis==='size'
+    ? TICKS.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
+    : Array.from({length:8},(_,i)=>({x:L+segT*i, lab:(i%2)? '' : String(2023+(i>>1))}));
+  ticks.forEach(({x,lab})=>{
     svg.appendChild(el('line',{x1:x,y1:T-10,x2:x,y2:H-BOT+6,stroke:'var(--grid)'}));
-    const lab = t>=1000? (t/1000)+'T':t+'B';
+    if(!lab) return;
     const tx=el('text',{x, y:H-BOT+22, 'text-anchor':'middle', class:'tick'});
     tx.textContent=lab; svg.appendChild(tx);
     const tt=el('text',{x, y:T-18, 'text-anchor':'middle', class:'tick'});
@@ -139,8 +153,8 @@ Promise.all([
     const c=el('text',{x:10,y:y+4,class:'famc'});
     c.textContent=placed.filter(r=>r.family===f).length; svg.appendChild(c);
   });
-  // baseline
-  svg.appendChild(el('line',{x1:L+seg*(TICKS.length-1),y1:T-10,x2:L+seg*(TICKS.length-1),y2:H-BOT+6,stroke:'var(--axis)'}));
+  // baseline (right edge)
+  svg.appendChild(el('line',{x1:L+span,y1:T-10,x2:L+span,y2:H-BOT+6,stroke:'var(--axis)'}));
 
   // highlight: each family's latest generation (date mode) or hottest models,
   // never for models released more than 3 months ago
@@ -185,7 +199,7 @@ Promise.all([
     list.sort((a,b)=>a.totalB-b.totalB);
     let lastX=-99, level=0;
     list.forEach(r=>{
-      const x=xpos(Math.min(r.totalB,3000), L, seg);
+      const x=xOf(r);
       if(x-lastX<16){ level=(level+1)%3; } else if(x-lastX<26){ level=(level+1)%2; } else level=0;
       lastX=x; r.level=level; r.dx=x; r.dy=yrow(fams.indexOf(r.family)) + (level-1)*11;
     });
@@ -243,7 +257,7 @@ Promise.all([
   const byF = {};
   placed.forEach(r => (byF[r.family] ??= []).push(r));
   const placedRects = [];   // label boxes claimed so far
-  const rightEdge = L + seg*(TICKS.length-1);
+  const rightEdge = L + span;
   Object.entries(byF).forEach(([fam,list])=>{
     const names = list.map(withSize);
     const marks = placed.filter(r=>r.family===fam)
@@ -305,12 +319,15 @@ Promise.all([
         });
   });
 
-  // table view
+  // table view (built once, from the size-axis pass)
+  if(axis==='size'){
   const t=document.createElement('table');
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
       .map(r=>`<tr><td>${dash(r.label)}${r.hl?' ★':''}</td><td>${r.familyName}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
   document.getElementById('table').appendChild(t);
+  }  // end table-if
+  }  // end drawAxis
   }  // end render
 
   const bD=document.getElementById('m-date'), bP=document.getElementById('m-pop');
