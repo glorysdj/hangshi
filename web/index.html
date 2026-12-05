@@ -31,7 +31,6 @@
             color:var(--text-secondary); margin-bottom:10px; flex-wrap:wrap; }
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
-  .dia { width:11px; height:11px; background:var(--text-secondary); transform:rotate(45deg); }
   .fade { opacity:.45; }
   #chartwrap, #chartwrap2 { background:var(--surface-1); border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
@@ -66,8 +65,7 @@
 <h1>开源模型架构谱系 · text-generation</h1>
 <div class="sub" id="meta"></div>
 <div class="legend">
-  <span><span class="mark dot"></span>Dense</span>
-  <span><span class="mark dia"></span>MoE</span>
+  <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
   <span>颜色 = 家族品牌色（取自官方 logo）</span>
   <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
@@ -136,7 +134,7 @@ Promise.all([
   // gridlines + ticks
   const ticks = axis==='size'
     ? TICKS.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
-    : Array.from({length:4},(_,i)=>({x:L+segT*i, lab:String(23+i)}))
+    : Array.from({length:3},(_,i)=>({x:L+segT*i, lab:String(23+i)}))   // 23/24/25; '26' omitted (overlaps 26Q1)
         .concat(Array.from({length:4},(_,i)=>({x:L+3*segT+i*segQ, lab:'26Q'+(i+1)})))
         .concat([{x:L+spanT, lab:'27'}]);
   ticks.forEach(({x,lab})=>{
@@ -211,7 +209,7 @@ Promise.all([
     const lastX=[-99,-99,-99], lastF=[0,0,0];
     list.forEach(r=>{
       const x=xs.get(r), f=szfOf(r);
-      r.mr = f*(r.moe? 8 : 7.5);
+      r.mr = f*(r.hl? 7.5 : 6);
       let lv=0, best=-1e9;
       for(let k=0;k<3;k++){
         const gap = x - lastX[k] - (f+lastF[k])*9;
@@ -248,13 +246,8 @@ Promise.all([
     const fill = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
     // on the time axis, mark AREA is proportional to total params (sqrt scaling)
     const szf = szfOf(r);
-    let m;
-    if(r.moe){
-      const s = (r.hl ? 14 : 11)*szf; const h = s/2;
-      m=el('rect',{x:r.dx-h,y:r.dy-h,width:s,height:s,fill,stroke:'var(--surface-1)','stroke-width':2,transform:`rotate(45 ${r.dx} ${r.dy})`});
-    } else {
-      m=el('circle',{cx:r.dx,cy:r.dy,r:(r.hl ? 7.5 : 6)*szf,fill,stroke:'var(--surface-1)','stroke-width':2});
-    }
+    // one shape for all models (MoE is told apart by the -AxxB in its name)
+    const m=el('circle',{cx:r.dx,cy:r.dy,r:(r.hl ? 7.5 : 6)*szf,fill,stroke:'var(--surface-1)','stroke-width':2});
     if(!r.hasConfig) m.setAttribute('opacity','.45');
     if(r.hl) svg.appendChild(el('circle',{cx:r.dx,cy:r.dy,r:12*szf,fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
     svg.appendChild(m);
