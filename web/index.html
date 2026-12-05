@@ -62,11 +62,59 @@
   td.num { font-variant-numeric: tabular-nums; }
   .sitelogo { width:44px; height:44px; border-radius:9px; vertical-align:-10px;
               margin-right:12px; border:1px solid var(--ring); }
+  /* ---- tabs ---- */
+  .tabs { display:flex; gap:8px; margin:0 0 16px; }
+  .tabs button { font:inherit; font-size:14px; font-weight:600; padding:7px 16px;
+                 border:1px solid var(--axis); background:var(--surface-1);
+                 color:var(--text-secondary); border-radius:8px; cursor:pointer; }
+  .tabs button.on { background:var(--dense); border-color:var(--dense); color:#fff; }
+  /* ---- forward tab ---- */
+  #fw-ctl { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px;
+            color:var(--text-secondary); margin-bottom:12px; }
+  #fw-ctl input { width:72px; font:inherit; font-size:13px; padding:3px 6px;
+                  border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
+                  color:var(--text-primary); font-variant-numeric:tabular-nums; }
+  #fw-grid { display:grid; grid-template-columns:minmax(430px,1.15fr) minmax(300px,430px);
+             gap:16px; align-items:start; }
+  @media (max-width:980px){ #fw-grid { grid-template-columns:1fr; } }
+  #fw-flow { background:var(--surface-1); border:1px solid var(--ring); border-radius:10px; padding:14px; }
+  .fw-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px;
+               color:var(--text-secondary); margin:0 2px 10px; }
+  .fw-legend .sw { display:inline-block; width:10px; height:10px; border-radius:3px;
+                   margin-right:5px; vertical-align:middle; }
+  .fw-stage { border:1px solid var(--grid); border-left:3px solid var(--dim); border-radius:8px;
+              padding:7px 10px; background:var(--page); }
+  .fw-stage .nm { font-size:13px; font-weight:600; }
+  .fw-stage .sh { font-size:12px; color:var(--text-secondary);
+                  font-variant-numeric:tabular-nums; margin-top:2px; }
+  .fw-stage .fl { font-size:11.5px; color:var(--text-secondary);
+                  font-variant-numeric:tabular-nums; margin-top:1px; }
+  .fw-arrow { text-align:center; color:var(--text-secondary); font-size:12px;
+              line-height:1.35; margin:2px 0; }
+  .fw-layers { border:1px dashed var(--axis); border-radius:10px; padding:10px;
+               background:var(--surface-1); }
+  .fw-layers .fw-head { font-size:12px; font-weight:700; color:var(--text-secondary); margin-bottom:8px; }
+  .fw-refs { display:inline-flex; gap:4px; margin-left:6px; vertical-align:1px; }
+  .fw-refs b { font-size:10px; font-weight:700; border-radius:4px; padding:1px 5px;
+               color:#fff; cursor:default; }
+  #fw-side { display:flex; flex-direction:column; gap:12px; }
+  .fw-card { background:var(--surface-1); border:1px solid var(--ring); border-radius:10px;
+             padding:12px 14px; }
+  .fw-card h3 { margin:0 0 8px; font-size:13px; }
+  .fw-card table { margin-top:0; }
+  .fw-chip { display:inline-block; font-size:12px; padding:3px 8px; border-radius:6px;
+             border:1px solid var(--grid); background:var(--page); margin:2px 3px 2px 0;
+             font-variant-numeric:tabular-nums; }
+  .fw-note { font-size:11.5px; color:var(--text-secondary); margin:10px 4px 0; }
 </style>
 </head>
 <body class="viz-root">
 <h1><img class="sitelogo" src="logo.png" alt="行什">行什 · 开源模型架构谱系 · text-generation</h1>
 <div class="sub" id="meta"></div>
+<div class="tabs">
+  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">Forward 解剖</button>
+</div>
+<section id="tab-charts">
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
@@ -84,6 +132,20 @@
 <div id="chartwrap2"><svg id="chart-score"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
+</section>
+<section id="tab-forward" hidden>
+  <h2 class="cap">Llama-3.1-8B · 一次 forward · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
+  <div class="sub">数值全部由官方 config.json（H=4096, L=32, heads 32/KV 8, d=128, inter=14336, V=128256）推导；代码锚点 = transformers / vLLM / SGLang main 分支指定 commit，悬停 T·V·S 字母看出处。</div>
+  <div id="fw-ctl"></div>
+  <div id="fw-grid">
+    <div>
+      <div class="fw-legend" id="fw-legend"></div>
+      <div id="fw-flow"></div>
+      <div class="fw-note" id="fw-flownote"></div>
+    </div>
+    <div id="fw-side"></div>
+  </div>
+</section>
 <script>
 const TICKS = [0,1,7,14,32,100,300,500,1000,2000,3000];
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -569,6 +631,226 @@ const statsLine=r=>!r.stats?'热度 —':r.stats.downloads30d!=null
   ?`下载 ${fmtN(r.stats.downloadsTotal)}（累计） · 星 ${fmtN(r.stats.stars||0)}`:'热度 —';
 const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downloads30d)+'/30d'
   :r.stats.downloadsTotal!=null?fmtN(r.stats.downloadsTotal):'—';
+</script>
+<script>
+/* ================= Tab 2 · Forward 解剖：Llama-3.1-8B =================
+   方法沿用 InfoQ《如何定量分析 Llama 3》：matmul FLOPs = 2·M·K·N，shape 记 [B,S,H]。
+   代码锚点（抓取自各仓库 main 分支，行号按此 commit 核对）：
+     T = transformers @bdc94eee (2026-11-25) src/transformers/models/llama/modeling_llama.py
+     V = vLLM         @b936e142 (2026-11-09) vllm/model_executor/models/llama.py
+     S = SGLang       @486ba57c (2026-12-03) python/sglang/srt/models/llama.py       */
+(()=>{
+const C={H:4096,L:32,NH:32,NKV:8,HD:128,I:14336,V:128256,DT:2,CTX:131072};
+const WQ=C.H*C.H, WK=C.H*C.H*C.NKV/C.NH, WF=C.H*C.I;      // 16.78M / 4.19M / 58.72M
+const PL=WQ*2+WK*2+WF*3;                                   // 每层 matmul 参数 218.10M
+const LIN=C.L*PL+C.V*C.H;                                  // 全部 matmul 参数（含 lm_head，不含 embedding）
+const TOT=C.L*(PL+2*C.H)+2*C.V*C.H+C.H;                    // 8,030,261,248
+const REFC={T:'#3f9d5c',V:'#3f7fc1',S:'#e08214'};
+const REF={
+  T:{f:'transformers:src/transformers/models/llama/modeling_llama.py',sha:'bdc94eee 2026-11-25'},
+  V:{f:'vllm:vllm/model_executor/models/llama.py',sha:'b936e142 2026-11-09'},
+  S:{f:'sglang:python/sglang/srt/models/llama.py',sha:'486ba57c 2026-12-03'}};
+const KIND={
+  io:{c:'#8a6d3b',t:'输入/输出'}, lookup:{c:'#3f9d5c',t:'查表'},
+  rope:{c:'#2fa39a',t:'RoPE'}, norm:{c:'#9a9a9a',t:'RMSNorm'},
+  proj:{c:'#3f7fc1',t:'线性投影 (GEMM)'}, attn:{c:'#6f5fc4',t:'注意力/KV'},
+  elem:{c:'#c9a227',t:'逐元素'}, head:{c:'#f47230',t:'输出头'}};
+const st={mode:'prefill',B:1,S:4096,SP:4096};
+const p =n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':String(n);
+const pf=x=>x>=1e12?(x/1e12).toFixed(2)+' TFLOP':x>=1e9?(x/1e9).toFixed(2)+' GFLOP'
+            :x>=1e6?(x/1e6).toFixed(1)+' MFLOP':Math.round(x)+' FLOP';
+const pb=x=>x>=1e9?(x/1e9).toFixed(2)+' GB':x>=1e6?(x/1e6).toFixed(1)+' MB'
+            :x>=1e3?(x/1e3).toFixed(1)+' KB':x+' B';
+const tip=document.getElementById('tip');
+const showTip=(html,ev)=>{tip.innerHTML=html;tip.style.display='block';moveTip(ev);};
+const moveTip=ev=>{tip.style.left=Math.min(ev.clientX+14,innerWidth-320)+'px';
+  tip.style.top=Math.min(ev.clientY+14,innerHeight-260)+'px';};
+
+function rows(){
+  const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
+  const B=st.B, b=q=>`[${B},${q},${C.H}]`;
+  const R=(g,kind,nm,shp,fl,rf,note)=>({g,kind,nm,shp,fl,rf,note});
+  return [
+    R('pre','io','input_ids',
+      pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
+      'tokenize 之后 · 无 matmul',null,
+      '每行一条序列，取值 0..128255（config.vocab_size）'),
+    R('pre','lookup','Embedding 查表',
+      `[B,${Q}] → ${b(Q)}`,
+      `w = ${C.V}×${C.H} = ${p(C.V*C.H)} · gather 查表，无 matmul FLOPs`,
+      {T:'372 embed_tokens(input_ids)',V:'382/404 VocabParallelEmbedding',S:'445 VocabParallelEmbedding'},
+      'vLLM/SGLang 按 TP rank 切分词表（VocabParallelEmbedding）'),
+    R('pre','rope','RoPE cos/sin 预计算',
+      `[B,${Q},${C.HD}] ×2（cos,sin）`,
+      'θ=5e5 + llama3 插值(×8) · FLOPs 可忽略，循环外一次算好',
+      {T:'110 LlamaRotaryEmbedding.forward',V:'243 get_rope(…)',S:'233 get_rope(…)'},
+      '32 层共享同一组 cos/sin'),
+    R('L','norm','input RMSNorm',`${b(Q)} → 同 shape`,
+      `γ 参数 ${C.H} 个 · 逐元素（含除均方根）`,
+      {T:'297 调用（62-67 impl：升 fp32 再算）',V:'324 与上一步 residual 融合成一个 kernel',S:'413 attn_boundary.prepare'},
+      'Llama 全部用 RMSNorm，没有 LayerNorm 的均值项'),
+    R('L','proj','q_proj',`[B,${Q},${C.H}] → [B,${Q},${C.NH*C.HD}]`,
+      `w = ${C.H}×${C.NH*C.HD} = ${p(WQ)} · FLOPs 2·B·${Q}·${C.H}·${C.NH*C.HD} = ${pf(2*B*Sq*C.H*C.H)}`,
+      {T:'244 q_proj(…).view(B,Q,32,128).transpose(1,2)',V:'229 与 K/V 融合成一次 GEMM',S:'252 同 vLLM'},
+      'transformers 得到 [B,32,S,128]；vLLM/SGLang 保持展平 [B·S, 6144]'),
+    R('L','proj','k_proj + v_proj',`→ [B,${Q},${C.NKV*C.HD}] ×2`,
+      `w = 2×${C.H}×${C.NKV*C.HD} = ${p(2*WK)} · FLOPs ${pf(2*B*Sq*C.H*C.NKV*C.HD*2)}`,
+      {T:'245-246',V:'229/230 qkv 一次 GEMM 后 split [4096,1024,1024]',S:'251-253'},
+      'KV 只有 8 头（GQA 4:1）：K/V 的矩阵宽 1024 而不是 4096'),
+    R('L','rope','q,k 施加 RoPE',
+      `[B,${C.NH},${Q},${C.HD}] / [B,${C.NKV},${Q},${C.HD}] · 逐元素旋转`,
+      'FLOPs 可忽略 · 带宽操作',
+      {T:'249 apply_rotary_pos_emb(127-149)',V:'231 rotary_emb(positions,q,k)',S:'254'},
+      'q_embed = q·cos + rotate_half(q)·sin'),
+    R('L','attn','KV cache 追加',
+      `新 K,V [B,${C.NKV},${Q},${C.HD}] → 缓存 [B,${C.NKV},S′,${C.HD}]`,
+      pre?'预填充：整段写入缓存':'decode：每步只追加 1 行',
+      {T:'252 cache.update(…)',V:'212 Attention(…paged cache…)',S:'241 RadixAttention(radix 前缀树)'},
+      'vLLM paged block / SGLang radix tree 前缀复用，容量数字见右侧 KV 卡'),
+    R('L','attn','Attention：QKᵀ → softmax → ×V',
+      `[B,${C.NH},${Q},${C.HD}] × [B,${C.NKV},S′,${C.HD}]ᵀ → [B,${C.NH},${Q},S′] → [B,${C.NH},${Q},${C.HD}]`,
+      `FLOPs 4·B·${Q}·S̄·${C.NH*C.HD} = ${pf(4*B*Sq*Sbar*C.H)}（S̄：因果预填充取 S/2，decode 取 S′）`,
+      {T:'258 attention_interface(sdpa/flash/eager)',V:'232 self.attn(q,k,v) FlashAttention 后端',S:'295 self.attn(q,k,v,forward_batch)'},
+      'GQA：4 个 Q 头共享 1 个 KV 头，只是广播读取，不增加 matmul FLOPs；softmax 本身可忽略'),
+    R('L','proj','o_proj',`[B,${Q},${C.NH*C.HD}] → ${b(Q)}`,
+      `w = ${p(WQ)} · FLOPs ${pf(2*B*Sq*C.H*C.H)}`,
+      {T:'269-270 reshape 回 [B,S,4096] 再 o_proj',V:'233 RowParallelLinear',S:'296'},
+      'TP 切分时 o_proj 是 RowParallel：各 rank 部分和后 all-reduce'),
+    R('L','elem','residual add',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      `逐元素 ${B*Sq*C.H} 次加法`,
+      {T:'308 residual + hidden_states',V:'324 已融进下一个 RMSNorm',S:'423 attn_boundary.finish'},null),
+    R('L','norm','post-attention RMSNorm',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      {T:'312',V:'328 fused add+RMSNorm',S:'424 ffn_boundary.prepare'},null),
+    R('L','proj','gate_proj + up_proj',`[B,${Q},${C.H}] → [B,${Q},${C.I}] ×2`,
+      `w = 2×${C.H}×${C.I} = ${p(2*WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H*2)}`,
+      {T:'158-164 两个 nn.Linear',V:'119 融合 gate_up_proj → [B·S, 28672]',S:'138 融合（还有 dual-gemm 融合 136）'},
+      'SwiGLU：中间维 14336 = 3.5H（不是 4H），用三个矩阵换两层的容量'),
+    R('L','elem','SiLU(gate) × up',`[B,${Q},${C.I}] ×2 → [B,${Q},${C.I}]`,
+      `逐元素 ${B*Sq*C.I} 次`,
+      {T:'164 act_fn=SiLU',V:'116/120 SiluAndMul 一个 kernel',S:'146 (+fp4 融合 140)'},null),
+    R('L','proj','down_proj',`[B,${Q},${C.I}] → ${b(Q)}`,
+      `w = ${p(WF)} · FLOPs ${pf(2*B*Sq*C.I*C.H)}`,
+      {T:'164 down_proj(…)',V:'121 RowParallelLinear',S:'143'},null),
+    R('L','elem','residual add',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      '逐元素',{T:'314',V:'329',S:'426 ffn_boundary.finish'},null),
+    R('post','norm','final RMSNorm',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      {T:'404 self.norm(hidden_states)',V:'450 fused add+RMSNorm',S:'512'},null),
+    R('post','head','lm_head',`${b(Q)} → [B,${Q},${C.V}]`,
+      `w = ${C.H}×${C.V} = ${p(C.H*C.V)} · FLOPs ${pf(2*B*Sq*C.H*C.V)}`,
+      {T:'471 logits = lm_head(hidden_states)',V:'547 logits_processor(lm_head, …)',S:'638 logits_processor(lm_head, …)'},
+      'config untied：lm_head 与 Embedding 不共享权重；推理框架只对新生成的行算 logits'),
+    R('post','io','logits → 采样',
+      pre?`[B,S,V] = [${B},${st.S},${C.V}]（框架通常只保留最后一行）`:`[${B},1,${C.V}]`,
+      'softmax/top-p/top-k · matmul 之外',null,
+      'transformers: GenerationMixin；vLLM/SGLang: sampler 在调度层'),
+  ];
+}
+
+function badge(rf){
+  if(!rf) return '';
+  return '<span class="fw-refs">'+['T','V','S'].filter(k=>rf[k]).map(
+    k=>`<b style="background:${REFC[k]}" data-k="${k}" data-l="${rf[k]}">${k}</b>`).join('')+'</span>';
+}
+function stage(r){
+  return `<div class="fw-stage" style="border-left-color:${KIND[r.kind].c}">`+
+    `<div class="nm">${r.nm}${badge(r.rf)}</div>`+
+    `<div class="sh">${r.shp}</div><div class="fl">${r.fl}</div></div>`;
+}
+const chain=a=>a.map(stage).join('<div class="fw-arrow">↓</div>');
+function flow(){
+  const rs=rows();
+  const pre=rs.filter(r=>r.g==='pre'), L=rs.filter(r=>r.g==='L'), post=rs.filter(r=>r.g==='post');
+  document.getElementById('fw-flow').innerHTML =
+    chain(pre)+`<div class="fw-arrow">↓</div>`+
+    `<div class="fw-layers"><div class="fw-head">Transformer 层 × ${C.L} · 每层 matmul 参数 ${p(PL)} · ${st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`}</div>`+
+    chain(L)+`</div>`+`<div class="fw-arrow">↓</div>`+chain(post);
+  document.querySelectorAll('#fw-flow .fw-refs b').forEach(b=>{
+    b.addEventListener('mouseenter',ev=>{
+      const k=b.dataset.k;
+      showTip(`<b>${k} = ${REF[k].f}</b><div class="row">commit @${REF[k].sha}</div>`+
+              `<div class="row">:${b.dataset.l}</div>`,ev);});
+    b.addEventListener('mousemove',moveTip);
+    b.addEventListener('mouseleave',()=>tip.style.display='none');
+  });
+  document.getElementById('fw-flownote').textContent =
+    '注：RoPE/RMSNorm/SwiGLU/残差这类逐元素项合计 <0.1% FLOPs，只计带宽不计入总量；预填充注意力按因果掩码平均 S̄=S/2；GQA 不改变 FLOPs，只把 KV 缓存缩到 1/4。';
+}
+
+// ---- legend ----
+document.getElementById('fw-legend').innerHTML = Object.values(KIND).map(
+  k=>`<span><span class="sw" style="background:${k.c}"></span>${k.t}</span>`).join('');
+
+// ---- side cards ----
+document.getElementById('fw-side').innerHTML=`
+<div class="fw-card"><h3>config.json（官方，直译）</h3><div>
+${['H=4096','layers=32','heads=32','KV heads=8（GQA 4:1）','head_dim=128','inter=14336（=3.5H）',
+   'vocab=128256','untied：embed≠lm_head','bf16','ctx=131072','θ=5e5 + llama3 ×8']
+  .map(c=>`<span class="fw-chip">${c}</span>`).join('')}
+</div></div>
+<div class="fw-card"><h3>参数量拆解（与 HF 模型卡 8.03B 一致）</h3><table>
+<tr><td>Embedding V×H</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td>每层 Q,O proj（2×H²）</td><td class="num">${p(2*WQ)}</td></tr>
+<tr><td>每层 K,V proj（2×H×1024）</td><td class="num">${p(2*WK)}</td></tr>
+<tr><td>每层 gate,up,down（3×H×14336）</td><td class="num">${p(3*WF)}</td></tr>
+<tr><td>× 32 层小计（含 norm γ）</td><td class="num">${p(C.L*(PL+2*C.H))}</td></tr>
+<tr><td>lm_head H×V</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td><b>总参数</b></td><td class="num"><b>${(TOT/1e9).toFixed(3)}B</b></td></tr>
+<tr><td>权重显存（bf16）</td><td class="num">${pb(TOT*C.DT)}</td></tr>
+</table></div>
+<div class="fw-card"><h3 id="hPre">预填充</h3><table id="tPre"></table></div>
+<div class="fw-card"><h3 id="hDec">decode · 每个 token</h3><table id="tDec"></table></div>
+<div class="fw-card"><h3>KV cache</h3><table id="tKv"></table></div>`;
+function upd(){
+  const B=st.B, S=st.S, SP=st.SP;
+  document.getElementById('hPre').textContent=`预填充 · B=${B}, S=${S}`;
+  document.getElementById('hDec').textContent=`decode · 每 token · B=${B}, 已生成 S′=${SP}`;
+  const linP=2*B*S*LIN, attP=C.L*4*B*S*(S/2)*C.H, totP=linP+attP;
+  document.getElementById('tPre').innerHTML=`
+<tr><td>token 数 B·S</td><td class="num">${(B*S).toLocaleString()}</td></tr>
+<tr><td>线性投影 2·B·S·${p(LIN)}</td><td class="num">${pf(linP)}</td></tr>
+<tr><td>注意力 ${C.L}×4·B·S·(S/2)·H</td><td class="num">${pf(attP)}</td></tr>
+<tr><td><b>合计</b></td><td class="num"><b>${pf(totP)}</b></td></tr>
+<tr><td>A800(312TF) 理想 / ≈MFU50%</td><td class="num">≈${(totP/312e12).toFixed(2)}s / ≈${(totP/156e12).toFixed(2)}s</td></tr>`;
+  const linD=2*B*LIN, attD=C.L*4*B*SP*C.H, totD=linD+attD;
+  const wB=TOT*C.DT, kvB=B*SP*C.L*2*C.NKV*C.HD*C.DT;
+  document.getElementById('tDec').innerHTML=`
+<tr><td>线性投影 2·B·${p(LIN)}</td><td class="num">${pf(linD)}</td></tr>
+<tr><td>注意力 ${C.L}×4·B·S′·H</td><td class="num">${pf(attD)}</td></tr>
+<tr><td><b>每 token 合计 ≈ 2N</b></td><td class="num"><b>${pf(totD)}</b></td></tr>
+<tr><td>读权重（每步，batch 共享）</td><td class="num">${pb(wB)}</td></tr>
+<tr><td>读 KV B·S′·128KB</td><td class="num">${pb(kvB)}</td></tr>
+<tr><td>访存下限 @2TB/s · 算力 @312TF</td><td class="num">≈${((wB+kvB)/2e12*1e3).toFixed(1)}ms · ${(totD/312e12*1e3).toFixed(2)}ms</td></tr>
+<tr><td>结论</td><td class="num">慢 ${Math.round((wB+kvB)/2e12/(totD/312e12))}× → 带宽受限</td></tr>`;
+  document.getElementById('tKv').innerHTML=`
+<tr><td>每层每 token 2·KV头·d·bf16</td><td class="num">${pb(2*C.NKV*C.HD*C.DT)}</td></tr>
+<tr><td>全模型 32 层</td><td class="num">${pb(C.L*2*C.NKV*C.HD*C.DT)}/token</td></tr>
+<tr><td>S′=${SP} 时</td><td class="num">${pb(SP*C.L*2*C.NKV*C.HD*C.DT)}</td></tr>
+<tr><td>拉满 ctx=131072</td><td class="num">${pb(C.CTX*C.L*2*C.NKV*C.HD*C.DT)}/条序列</td></tr>
+<tr><td>对照：无 GQA（32 KV 头）会是</td><td class="num">${pb(C.CTX*C.L*2*C.NH*C.HD*C.DT)}（×4）</td></tr>`;
+}
+function ctl(){
+  document.getElementById('fw-ctl').innerHTML=
+    `<span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
+    `<label>B <input id="fwB" type="number" value="1" min="1" max="512"></label>`+
+    `<label>预填充 S <input id="fwS" type="number" value="4096" min="1" max="131072" step="512"></label>`+
+    `<label>已生成 S′ <input id="fwSP" type="number" value="4096" min="1" max="131072" step="512"></label>`;
+  const bind=(id,f)=>document.getElementById(id).addEventListener('input',e=>{
+    const v=Math.max(1,Math.floor(+e.target.value||1)); f(v); flow(); upd();});
+  bind('fwB',v=>st.B=v); bind('fwS',v=>st.S=v); bind('fwSP',v=>st.SP=v);
+  const bp=document.getElementById('fw-pre'), bd=document.getElementById('fw-dec');
+  const setM=m=>{st.mode=m; bp.classList.toggle('on',m==='prefill'); bd.classList.toggle('on',m==='decode'); flow();};
+  bp.onclick=()=>setM('prefill'); bd.onclick=()=>setM('decode');
+}
+ctl(); flow(); upd();
+
+// ---- tab switching ----
+const tc=document.getElementById('tab-charts'), tf=document.getElementById('tab-forward');
+const b1=document.getElementById('tb-charts'), b2=document.getElementById('tb-forward');
+const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward';
+  b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');};
+b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
+if(location.hash==='#forward') setTab('forward');
+})();
 </script>
 </body>
 </html>
