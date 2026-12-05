@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（116）
+## category: text-gen（122）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -96,8 +96,14 @@
 | Qwen3 (4B) | qwen | `models/qwen/qwen3-4b` | ✓ |
 | Qwen3 (8B) | qwen | `models/qwen/qwen3-8b` | ✓ |
 | Qwen3-Next (80B-A3B) | qwen | `models/qwen/qwen3-next-80b-a3b` | ✓ |
+| Qwen3.5 (0.8B) | qwen | `models/qwen/qwen3-5-0-8b` | ✓ |
 | Qwen3.5 (122B-A10B) | qwen | `models/qwen/qwen3-5-122b` | ✓ |
+| Qwen3.5 (27B) | qwen | `models/qwen/qwen3-5-27b` | ✓ |
+| Qwen3.5 (2B) | qwen | `models/qwen/qwen3-5-2b` | ✓ |
+| Qwen3.5 (35B-A3B) | qwen | `models/qwen/qwen3-5-35b-a3b` | ✓ |
 | Qwen3.5 (397B) | qwen | `models/qwen/qwen3-5-397b` | ✓ |
+| Qwen3.5 (4B) | qwen | `models/qwen/qwen3-5-4b` | ✓ |
+| Qwen3.5 (9B) | qwen | `models/qwen/qwen3-5-9b` | ✓ |
 | Qwen3.6 (27B) | qwen | `models/qwen/qwen3-6-27b` | ✓ |
 | Qwen3.6 (35B-A3B) | qwen | `models/qwen/qwen3-6-35b-a3b` | ✓ |
 | Qwen3.8 (27B) | qwen | `models/qwen/qwen3-8-27b` | ✓ |
@@ -123,4 +129,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：misc×17, qwen×16, ant×10, tencent×8, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, ant×10, tencent×8, gemma×5, glm×5, kimi×5, minimax×5, nvidia×5, liquid×4, xiaomi×4, cohere×3, deepseek×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
