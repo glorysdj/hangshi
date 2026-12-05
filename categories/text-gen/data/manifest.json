@@ -114,8 +114,8 @@
     "label": "Inkling 2 Mini (26.4B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-mini.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Mini/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/inkling-2-mini",
+    "family": "thinkingmachines",
+    "path": "models/thinkingmachines/inkling-2-mini",
     "date": "2026-11-20",
     "dateSource": "gallery",
     "stats": {
@@ -199,8 +199,8 @@
     "label": "Inkling 2 Small (594B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-small.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Small/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/inkling-2-small",
+    "family": "thinkingmachines",
+    "path": "models/thinkingmachines/inkling-2-small",
     "date": "2026-11-12",
     "dateSource": "gallery",
     "stats": {
@@ -799,8 +799,8 @@
     "label": "Inkling (975B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling.webp",
     "config": "https://hf-mirror.com/thinkingmachines/Inkling/resolve/main/config.json",
-    "family": "ant",
-    "path": "models/ant/inkling",
+    "family": "thinkingmachines",
+    "path": "models/thinkingmachines/inkling",
     "date": "2026-07-15",
     "dateSource": "gallery",
     "stats": {
@@ -2531,6 +2531,171 @@
     "stats": {
       "downloads30d": 316119,
       "likes": 1347,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm-2b-128k",
+    "label": "MiniCPM-2B-128k (2.4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM-2B-128k/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm-2b-128k",
+    "date": "2024-04-09",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 1579,
+      "likes": 48,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm-moe-8x2b",
+    "label": "MiniCPM-MoE-8x2B (13.9B-A4.3B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM-MoE-8x2B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm-moe-8x2b",
+    "date": "2024-04-07",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 788,
+      "likes": 47,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm-s-1b-sft",
+    "label": "MiniCPM-S (1B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM-S-1B-sft/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm-s-1b-sft",
+    "date": "2024-06-03",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 712,
+      "likes": 11,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm3-4b",
+    "label": "MiniCPM3 (4B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM3-4B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm3-4b",
+    "date": "2024-09-03",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 6759,
+      "likes": 358,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm4-0-5b",
+    "label": "MiniCPM4 (0.5B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM4-0.5B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm4-0-5b",
+    "date": "2025-06-05",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 12207,
+      "likes": 80,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm4-8b",
+    "label": "MiniCPM4 (8B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM4-8B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm4-8b",
+    "date": "2025-06-05",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 7412,
+      "likes": 204,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm4-1-8b",
+    "label": "MiniCPM4.1 (8B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM4.1-8B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm4-1-8b",
+    "date": "2025-09-02",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 5782,
+      "likes": 227,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm-sala",
+    "label": "MiniCPM-SALA (8B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM-SALA/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm-sala",
+    "date": "2026-02-11",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 4194,
+      "likes": 519,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm5-1b",
+    "label": "MiniCPM5 (1B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM5-1B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm5-1b",
+    "date": "2026-05-21",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 252725,
+      "likes": 992,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm5-2b",
+    "label": "MiniCPM5 (2B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM5-2B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm5-2b",
+    "date": "2026-09-06",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 1075416,
+      "likes": 1398,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "minicpm5-15b-a2-5b",
+    "label": "MiniCPM5 (15B-A2.5B)",
+    "figure": null,
+    "config": "https://hf-mirror.com/openbmb/MiniCPM5-15B-A2.5B/resolve/main/config.json",
+    "family": "minicpm",
+    "path": "models/minicpm/minicpm5-15b-a2-5b",
+    "date": "2026-11-18",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 3773,
+      "likes": 679,
       "src": "hf"
     }
   }

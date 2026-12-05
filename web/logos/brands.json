@@ -88,6 +88,11 @@
     "logo": "meta.svg",
     "colorSource": "known"
   },
+  "minicpm": {
+    "color": "#00d2ec",
+    "logo": "minicpm.png",
+    "colorSource": "logo-sample"
+  },
   "minimax": {
     "color": "#f8514a",
     "logo": "minimax.jpg",
@@ -136,6 +141,11 @@
     "color": "#0051d8",
     "logo": "tencent.png",
     "colorSource": "logo-sample"
+  },
+  "thinkingmachines": {
+    "color": "#8a8a8a",
+    "logo": "thinkingmachines.webp",
+    "colorSource": "none"
   },
   "upstage": {
     "color": "#7a5bf4",

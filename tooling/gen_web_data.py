@@ -8,12 +8,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "data"
 
 FAM_NAME = {
- 'qwen':'Qwen','ant':'Ant (Ling/Inkling)','kimi':'Kimi/Moonshot','deepseek':'DeepSeek',
+ 'qwen':'Qwen','ant':'Ant (Ling)','kimi':'Kimi/Moonshot','deepseek':'DeepSeek',
  'glm':'GLM (Zhipu)','minimax':'MiniMax','tencent':'Tencent (Hy/Hunyuan)','llama':'Llama',
+ # Inkling moved out of ant into thinkingmachines (HF org: thinkingmachines)
  'openai':'OpenAI (GPT-OSS)','mistral':'Mistral','gemma':'Gemma','nvidia':'NVIDIA',
  'xiaomi':'Xiaomi MiMo','liquid':'Liquid AI','cohere':'Cohere','nanbeige':'Nanbeige',
  'ai2':'AI2','meituan':'Meituan LongCat','meta':'Meta','stepfun':'StepFun',
  'sarvam':'Sarvam','amazon':'Amazon','arcee':'Arcee','baidu':'Baidu','community':'Community',
+ 'thinkingmachines':'Thinking Machines','minicpm':'MiniCPM',
  'fdtn':'FDTN','gigachat':'GigaChat','ibm':'IBM','jetbrains':'JetBrains',
  'reflection':'Reflection','upstage':'Upstage','weibo':'Weibo','misc':'Misc',
 }
@@ -36,6 +38,10 @@ OVERRIDE_SIZE_B = {
  'gpt-oss-safeguard-20b': (20.0, 3.6), 'gpt-oss-safeguard-120b': (117.0, 5.1),
  'mixtral-8x7b': (47.0, 13.0), 'mixtral-8x7b-instruct': (47.0, 13.0),
  'mixtral-8x22b': (141.0, 39.0),
+ # README labels 'MiniCPM-2B' parses to 2.0; official figure is 2.4B
+ 'minicpm-2b-128k': (2.4, None),
+ # label '8x2B' misparses; total/active from config structure (27.7GB bf16 repo)
+ 'minicpm-moe-8x2b': (13.9, 4.3),
 }
 # size must be a standalone token like "12B" / "1.6T": the trailing \b stops
 # the "2 T" in "Mellum2 Thinking" from parsing (T glued into "Thinking")
@@ -151,28 +157,8 @@ def main():
                 'hasConfig': (d / 'config.json').exists(),
                 'figure': f"{cat_dir.name}/{e['path']}/architecture.webp" if (d / 'architecture.webp').exists() else None,
             })
-    # display-only fold: small families become "Other", but any family whose
-    # models have a gallery figure keeps its own row (misc ones get a row each)
-    from collections import Counter
-    cnt = Counter(r['family'] for r in rows)
-    hasfig = {}
-    for r in rows:
-        if r['figure']:
-            hasfig[r['family']] = True
-    small_of = {id(r): (r['family'] == 'misc' or cnt[r['family']] <= 2)
-                for r in rows}
-    for r in rows:
-        small = small_of[id(r)]
-        if not small:
-            continue
-        if r['family'] == 'misc':
-            if r['figure']:  # misc model with a gallery figure: own row
-                r['family'] = r['key']
-                r['familyName'] = re.sub(r'\s*\([^)]*\)\s*$', '', r['label'])
-            else:
-                r['family'], r['familyName'] = 'other', 'Other'
-        elif not hasfig.get(r['family']):
-            r['family'], r['familyName'] = 'other', 'Other'
+    # rows keep their real family: the site groups non-pinned families into a
+    # single "Other" band client-side (labels get a "Family/" prefix there)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'models.json').write_text(json.dumps(rows, ensure_ascii=False))
     print('wrote', len(rows), 'rows;', sum(1 for r in rows if r['totalB'] is None), 'without size')
