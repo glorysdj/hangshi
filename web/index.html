@@ -40,7 +40,7 @@
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
-  .hllab { fill: var(--text-primary); font-size:11px; font-weight:700; }
+  .hllab { fill: var(--text-primary); font-size:11px; font-weight:400; }
   .modelab { fill: var(--text-secondary); font-size:9.5px; }
   #tip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-radius:8px;
@@ -90,6 +90,27 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const el = (t,a={}) => { const n=document.createElementNS(SVGNS,t);
   for(const k in a) n.setAttribute(k,a[k]); return n; };
 
+// label painter: only parameter tokens ("230B", "1T", "A10B") are bold;
+// names, dashes and tokens like "8x22B" stay plain; no backgrounds anywhere
+const SIZE_TOK = /(?<![a-zA-Z0-9])(A?\d+(?:\.\d+)?[BT])/;
+// pinned-family highlighted labels get a yellow chip behind the text;
+// the chip is sized by measuring the rendered text, so it hugs the glyphs
+function addLabel(svg, name, x, y, anchor, hl, chip){
+  const t = el('text',{x, y, 'text-anchor':anchor, class: hl ? 'hllab' : 'modelab'});
+  name.split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
+    const s = el('tspan', i%2 ? {'font-weight':'700'} : {});
+    s.textContent = p; t.appendChild(s);
+  });
+  if(chip){
+    t.setAttribute('fill','#1f1a10');
+    svg.appendChild(t);
+    const w = t.getComputedTextLength();
+    const x0 = anchor==='start' ? x : x-w;
+    svg.insertBefore(el('rect',{x:x0-2, y:y-9, width:w+4, height:12, rx:3,
+      fill: chip===2 ? '#a6d96a' : '#f2c94c'}), t);
+  } else svg.appendChild(t);
+}
+
 function xpos(v, x0, seg){
   for(let i=0;i<TICKS.length-1;i++)
     if(v<=TICKS[i+1]) return x0+seg*i + seg*(v-TICKS[i])/(TICKS[i+1]-TICKS[i]);
@@ -107,6 +128,18 @@ Promise.all([
     `${placed.length} 个模型 / ${new Set(placed.map(r=>r.family)).size} 个家族` +
     (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
 
+  // families with no brand color: stable hue hashed from the slug
+  // (same family keeps the same color across all three charts)
+  const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
+                   '#6f5fc4','#c2579b','#8a6d3b','#4fae7f','#b8452e','#5b6ee1'];
+  const colorOf = f => {
+    const c = BRANDS[f] && BRANDS[f].color;
+    // '#8a8a8a' in brands.json is a "no known brand color" placeholder, not a color
+    if(c && c.toLowerCase() !== '#8a8a8a') return c;
+    let h = 0; for(const ch of f) h = (h*31 + ch.charCodeAt(0)) >>> 0;
+    return PALETTE[h % PALETTE.length];
+  };
+
   let mode = 'date';
   function render(mode){
   const famLatest = {};
@@ -116,6 +149,10 @@ Promise.all([
     'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
     'openai','llama','thinkingmachines','minicpm']);
   const inTop = r => TOP.has(r.family);
+  const NOW3M = new Date(Date.now()-92*864e5).toISOString().slice(0,10);
+  // chip codes: 0 none, 1 yellow (pinned-family highlight), 2 green ("Flash" models released within 3 months)
+  const chipOf = r => /flash/i.test(r.label) && (r.date||'')>=NOW3M ? 2
+                    : (r.hl && inTop(r)) ? 1 : 0;
   // pinned families get own rows (newest first); everything else shares one
   // "Other" band 8 rows tall, labels prefixed "Family/"
   const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
@@ -134,7 +171,7 @@ Promise.all([
     const p = prefOf(r);
     // skip the prefix when the model name already carries the family
     const strip = s => s.toLowerCase().replace(/[\s\/-]/g,'');
-    return strip(n).includes(strip(p)) ? n : p+'/'+n;
+    return strip(n).startsWith(strip(p)) ? n : p+'/'+n;
   };
   const L=170, R=30, T=34, BOT=44, ROW=44, seg=118, segT=200;
   const segQ = segT;                     // 2026 quarterly segment
@@ -286,7 +323,7 @@ Promise.all([
     return rank(a)-rank(b) || (a.date||'').localeCompare(b.date||'');
   });
   drawOrder.forEach(r=>{
-    const fill = (BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
+    const fill = colorOf(r.family);
     // on the time axis, mark AREA is proportional to total params (sqrt scaling)
     const szf = szfOf(r);
     // one shape for all models (MoE is told apart by the -AxxB in its name)
@@ -313,38 +350,47 @@ Promise.all([
     const marks = placed.filter(r=>bandIdx(r.family)===fi)
                         .map(r=>({x:r.dx, y:r.dy, mr:r.mr||7.5, self:r}));
     list.map((r,i)=>({r,name:names[i]}))
-        .sort((a,b)=>(b.r.hl?1:0)-(a.r.hl?1:0) ||
-                     (b.r.date||'').localeCompare(a.r.date||''))  // hl & newest claim first
+        .sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||'') ||
+                     (b.r.hl?1:0)-(a.r.hl?1:0))  // newest models claim label slots first
         .forEach(({r,name})=>{
-          const w = r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5;
           const dy = r.dy, dx = r.dx;
+          const band = fams[fi]==='other';
+          const chip = chipOf(r);
+          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (chip?6:0);
           // candidates ordered by distance from the dot: right first, then left, then up/down
+          // the Other band searches a much wider field (it is 8 rows tall)
+          const oyL = band ? [0,-13,13,-26,26,-39,39,-52,52,-65,65] : [0,-13,13,-26,26];
+          const stL = band ? [0,20,45,75,110,150] : [0,20,45,75];
           const cand = [];
           for(const [sx,anchor] of [[10,'start'],[-10,'end']])
-            for(const oy of [0,-13,13,-26,26])
-              for(const step of [0,20,45,75])
+            for(const oy of oyL)
+              for(const step of stL)
                 cand.push({x: dx + sx + (sx>0? step : -step), y: dy + oy + 3.5,
                            anchor, d: Math.abs(sx+ (sx>0?step:-step)) + Math.abs(oy)});
+          cand.sort((a,b)=>a.d-b.d);
           const hh = r.hl ? [9,3] : [7.5,2.5];
           const rectOf = c => c.anchor==='end'
             ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
-          let best = null;
-          for(const c of cand.sort((a,b)=>a.d-b.d)){
-            if(c.anchor==='start' && c.x + w > rightEdge + 14) continue;
-            if(c.anchor==='end'   && c.x - w < L - 60) continue;
+          const fits = c => {                       // in-bounds & clear of other labels
+            if(c.anchor==='start' && c.x + w > rightEdge + 14) return false;
+            if(c.anchor==='end'   && c.x - w < L - 60) return false;
             const [x0,y0,x1,y1] = rectOf(c);
-            if(y0 < bandTop(fi) - 4 || y1 > bandTop(fi) + RH(fams[fi]) + 6) continue; // stay in row band
-            let ok = true;
-            for(const m of marks){
-              if(m.self===r) continue;
+            if(y0 < bandTop(fi) - 4 || y1 > bandTop(fi) + RH(fams[fi]) + 6) return false;
+            return !placedRects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2);
+          };
+          const marksClear = c => {
+            const [x0,y0,x1,y1] = rectOf(c);
+            return !marks.some(m=>{
+              if(m.self===r) return false;
               const mrr=m.mr+2;
-              if(m.x+mrr > x0-4 && m.x-mrr < x1+4 && m.y+mrr > y0-2 && m.y-mrr < y1+2){ ok=false; break; }
-            }
-            if(ok) for(const q of placedRects){
-              if(q[2] > x0-4 && q[0] < x1+4 && q[3] > y0-2 && q[1] < y1+2){ ok=false; break; }
-            }
-            if(ok){ best = c; break; }
-          }
+              return m.x+mrr > x0-4 && m.x-mrr < x1+4 && m.y+mrr > y0-2 && m.y-mrr < y1+2;
+            });
+          };
+          const clean = c => fits(c) && marksClear(c);
+          let best = cand.find(clean);
+          // dense band fallback: labels must stay apart from each other, but may
+          // cross over other models' dots — showing beats hiding
+          if(!best && band) best = cand.find(c=>fits(c));
           // no clean slot: hl labels always place (forced right/left), but
           // plain labels are dropped — newer ones claimed the slots first
           if(!best){
@@ -377,9 +423,7 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          const t = el('text',{x:best.x, y:best.y, 'text-anchor':best.anchor,
-            class: r.hl ? 'hllab' : 'modelab'});
-          t.textContent = name; svg.appendChild(t);
+          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip);
         });
   });
 
@@ -443,7 +487,7 @@ Promise.all([
         stroke:'#8a8a8a','stroke-width':2,'stroke-opacity':.3}));
     });
     [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
-      const fill=(BRANDS[r.family]&&BRANDS[r.family].color)||'#8a8a8a';
+      const fill=colorOf(r.family);
       const f=szf(r);
       const m=el('circle',{cx:r.sx,cy:r.sy,r:(r.hl?7.5:6)*f,fill,
         stroke:'var(--surface-1)','stroke-width':2});
@@ -461,7 +505,7 @@ Promise.all([
     const rects=[];
     scored.filter(r=>r.hl).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
       .forEach(r=>{
-        const name=fullName(r), w=name.length*6.8+8;
+        const name=fullName(r), chip=chipOf(r)||inTop(r), w=name.length*6.8+8+(chip?6:0);
         for(const [sx,anchor] of [[10,'start'],[-10,'end']]){
           let done=false;
           for(const oy of [0,-14,14,-28,28]){
@@ -472,8 +516,7 @@ Promise.all([
             if(rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2)) continue;
             if(spots.some(p=>p.x+p.mr>x0-4 && p.x-p.mr<x1+4 && p.y+p.mr>y0-2 && p.y-p.mr<y1+2
                              && Math.hypot(p.x-r.sx, p.y-r.sy)>p.mr+r.smr)) continue;
-            const t=el('text',{x:cx,y:cy,'text-anchor':anchor,class:'hllab'});
-            t.textContent=name; svg.appendChild(t);
+            addLabel(svg,name,cx,cy,anchor,true,chip);
             rects.push([x0,y0,x1,y1]); done=true; break;
           }
           if(done) break;

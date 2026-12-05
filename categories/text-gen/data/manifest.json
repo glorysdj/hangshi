@@ -29,8 +29,8 @@
     "label": "OpenEuroLLM Prelude (9B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/openeurollm-prelude-9b.webp",
     "config": "https://hf-mirror.com/openeurollm/prelude-base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/openeurollm-prelude-9b",
+    "family": "openeurollm",
+    "path": "models/openeurollm/openeurollm-prelude-9b",
     "date": "2026-12-02",
     "dateSource": "gallery",
     "stats": {
@@ -144,8 +144,8 @@
     "label": "Olala v1.0 Mini (7A1B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olala-v1-0-mini-7a1b.webp",
     "config": "https://hf-mirror.com/OVHaiLLM/Olala-v1.0-mini-7A1B/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/olala-v1-0-mini-7a1b",
+    "family": "ovhaimlm",
+    "path": "models/ovhaimlm/olala-v1-0-mini-7a1b",
     "date": "2026-11-19",
     "dateSource": "gallery",
     "stats": {
@@ -174,8 +174,8 @@
     "label": "Datology XL (30B-A3B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/datology-xl-30b-a3b.webp",
     "config": null,
-    "family": "misc",
-    "path": "models/misc/datology-xl-30b-a3b",
+    "family": "datologyai",
+    "path": "models/datologyai/datology-xl-30b-a3b",
     "date": "2026-11-16",
     "dateSource": "gallery"
   },
@@ -214,8 +214,8 @@
     "label": "Nous Research Arete (27B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nous-research-arete-27b.webp",
     "config": "https://hf-mirror.com/NousResearch/Arete-27B/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/nous-research-arete-27b",
+    "family": "nous",
+    "path": "models/nous/nous-research-arete-27b",
     "date": "2026-11-06",
     "dateSource": "gallery",
     "stats": {
@@ -319,8 +319,8 @@
     "label": "Domyn Edge (3.93B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/domyn-edge-3-93b.webp",
     "config": "https://hf-mirror.com/domyn/Domyn-Edge-Base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/domyn-edge-3-93b",
+    "family": "domyn",
+    "path": "models/domyn/domyn-edge-3-93b",
     "date": "2026-10-20",
     "dateSource": "gallery",
     "stats": {
@@ -349,8 +349,8 @@
     "label": "Recursive Flint (40B-A2.5B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
     "config": "https://hf-mirror.com/RecursiveSI/flint/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/recursive-flint-40b-a2-5b",
+    "family": "recursive",
+    "path": "models/recursive/recursive-flint-40b-a2-5b",
     "date": "2026-10-18",
     "dateSource": "gallery",
     "stats": {
@@ -364,8 +364,8 @@
     "label": "Dory1.0 (4B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/dory-1-0-4b.webp",
     "config": "https://hf-mirror.com/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/dory1-0-4b",
+    "family": "nvidia",
+    "path": "models/nvidia/dory1-0-4b",
     "date": "2026-10-16",
     "dateSource": "gallery",
     "stats": {
@@ -439,8 +439,8 @@
     "label": "Kolibri-1 (78B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
     "config": "https://hf-mirror.com/Aleph-Alpha/Kolibri-1/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/kolibri-1-78b",
+    "family": "alephalpha",
+    "path": "models/alephalpha/kolibri-1-78b",
     "date": "2026-10-03",
     "dateSource": "gallery",
     "stats": {
@@ -454,8 +454,8 @@
     "label": "Naive-N0.5-Flash (309B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/naive-n0-5-flash-309b.webp",
     "config": "https://hf-mirror.com/NaiveAI/Naive-N0.5-Flash/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/naive-n0-5-flash-309b",
+    "family": "naiveai",
+    "path": "models/naiveai/naive-n0-5-flash-309b",
     "date": "2026-09-27",
     "dateSource": "gallery",
     "stats": {
@@ -484,8 +484,8 @@
     "label": "AliceAI-Foundation (80B-A3B-Base)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/aliceai-foundation-80b-a3b-base.webp",
     "config": "https://hf-mirror.com/yandex/AliceAI-Foundation-80B-A3B-Base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/aliceai-foundation-80b-a3b-base",
+    "family": "yandex",
+    "path": "models/yandex/aliceai-foundation-80b-a3b-base",
     "date": "2026-09-21",
     "dateSource": "gallery",
     "stats": {
@@ -604,8 +604,8 @@
     "label": "Ornith 1.5 (35B-A3B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ornith-1-5-35b-a3b.webp",
     "config": "https://hf-mirror.com/ornith-ai/Ornith-1.5-35B-A3B/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/ornith-1-5-35b-a3b",
+    "family": "ornith",
+    "path": "models/ornith/ornith-1-5-35b-a3b",
     "date": "2026-08-23",
     "dateSource": "gallery",
     "stats": {
@@ -694,8 +694,8 @@
     "label": "Instella-MoE (16B-A3B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/instella-moe-16b-a3b.webp",
     "config": "https://hf-mirror.com/amd/Instella-MoE-16B-A3B-Base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/instella-moe-16b-a3b",
+    "family": "amd",
+    "path": "models/amd/instella-moe-16b-a3b",
     "date": "2026-07-24",
     "dateSource": "gallery",
     "stats": {
@@ -754,8 +754,8 @@
     "label": "Motif 3 Beta (314B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/motif-3-beta.webp",
     "config": "https://hf-mirror.com/Motif-Technologies/Motif-3-Beta/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/motif-3-beta",
+    "family": "motif",
+    "path": "models/motif/motif-3-beta",
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
@@ -784,8 +784,8 @@
     "label": "BTL-3 (27B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/btl-3-27b.webp",
     "config": "https://hf-mirror.com/badtheorylabs/BTL-3/resolve/main/adapter_config.json",
-    "family": "misc",
-    "path": "models/misc/btl-3-27b",
+    "family": "badtheorylabs",
+    "path": "models/badtheorylabs/btl-3-27b",
     "date": "2026-07-20",
     "dateSource": "gallery",
     "stats": {
@@ -814,8 +814,8 @@
     "label": "Soofi S (30B-A3B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/soofi.webp",
     "config": "https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/soofi-s-30b-a3b",
+    "family": "soofi",
+    "path": "models/soofi/soofi-s-30b-a3b",
     "date": "2026-07-10",
     "dateSource": "gallery",
     "stats": {
@@ -904,8 +904,8 @@
     "label": "North Mini Code (30B-A3B)",
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
     "config": "https://hf-mirror.com/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/north-mini-code-30b-a3b",
+    "family": "cohere",
+    "path": "models/cohere/north-mini-code-30b-a3b",
     "date": "2026-06-05",
     "dateSource": "gallery",
     "stats": {
@@ -2325,36 +2325,6 @@
     }
   },
   {
-    "key": "gpt-oss-safeguard-20b",
-    "label": "GPT-OSS-Safeguard 20B",
-    "family": "openai",
-    "path": "models/openai/gpt-oss-safeguard-20b",
-    "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-20b/resolve/main/config.json",
-    "date": "2025-10",
-    "dateSource": "manual-public",
-    "stats": {
-      "downloads30d": 52185,
-      "likes": 284,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "gpt-oss-safeguard-120b",
-    "label": "GPT-OSS-Safeguard 120B",
-    "family": "openai",
-    "path": "models/openai/gpt-oss-safeguard-120b",
-    "figure": null,
-    "config": "https://hf-mirror.com/openai/gpt-oss-safeguard-120b/resolve/main/config.json",
-    "date": "2025-10",
-    "dateSource": "manual-public",
-    "stats": {
-      "downloads30d": 24666,
-      "likes": 119,
-      "src": "hf"
-    }
-  },
-  {
     "key": "mistral-7b-v0.1",
     "label": "Mistral-7B v0.1",
     "family": "mistral",
@@ -2700,27 +2670,12 @@
     }
   },
   {
-    "key": "ernie-5-5-flash-preview",
-    "label": "ERNIE 5.5 Flash-Preview (280B)",
-    "figure": null,
-    "config": "https://hf-mirror.com/baidu/ERNIE-5.5-Flash-Preview/resolve/main/config.json",
-    "family": "baidu",
-    "path": "models/baidu/ernie-5-5-flash-preview",
-    "date": "2026-11-23",
-    "dateSource": "hf-created",
-    "stats": {
-      "downloads30d": 12838,
-      "likes": 430,
-      "src": "hf"
-    }
-  },
-  {
     "key": "flint-v1-1",
     "label": "Recursive Flint v1.1 (40B-A2.5B)",
     "figure": null,
     "config": "https://hf-mirror.com/RecursiveSI/flint-v1.1/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/flint-v1-1",
+    "family": "recursive",
+    "path": "models/recursive/flint-v1-1",
     "date": "2026-12-02",
     "dateSource": "hf-created",
     "stats": {
@@ -2734,8 +2689,8 @@
     "label": "InfiX-V1 (209B-A14B)",
     "figure": null,
     "config": "https://hf-mirror.com/InfiX-ai/InfiX-V1-base/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/infix-v1-base",
+    "family": "infix",
+    "path": "models/infix/infix-v1-base",
     "date": "2026-11-20",
     "dateSource": "hf-created",
     "stats": {
@@ -2749,8 +2704,8 @@
     "label": "FLUNG (9B)",
     "figure": null,
     "config": "https://hf-mirror.com/black-forest-labs/flung-8b/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/flung-8b",
+    "family": "blackforest",
+    "path": "models/blackforest/flung-8b",
     "date": "2026-12-04",
     "dateSource": "hf-created",
     "stats": {
@@ -2771,36 +2726,6 @@
     "stats": {
       "downloads30d": 7515,
       "likes": 58,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "medgemma-2-e4b-it",
-    "label": "MedGemma 2 (E4B)",
-    "figure": null,
-    "config": "https://hf-mirror.com/google/medgemma-2-E4B-it/resolve/main/config.json",
-    "family": "gemma",
-    "path": "models/gemma/medgemma-2-e4b-it",
-    "date": "2026-12-01",
-    "dateSource": "hf-created",
-    "stats": {
-      "downloads30d": 1886,
-      "likes": 188,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "medgemma-2-26b-a4b-it",
-    "label": "MedGemma 2 (26B-A4B)",
-    "figure": null,
-    "config": "https://hf-mirror.com/google/medgemma-2-26B-A4B-it/resolve/main/config.json",
-    "family": "gemma",
-    "path": "models/gemma/medgemma-2-26b-a4b-it",
-    "date": "2026-12-01",
-    "dateSource": "hf-created",
-    "stats": {
-      "downloads30d": 2280,
-      "likes": 286,
       "src": "hf"
     }
   },
@@ -2839,8 +2764,8 @@
     "label": "Caveling 2 Mini (~25B)",
     "figure": null,
     "config": "https://hf-mirror.com/caveman-so/caveling-2-mini/resolve/main/config.json",
-    "family": "misc",
-    "path": "models/misc/caveling-2-mini",
+    "family": "caveman",
+    "path": "models/caveman/caveling-2-mini",
     "date": "2026-11-29",
     "dateSource": "hf-created",
     "stats": {
