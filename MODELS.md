@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（141）
+## category: text-gen（154）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -66,6 +66,19 @@
 | LFM2.5 (350M) | liquid | `models/liquid/lfm2-5-350m` | ✓ |
 | LFM2.5 (8B-A1B) | liquid | `models/liquid/lfm2-5-8b-a1b` | ✓ |
 | LFM3 (1.7B) | liquid | `models/liquid/lfm3-1-7b` | ✓ |
+| Llama 3.1 405B-Instruct | llama | `models/llama/llama-3.1-405b` | ✓ |
+| Llama 3.1 70B-Instruct | llama | `models/llama/llama-3.1-70b` | ✓ |
+| Llama 3.1 8B-Instruct | llama | `models/llama/llama-3.1-8b` | ✓ |
+| Llama 3.2 1B-Instruct | llama | `models/llama/llama-3.2-1b` | ✓ |
+| Llama 3.2 3B-Instruct | llama | `models/llama/llama-3.2-3b` | ✓ |
+| Llama 3.3 70B-Instruct | llama | `models/llama/llama-3.3-70b` | ✓ |
+| Llama 4 Maverick-17B-128E | llama | `models/llama/llama-4-maverick` | ✓ |
+| Llama 4 Scout-17B-16E | llama | `models/llama/llama-4-scout` | ✓ |
+| Llama-2 13B | llama | `models/llama/llama-2-13b` | ✓ |
+| Llama-2 70B | llama | `models/llama/llama-2-70b` | ✓ |
+| Llama-2 7B | llama | `models/llama/llama-2-7b` | ✓ |
+| Meta-Llama-3 70B | llama | `models/llama/llama-3-70b` | ✓ |
+| Meta-Llama-3 8B | llama | `models/llama/llama-3-8b` | ✓ |
 | LongCat-2.5 (1.6T-A48B) | meituan | `models/meituan/longcat-2-5-1-6t-a48b` | ✓ |
 | LongCat-Flash-Lite (68.5B-A3B) | meituan | `models/meituan/longcat-flash-lite-68-5b-a3b` | ✓ |
 | Muse Glimmer (30B) | meta | `models/meta/muse-glimmer-30b` | ✓ |
@@ -148,4 +161,4 @@
 | Xiaomi MiMo-V2.6-Flash-RL (309B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b` | ✓ |
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 
-家族数量：qwen×22, misc×17, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
+家族数量：qwen×22, misc×17, llama×13, ant×10, kimi×10, deepseek×9, glm×9, minimax×8, tencent×8, gemma×5, nvidia×5, xiaomi×5, liquid×4, cohere×3, nanbeige×3, ai2×2, meituan×2, meta×2, mistral×2, sarvam×2, stepfun×2, amazon×1, arcee×1, baidu×1, community×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, reflection×1, upstage×1, weibo×1
