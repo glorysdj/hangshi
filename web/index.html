@@ -1068,7 +1068,9 @@ function qwen36Model(C){
   kvRow:`读 KV（${NF} 层 GQA）+ GDN state（${NL} 层·常数）`,
   attFlops:(B,Q,sq)=>NF*4*B*Q*sq*C.NH*C.HD,
   arch:{img:C.moe?'arch/qwen3-6-35b-a3b.webp':'arch/qwen3-6-27b.webp',
-   note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen3.6 ${C.moe?'35B-A3B':'27B'}」条目；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen3-6-${C.moe?'35b-a3b':'27b'}/" target="_blank" rel="noopener">原条目</a>`},
+   note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen3.6 ${C.moe?'35B-A3B':'27B'}」条目；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen3-6-${C.moe?'35b-a3b':'27b'}/" target="_blank" rel="noopener">原条目</a>`,
+   pipe:{img:C.moe?'arch/qwen36-35b-a3b-pipeline.png':'arch/qwen36-27b-pipeline.png',
+    note:`自绘前向管线图 · 混合注意力双轨：每 4 层 3×Gated DeltaNet ∥ 1×带输出门 GQA（${C.moe?'16Q/2KV · MoE 256选8+共享专家':'24Q/4KV · dense FFN I=17408'}）×${C.L} 层 · 每盒装计算式/矩阵流（[B,S,·]⊗Wᵀ[乘序]）/weight/flops · 数字由官方 config 推导（InfoQ 方法）`}},
   REF:{T:{f:C.moe?'transformers:src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py'
                  :'transformers:src/transformers/models/qwen3_5/modeling_qwen3_5.py',sha:'fbdb715c 2026-12-05'},
        V:{f:'vllm:vllm/model_executor/models/qwen3_5.py（层复用 qwen3_next.py · GDN 在 layers/mamba/gdn/qwen_gdn_linear_attn.py）',sha:'fd197652 2026-12-06'},
