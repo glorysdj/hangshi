@@ -1266,7 +1266,7 @@ function qwen4Model(C){
   arch:{img:'arch/qwen4-35b-a3b.webp',
    note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen4-35B-A3B」条目（每日抓取）；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener">图库</a> · 本页证据链：<a href="https://github.com/glorysdj/hangshi/blob/main/categories/text-gen/models/qwen/qwen4-35b-a3b/source_evidence.md" target="_blank" rel="noopener">source_evidence.md</a>`,
    pipe:{img:'arch/qwen4-35b-a3b-pipeline.png',
-    note:`自绘前向管线图 · QSA/GDN 双轨（10/40 ∥ 30/40）+ 4 流 Hyper-Connections + PLE 旁路（仅第 2 层）+ MoE 8+1 扇出 · 每个模块盒内五要素：计算式 · 权重 shape/参数 · 输入→输出 shape · 右侧实测证据栏 + 每 token 速览（字节对账 diff 0）。<a href="https://github.com/glorysdj/hangshi/blob/main/assets/qwen4-35b-a3b-pipeline.excalidraw" target="_blank" rel="noopener">excalidraw 源（可编辑）</a>`}},
+    note:`自绘前向管线图 · QSA/GDN 双轨（10/40 ∥ 30/40）+ 4 流 Hyper-Connections + PLE 旁路（仅第 2 层）+ MoE 8+1 扇出 · 每个模块盒内：计算式 · 矩阵流（输入 shape ⊗ 权重 → 中间 shape → 输出 shape · 2MNK）· 权重 shape/参数 · 右侧实测证据栏 + 每 token 速览（字节对账 diff 0）。<a href="https://github.com/glorysdj/hangshi/blob/main/assets/qwen4-35b-a3b-pipeline.excalidraw" target="_blank" rel="noopener">excalidraw 源（可编辑）</a>`}},
   REF:{T:{f:'transformers:src/transformers/models/qwen4_moe/modeling_qwen4_moe.py',sha:'cff9901b 2026-12-04'},
        V:{f:'vllm:vllm/models/qwen4_exp/nvidia/model.py（+common/hyperconnection·qsa_indexer·ngram_embedding）',sha:'f7a4f898 2026-12-06'},
        S:{f:'sglang:python/sglang/srt/models/qwen4_exp.py（+ _mtp / _ple_table）',sha:'37c6b4cf 2026-12-03'}},
