@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 **/.venv/
 .claude/settings.local.json
+tooling/excalidraw-export/node_modules/
+tooling/excalidraw-export/package-lock.json

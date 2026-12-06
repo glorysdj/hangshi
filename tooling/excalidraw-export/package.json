@@ -1,0 +1,10 @@
+{
+  "name": "hangshi-excalidraw-export",
+  "private": true,
+  "type": "module",
+  "description": "Headless export of assets/*.excalidraw to PNG via system Chrome",
+  "dependencies": {
+    "@excalidraw/utils": "^0.1.9",
+    "puppeteer-core": "^26.0.0"
+  }
+}
