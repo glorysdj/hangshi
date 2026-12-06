@@ -187,6 +187,10 @@
 <section id="tab-forward" hidden>
   <h2 class="cap" id="cap-fw">Llama-3.1-8B · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
   <div class="sub">数值全部由官方 config.json（H=4096, L=32, heads 32/KV 8, d=128, inter=14336, V=128256）推导；代码锚点 = transformers / vLLM / SGLang main 分支指定 commit，悬停 T·V·S 字母看出处。</div>
+  <details id="pipe">
+    <summary class="cap" style="cursor:pointer">逆向分析管线 —— 本 tab 每张模型图背后的方法（四层证据链 · 字节级对账）</summary>
+    <div class="sub" style="margin:8px 0">① 官方 config → ② transformers forward 源码 → ③ checkpoint 张量名单 + safetensors header 抽样（不下载权重）→ ④ vLLM / SGLang 跨框架比对；推导参数量与 ckpt total_size <b>字节级对账</b>（diff = 0 才算闭环）；结论标注 已证实 / 推断 / 未知；模型架构 ≠ 推理执行图 ≠ 硬件执行。先例：<a href="https://github.com/glorysdj/hangshi/blob/main/categories/text-gen/models/qwen/qwen4-35b-a3b/source_evidence.md" target="_blank">Qwen4-35B-A3B 证据链</a> · <a href="https://github.com/glorysdj/hangshi/blob/main/tooling/derive_qwen4.py" target="_blank">tooling/derive_qwen4.py</a> · <a href="https://github.com/glorysdj/hangshi/blob/main/assets/arch-reverse-pipeline.excalidraw" target="_blank">管线图源（excalidraw）</a></div>
+  </details>
   <div id="fw-ctl"></div>
   <div id="fw-grid">
     <div>

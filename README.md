@@ -6,7 +6,7 @@
 
 **谱系图** = 下面三张图。**模型图**（锚点 `#forward`）= 附上代表模型的架构图（Raschka 图库），并给它做一次 forward，每个算子列出计算式 + `[B,S,·]` shape / FLOPs / 参数量 + 注释，代码出处锚定 transformers / vLLM / SGLang main 分支指定 commit，数值由官方 config 推导（方法：InfoQ《如何定量分析 Llama 3》）。目前有 Llama-3.1-8B（GQA dense）、DeepSeek V3（MLA + MoE，671B-A37B）与 Qwen3.6（混合线性注意力：每 4 层 = 3×Gated DeltaNet + 1×带输出门的 GQA；27B dense 与 35B-A3B MoE 两个入口），其它架构陆续补。🐻‍❄️
 
-**架构逆向 = 四层证据链**（2026-12 起，先例见 Qwen4-35B-A3B 的 `source_evidence.md`）：① 官方 config.json → ② 参考实现 forward 源码（transformers main）→ ③ checkpoint 张量名单 + safetensors header 抽样（只 Range 读 header，不下载权重）→ ④ 跨框架实现比对（vLLM/SGLang，缺失即记「未支持」）。推导参数量与 ckpt `total_size` **字节级对账**（`tooling/derive_qwen4.py`，diff 0 才算闭环）。每条结论标注 **已证实 / 推断 / 未知**，并区分模型架构 ≠ 推理执行图 ≠ 硬件执行。🐻‍❄️
+**架构逆向 = 四层证据链**（2026-12 起，先例见 Qwen4-35B-A3B 的 `source_evidence.md`）：① 官方 config.json → ② 参考实现 forward 源码（transformers main）→ ③ checkpoint 张量名单 + safetensors header 抽样（只 Range 读 header，不下载权重）→ ④ 跨框架实现比对（vLLM/SGLang，缺失即记「未支持」）。推导参数量与 ckpt `total_size` **字节级对账**（`tooling/derive_qwen4.py`，diff 0 才算闭环）。每条结论标注 **已证实 / 推断 / 未知**，并区分模型架构 ≠ 推理执行图 ≠ 硬件执行。管线图源：`assets/arch-reverse-pipeline.excalidraw` + 同名 PNG（excalidraw 打开可编辑）；模型图 tab 顶部有可展开的方法摘要。🐻‍❄️
 
 ## 三张图
 
