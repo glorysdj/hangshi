@@ -1591,11 +1591,22 @@ const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward';
 b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
 const lb=document.createElement('div'); lb.id='fw-lb'; lb.innerHTML='<img alt="放大图">';
 document.body.appendChild(lb);
-lb.addEventListener('click',()=>lb.classList.remove('on'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const lbImg=lb.querySelector('img');
+let z=1,px=0,py=0,drag=null;
+const rz=()=>{lbImg.style.transform=`translate(${px}px,${py}px) scale(${z})`;lb.style.cursor=z>1?'grab':'zoom-out';};
+const rz0=()=>{z=1;px=0;py=0;drag=null;rz();};
+lb.addEventListener('click',e=>{if(z>1&&e.target===lbImg)return;lb.classList.remove('on');rz0();});
+lb.addEventListener('wheel',e=>{e.preventDefault();
+  z=Math.min(8,Math.max(1,z*(e.deltaY<0?1.15:1/1.15)));
+  if(z<=1){px=0;py=0;}
+  rz();},{passive:false});
+lb.addEventListener('pointerdown',e=>{if(z<=1)return;drag={x:e.clientX-px,y:e.clientY-py};lb.style.cursor='grabbing';});
+lb.addEventListener('pointermove',e=>{if(!drag)return;px=e.clientX-drag.x;py=e.clientY-drag.y;rz();});
+lb.addEventListener('pointerup',()=>{if(drag){drag=null;rz();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');rz0();}});
 document.getElementById('fw-side').addEventListener('click',e=>{
   const t=e.target;
-  if(t.tagName==='IMG'){const im=lb.querySelector('img');im.src=t.src;im.alt=t.alt;lb.classList.add('on');}
+  if(t.tagName==='IMG'){lbImg.src=t.src;lbImg.alt=t.alt;rz0();lb.classList.add('on');}
 });
 if(location.hash==='#forward') setTab('forward');
 })();
