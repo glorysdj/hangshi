@@ -1,0 +1,538 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "type": "text", "id": "title", "x": 320, "y": 30, "width": 700, "height": 35,
+      "text": "大模型架构逆向分析管线 · 四层证据链",
+      "originalText": "大模型架构逆向分析管线 · 四层证据链",
+      "fontSize": 28, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#1e40af", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100001, "version": 1, "versionNonce": 100002, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "text", "id": "subtitle", "x": 320, "y": 72, "width": 760, "height": 20,
+      "text": "先例：Qwen/Qwen4-35B-A3B（2026-12-06）· 不下载权重 · 字节级对账 diff = 0 · 结论标注 已证实/推断/未知",
+      "originalText": "先例：Qwen/Qwen4-35B-A3B（2026-12-06）· 不下载权重 · 字节级对账 diff = 0 · 结论标注 已证实/推断/未知",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#64748b", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100003, "version": 1, "versionNonce": 100004, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "ellipse", "id": "repo_ellipse", "x": 60, "y": 250, "width": 220, "height": 130,
+      "strokeColor": "#c2410c", "backgroundColor": "#fed7aa", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100010, "version": 1, "versionNonce": 100011, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "repo_text", "type": "text"},
+        {"id": "arrow_repo_1", "type": "arrow"},
+        {"id": "arrow_repo_2", "type": "arrow"},
+        {"id": "arrow_repo_3", "type": "arrow"},
+        {"id": "arrow_repo_4", "type": "arrow"}
+      ],
+      "link": null, "locked": false
+    },
+    {
+      "type": "text", "id": "repo_text", "x": 90, "y": 285, "width": 160, "height": 60,
+      "text": "模型仓库\nQwen/Qwen4-35B-A3B\n33 shards · 113.6 GB",
+      "originalText": "模型仓库\nQwen/Qwen4-35B-A3B\n33 shards · 113.6 GB",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#374151", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100012, "version": 1, "versionNonce": 100013, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "repo_ellipse", "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev1_label", "x": 360, "y": 118, "width": 210, "height": 64,
+      "strokeColor": "#1e3a5f", "backgroundColor": "#60a5fa", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100020, "version": 1, "versionNonce": 100021, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "ev1_label_text", "type": "text"},
+        {"id": "arrow_repo_1", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev1_label_text", "x": 380, "y": 132, "width": 170, "height": 40,
+      "text": "① 模型元数据\nconfig / 模型卡 / tokenizer",
+      "originalText": "① 模型元数据\nconfig / 模型卡 / tokenizer",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#ffffff", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100022, "version": 1, "versionNonce": 100023, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "ev1_label", "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev1_ev", "x": 600, "y": 110, "width": 330, "height": 80,
+      "strokeColor": "#1e293b", "backgroundColor": "#1e293b", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100024, "version": 1, "versionNonce": 100025, "isDeleted": false, "groupIds": [],
+      "boundElements": [{"id": "arrow_merge_1", "type": "arrow"}], "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev1_ev_text", "x": 612, "y": 120, "width": 306, "height": 60,
+      "text": "\"indexer_budget\": 2048\n\"hc_count\": 4 · \"ple_layer_ids\": [2]\n\"layer_types\": 3×linear + 1×full",
+      "originalText": "\"indexer_budget\": 2048\n\"hc_count\": 4 · \"ple_layer_ids\": [2]\n\"layer_types\": 3×linear + 1×full",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#22c55e", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100026, "version": 1, "versionNonce": 100027, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev2_label", "x": 360, "y": 248, "width": 210, "height": 64,
+      "strokeColor": "#1e3a5f", "backgroundColor": "#60a5fa", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100030, "version": 1, "versionNonce": 100031, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "ev2_label_text", "type": "text"},
+        {"id": "arrow_repo_2", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev2_label_text", "x": 380, "y": 262, "width": 170, "height": 40,
+      "text": "② 参考实现 forward\ntransformers modeling_*.py",
+      "originalText": "② 参考实现 forward\ntransformers modeling_*.py",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#ffffff", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100032, "version": 1, "versionNonce": 100033, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "ev2_label", "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev2_ev", "x": 600, "y": 240, "width": 330, "height": 80,
+      "strokeColor": "#1e293b", "backgroundColor": "#1e293b", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100034, "version": 1, "versionNonce": 100035, "isDeleted": false, "groupIds": [],
+      "boundElements": [{"id": "arrow_merge_2", "type": "arrow"}], "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev2_ev_text", "x": 612, "y": 250, "width": 306, "height": 60,
+      "text": "modeling_qwen4_moe.py @cff9901b:1182\ngroup_budget = 2048 // 4\n→ Top-512 组 → 2048 token KV",
+      "originalText": "modeling_qwen4_moe.py @cff9901b:1182\ngroup_budget = 2048 // 4\n→ Top-512 组 → 2048 token KV",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#93c5fd", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100036, "version": 1, "versionNonce": 100037, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_repo_1", "x": 240, "y": 270, "width": 118, "height": 122,
+      "strokeColor": "#c2410c", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100040, "version": 1, "versionNonce": 100041, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [118, -122]],
+      "startBinding": {"elementId": "repo_ellipse", "focus": 0.3, "gap": 2},
+      "endBinding": {"elementId": "ev1_label", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow", "id": "arrow_repo_2", "x": 282, "y": 300, "width": 76, "height": 18,
+      "strokeColor": "#c2410c", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100042, "version": 1, "versionNonce": 100043, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [76, -18]],
+      "startBinding": {"elementId": "repo_ellipse", "focus": 0.1, "gap": 2},
+      "endBinding": {"elementId": "ev2_label", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "text", "id": "evidence_note", "x": 360, "y": 620, "width": 570, "height": 20,
+      "text": "每个架构结论都能追溯到：具体文件 / 代码行号 / 张量名+shape —— 绝不从模型名猜架构",
+      "originalText": "每个架构结论都能追溯到：具体文件 / 代码行号 / 张量名+shape —— 绝不从模型名猜架构",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#3b82f6", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 100050, "version": 1, "versionNonce": 100051, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev3_label", "x": 360, "y": 378, "width": 210, "height": 64,
+      "strokeColor": "#1e3a5f", "backgroundColor": "#60a5fa", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200010, "version": 1, "versionNonce": 200011, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "ev3_label_text", "type": "text"},
+        {"id": "arrow_repo_3", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev3_label_text", "x": 380, "y": 392, "width": 170, "height": 40,
+      "text": "③ Checkpoint 张量\nindex.json + header 抽样",
+      "originalText": "③ Checkpoint 张量\nindex.json + header 抽样",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#ffffff", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200012, "version": 1, "versionNonce": 200013, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "ev3_label", "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev3_ev", "x": 600, "y": 370, "width": 330, "height": 80,
+      "strokeColor": "#1e293b", "backgroundColor": "#1e293b", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200014, "version": 1, "versionNonce": 200015, "isDeleted": false, "groupIds": [],
+      "boundElements": [{"id": "arrow_merge_3", "type": "arrow"}],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev3_ev_text", "x": 612, "y": 380, "width": 306, "height": 60,
+      "text": "1466 tensors · Range 读 header（不下权重）\nindex_qk_proj [640,2048]\nngram shard_N [1250028,128] ×128",
+      "originalText": "1466 tensors · Range 读 header（不下权重）\nindex_qk_proj [640,2048]\nngram shard_N [1250028,128] ×128",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#22c55e", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200016, "version": 1, "versionNonce": 200017, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev4_label", "x": 360, "y": 508, "width": 210, "height": 64,
+      "strokeColor": "#1e3a5f", "backgroundColor": "#60a5fa", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200020, "version": 1, "versionNonce": 200021, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "ev4_label_text", "type": "text"},
+        {"id": "arrow_repo_4", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev4_label_text", "x": 380, "y": 522, "width": 170, "height": 40,
+      "text": "④ 跨框架比对\nvLLM / SGLang 实现",
+      "originalText": "④ 跨框架比对\nvLLM / SGLang 实现",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#ffffff", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200022, "version": 1, "versionNonce": 200023, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "ev4_label", "lineHeight": 1.25
+    },
+    {
+      "type": "rectangle", "id": "ev4_ev", "x": 600, "y": 500, "width": 330, "height": 80,
+      "strokeColor": "#1e293b", "backgroundColor": "#1e293b", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200024, "version": 1, "versionNonce": 200025, "isDeleted": false, "groupIds": [],
+      "boundElements": [{"id": "arrow_merge_4", "type": "arrow"}],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "ev4_ev_text", "x": 612, "y": 510, "width": 306, "height": 60,
+      "text": "SGLang qwen4_exp.py @37c6b4cf ✓\n(+_mtp / _ple_table：PLE 表 pinned host)\nvLLM：无 qwen4 → 记「未支持」",
+      "originalText": "SGLang qwen4_exp.py @37c6b4cf ✓\n(+_mtp / _ple_table：PLE 表 pinned host)\nvLLM：无 qwen4 → 记「未支持」",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#93c5fd", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200026, "version": 1, "versionNonce": 200027, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_repo_3", "x": 282, "y": 340, "width": 76, "height": 46,
+      "strokeColor": "#c2410c", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200030, "version": 1, "versionNonce": 200031, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [76, 46]],
+      "startBinding": {"elementId": "repo_ellipse", "focus": -0.1, "gap": 2},
+      "endBinding": {"elementId": "ev3_label", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow", "id": "arrow_repo_4", "x": 240, "y": 370, "width": 118, "height": 140,
+      "strokeColor": "#c2410c", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200032, "version": 1, "versionNonce": 200033, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [118, 140]],
+      "startBinding": {"elementId": "repo_ellipse", "focus": -0.3, "gap": 2},
+      "endBinding": {"elementId": "ev4_label", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "rectangle", "id": "recon_hero", "x": 1010, "y": 250, "width": 320, "height": 160,
+      "strokeColor": "#6d28d9", "backgroundColor": "#ddd6fe", "fillStyle": "solid",
+      "strokeWidth": 3, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200040, "version": 1, "versionNonce": 200041, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "recon_text", "type": "text"},
+        {"id": "arrow_merge_1", "type": "arrow"},
+        {"id": "arrow_merge_2", "type": "arrow"},
+        {"id": "arrow_merge_3", "type": "arrow"},
+        {"id": "arrow_merge_4", "type": "arrow"},
+        {"id": "arrow_recon_gate", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "recon_text", "x": 1050, "y": 295, "width": 240, "height": 70,
+      "text": "架构重建\n层拓扑 · 数据流 · 注意力\nMoE · 残差 · 混合塔",
+      "originalText": "架构重建\n层拓扑 · 数据流 · 注意力\nMoE · 残差 · 混合塔",
+      "fontSize": 17, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#6d28d9", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200042, "version": 1, "versionNonce": 200043, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "recon_hero", "lineHeight": 1.25
+    },
+    {
+      "type": "text", "id": "recon_note", "x": 1010, "y": 430, "width": 330, "height": 40,
+      "text": "Qwen4 实例：GDN×30 + QSA×10 · 4-stream Hyper-Connections\nPLE×1（第 2 层）· MTP×1 · 视觉塔×1",
+      "originalText": "Qwen4 实例：GDN×30 + QSA×10 · 4-stream Hyper-Connections\nPLE×1（第 2 层）· MTP×1 · 视觉塔×1",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#6d28d9", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200044, "version": 1, "versionNonce": 200045, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_merge_1", "x": 930, "y": 150, "width": 80, "height": 140,
+      "strokeColor": "#1e3a5f", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200050, "version": 1, "versionNonce": 200051, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [80, 140]],
+      "startBinding": {"elementId": "ev1_ev", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "recon_hero", "focus": 0.4, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow", "id": "arrow_merge_2", "x": 930, "y": 280, "width": 80, "height": 40,
+      "strokeColor": "#1e3a5f", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200052, "version": 1, "versionNonce": 200053, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [80, 40]],
+      "startBinding": {"elementId": "ev2_ev", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "recon_hero", "focus": 0.15, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow", "id": "arrow_merge_3", "x": 930, "y": 410, "width": 80, "height": 30,
+      "strokeColor": "#1e3a5f", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200054, "version": 1, "versionNonce": 200055, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [80, -30]],
+      "startBinding": {"elementId": "ev3_ev", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "recon_hero", "focus": -0.15, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "arrow", "id": "arrow_merge_4", "x": 930, "y": 540, "width": 80, "height": 160,
+      "strokeColor": "#1e3a5f", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 200056, "version": 1, "versionNonce": 200057, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [80, -160]],
+      "startBinding": {"elementId": "ev4_ev", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "recon_hero", "focus": -0.4, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "diamond", "id": "gate_diamond", "x": 1450, "y": 255, "width": 240, "height": 150,
+      "strokeColor": "#b45309", "backgroundColor": "#fef3c7", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300010, "version": 1, "versionNonce": 300011, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "gate_text", "type": "text"},
+        {"id": "arrow_recon_gate", "type": "arrow"},
+        {"id": "arrow_gate_diff", "type": "arrow"},
+        {"id": "arrow_gate_report", "type": "arrow"},
+        {"id": "arrow_loop", "type": "arrow"}
+      ],
+      "link": null, "locked": false, "roundness": null
+    },
+    {
+      "type": "text", "id": "gate_text", "x": 1490, "y": 302, "width": 160, "height": 50,
+      "text": "字节级对账\n推导字节 == total_size ?",
+      "originalText": "字节级对账\n推导字节 == total_size ?",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#b45309", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300012, "version": 1, "versionNonce": 300013, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "gate_diamond", "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_recon_gate", "x": 1330, "y": 330, "width": 118, "height": 0,
+      "strokeColor": "#6d28d9", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300014, "version": 1, "versionNonce": 300015, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [118, 0]],
+      "startBinding": {"elementId": "recon_hero", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "gate_diamond", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "rectangle", "id": "diff_ev", "x": 1420, "y": 90, "width": 330, "height": 80,
+      "strokeColor": "#1e293b", "backgroundColor": "#1e293b", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300020, "version": 1, "versionNonce": 300021, "isDeleted": false, "groupIds": [],
+      "boundElements": [{"id": "arrow_gate_diff", "type": "arrow"}],
+      "link": null, "locked": false, "roundness": {"type": 3}
+    },
+    {
+      "type": "text", "id": "diff_ev_text", "x": 1432, "y": 100, "width": 306, "height": 60,
+      "text": "Σ 推导 = 113,646,523,896 B = total_size\ndiff = 0 ✓（1466 张量全覆盖）\ntooling/derive_qwen4.py",
+      "originalText": "Σ 推导 = 113,646,523,896 B = total_size\ndiff = 0 ✓（1466 张量全覆盖）\ntooling/derive_qwen4.py",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#22c55e", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300022, "version": 1, "versionNonce": 300023, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_gate_diff", "x": 1570, "y": 255, "width": 0, "height": 83,
+      "strokeColor": "#b45309", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300024, "version": 1, "versionNonce": 300025, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [0, -83]],
+      "startBinding": {"elementId": "gate_diamond", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "diff_ev", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "ellipse", "id": "report_ellipse", "x": 1440, "y": 540, "width": 300, "height": 130,
+      "strokeColor": "#047857", "backgroundColor": "#a7f3d0", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300030, "version": 1, "versionNonce": 300031, "isDeleted": false, "groupIds": [],
+      "boundElements": [
+        {"id": "report_text", "type": "text"},
+        {"id": "arrow_gate_report", "type": "arrow"}
+      ],
+      "link": null, "locked": false
+    },
+    {
+      "type": "text", "id": "report_text", "x": 1470, "y": 570, "width": 240, "height": 70,
+      "text": "技术架构报告\noverview.md · architecture.svg\nparam_inventory.json · source_evidence.md",
+      "originalText": "技术架构报告\noverview.md · architecture.svg\nparam_inventory.json · source_evidence.md",
+      "fontSize": 14, "fontFamily": 3, "textAlign": "center", "verticalAlign": "middle",
+      "strokeColor": "#047857", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300032, "version": 1, "versionNonce": 300033, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": "report_ellipse", "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_gate_report", "x": 1570, "y": 405, "width": 0, "height": 133,
+      "strokeColor": "#047857", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300034, "version": 1, "versionNonce": 300035, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [0, 133]],
+      "startBinding": {"elementId": "gate_diamond", "focus": 0, "gap": 2},
+      "endBinding": {"elementId": "report_ellipse", "focus": 0, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "text", "id": "pass_label", "x": 1582, "y": 455, "width": 60, "height": 18,
+      "text": "通过",
+      "originalText": "通过",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#047857", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300036, "version": 1, "versionNonce": 300037, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "arrow", "id": "arrow_loop", "x": 1450, "y": 330, "width": 685, "height": 140,
+      "strokeColor": "#dc2626", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 2, "strokeStyle": "dashed", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300040, "version": 1, "versionNonce": 300041, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false,
+      "points": [[0, 0], [-300, 130], [-685, -10]],
+      "startBinding": {"elementId": "gate_diamond", "focus": 0.2, "gap": 2},
+      "endBinding": {"elementId": "ev2_ev", "focus": 0.5, "gap": 2},
+      "startArrowhead": null, "endArrowhead": "arrow"
+    },
+    {
+      "type": "text", "id": "loop_label", "x": 1000, "y": 465, "width": 300, "height": 18,
+      "text": "对不上 → 回读源码 / 换假设（迭代）",
+      "originalText": "对不上 → 回读源码 / 换假设（迭代）",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#dc2626", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300042, "version": 1, "versionNonce": 300043, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "text", "id": "disc_title", "x": 60, "y": 700, "width": 300, "height": 22,
+      "text": "分析纪律：三个层次不混为一谈",
+      "originalText": "分析纪律：三个层次不混为一谈",
+      "fontSize": 16, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#1e40af", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300050, "version": 1, "versionNonce": 300051, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "ellipse", "id": "dot1", "x": 62, "y": 736, "width": 10, "height": 10,
+      "strokeColor": "#3b82f6", "backgroundColor": "#3b82f6", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300052, "version": 1, "versionNonce": 300053, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false
+    },
+    {
+      "type": "text", "id": "disc1", "x": 82, "y": 730, "width": 460, "height": 20,
+      "text": "模型架构 = 权重定义的计算（本报告层）",
+      "originalText": "模型架构 = 权重定义的计算（本报告层）",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#64748b", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300054, "version": 1, "versionNonce": 300055, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "ellipse", "id": "dot2", "x": 62, "y": 764, "width": 10, "height": 10,
+      "strokeColor": "#3b82f6", "backgroundColor": "#3b82f6", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300056, "version": 1, "versionNonce": 300057, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false
+    },
+    {
+      "type": "text", "id": "disc2", "x": 82, "y": 758, "width": 640, "height": 20,
+      "text": "推理执行图 = 框架实际执行（SGLang 把 PLE ngram 表 pinned host / 可选 fp8）",
+      "originalText": "推理执行图 = 框架实际执行（SGLang 把 PLE ngram 表 pinned host / 可选 fp8）",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#64748b", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300058, "version": 1, "versionNonce": 300059, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "ellipse", "id": "dot3", "x": 62, "y": 792, "width": 10, "height": 10,
+      "strokeColor": "#3b82f6", "backgroundColor": "#3b82f6", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300060, "version": 1, "versionNonce": 300061, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false
+    },
+    {
+      "type": "text", "id": "disc3", "x": 82, "y": 786, "width": 640, "height": 20,
+      "text": "硬件执行 = kernel / 通信层（GDN chunked delta rule…）—— 本管线不覆盖",
+      "originalText": "硬件执行 = kernel / 通信层（GDN chunked delta rule…）—— 本管线不覆盖",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#64748b", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300062, "version": 1, "versionNonce": 300063, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    },
+    {
+      "type": "text", "id": "tag_note", "x": 1440, "y": 700, "width": 330, "height": 40,
+      "text": "结论分级：已证实 = 多源交叉 ✓ · 推断 = 单源 · 未知 = 明说不知道",
+      "originalText": "结论分级：已证实 = 多源交叉 ✓ · 推断 = 单源 · 未知 = 明说不知道",
+      "fontSize": 13, "fontFamily": 3, "textAlign": "left", "verticalAlign": "top",
+      "strokeColor": "#64748b", "backgroundColor": "transparent", "fillStyle": "solid",
+      "strokeWidth": 1, "strokeStyle": "solid", "roughness": 0, "opacity": 100, "angle": 0,
+      "seed": 300064, "version": 1, "versionNonce": 300065, "isDeleted": false, "groupIds": [],
+      "boundElements": null, "link": null, "locked": false, "containerId": null, "lineHeight": 1.25
+    }
+  ],
+  "appState": {"viewBackgroundColor": "#ffffff", "gridSize": 20},
+  "files": {}
+}
