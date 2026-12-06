@@ -1465,8 +1465,6 @@ const MODELS={
       idx2:'1182 select_compression_indices',inj1:'1564 injection',hc2:'1491 GatedResidual · 调用 1567',router:'716-725 TopKRouter',
       exp:'698 experts.gate_up_proj chunk',expU:'698 同一 GEMM chunk',expS:'699',down:'700-701 · 743-745 shared gate',
       inj2:'1570 injection',mixer:'1592/1675 hyper_connection_mixer',lm:'2482 ForCausalLM'}}),
-  q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
-  q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
   q38m:qwen4Model({H:2560,L:48,NH:24,NKV:2,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,E:512,AK:10,EI:640,SEI:640,
     IHN:4,IHK:1,IHD:128,GR:4,BUD:2048,HCN:4,HCL:320,PCK:4,PED:2560,NGROWS:320001536,NGHED:160,
     V:248320,DT:2,CTX:262144,
@@ -1485,6 +1483,8 @@ const MODELS={
       idx2:'805 select_compression_indices',inj1:'1240/1529 injection',hc2:'1213 GatedResidual · 调用 1532',router:'1170 TopKRouter',
       exp:'1139/1161 gate_up_proj',expU:'1161 同一 GEMM',expS:'1161 SiLU',down:'1131 Experts · 1197/1206 shared gate',
       inj2:'1535 injection',mixer:'1604/1687 hyper_connection_mixer',lm:'2607 ForConditionalGeneration'}}),
+  q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
+  q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
   dsv3:dsModel(),
   llama31:llamaModel()};
 let cur=MODELS.q4m;
