@@ -26,6 +26,12 @@
 
 本地预览：`cd web && python3 -m http.server 8021`，打开 http://127.0.0.1:8021/ ，模型图在 http://127.0.0.1:8021/#forward 🐻‍❄️
 
+## 模型图 sample · Qwen4-35B-A3B 前向管线
+
+「模型图」tab 的 sample（自绘，非 Raschka 图库）：左 = 前向主管线，每 4 层 = 3×GDN + 1×QSA 双轨、Hyper-Connections 4 流残差、PLE 旁路（仅第 2 层）、MoE 8+1 路由；右 = 实测证据栏，各组件参数/激活/内存 + ckpt 字节级对账 diff 0。缩略图点击看原图（4800×6024），源文件 `assets/qwen4-35b-a3b-pipeline.excalidraw` 可用 excalidraw 打开编辑。🐻‍❄️
+
+<a href="assets/qwen4-35b-a3b-pipeline.png"><img src="assets/qwen4-35b-a3b-pipeline.png" alt="Qwen4-35B-A3B 前向管线图" width="460"></a>
+
 ## 数据
 
 - 186 个模型 / 53 个家族，全部带参数量（Dense 标总量，MoE 标 `-A激活`，估算值带 `~`）🐻‍❄️
