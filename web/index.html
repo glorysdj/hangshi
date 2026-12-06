@@ -1310,7 +1310,7 @@ function qwen4Model(C){
       `id →hash→ 16 表取行 G[B,S,${C.PED}] →⊗W_pkᵀ[${C.H},${HX}]‖W_vkᵀ[${C.H},${C.H}]→ K_p [B,S,${HX}]‖V_p [B,S,${C.H}] →σgate⊙→conv→ x₄ [B,S,${HX}]`,
       `weight = ${p(PLEw)} + ngram 表 ${p(NGRAM)}（160,003,584×128）· 每 token 只读 16 行=4KB`,
       f('912 PLELayer · 796 NGramEmbedding','289 Qwen4ExpPLELayer · common/ngram_embedding','1185 PLELayer · 631 NGram · 976 pinned host 表'),
-      `ple_layer_ids=[2] 是 1-based → ckpt layers.1；每头词表 = ≥10,000,000 的连续素数（16 个），哈希=sixtymix64 乘子 XOR 取模；注入全部 4 流`),
+      `ple_layer_ids=[2] 是 1-based → ckpt layers.1；每头词表 = ≥10,000,000 的连续素数（16 个），哈希=splitmix64 乘子 XOR 取模；注入全部 4 流`),
     R('pre','rope','RoPE cos/sin 预计算','θᵢ = 1e7^(−2i/64) · 只生成 64 维旋转角',
       `[B,S,64] ×2（cos,sin）`,
       'partial_rotary_factor=0.25 · M-RoPE interleaved [11,11,10] 供多模态 \nflops = 可忽略',
@@ -1466,13 +1466,15 @@ function qwen4Model(C){
  };
 }
 
-const MODELS={llama31:llamaModel(), dsv3:dsModel(),
-  q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
-  q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
+const MODELS={
   q4m:qwen4Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,
     IHN:4,IHK:1,IHD:128,GR:4,BUD:2048,HCN:4,HCL:256,PCK:4,PED:2048,NGROWS:160003584,NGHED:128,
-    V:248320,DT:2,CTX:1048576})};
-let cur=MODELS.llama31;
+    V:248320,DT:2,CTX:1048576}),
+  q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
+  q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
+  dsv3:dsModel(),
+  llama31:llamaModel()};
+let cur=MODELS.q4m;
 
 function badge(rf){
   if(!rf) return '';
