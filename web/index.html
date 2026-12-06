@@ -17,7 +17,7 @@
     --accent: #14675f; --gold: #c89b3c;
     --dense: #257de0; --moe: #f47230; --dim: #b3b3b3;
     /* forward 解剖行色：计算式=accent · 矩阵流=row-sh · 权重/FLOPs=row-fl · 注释=secondary */
-    --row-sh: #1e40af; --row-fl: #8a6d1d;
+    --row-sh: #1e40af; --row-fl: #8a6d1d; --row-fp: #a84a12;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
@@ -29,7 +29,7 @@
       --grid: #262b30; --axis: #3c4248; --ring: rgba(255,255,255,.12);
       --accent: #46a396; --gold: #c9a24a;
       --dense: #338ced; --moe: #e76624; --dim: #4d555c;
-      --row-sh: #7cb0ef; --row-fl: #d9b45c;
+      --row-sh: #7cb0ef; --row-fl: #d9b45c; --row-fp: #e08a4c;
     }
   }
   * { box-sizing: border-box; }
@@ -124,8 +124,10 @@
   .fw-stage .sh { font-size:12px; color:var(--row-sh);
                   font-variant-numeric:tabular-nums; margin-top:2px; }
   .fw-stage .nt { font-size:11px; color:var(--text-secondary); opacity:.8; margin-top:2px; }
-  .fw-stage .fl { font-size:11.5px; color:var(--row-fl); white-space:pre-line;
+  .fw-stage .wt, .fw-stage .fo { font-size:11.5px;
                   font-variant-numeric:tabular-nums; margin-top:1px; }
+  .fw-stage .wt { color:var(--row-fl); }
+  .fw-stage .fo { color:var(--row-fp); }
   .fw-arrow { text-align:center; color:var(--text-secondary); font-size:12px;
               line-height:1.35; margin:2px 0; }
   .fw-layers { border:1px dashed var(--axis); border-radius:10px; padding:10px;
@@ -144,7 +146,7 @@
   .fw-par .fw-stage { padding:6px 7px; }
   .fw-par .fw-stage .nm { font-size:12px; }
   .fw-par .fw-stage .sh, .fw-par .fw-stage .calc,
-  .fw-par .fw-stage .fl, .fw-par .fw-stage .nt { font-size:10.5px; }
+  .fw-par .fw-stage .wt, .fw-par .fw-stage .fo, .fw-par .fw-stage .nt { font-size:10.5px; }
   .fw-refs { display:inline-flex; gap:4px; margin-left:6px; vertical-align:1px; }
   .fw-refs b { font-size:10px; font-weight:700; border-radius:4px; padding:1px 5px;
                color:#fff; cursor:default; }
@@ -1482,7 +1484,8 @@ function stage(r){
   return `<div class="fw-stage" style="border-left-color:${KIND[r.kind].c}">`+
     `<div class="nm">${r.nm}${badge(r.rf)}</div>`+
     (r.calc?`<div class="calc">${r.calc}</div>`:'')+
-    `<div class="sh">${r.shp}</div><div class="fl">${r.fl}</div>`+
+    `<div class="sh">${r.shp}</div>`+
+    r.fl.split('\n').map(l=>`<div class="${l.startsWith('flops')?'fo':'wt'}">${l}</div>`).join('')+
     (r.note?`<div class="nt">${r.note}</div>`:'')+`</div>`;
 }
 function chain(a){
