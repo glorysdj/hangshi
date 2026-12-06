@@ -1,3 +1,6 @@
 .cache/
 __pycache__/
 .tmp-src/
+.DS_Store
+**/.venv/
+.claude/settings.local.json

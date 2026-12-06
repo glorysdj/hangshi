@@ -35,6 +35,8 @@
 
 ## 更新
 
+**随 repo 的 skill**：`.claude/skills/excalidraw-diagram/` —— 本仓库所有 excalidraw 图（三谱除外，如 Qwen4 前向管线图）都由它生成；渲染栈已适配国内网络（localhost http 渲染；渲染依赖缓存 `esm_local/` 属生成物不入库，由 `mirror_esm.py` 现场拉 jsdelivr 生成），新环境 `uv sync && uv run playwright install chromium && uv run python mirror_esm.py` 即可离线出图。🐻‍❄️
+
 GitHub Actions 每日自动（北京 ~11:30）：重抓图库、比对上游 config（sha256 变了才重下）、刷日期与热度、重新生成数据、刷新 llm-stats 性能分，自动提交；org 巡检出的新模型候选只列在该次 run 摘要里供人工过目，不自动入库。本地工具：`tooling/discover_new.py`（org 巡检）、`tooling/fetch_perf.py`（性能分）、`tooling/check_sizes.py`（参数审计）。🐻‍❄️
 
 ```
