@@ -46,7 +46,7 @@ curl -s "https://hf-mirror.com/<org>/<repo>/resolve/main/model.safetensors.index
 # header 抽样：文件前 8 字节 = little-endian u64 header 长度 N，N 一般 <1MB
 curl -s -r 0-1048575 "https://hf-mirror.com/.../model-00001-of-000NN.safetensors" | head -c 1048576 | python3 -c "import sys,json;b=sys.stdin.buffer.read();n=int.from_bytes(b[:8],'little');print(json.loads(b[8:8+n]))" # 抽查 2-3 个 shard
 ```
-④ **跨框架比对**：vLLM / SGLang main 分支检索该模型实现；**缺失就明记「未支持」+ 检索日期**。
+④ **跨框架比对**：vLLM / SGLang main 分支检索该模型实现；**缺失就明记「未支持」+ 检索日期**。注意各家命名可能不同（先例：transformers 叫 `qwen4_moe`，SGLang/vLLM 叫 `qwen4_exp`——2026-12-06 曾因只搜一个名字误判 vLLM 未支持）：下「未支持」结论前至少换 2 种命名 + 查 model registry（vLLM 是 `vllm/model_executor/models/registry.py`）再定。
 
 然后写 `tooling/derive_<key>.py`：由 ①② 推导**全部**张量字节数，对比 ③ 的 `index.json metadata.total_size`，`assert pred==EXPECTED`（可带 index.json 路径参数）。要点：
 
