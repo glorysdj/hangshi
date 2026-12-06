@@ -109,7 +109,6 @@
 | MiniMax M4 (2.74T-A66B) | minimax | `models/minimax/minimax-m4-2-74t-a66b` | — |
 | MiniMax-M2.5 (230B) | minimax | `models/minimax/minimax-m2-5-230b` | ✓ |
 | MiniMax-Text-01 | minimax | `models/minimax/minimax-text-01` | ✓ |
-| Dory1.0 (4B) | misc | `models/misc/dory1-0-4b` | ✓ |
 | Ember-1 (2.8T) | misc | `models/misc/ember-1` | ✓ |
 | Devstral-Small 2505 | mistral | `models/mistral/devstral-small-2505` | ✓ |
 | Ministral-8B-Instruct 2410 | mistral | `models/mistral/ministral-8b-instruct-2410` | ✓ |
@@ -129,6 +128,7 @@
 | Nanbeige 4.2 (3B) | nanbeige | `models/nanbeige/nanbeige-4-2-3b` | ✓ |
 | Nanbeige 4.3 (33B) | nanbeige | `models/nanbeige/nanbeige-4-3-33b` | ✓ |
 | Nous Research Arete (27B) | nous | `models/nous/nous-research-arete-27b` | ✓ |
+| Dory1.0 (4B) | nvidia | `models/nvidia/dory1-0-4b` | ✓ |
 | Nemotron 3 Nano (4B) | nvidia | `models/nvidia/nemotron-3-nano-4b` | ✓ |
 | Nemotron 3 Super (120B-A12B) | nvidia | `models/nvidia/nemotron-3-super-120b-a12b` | ✓ |
 | Nemotron 3 Ultra (550B-A55B) | nvidia | `models/nvidia/nemotron-3-ultra-550b-a55b` | ✓ |
@@ -193,4 +193,4 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, minimax×8, tencent×8, gemma×6, nvidia×6, xiaomi×5, ai2×4, ant×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, meituan×2, meta×2, misc×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, baidu×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, minimax×8, tencent×8, nvidia×7, gemma×6, xiaomi×5, ai2×4, ant×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, meituan×2, meta×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, baidu×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
