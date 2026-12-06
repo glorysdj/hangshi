@@ -707,6 +707,9 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
 <script>
 /* ================= Tab 2 · 模型图（架构图 + forward 解剖）=================
    方法沿用 InfoQ《如何定量分析 Llama 3》：matmul FLOPs = 2·M·K·N，shape 记 [B,S,H]。
+   新模型走四层证据链：config → forward 源码 → ckpt 张量名单+safetensors header 抽样（不下载权重）→ 跨框架比对；
+   参数量与 ckpt total_size 字节级对账（先例 tooling/derive_qwen4.py，diff 0）；
+   结论标 已证实/推断/未知，区分 模型架构 ≠ 推理执行图 ≠ 硬件执行。证据链见各模型 source_evidence.md。
    代码锚点（抓取自各仓库 main 分支，行号按此 commit 核对）：
      Llama-3.1-8B  T transformers @bdc94eee (2026-11-25) models/llama/modeling_llama.py
                    V vLLM         @b936e142 (2026-11-09) model_executor/models/llama.py
@@ -716,7 +719,11 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
                    S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py
      Qwen3.6       T transformers @fbdb715c (2026-12-05) models/qwen3_5[/qwen3_5_moe]/modeling_qwen3_5[_moe].py
                    V vLLM         @fd197652 (2026-12-06) models/qwen3_5.py（层复用 qwen3_next.py · GDN 在 layers/mamba/gdn/）
-                   S SGLang       @291fbfcc (2026-12-05) sglang/srt/models/qwen3_5.py                */
+                   S SGLang       @291fbfcc (2026-12-05) sglang/srt/models/qwen3_5.py
+     Qwen4-35B-A3B T transformers @cff9901b (2026-12-04) models/qwen4_moe/modeling_qwen4_moe.py
+                   V vLLM         不支持（main 无 qwen4，2026-12-06 检索）
+                   S SGLang       @37c6b4cf (2026-12-03) sglang/srt/models/qwen4_exp.py（+ _mtp/_ple_table）
+                   （分析已闭环：qwen4-35b-a3b/source_evidence.md + tooling/derive_qwen4.py；模型图入口待补） */
 (()=>{
 const st={mode:'prefill',B:1,S:4096,SP:4096};
 const p =n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':String(n);
