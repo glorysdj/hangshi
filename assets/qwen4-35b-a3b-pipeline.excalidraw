@@ -665,12 +665,12 @@
       "boundElements": null, "link": null, "locked": false, "containerId": "inj2", "lineHeight": 1.25
     },
     {
-      "type": "arrow", "id": "arr_loop40", "x": 870, "y": 1188, "width": 240, "height": 418,
+      "type": "arrow", "id": "arr_loop40", "x": 870, "y": 1188, "width": 160, "height": 898,
       "strokeColor": "#6d28d9", "backgroundColor": "transparent", "fillStyle": "solid",
       "strokeWidth": 2, "strokeStyle": "dashed", "roughness": 0, "opacity": 100, "angle": 0,
       "seed": 300001, "version": 1, "versionNonce": 300002, "isDeleted": false, "groupIds": [],
       "boundElements": null, "link": null, "locked": false,
-      "points": [[0, 0], [160, 0], [160, -418], [-10, -418]],
+      "points": [[0, 0], [160, 0], [160, -898], [80, -898], [80, -870]],
       "startBinding": {"elementId": "inj2", "focus": 0, "gap": 2},
       "endBinding": {"elementId": "layer_ctr", "focus": 0, "gap": 2},
       "startArrowhead": null, "endArrowhead": "arrow"
