@@ -92,8 +92,9 @@
                  color:var(--text-secondary); border-radius:6px; cursor:pointer; }
   .tabs button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   /* ---- forward tab ---- */
-  #fw-ctl { display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:13px;
+  #fw-ctl { display:flex; flex-direction:column; gap:8px; align-items:flex-start; font-size:13px;
             color:var(--text-secondary); margin-bottom:12px; }
+  #fw-ctl .fw-row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
   #fw-ctl input { width:72px; font:inherit; font-size:13px; padding:3px 6px;
                   border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
                   color:var(--text-primary); font-variant-numeric:tabular-nums; }
@@ -1555,12 +1556,12 @@ function ctl(){
     document.querySelectorAll('#fw-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===k));
     side(); flow(); upd();};
   document.getElementById('fw-ctl').innerHTML=
-    `<span class="fw-tabs" id="fw-tabs">${Object.entries(MODELS).map(([k,m])=>
-      `<button data-m="${k}"${MODELS[k]===cur?' class="on"':''}>${m.name}</button>`).join('')}</span>`+
-    `<span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
+    `<div class="fw-row"><span class="fw-tabs" id="fw-tabs">${Object.entries(MODELS).map(([k,m])=>
+      `<button data-m="${k}"${MODELS[k]===cur?' class="on"':''}>${m.name}</button>`).join('')}</span></div>`+
+    `<div class="fw-row"><span class="modes"><button id="fw-pre" class="on">预填充</button><button id="fw-dec">decode（逐 token）</button></span>`+
     `<label>B <input id="fwB" type="number" value="1" min="1" max="512"></label>`+
     `<label>预填充 S ${sel('fwS',st.S)}</label>`+
-    `<label>已生成 S′ ${sel('fwSP',st.SP)}</label>`;
+    `<label>已生成 S′ ${sel('fwSP',st.SP)}</label></div>`;
   const bind=(id,f)=>document.getElementById(id).addEventListener('input',e=>{
     const v=Math.max(1,Math.floor(+e.target.value||1)); f(v); flow(); upd();});
   bind('fwB',v=>st.B=v); bind('fwS',v=>st.S=v); bind('fwSP',v=>st.SP=v);
