@@ -28,7 +28,7 @@
 
 ## 模型图 sample · Qwen4-35B-A3B 前向管线
 
-「模型图」tab 的 sample（自绘，非 Raschka 图库）：左 = 前向主管线，每 4 层 = 3×GDN + 1×QSA 双轨、Hyper-Connections 4 流残差、PLE 旁路（仅第 2 层）、MoE 8+1 路由——**每个模块盒装齐：计算式 · 矩阵流（每矩阵有名有 shape：`x⊗W_kᵀ[2048,512]→k[B,S,512]` · FLOPs = 2·M·N·K）· 权重 shape/参数**（与页面 forward 解剖同一套数字）；右 = 实测证据栏 + 每 token 速览，各组件参数/激活/内存 + ckpt 字节级对账 diff 0。缩略图点击看原图（4659×8608），源文件 `assets/qwen4-35b-a3b-pipeline.excalidraw` 可用 excalidraw 打开编辑。🐻‍❄️
+「模型图」tab 的 sample（自绘，非 Raschka 图库）：左 = 前向主管线，每 4 层 = 3×GDN + 1×QSA 双轨、Hyper-Connections 4 流残差、PLE 旁路（仅第 2 层）、MoE 8+1 路由——**每个模块盒装齐：计算式 · 矩阵流（每矩阵有名有 shape：`x⊗W_kᵀ[2048,512]→k[B,S,512]` · FLOPs = 2·M·N·K）· 权重 shape/参数**（与页面 forward 解剖同一套数字）；右 = 实测证据栏 + 每 token 速览，各组件参数/激活/内存 + ckpt 字节级对账 diff 0。缩略图点击看原图（4457×8608），源文件 `assets/qwen4-35b-a3b-pipeline.excalidraw` 可用 excalidraw 打开编辑。🐻‍❄️
 
 <a href="assets/qwen4-35b-a3b-pipeline.png"><img src="assets/qwen4-35b-a3b-pipeline.png" alt="Qwen4-35B-A3B 前向管线图" width="460"></a>
 
