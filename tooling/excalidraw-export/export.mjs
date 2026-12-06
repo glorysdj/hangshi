@@ -7,6 +7,7 @@
 //   用法（仓库根目录）：
 //     node tooling/excalidraw-export/export.mjs assets/qwen4-35b-a3b-pipeline.excalidraw assets/qwen4-35b-a3b-pipeline.png
 //     可选：第三个参数 widthOrHeight（默认 8608，长边像素；旧图 8608=2152×4），--svg <path> 另存 SVG 便于审布局。
+//     输出落在 assets/ 或 web/arch/ 时自动镜像同步另一处（README 用 assets/，页面 img 用 web/arch/，两份必须一致）。
 //
 // 踩过的坑（@excalidraw/utils 0.1.9）：
 //   - API 是单对象：exportScene({type:'png', data:{elements,appState,files}, config:{widthOrHeight, exportPadding}})
@@ -56,7 +57,19 @@ try {
   }, scene, svgOut ? { value: +widthOrHeight, svgOut: true } : { value: +widthOrHeight });
   fs.writeFileSync(outPng, Buffer.from(res.bytes));
   if (res.svg && svgOut) fs.writeFileSync(svgOut, res.svg);
-  console.log(`wrote ${outPng} (${res.bytes.length} bytes)` + (res.svg ? ` + ${svgOut}` : ''));
+  let mirrored = '';
+  const pairs = [['assets/', 'web/arch/'], ['web/arch/', 'assets/']];
+  for (const [from, to] of pairs) {
+    if (outPng.includes(from) && !outPng.includes(to)) {
+      const alt = outPng.replace(from, to);
+      if (fs.existsSync(path.dirname(alt))) {
+        fs.copyFileSync(outPng, alt);
+        mirrored = ` + mirrored → ${alt}`;
+        break;
+      }
+    }
+  }
+  console.log(`wrote ${outPng} (${res.bytes.length} bytes)` + (res.svg ? ` + ${svgOut}` : '') + mirrored);
 } finally {
   await browser.close();
 }
