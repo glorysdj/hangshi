@@ -150,7 +150,11 @@
              padding:12px 14px; }
   .fw-card h3 { margin:0 0 8px; font-size:13px; }
   .fw-card img { width:100%; border:1px solid var(--grid); border-radius:6px; display:block;
-                 background:#fff; }
+                 background:#fff; cursor:zoom-in; }
+  #fw-lb { position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center;
+           background:rgba(15,23,42,.88); cursor:zoom-out; padding:2vh 2vw; }
+  #fw-lb.on { display:flex; }
+  #fw-lb img { max-width:96vw; max-height:96vh; border-radius:8px; background:#fff; }
   .fw-card table { margin-top:0; }
   .fw-chip { display:inline-block; font-size:12px; padding:3px 8px; border-radius:6px;
              border:1px solid var(--grid); background:var(--page); margin:2px 3px 2px 0;
@@ -1260,7 +1264,9 @@ function qwen4Model(C){
   kvRow:`读 KV（${NF} 层 QSA·选中窗 ≤${C.BUD} tok）+ 压缩组缓存 + GDN state（${NL} 层·常数）`,
   attFlops:(B,Q,sq)=>NF*(4*B*Q*Math.min(sq,C.BUD)*C.NH*C.HD+2*B*Q*(sq/C.GR)*C.IHN*C.IHD),
   arch:{img:'arch/qwen4-35b-a3b.webp',
-   note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen4-35B-A3B」条目（每日抓取）；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener">图库</a> · 本页证据链：<a href="https://github.com/glorysdj/hangshi/blob/main/categories/text-gen/models/qwen/qwen4-35b-a3b/source_evidence.md" target="_blank" rel="noopener">source_evidence.md</a>`},
+   note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen4-35B-A3B」条目（每日抓取）；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/" target="_blank" rel="noopener">图库</a> · 本页证据链：<a href="https://github.com/glorysdj/hangshi/blob/main/categories/text-gen/models/qwen/qwen4-35b-a3b/source_evidence.md" target="_blank" rel="noopener">source_evidence.md</a>`,
+   pipe:{img:'arch/qwen4-35b-a3b-pipeline.png',
+    note:`自绘前向管线图 · QSA/GDN 双轨（10/40 ∥ 30/40）+ 4 流 Hyper-Connections + PLE 旁路（仅第 2 层）+ MoE 8+1 扇出 · 右侧实测证据栏（字节对账 diff 0）。<a href="https://github.com/glorysdj/hangshi/blob/main/assets/qwen4-35b-a3b-pipeline.excalidraw" target="_blank" rel="noopener">excalidraw 源（可编辑）</a>`}},
   REF:{T:{f:'transformers:src/transformers/models/qwen4_moe/modeling_qwen4_moe.py',sha:'cff9901b 2026-12-04'},
        V:{f:'vLLM：未支持（main 无 qwen4，2026-12-06 检索）',sha:'—'},
        S:{f:'sglang:python/sglang/srt/models/qwen4_exp.py（+ _mtp / _ple_table）',sha:'37c6b4cf 2026-12-03'}},
@@ -1517,7 +1523,10 @@ function side(){
   const archCard = m.arch.img
     ? `<div class="fw-card"><h3>架构图 · ${m.name}</h3><img src="${m.arch.img}" alt="${m.name} 架构图"><div class="fw-note">${m.arch.note}</div></div>`
     : `<div class="fw-card"><h3>架构图 · ${m.name}</h3><div class="fw-note">${m.arch.note}</div></div>`;
-  document.getElementById('fw-side').innerHTML = archCard
+  const pipeCard = m.arch.pipe
+    ? `<div class="fw-card"><h3>前向管线图 · ${m.name}</h3><img src="${m.arch.pipe.img}" alt="${m.name} 前向管线图"><div class="fw-note">${m.arch.pipe.note}</div></div>`
+    : '';
+  document.getElementById('fw-side').innerHTML = archCard + pipeCard
     +`<div class="fw-card"><h3>config.json（官方，直译）</h3><div>${m.chips.map(c=>`<span class="fw-chip">${c}</span>`).join('')}</div></div>`
     +`<div class="fw-card"><h3>参数量拆解</h3><table>${m.paramTable()}</table></div>`
     +`<div class="fw-card"><h3 id="hPre">预填充</h3><table id="tPre"></table></div>`
@@ -1580,6 +1589,14 @@ const b1=document.getElementById('tb-charts'), b2=document.getElementById('tb-fo
 const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward';
   b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');};
 b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
+const lb=document.createElement('div'); lb.id='fw-lb'; lb.innerHTML='<img alt="放大图">';
+document.body.appendChild(lb);
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.getElementById('fw-side').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.tagName==='IMG'){const im=lb.querySelector('img');im.src=t.src;im.alt=t.alt;lb.classList.add('on');}
+});
 if(location.hash==='#forward') setTab('forward');
 })();
 </script>
