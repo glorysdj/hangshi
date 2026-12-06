@@ -713,7 +713,10 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
                    S SGLang       @486ba57c (2026-12-03) sglang/srt/models/llama.py
      DeepSeek V3   T transformers @08641c5b (2026-12-04) models/deepseek_v3/modeling_deepseek_v3.py
                    V vLLM         @f3698f2c (2026-12-05) model_executor/models/deepseek_v2.py（V3 与 V2 同文件）
-                   S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py                */
+                   S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py
+     Qwen3.6       T transformers @fbdb715c (2026-12-05) models/qwen3_5[/qwen3_5_moe]/modeling_qwen3_5[_moe].py
+                   V vLLM         @fd197652 (2026-12-06) models/qwen3_5.py（层复用 qwen3_next.py · GDN 在 layers/mamba/gdn/）
+                   S SGLang       @291fbfcc (2026-12-05) sglang/srt/models/qwen3_5.py                */
 (()=>{
 const st={mode:'prefill',B:1,S:4096,SP:4096};
 const p =n=>n>=1e9?(n/1e9).toFixed(2)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':String(n);
@@ -1005,7 +1008,223 @@ function dsModel(){
  };
 }
 
-const MODELS={llama31:llamaModel(), dsv3:dsModel()};
+function qwen36Model(C){
+ const NF=C.L/4, NL=C.L-NF;
+ const Wq=C.H*2*C.NH*C.HD, Wk=C.H*C.NKV*C.HD, Wo=C.NH*C.HD*C.H;
+ const CONVD=2*C.NKL*C.KDL+C.NVL*C.VDL, ZD=C.NVL*C.VDL;
+ const Wqkv=C.H*CONVD, Wz=C.H*ZD, Wb=C.H*C.NVL, WC=C.K*CONVD, Wout=ZD*C.H;
+ const ATTW=Wq+2*Wk+Wo, GDNP=Wqkv+Wz+2*Wb+WC+Wout;
+ const FFC=C.moe? C.H*C.E+3*C.E*C.H*C.EI+3*C.H*C.SEI+C.H : 3*C.H*C.I;
+ const FFA=C.moe? C.H*C.E+3*C.AK*C.H*C.EI+3*C.H*C.SEI+C.H : FFC;
+ const LIN=C.V*C.H+NF*ATTW+NL*GDNP+C.L*FFA;
+ const TOT=2*C.V*C.H+NF*(ATTW+2*C.HD)+NL*(GDNP+C.VDL+2*C.NVL)+C.L*FFC+C.H;
+ const kvT=NF*2*C.NKV*C.HD*C.DT;
+ const stL=C.NVL*C.KDL*C.VDL*C.DT+(C.K-1)*CONVD*C.DT, stTot=NL*stL;
+ const F=(m,d)=>C.moe?m:d;
+ const AT={embed:F('1317','1426'),rope:F('1262/1352','1371/1461'),normIn:F('962','1062'),
+  q:F('863-868 chunk(q+gate)·q_norm','881-886 同'),k:F('869 k_norm(k_proj)','887'),v:F('870','888'),
+  qkvz:F('616+619（592-593 定义）','632+635（608 定义）'),ba:F('622+623','638+639'),
+  qknorm:F('868-873','886-891'),kv:F('876 cache.update','894'),attn:F('882','900'),
+  o:F('896','914'),conv:F('626 调用 · 570 定义 · 317 kernel','642 · 586 · 333'),
+  delta:F('654/682 recurrent/chunked','670/698'),gnorm:F('734','750'),out:F('737','753'),
+  r1:F('983','1083'),normP:F('987','1087'),ffn:F('906-912',''),
+  router:F('','985-991'),ge:F('','943/965'),ue:F('','943/965'),se:F('','965'),
+  de:F('','967'),shared:F('','1005+1009'),r2:F('989','1092'),normF:F('1365','1474'),lm:F('1932','2155')};
+ const AV={embed:'252',rope:'q35-V 161 / q3n 476',normIn:'q3n 601-606 fused',
+  q:'q3n 339 qkv_proj · 484',k:'339 同一 GEMM',v:'339',
+  qkvz:'qgv 909 定义 · 1535 调用',ba:'qgv 920 · 1536',
+  qknorm:'q3n 436 fused_qk_rmsnorm_rope_gate（分步 470-476）',kv:'q3n 486 paged',attn:'q3n 486',
+  o:'q3n 502',conv:'qgv 902',delta:'qgv 986 ChunkGatedDeltaRule（624 cuda）',
+  gnorm:'qgv 967 RMSNormGated',out:'qgv 976',r1:'q3n 640 fused',normP:'q3n 640',
+  ffn:'q35-V 60 复用 Qwen3MoeMLP',router:'q3n 139 · 252 renormalize',
+  ge:'q3n 244-262 FusedMoE',ue:'同',se:'FusedMoE 内',de:'同',shared:'217/231',
+  r2:'层边界 fused',normF:'q35-V 281',lm:'q35-V 353/439'};
+ const AS={embed:'1866',rope:'1311 get_rope',normIn:'1169/1173 GemmaRMSNorm',
+  q:'1324 qkv_proj',k:'1324',v:'1324',qkvz:'392 定义 · 931 调用',ba:'401 · 933',
+  qknorm:'1403-1404（GemmaRMSNorm）',kv:'1346 RadixAttention',attn:'1346',
+  o:'1336',conv:'381 · 475（RadixLinearAttention 内核）',delta:'475',gnorm:'layernorm_gated（26）',
+  out:'503',r1:'boundary fused（71）',normP:'同',ffn:'1156/1370 Qwen2MoeMLP',
+  router:'1140/1380 Qwen2MoeSparseMoeBlock',ge:'FusedMoE（88）',ue:'同',se:'内核内',de:'同',
+  shared:'1140/1380 内含',r2:'boundary',normF:'模型末端',lm:'复用 Qwen3VL 类'};
+ const f=(t,v,s)=>({T:t,V:v,S:s});
+ return {
+  name:C.moe?'Qwen3.6-35B-A3B':'Qwen3.6-27B', C, LIN, TOT, wBytes:LIN*C.DT,
+  wLabel:C.moe?'读权重（只读激活 8+1 专家）':'读权重（每步，batch 共享）',
+  kvTokTot:kvT, kvRead:st=>st.B*(st.SP*kvT+stTot),
+  kvRow:`读 KV（${NF} 层 GQA）+ GDN state（${NL} 层·常数）`,
+  attFlops:(B,Q,sq)=>NF*4*B*Q*sq*C.NH*C.HD,
+  arch:{img:C.moe?'arch/qwen3-6-35b-a3b.webp':'arch/qwen3-6-27b.webp',
+   note:`图源 Sebastian Raschka — LLM Architecture Gallery「Qwen3.6 ${C.moe?'35B-A3B':'27B'}」条目；图含多模态全栈，本页解剖文本塔。<a href="https://sebastianraschka.com/llm-architecture-gallery/models/qwen3-6-${C.moe?'35b-a3b':'27b'}/" target="_blank" rel="noopener">原条目</a>`},
+  REF:{T:{f:C.moe?'transformers:src/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py'
+                 :'transformers:src/transformers/models/qwen3_5/modeling_qwen3_5.py',sha:'fbdb715c 2026-12-05'},
+       V:{f:'vllm:vllm/model_executor/models/qwen3_5.py（层复用 qwen3_next.py · GDN 在 layers/mamba/gdn/qwen_gdn_linear_attn.py）',sha:'fd197652 2026-12-06'},
+       S:{f:'sglang:python/sglang/srt/models/qwen3_5.py',sha:'291fbfcc 2026-12-05'}},
+  chips:C.moe?['H=2048',`layers=40（3:1：${NL} GDN+${NF} GQA）`,'heads=16×256 · 输出门',
+   'KV heads=2（GQA 8:1）','GDN：16 key头×128 · 32 value头×128','experts=256 · 选 8+1 共享',
+   'moe_inter=512（细粒度）','router：softmax→top8→重归一','partial RoPE 64/256 · θ=1e7',
+   'vocab=248320','untied','RMSNorm 零中心化（γ+1）','QK-Norm 每头','MTP ×1','ctx=262144','多模态：vision 塔 27×1152（未解剖）']
+  :['H=5120',`layers=64（3:1：${NL} GDN+${NF} GQA）`,'heads=24×256 · 输出门',
+   'KV heads=4（GQA 6:1）','partial RoPE 64/256 · θ=1e7','GDN：16 key头×128 · 48 value头×128',
+   '短 conv kernel=4','inter=17408（=3.4H）','vocab=248320','untied','RMSNorm 零中心化（γ+1）',
+   'QK-Norm 每头','MTP ×1','ctx=262144','bf16','多模态：vision 塔 27×1152（未解剖）'],
+  flownote:`注：文本塔每 4 层一组——3 层 GDN（Gated DeltaNet 线性注意力，decode 状态 O(1) 不随 S 增长）+ 1 层 full attention（GQA + 输出门 + QK-Norm，RoPE 只转 256 维里前 64）；注意力 FLOPs 只计 ${NF} 个 full 层，delta-rule 每 token 常数（~0.3%）不计入；RMSNorm 是零中心化 (1+γ)；q_proj 宽 2×（q‖gate）；vision 塔与 MTP 层不在解剖范围；路由/RMSNorm/残差 FLOPs 可忽略。`,
+  bands:[
+   {cls:'p',n:6,h:`输入 norm（零中心化）+ 注意力投影 · full-attn 层 q(含 gate)∥k∥v（q ${p(Wq)}）· GDN 层 qkvz∥ba（qkvz ${p(Wqkv+Wz)}）`},
+   {cls:'a',n:6,h:`Attention 核心 · full-attn（${NF} 层）KV cache + QKᵀ→×V ⊙σ(gate) · GDN（${NL} 层）conv→delta state→GatedNorm`},
+   {cls:'o',n:3,h:`输出投影 · full-attn o_proj ${p(Wo)} · GDN out_proj ${p(Wout)}（同为 ${ZD}→${C.H}）+ residual`},
+   {cls:'f',n:C.moe?7:6,h:C.moe?`FFN/MoE 子层 · ${C.L} 层全 MoE：${C.E} 选 ${C.AK}+1 共享 · inter 仅 ${C.EI}（细粒度）· 每层激活 ${p(FFA)}`
+     :`FFN 子层 · SwiGLU（gate∥up）· 每层 3×H×${C.I} = ${p(3*C.H*C.I)}`}],
+  head:st=>`层 × ${C.L} · 每 4 层 = 3×GDN + 1×full attention（GQA · head_dim ${C.HD} · partial RoPE 64） · `+
+    (C.moe?`全部 ${C.L} 层 MoE（${C.E} 选 ${C.AK}+1 共享） · `:'')+
+    (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
+  rows(st){
+  const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
+  const B=st.B, b=q=>`[${B},${q},${C.H}]`;
+  const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
+  return [
+    R('pre','io','input_ids','',
+      pre?`int64 [B,S] = [${B},${st.S}]`:`int64 [B,1] = [${B},1]`,
+      'tokenize 之后 · 无 matmul',null,
+      `每行一条序列，取值 0..${C.V-1}（config.vocab_size）`),
+    R('pre','lookup','Embedding 查表','eₜ = E[t]（按 token id 取第 t 行）',
+      `[B,${Q}] → ${b(Q)}`,
+      `w = ${C.V}×${C.H} = ${p(C.V*C.H)} · gather 查表，无 matmul FLOPs`,
+      f(AT.embed,AV.embed,AS.embed),
+      'untied：lm_head 独立；模型外层还有 vision 塔（27×1152，≈0.5B），不在解剖范围'),
+    R('pre','rope','RoPE cos/sin 预计算','θᵢ = 1e7^(−2i/64) · 只生成 64 维旋转角',
+      `[B,${Q},64] ×2（cos,sin）`,
+      'partial_rotary_factor=0.25 · mrope [11,11,10] 供多模态位置 · FLOPs 可忽略',
+      f(AT.rope,AV.rope,AS.rope),
+      `只有 1/4 的 full_attention 层消费；GDN 层无显式位置（局部性来自 conv1d）`),
+    R('L','norm','input RMSNorm（零中心化）','y = x·(1+γ)/√(mean(x²)+ε)',`${b(Q)} → 同 shape`,
+      `γ ${C.H} 个 · 逐元素`,f(AT.normIn,AV.normIn,AS.normIn),
+      '参数零中心化：乘的是 (1+γ)——vLLM/SGLang 直接用 GemmaRMSNorm'),
+    R('L','proj','q_proj（含输出门 · full-attn 层）','q‖gate = x·W_qᵀ',
+      `[B,${Q},${C.H}] → [B,${Q},${2*C.NH*C.HD}]（q ${C.NH*C.HD} ‖ gate ${C.NH*C.HD}）`,
+      `w = ${C.H}×${2*C.NH*C.HD} = ${p(Wq)} · FLOPs ${pf(2*B*Sq*Wq*NF)}`,
+      f(AT.q,AV.q,AS.q),
+      `宽 2×NH·HD：后一半是 gate，attention 之后 ×sigmoid 施加（gated attention）`,'fq'),
+    R('L','proj','k_proj（full-attn 层）','k = x·W_kᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NKV*C.HD}]`,
+      `w = ${C.H}×${C.NKV*C.HD} = ${p(Wk)} · FLOPs ${pf(2*B*Sq*Wk*NF)}`,
+      f(AT.k,AV.k,AS.k),`GQA：${C.NH} Q 头共享 ${C.NKV} KV 头（${C.NH/C.NKV}:1）`,'fq'),
+    R('L','proj','v_proj（full-attn 层）','v = x·W_vᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.NKV*C.HD}]`,
+      `w = ${p(Wk)} · FLOPs ${pf(2*B*Sq*Wk*NF)}`,f(AT.v,AV.v,AS.v),null,'fq'),
+    R('L','proj','in_proj_qkvz（GDN 层）','q‖k‖v‖z = x·W_qkvzᵀ',
+      `[B,${Q},${C.H}] → [B,${Q},${CONVD}+${ZD}]`,
+      `w = ${p(Wqkv+Wz)} · FLOPs ${pf(2*B*Sq*(Wqkv+Wz)*NL)}`,
+      f(AT.qkvz,AV.qkvz,AS.qkvz),
+      `q/k ${C.NKL}头×${C.KDL} · v/z ${C.NVL}头×${C.VDL}；transformers 分 2 个 Linear，框架融成一次 GEMM`,'gd'),
+    R('L','proj','in_proj_ba（GDN 层）','b‖a = x·W_baᵀ',`[B,${Q},${C.H}] → [B,${Q},${2*C.NVL}]`,
+      `w = ${p(2*Wb)} · FLOPs 可忽略（头数宽）`,f(AT.ba,AV.ba,AS.ba),
+      'a→衰减 α=exp(−…)，b→写入门 β——delta rule 的两个控制信号，配 dt_bias/A_log 参数','gd'),
+    R('L','norm','qk Norm + partial RoPE','q̂ = RMSNorm_q(q) → 前 64 维旋转；k̂ 同理',
+      `[B,${C.NH},${Q},${C.HD}] / [B,${C.NKV},${Q},${C.HD}] · 逐元素`,
+      'FLOPs 可忽略 · vLLM 把 norm+RoPE+gate 融成一个 kernel',f(AT.qknorm,AV.qknorm,AS.qknorm),
+      `每头 RMSNorm（QK-Norm）：γ 各 ${C.HD} 个、按头共享——27B/35B 的 head_dim 256 都靠它稳住`),
+    R('L','attn','KV cache 追加（full-attn 层）','cache[s] ← k, v',
+      `→ 缓存 [B,${C.NKV},S′,${C.HD}]`,
+      pre?'预填充：整段写入缓存':`decode：每步只追加 1 行（${2*C.NKV*C.HD*C.DT}B/层）`,
+      f(AT.kv,AV.kv,AS.kv),
+      `只有 ${NF}/${C.L} 层有 KV cache；其余层用 O(1) state（见下）`),
+    R('L','attn','Attention：QKᵀ → softmax → ×V（full-attn 层）',
+      'A = softmax(QKᵀ/√256 + causal_mask) · o = (A·V) ⊙ σ(gate)',
+      `[B,${C.NH},${Q},${C.HD}] × [B,${C.NKV},S′,${C.HD}]ᵀ → [B,${C.NH},${Q},S′] → [B,${C.NH},${Q},${C.HD}]`,
+      `FLOPs 4·B·${Q}·S̄·${C.NH*C.HD}×${NF} 层 = ${pf(4*B*Sq*Sbar*C.NH*C.HD*NF)}（S̄：因果预填充取 S/2，decode 取 S′）`,
+      f(AT.attn,AV.attn,AS.attn),
+      '输出门 ×sigmoid(gate) 在乘 V 之后——继承 Qwen3-Next 的 gated attention'),
+    R('L','attn','短卷积 short conv（GDN 层）','u = SiLU(conv1d(qkv)) · depthwise',
+      `[B,${CONVD},${Q}] · kernel ${C.K}`,
+      `w = ${C.K}×${CONVD} = ${p(WC)} · FLOPs 可忽略`,f(AT.conv,AV.conv,AS.conv),
+      `decode 时 conv 窗口 state ${(C.K-1)*CONVD*C.DT/1024|0}KB·不随 S 增长`),
+    R('L','attn','Gated DeltaNet 递推（GDN 层）',
+      'Sₜ = αₜ(I−βₜ·kₜᵀkₜ)·Sₜ₋₁ + βₜ·kₜᵀvₜ · oₜ = qₜ·Sₜ',
+      `矩阵 state [B,${C.NVL},${C.KDL},${C.VDL}]/层 · 常数，不随 S 增长`,
+      `每 token ≈4·${C.NVL}·${C.KDL}·${C.VDL}×${NL} 层 = ${pf(4*C.NVL*C.KDL*C.VDL*NL)}（常数，~0.3%）`,
+      f(AT.delta,AV.delta,AS.delta),
+      `这就是线性注意力：decode O(1)/步，prefill 按 chunk 并行；state ${C.NVL}×${C.KDL}×${C.VDL}×bf16 = ${pb(C.NVL*C.KDL*C.VDL*C.DT)}/层`),
+    R('L','norm','Gated RMSNorm(core, z)','h = RMSNorm(core) ⊙ SiLU(z)',
+      `[B,${Q},${ZD}] → 同 shape`,`γ ${C.VDL}（按头共享） · 逐元素`,
+      f(AT.gnorm,AV.gnorm,AS.gnorm),'z 来自 in_proj_qkvz——输出门在 delta rule 外面再套一层'),
+    R('L','proj','o_proj（full-attn 层）','o = a·W_oᵀ',`[B,${Q},${C.NH*C.HD}] → ${b(Q)}`,
+      `w = ${p(Wo)} · FLOPs ${pf(2*B*Sq*Wo*NF)}`,f(AT.o,AV.o,AS.o),null),
+    R('L','proj','out_proj（GDN 层）','o = h·W_outᵀ',`[B,${Q},${ZD}] → ${b(Q)}`,
+      `w = ${p(Wout)} · FLOPs ${pf(2*B*Sq*Wout*NL)}`,f(AT.out,AV.out,AS.out),
+      `与 o_proj 同宽（${ZD}→${C.H}）——两类层共用"输出投影"位置`),
+    R('L','elem','residual add','x₂ = x + o',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      `逐元素 ${B*Sq*C.H} 次加法`,f(AT.r1,AV.r1,AS.r1),null),
+    R('L','norm','post-attention RMSNorm','y = x₂·(1+γ)/rms',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      f(AT.normP,AV.normP,AS.normP),null),
+    ...(C.moe?[
+    R('L','moe','MoE 路由（softmax→top-8→重归一化）','s = x·W_rᵀ → softmax → top-8 → w/Σw',
+      `[B,${Q},${C.H}] → logits [B,${Q},${C.E}] → idx/w top-8`,
+      `w = ${C.H}×${C.E} = ${p(C.H*C.E)}/层 · FLOPs 可忽略（不是大 matmul）`,
+      f(AT.router,AV.router,AS.router),
+      '无辅助损失校正 bias、不做组 top-k——top-8 权重直接重归一化，比 DeepSeek 路由简单'),
+    R('L','moe','gate_proj（每激活专家）','g = x₂·W_gᵀ',`→ [B,${Q},${C.EI}] ×${C.AK}（+共享 ×1）`,
+      `w = ${C.E}×${C.H}×${C.EI} = ${p(C.E*C.H*C.EI)}（仅 gate） · FLOPs ${pf(2*B*Sq*(C.AK*C.H*C.EI+3*C.H*C.SEI)*C.L)}`,
+      f(AT.ge,AV.ge,AS.ge),`专家中间维只有 ${C.EI}=H/4——细粒度小专家；另加 1 个共享专家（inter ${C.SEI}）`,'gu'),
+    R('L','moe','up_proj（每激活专家）','u = x₂·W_uᵀ',`→ [B,${Q},${C.EI}] ×${C.AK}（+共享）`,
+      `w = 与 gate 等大 = ${p(C.E*C.H*C.EI)} · FLOPs 同 gate`,f(AT.ue,AV.ue,AS.ue),
+      '与 gate 同一输入并行；9 路 = 8 路由 + 1 共享','gu'),
+    R('L','elem','SiLU(gate) × up ×9','h = SiLU(g) ⊙ u',`[B,${Q},${C.EI}] ×2 ×${C.AK+1}`,
+      `逐元素`,f(AT.se,AV.se,AS.se),null),
+    R('L','moe','down×8·路由加权 + 共享×σ(gate)','m = Σ wᵢ·(hᵢ·W_dᵀ) + σ(x·W_s)·shared(x)',
+      `[B,${Q},${C.EI}] ×${C.AK+1} → ${b(Q)}`,
+      `w = down ${p(C.E*C.H*C.EI)} + 共享 ${p(3*C.H*C.SEI)} · FLOPs ${pf(2*B*Sq*(C.AK*C.H*C.EI+3*C.H*C.SEI)*C.L)}`,
+      f(AT.de,AV.de,AS.de),
+      `读 ${C.AK+1}/${C.E+1} 专家是 A3B 的来源；共享专家输出过 H→1 的 Linear 再 σ 门控`),
+    ]:[
+    R('L','proj','gate_proj','g = x₂·W_gateᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}]`,
+      `w = ${C.H}×${C.I} = ${p(C.H*C.I)} · FLOPs ${pf(2*B*Sq*C.H*C.I*C.L)}`,
+      f(AT.ffn,AV.ffn,AS.ffn),`SwiGLU 中间维 ${C.I} = 3.4H`,'gu'),
+    R('L','proj','up_proj','u = x₂·W_upᵀ',`[B,${Q},${C.H}] → [B,${Q},${C.I}]`,
+      `w = ${p(C.H*C.I)} · FLOPs ${pf(2*B*Sq*C.H*C.I*C.L)}`,f(AT.ffn,AV.ffn,AS.ffn),
+      '与 gate 同一输入并行，下一步才相乘','gu'),
+    R('L','elem','SiLU(gate) × up','h = SiLU(g) ⊙ u · SiLU(z) = z·σ(z)',`[B,${Q},${C.I}] ×2 → [B,${Q},${C.I}]`,
+      `逐元素 ${B*Sq*C.I} 次`,f(AT.ffn,AV.ffn,AS.ffn),null),
+    R('L','proj','down_proj','m = h·W_downᵀ',`[B,${Q},${C.I}] → ${b(Q)}`,
+      `w = ${p(C.H*C.I)} · FLOPs ${pf(2*B*Sq*C.H*C.I*C.L)}`,f(AT.ffn,AV.ffn,AS.ffn),null),
+    ]),
+    R('L','elem','residual add','x₃ = x₂ + m',`${b(Q)} + ${b(Q)} → ${b(Q)}`,
+      '逐元素',f(AT.r2,AV.r2,AS.r2),null),
+    R('post','norm','final RMSNorm','y = x₃·(1+γ)/rms',`${b(Q)} → 同 shape`,`γ ${C.H} · 逐元素`,
+      f(AT.normF,AV.normF,AS.normF),null),
+    R('post','head','lm_head','logits = x₃·W_lmᵀ',`${b(Q)} → [B,${Q},${C.V}]`,
+      `w = ${C.H}×${C.V} = ${p(C.H*C.V)} · FLOPs ${pf(2*B*Sq*C.H*C.V)}`,
+      f(AT.lm,AV.lm,AS.lm),
+      '官方 MTP 模块（mtp_num_hidden_layers=1）自带一层 + 头，推理解剖不计'),
+    R('post','io','logits → 采样','p = softmax(logits/T) · top-k/top-p 重采样',
+      pre?`[B,S,V] = [${B},${st.S},${C.V}]（框架通常只保留最后一行）`:`[${B},1,${C.V}]`,
+      'softmax/top-p/top-k · matmul 之外',null,
+      'MTP 头可做投机解码；transformers: GenerationMixin，vLLM/SGLang: sampler 在调度层'),
+  ];},
+  paramTable(){return `
+<tr><td>Embedding V×H</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td>每 full-attn 层 q(含 gate)+k+v+o</td><td class="num">${p(ATTW)}</td></tr>
+<tr><td>× ${NF} full-attn 层</td><td class="num">${p(NF*ATTW)}</td></tr>
+<tr><td>每 GDN 层 qkvz+ba+conv+out</td><td class="num">${p(GDNP)}</td></tr>
+<tr><td>× ${NL} GDN 层</td><td class="num">${p(NL*GDNP)}</td></tr>
+${C.moe?`<tr><td>每层 MoE：256 专家+1 共享+路由</td><td class="num">${p(FFC)}</td></tr>
+<tr><td>× ${C.L} 层（全 MoE）</td><td class="num">${p(C.L*FFC)}</td></tr>`
+:`<tr><td>每层 FFN 3×H×${C.I} × ${C.L} 层</td><td class="num">${p(C.L*FFC)}</td></tr>`}
+<tr><td>lm_head H×V + norm γ</td><td class="num">${p(C.H*C.V+C.H)}</td></tr>
+<tr><td><b>总参数（文本塔；对模型卡 ${C.moe?'35.0B':'27.0B'}，vision≈0.5B/MTP 不计）</b></td><td class="num"><b>${(TOT/1e9).toFixed(2)}B</b></td></tr>
+${C.moe?`<tr><td>激活参数（含 embed/lm；官方标 A3B）</td><td class="num">${p(LIN+C.H*C.V)}</td></tr>`:''}
+<tr><td>权重显存（bf16）</td><td class="num">${pb(TOT*C.DT)}</td></tr>`;},
+  kvTable(st){return `
+<tr><td>full-attn 层每 token 2·${C.NKV}KV·${C.HD}·bf16</td><td class="num">${pb(2*C.NKV*C.HD*C.DT)}</td></tr>
+<tr><td>× ${NF} full-attn 层</td><td class="num">${pb(kvT)}/token</td></tr>
+<tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*kvT)}</td></tr>
+<tr><td>拉满 ctx=${C.CTX}</td><td class="num">${pb(C.CTX*kvT)}/条序列</td></tr>
+<tr><td>GDN 层 state ${C.NVL}×${C.KDL}×${C.VDL}·bf16</td><td class="num">${pb(C.NVL*C.KDL*C.VDL*C.DT)}/层</td></tr>
+<tr><td>× ${NL} 层 + conv 窗 · 常数</td><td class="num">${pb(stTot)}/条序列（不随 S′ 涨）</td></tr>
+<tr><td>对照：若 3:1 全换成 full GQA</td><td class="num">${pb(C.L*2*C.NKV*C.HD*C.DT)}/token（×${C.L/NF}）</td></tr>`;}
+ };
+}
+
+const MODELS={llama31:llamaModel(), dsv3:dsModel(),
+  q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
+  q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144})};
 let cur=MODELS.llama31;
 
 function badge(rf){
@@ -1081,13 +1300,13 @@ function upd(){
 <tr><td><b>合计</b></td><td class="num"><b>${pf(totP)}</b></td></tr>
 <tr><td>A800(312TF) 理想 / ≈MFU50%</td><td class="num">≈${(totP/312e12).toFixed(2)}s / ≈${(totP/156e12).toFixed(2)}s</td></tr>`;
   const linD=2*B*m.LIN, attD=m.attFlops(B,1,SP), totD=linD+attD;
-  const wB=m.wBytes, kvB=B*SP*m.kvTokTot;
+  const wB=m.wBytes, kvB=m.kvRead?m.kvRead(st):B*SP*m.kvTokTot;
   document.getElementById('tDec').innerHTML=`
 <tr><td>线性投影 2·B·${p(m.LIN)}</td><td class="num">${pf(linD)}</td></tr>
 <tr><td>注意力（对 S′）</td><td class="num">${pf(attD)}</td></tr>
 <tr><td><b>每 token 合计 ≈ 2N（激活）</b></td><td class="num"><b>${pf(totD)}</b></td></tr>
 <tr><td>${m.wLabel}</td><td class="num">${pb(wB)}</td></tr>
-<tr><td>读 KV B·S′·${pb(m.kvTokTot)}/token</td><td class="num">${pb(kvB)}</td></tr>
+<tr><td>${m.kvRow||`读 KV B·S′·${pb(m.kvTokTot)}/token`}</td><td class="num">${pb(kvB)}</td></tr>
 <tr><td>访存下限 @2TB/s · 算力 @312TF</td><td class="num">≈${((wB+kvB)/2e12*1e3).toFixed(1)}ms · ${(totD/312e12*1e3).toFixed(2)}ms</td></tr>
 <tr><td>结论</td><td class="num">慢 ${Math.round((wB+kvB)/2e12/(totD/312e12))}× → 带宽受限</td></tr>`;
   document.getElementById('tKv').innerHTML=m.kvTable(st);
