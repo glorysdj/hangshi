@@ -1719,7 +1719,8 @@ const ORDER = ["vllm-project/vllm","sgl-project/sglang","niko1221/strata","justv
   "syv-ai/hyperqwen","ashhart/tensorfold","mw00/project-maya","nvidia/hyperflare-inference",
   "futuremls-lab/flashstates","pegainfer-project/kern","ggml-org/llama.cpp","ollama/ollama",
   "nxtlvlyt/b-line","niluthon/xenithium","atomicbot-ai/atomic-chat",
-  "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra","simplexai-labs/polystrata"];
+  "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra","simplexai-labs/polystrata",
+  "antirez/ds4","incoai/splash","gufo-org/gufo"];
 let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
