@@ -40,6 +40,9 @@ REPOS = {
     "llm-d/llm-d": "llm-d",
     "mit-han-lab/EvolvingInfra": "EvolvingInfra",
     "simplexai-labs/PolyStrata": "PolyStrata",
+    "antirez/ds4": "DwarfStar",
+    "incoai/splash": "Splash",
+    "gufo-org/gufo": "Gufo",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "frames.json"
 STEP_DAYS = 2  # 采样步长

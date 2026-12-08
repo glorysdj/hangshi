@@ -335,6 +335,52 @@
       }
     },
     {
+      "repo": "antirez/ds4",
+      "short": "DwarfStar",
+      "kind": "engine",
+      "hardware": ["Apple Silicon（Metal）", "NVIDIA CUDA", "AMD ROCm", "CPU", "NVIDIA DGX Spark"],
+      "origin": "self-authored（README:58 'ds4.c does not link against GGML'，但 :56 致谢 'this would not exist without llama.cpp and GGML'）",
+      "models": ["DeepSeek（V4 / V4.1 / V4 PRO，含实验性视觉模型）", "GLM（5.x）"],
+      "core_design": "小而原生（单文件 ds4.c）为少数几个模型在消费级硬件上榨到最快",
+      "evidence": {
+        "hardware": "API description 'local inference engine for Metal, CUDA and ROCm' + README:96-97 Apple Silicon / cuda、:12 ROCm、:65 CPU、:27 DGX",
+        "origin": "API fork=false / parent=null + README:56 / :58",
+        "models": "README:9-10 / :26-27 点名 DeepSeek V4 Flash / V4.1 / PRO 与 GLM 5.x",
+        "core_design": "README:22 'DwarfStar aims to be the best way to run a few excellent large language models on consumer hardware… a small native inference engine optimized first for DeepSeek V4 Flash'",
+        "note": "README:54 自述代码大量由 AI coding agent 协助写成（人类主导设计与测试）"
+      }
+    },
+    {
+      "repo": "incoai/splash",
+      "short": "Splash",
+      "kind": "engine",
+      "hardware": ["Apple Silicon（Metal）", "CPU"],
+      "origin": "self-authored（README 只在 :154 起把 llama.cpp 当对照 benchmark）",
+      "models": ["Qwen（3.5-122B / 3.6-35B / 3.8-27B / Qwen4-35B-A3B）", "Inkling 2"],
+      "core_design": "围绕单个模型做本地引擎：DFlash 2 投机解码 + 专用 Metal kernel + 自动内存规划",
+      "evidence": {
+        "hardware": "README:7 'A local inference engine for Apple silicon' + :11 Metal、:173 CPU",
+        "origin": "API fork=false / parent=null，README 无 based-on；llama.cpp 仅出现在对照表 :160-163",
+        "models": "README:72-108 点名 Qwen4-35B-A3B / Qwen3.8-27B / Qwen3.6-35B / Qwen3.5-122B、:59 Inkling-2",
+        "core_design": "README:7-11 'combines DFlash 2 speculative decoding, specialized Metal kernels, and automatic memory planning'"
+      }
+    },
+    {
+      "repo": "gufo-org/gufo",
+      "short": "Gufo",
+      "kind": "engine",
+      "hardware": ["AMD Strix Halo（Ryzen AI MAX+ 395 / Radeon 8060S，gfx1151，最多 128 GiB 统一内存）", "Linux", "Windows"],
+      "origin": "self-authored（README:148 只提社区项目 built on Gufo）",
+      "models": ["DeepSeek（V4.1）", "Inkling 2", "MiniMax", "Gemma 2", "LFM3", "embeddings / speech / image / video 模型"],
+      "core_design": "Strix Halo 单机全能引擎：文本 / 嵌入 / 语音 / 图像 / 视频一个二进制 + OpenAI 兼容 API",
+      "evidence": {
+        "hardware": "README:1 'The open-source AI engine for AMD Strix Halo' + :21 gfx1151 + 首段 'Ryzen AI MAX+ 395 with its Radeon 8060S (gfx1151) and up to 128 GiB of unified memory'",
+        "origin": "API fork=false / parent=null，README 无 fork / based-on",
+        "models": "README:38-57 模型表明文 DeepSeek V4.1、Inkling 2、MiniMax、Gemma 2 embeddings、lfm3、语音 / 图像 / 视频条目",
+        "core_design": "API description 'Text, embeddings, speech, image and video models in one binary, with OpenAI-compatible APIs, caching for coding agents'"
+      }
+    },
+    {
       "repo": "nxtlvlyt/b-line",
       "short": "B-Line",
       "kind": "engine",
