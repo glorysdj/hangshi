@@ -101,6 +101,15 @@
             border:1px solid var(--ring); color:var(--text-secondary); white-space:nowrap; }
   .fq { color:var(--text-secondary); opacity:.62; }   /* ? = README 未明文，不猜 */
   .frnote { margin-top:6px; font-size:11.5px; color:var(--text-secondary); }
+  /* hover 联动：表格行 / 图例 chip / 线尾标签 → 两张图里只留这一条曲线突出，其余压暗 */
+  svg.hl-on [data-s] { opacity:.13; }
+  svg.hl-on [data-s].hl { opacity:1; }
+  svg.hl-on path[data-s].hl { stroke-width:3.2; }
+  svg.hl-on text[data-s].hl { font-weight:700; }
+  svg.hl-on { cursor:default; }
+  .frchip.hl { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+  #ftable tr.hl td { background:rgba(63,127,193,.14); }
+  #ftable tbody tr, #ftable tr { cursor:pointer; }
   #tip, #ftip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-top:2px solid var(--accent);
          border-radius:0 0 8px 8px; padding:10px 12px; font-size:13px; max-width:300px;
@@ -1720,7 +1729,9 @@ const ORDER = ["vllm-project/vllm","sgl-project/sglang","niko1221/strata","justv
   "futuremls-lab/flashstates","pegainfer-project/kern","ggml-org/llama.cpp","ollama/ollama",
   "nxtlvlyt/b-line","niluthon/xenithium","atomicbot-ai/atomic-chat",
   "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra","simplexai-labs/polystrata",
-  "antirez/ds4","incoai/splash","gufo-org/gufo"];
+  "antirez/ds4","incoai/splash","gufo-org/gufo",
+  "jundot/omlx","magnitudedev/magnitude","jesdga95/basalt",
+  "opensetlabs/openset-llm","luce-org/lucebox","openlake-project/openlake"];
 let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
@@ -1765,6 +1776,7 @@ function xGrid(svg, plotH){
   const t27 = el('text',{x:gx27, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
   t27.textContent = '27'; svg.appendChild(t27);
 }
+let onLabelHover = null;   // 线尾标签 hover → 外层全局联动（makeChart 之后接线）
 function makeChart(svgId, big){
   const svg = document.getElementById(svgId);
   const step = big ? 20000 : 1000;
@@ -1805,12 +1817,13 @@ function makeChart(svgId, big){
       const attrs = {d, fill:'none', stroke:c, 'stroke-width':2,
         'stroke-linejoin':'round','stroke-linecap':'round'};
       if(r.user) attrs['stroke-dasharray'] = '7 4';   // 手动加的系列：虚线，撞色也能分辨
+      attrs['data-s'] = i;                            // hover 联动：元素按系列下标可寻
       svg.appendChild(el('path',attrs));
       const last = r.history[r.history.length-1];
       svg.appendChild(el('circle',{cx:x(D(last[0])), cy:y(last[1]), r:3.5, fill:c,
-        stroke:'var(--surface-1)','stroke-width':2}));
+        stroke:'var(--surface-1)','stroke-width':2,'data-s':i}));
       const dt = el('circle',{r:3.5, fill:c, stroke:'var(--surface-1)','stroke-width':2,
-        visibility:'hidden'});
+        visibility:'hidden','data-s':i});
       dots.push({i, el:dt}); svg.appendChild(dt);
     });
     // 线尾直接标注：贴着各自端点，间距 17px 不挤；被挪位的用同色引导线连回线端点
@@ -1832,14 +1845,22 @@ function makeChart(svgId, big){
       const xl = x(D(e.r.history[e.r.history.length-1][0]))+9;
       if(Math.abs(e.y - ye) > 4)
         svg.appendChild(el('line',{x1:xl-6, y1:ye, x2:xl-2, y2:e.y, stroke:e.c,
-          'stroke-width':1.2, opacity:.8}));
-      const t1 = el('text',{x:xl, y:e.y+4, class:'flab', 'font-size':'11.5px'});
+          'stroke-width':1.2, opacity:.8,'data-s':e.i}));
+      const t1 = el('text',{x:xl, y:e.y+4, class:'flab', 'font-size':'11.5px','data-s':e.i});
       t1.textContent = e.r.short;
       const tv = el('tspan',{class:'flab2', dx:4});
       tv.textContent = full(e.r.stars);   // 曲线最后一个点 = 当前 stars（GitHub API 精确值）
       t1.appendChild(tv); svg.appendChild(t1);
     });
     svg.appendChild(cross);
+    applyHl();
+  }
+  // hover 联动状态：hl = repos 下标；每次 draw() 重建元素后重新贴 .hl
+  let hl = null;
+  function applyHl(){
+    svg.classList.toggle('hl-on', hl!==null);
+    svg.querySelectorAll('[data-s]').forEach(n=>
+      n.classList.toggle('hl', hl!==null && n.getAttribute('data-s')===String(hl)));
   }
   // hover：crosshair + tooltip（只列本图可见系列，按 stars 降序）
   svg.addEventListener('mousemove', ev=>{
@@ -1864,13 +1885,28 @@ function makeChart(svgId, big){
   });
   svg.addEventListener('mouseleave', hide);
   yscale();
+  // 直接 hover 图上某条线的线尾标签：也触发全局联动（由外层 setHl 决定高亮哪条）
+  svg.addEventListener('mouseover', ev=>{
+    if(!onLabelHover) return;
+    const s = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s');
+    onLabelHover((s===null || s===undefined) ? null : +s);   // 移到空白处即取消高亮
+  });
   return { yscale, draw,
+    setHl(v){ hl = v; applyHl(); },
     hide(){ cross.setAttribute('visibility','hidden');
       dots.forEach(d=>d.el.setAttribute('visibility','hidden')); } };
 }
 const cBig = makeChart('chart-frames-big', true);
 const cSmall = makeChart('chart-frames-small', false);
 function drawAll(){ cBig.yscale(); cSmall.yscale(); cBig.draw(); cSmall.draw(); }
+
+// ---- hover 联动：表格行 / chip / 线尾标签 → 两张图只突出这条曲线 ----
+function setHl(i){
+  cBig.setHl(i); cSmall.setHl(i);
+  document.querySelectorAll('.frchip').forEach(b=>b.classList.toggle('hl', i!==null && b.dataset.i===String(i)));
+  document.querySelectorAll('#ftable tr[data-i]').forEach(tr=>tr.classList.toggle('hl', i!==null && tr.dataset.i===String(i)));
+}
+onLabelHover = setHl;
 
 // ---- legend chips: 点击过滤 ----
 const note = document.createElement('span');
@@ -1881,7 +1917,10 @@ function makeChip(i){
   const b = document.createElement('button');
   b.className = 'frchip'+(r.user?' user':'');
   b.innerHTML = `<span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span>${r.short} ${full(r.stars)}`;
+  b.dataset.i = i;
   b.onclick = ()=>{ vis[i] = !vis[i]; b.classList.toggle('off', !vis[i]); hide(); drawAll(); };
+  b.onmouseenter = ()=>setHl(i);
+  b.onmouseleave = ()=>setHl(null);
   leg.insertBefore(b, note);
 }
 repos.forEach((r,i)=>makeChip(i));
@@ -1900,7 +1939,7 @@ function hide(){ tip.style.display='none'; cBig.hide(); cSmall.hide(); }
 
 // ---- 表格视图：当前 ⭐ + 四栏元数据（data/frames_meta.json，手工采集自各仓 README 明文）----
 const KIND = {engine:'推理引擎', client:'本地客户端', orchestrator:'编排调度',
-              research:'研究原型', toolkit:'kernel 库', platform:'推理平台'};
+              research:'研究原型', toolkit:'kernel 库', platform:'推理平台', storage:'存储底座'};
 let FMETA = {}, FMETA_GEN = '';
 try {
   const fm = await fetch('data/frames_meta.json').then(r=>r.json());
@@ -1924,12 +1963,17 @@ function renderTable(){
     repos.slice().sort((a,b)=>b.stars-a.stars).map(r=>{
       const m = FMETA[r.repo.toLowerCase()];
       const kind = m && KIND[m.kind] ? `<span class="frkind">${KIND[m.kind]}</span>` : '<span class="fq">?</span>';
-      return `<tr><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${esc(r.short)}</a>${r.user?'（手动）':''}</td>`+
+      return `<tr data-i="${repos.indexOf(r)}"><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${esc(r.short)}</a>${r.user?'（手动）':''}</td>`+
         `<td>${kind}</td><td class="num">${r.created}</td><td class="num">${full(r.stars)}</td>`+
         `<td>${cell(m?m.hardware:'?')}</td><td>${cell(m?m.origin:'?')}</td>`+
         `<td>${cell(m?m.models:'?')}</td><td>${cell(m?m.core_design:'?')}</td></tr>`;
     }).join('');
   box.appendChild(t);
+  t.addEventListener('mouseover', ev=>{
+    const tr = ev.target && ev.target.closest && ev.target.closest('tr[data-i]');
+    if(tr) setHl(+tr.dataset.i);
+  });
+  t.addEventListener('mouseleave', ()=>setHl(null));
   const note = document.createElement('div');
   note.className = 'frnote';
   note.innerHTML = '四栏只信各仓库 README / 官方描述的<strong>明文</strong>：未写一律标 <span class="fq">?</span>（不推断、不编造）'+
