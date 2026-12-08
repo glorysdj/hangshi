@@ -49,8 +49,14 @@
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
   .fade { opacity:.45; }
-  #chartwrap, #chartwrap2, #chartwrap3 { border:1px solid var(--ring);
+  #chartwrap, #chartwrap2, #chartwrap3, .framewrap { border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
+  .framewrap { background:var(--surface-1); }
+  .frsub { margin:16px 0 5px; font-size:13.5px; font-weight:700; color:var(--text-primary); }
+  .frsub:first-child { margin-top:2px; }
+  /* 两图同宽同 x 标尺：放同一个横向滚动容器里，一次横拉同步移动；标题钉在左缘不被拉走 */
+  .frsub.pin { position:sticky; left:0; display:inline-block; z-index:2;
+               background:var(--surface-1); padding:0 8px 1px 0; }
   #chartwrap2 { background:var(--bg-time); }
   #chartwrap  { background:var(--bg-size); --surface-1:var(--bg-size); --grid:var(--g-size); }
   #chartwrap3 { background:var(--bg-score); --surface-1:var(--bg-score); --grid:var(--g-score); }
@@ -65,19 +71,37 @@
   .famc { fill: var(--text-secondary); font-size:10px; }
   .hllab { fill: var(--text-primary); font-size:11px; font-weight:400; }
   .modelab { fill: var(--text-secondary); font-size:9.5px; }
-  #tip { position:fixed; display:none; z-index:10; pointer-events:none;
+  .flab  { fill: var(--text-primary); font-size:12.5px; font-weight:700; }
+  .flab2 { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
+  .frchip { display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:12.5px;
+            padding:3px 11px; margin:2px 0; border:1px solid var(--axis); border-radius:999px;
+            background:var(--surface-1); color:var(--text-primary); cursor:pointer; }
+  .frchip.off { opacity:.35; }
+  .frchip.user { border-style:dashed; }
+  .frchip .mark { margin-right:0; }
+  .fr-addrow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0 6px; }
+  .fr-addrow input { font:inherit; font-size:13px; padding:6px 10px; min-width:320px;
+                     border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
+                     color:var(--text-primary); }
+  .fr-addrow input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .fr-addrow button { font:inherit; font-size:13px; padding:6px 14px; border-radius:6px;
+                      border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .frmsg { font-size:12.5px; color:var(--text-secondary); }
+  .frmsg.ok { color:#2c7a4f; }
+  .frmsg.err { color:#b8452e; }
+  #tip, #ftip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-top:2px solid var(--accent);
          border-radius:0 0 8px 8px; padding:10px 12px; font-size:13px; max-width:300px;
          box-shadow:0 4px 16px rgba(0,0,0,.18); }
-  #tip b { font-size:14px; }
-  #tip .row { color:var(--text-secondary); margin-top:2px; }
+  #tip b, #ftip b { font-size:14px; }
+  #tip .row, #ftip .row { color:var(--text-secondary); margin-top:2px; }
   #tip img { margin-top:8px; width:180px; border-radius:6px; border:1px solid var(--ring); display:block; }
   .modes button { font:inherit; font-size:12px; padding:4px 10px; margin-left:6px;
                   border:1px solid var(--axis); background:var(--surface-1);
                   color:var(--text-secondary); border-radius:6px; cursor:pointer; }
   .modes button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  #tip a { color:var(--accent); }
+  #tip a, #ftip a { color:var(--accent); }
   details { margin-top:16px; }
   summary { cursor:pointer; color:var(--text-secondary); font-size:13px; }
   table { border-collapse:collapse; font-size:12px; margin-top:8px; width:100%; }
@@ -173,7 +197,7 @@
   <span class="tagline">开源模型架构谱系 · 模型图 / text-generation</span></h1>
 <div class="sub" id="meta"></div>
 <div class="tabs">
-  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button>
+  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">框架图</button>
 </div>
 <section id="tab-charts">
 <div class="legend">
@@ -210,6 +234,23 @@
     </div>
     <div id="fw-side"></div>
   </div>
+</section>
+<section id="tab-frames" hidden>
+  <h2 class="cap">框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆两张图：≥10k ⭐ 每 20k 一档，&lt;10k ⭐ 每 1k 一档 · 开源推理框架 star 增长</h2>
+  <div class="legend" id="fr-legend"></div>
+  <div class="fr-addrow">
+    <input id="fr-inp" placeholder="加入框架：owner/repo 或 GitHub 仓库 URL" spellcheck="false">
+    <button id="fr-addbtn">验证并上图</button>
+    <span id="fr-msg" class="frmsg"></span>
+  </div>
+  <div class="framewrap">
+    <h3 class="frsub pin">≥10k ⭐ · 每 20k 一档</h3>
+    <svg id="chart-frames-big"></svg>
+    <h3 class="frsub pin">&lt;10k ⭐ · 每 1k 一档</h3>
+    <svg id="chart-frames-small"></svg>
+  </div>
+  <div id="ftip"></div>
+  <details><summary>表格视图（star 里程碑）</summary><div id="ftable"></div></details>
 </section>
 <footer class="foot">数字只信官方 config / 模型卡，估算标 ~，拿不准标 ?；GitHub Actions 每日（北京 ~11:30）自动刷新模型、config 与性能分。</footer>
 <script>
@@ -1606,10 +1647,14 @@ side(); ctl(); flow(); upd();
 
 // ---- tab switching ----
 const tc=document.getElementById('tab-charts'), tf=document.getElementById('tab-forward');
+const tfr=document.getElementById('tab-frames');
 const b1=document.getElementById('tb-charts'), b2=document.getElementById('tb-forward');
-const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward';
-  b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');};
+const b3=document.getElementById('tb-frames');
+const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward'; tfr.hidden=w!=='frames';
+  b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');
+  b3.classList.toggle('on',w==='frames');};
 b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
+b3.onclick=()=>setTab('frames');
 const lb=document.createElement('div'); lb.id='fw-lb'; lb.innerHTML='<img alt="放大图">';
 document.body.appendChild(lb);
 const lbImg=lb.querySelector('img');
@@ -1630,6 +1675,408 @@ document.getElementById('fw-side').addEventListener('click',e=>{
   if(t.tagName==='IMG'){lbImg.src=t.src;lbImg.alt=t.alt;rz0();lb.classList.add('on');}
 });
 if(location.hash==='#forward') setTab('forward');
+if(location.hash==='#frames') setTab('frames');
+})();
+</script>
+<script>
+/* ============ Tab 3 · 框架图：GitHub stars × 时间（data/frames.json）============
+   固定色系 14 槽，固定顺序不轮换。前三色（蓝/橙/紫）经 dataviz 校验器明暗双模式
+   通过（CVD ΔE≥23）；系列多到 14 后两两 CVD 分离无法保证 ≥8，沿用谱系图同款兜底：
+   线尾直接标注 + 图例点击过滤 + 表格视图。
+   当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
+(async function(){
+const COL = ['#3f7fc1','#e08214','#6f5fc4','#d94f4f','#3f9d5c','#c9a227','#2fa39a',
+             '#c2579b','#8a6d3b','#b8452e','#5b6ee1','#4fae7f','#7a8f2f','#9a4fd0',
+             '#35b0c9','#8a8f98','#e0a040','#0a6ea8','#a3305c',
+             '#31936f','#c2410c','#e06b6b'];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t,a={}) => { const n=document.createElementNS(NS,t);
+  for(const k in a) n.setAttribute(k,a[k]); return n; };
+const D = s => Date.parse(s+'T00:00:00Z');
+const full = v => v.toLocaleString('en-US');
+const lab = v => v>=1000 ? (v/1000)+'k' : v;
+const leg = document.getElementById('fr-legend');
+let meta;
+try { meta = await fetch('data/frames.json').then(r=>r.json()); }
+catch(e){ leg.textContent = 'frames.json 未生成：先运行 tooling/gen_frames_data.py'; return; }
+const repos = meta.repos;
+const vis = repos.map(()=>true);
+// 颜色按固定名单映射（缺库/手动增删不串色）；手动系列从名单尾往后取色
+const ORDER = ["vllm-project/vllm","sgl-project/sglang","niko1221/strata","justvugg/colibri",
+  "deepseek-ai/deepinfer","flashml-org/freetoken","lightseekorg/tokenspeed","neroued/ninfer",
+  "syv-ai/hyperqwen","ashhart/tensorfold","mw00/project-maya","nvidia/hyperflare-inference",
+  "futuremls-lab/flashstates","pegainfer-project/kern","ggml-org/llama.cpp","ollama/ollama",
+  "nxtlvlyt/b-line","niluthon/xenithium","atomicbot-ai/atomic-chat",
+  "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra"];
+let manualCi = ORDER.length;
+repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
+
+// ---- geometry: x 轴照谱系图坐标 —— 2026 以前按年分段，2026 按季度分段 ----
+const L=52, R=150, T=18, BOT=34, segT=180, segQ=180;
+// seg=180（谱系图结构：23-25 按年、26 按季度）让整图含线尾标签都落在容器内，无需横向滚动
+// R=150 放「名字 + 当前 stars」；曲线都在"今天"收尾，距 2027 刻度还有 ~47px
+const yr0 = Math.min(2025, new Date(Math.min(...repos.map(r=>D(r.created)))).getUTCFullYear());
+const spanX = (2026-yr0)*segT + 4*segQ;
+const x = t => {
+  const yy = new Date(t).getUTCFullYear();
+  if(yy < 2026){ const a=D(yy+'-01-01'), b=D((yy+1)+'-01-01');
+    return L + (yy-yr0)*segT + (t-a)/(b-a)*segT; }
+  const a=D('2026-01-01'), b=D('2027-01-01');
+  return L + (2026-yr0)*segT + Math.max(0,Math.min(1,(t-a)/(b-a)))*4*segQ;
+};
+const tOf = px => {
+  const s = px - L, yearly = (2026-yr0)*segT;
+  if(s < yearly){ const yy = yr0 + Math.floor(s/segT);
+    const a=D(yy+'-01-01'), b=D((yy+1)+'-01-01');
+    return a + (s-(yy-yr0)*segT)/segT*(b-a); }
+  const a=D('2026-01-01'), b=D('2027-01-01');
+  return a + Math.min(1,(s-yearly)/(4*segQ))*(b-a);
+};
+// ---- 拆两张图：≥10k ⭐ 每 20k 一档 / <10k ⭐ 每 1k 一档；x 轴共用谱系图坐标，纵轴随系列增减重算 ----
+const HB=58;   // 一档的高度（两图共用）
+function xGrid(svg, plotH){
+  for(let yy=yr0; yy<=2025; yy++){
+    const gx = x(D(yy+'-01-01'));
+    svg.appendChild(el('line',{x1:gx,y1:T-6,x2:gx,y2:T+plotH+6,stroke:'var(--grid)'}));
+    const tx = el('text',{x:gx, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+    tx.textContent = String(yy%100); svg.appendChild(tx);
+  }
+  for(let q=0; q<4; q++){
+    const gx = x(D('2026-'+String(q*3+1).padStart(2,'0')+'-01'));
+    svg.appendChild(el('line',{x1:gx,y1:T-6,x2:gx,y2:T+plotH+6,stroke:'var(--grid)'}));
+    const tx = el('text',{x:gx, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+    tx.textContent = '26Q'+(q+1); svg.appendChild(tx);
+  }
+  const gx27 = x(D('2027-01-01'));
+  svg.appendChild(el('line',{x1:gx27,y1:T-6,x2:gx27,y2:T+plotH+6,stroke:'var(--grid)'}));
+  const t27 = el('text',{x:gx27, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+  t27.textContent = '27'; svg.appendChild(t27);
+}
+function makeChart(svgId, big){
+  const svg = document.getElementById(svgId);
+  const step = big ? 20000 : 1000;
+  const inG = r => big ? r.stars >= 10000 : r.stars < 10000;
+  const members = () => repos.map((r,i)=>({r,i})).filter(o=>inG(o.r));
+  let top=0, plotH=0, W=0, H=0;
+  function yscale(){
+    const ms = members();
+    const maxS = ms.length ? Math.max(...ms.map(o=>o.r.stars)) : step;
+    top = 0; while(top <= maxS) top += step;
+    plotH = top/step*HB;
+    W = L+spanX+R; H = T+plotH+BOT;
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  }
+  const y = v => { v = Math.max(0, Math.min(v, top));
+    return T + plotH - v/step*HB; };
+  const cross = el('line',{y1:T,y2:T,stroke:'var(--text-secondary)','stroke-width':1,
+    'stroke-dasharray':'3 3', visibility:'hidden'});
+  let dots = [];
+  function draw(){
+    svg.innerHTML='';
+    cross.setAttribute('y2', T+plotH);
+    xGrid(svg, plotH);
+    for(let v=0; v<=top; v+=step){
+      const gy=y(v);
+      svg.appendChild(el('line',{x1:L,y1:gy,x2:L+spanX,y2:gy,stroke:'var(--grid)'}));
+      const ty = el('text',{x:L-8, y:gy+4, 'text-anchor':'end', class:'tick'});
+      ty.textContent = v? lab(v) : '0'; svg.appendChild(ty);
+    }
+    svg.appendChild(el('line',{x1:L,y1:T+plotH,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));
+    svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:T+plotH,stroke:'var(--axis)'}));
+    dots = [];
+    members().forEach(({r,i})=>{
+      if(!vis[i]) return;
+      const c = COL[r.ci%COL.length];
+      const d = r.history.map((p,j)=>(j?'L':'M')+x(D(p[0])).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+      const attrs = {d, fill:'none', stroke:c, 'stroke-width':2,
+        'stroke-linejoin':'round','stroke-linecap':'round'};
+      if(r.user) attrs['stroke-dasharray'] = '7 4';   // 手动加的系列：虚线，撞色也能分辨
+      svg.appendChild(el('path',attrs));
+      const last = r.history[r.history.length-1];
+      svg.appendChild(el('circle',{cx:x(D(last[0])), cy:y(last[1]), r:3.5, fill:c,
+        stroke:'var(--surface-1)','stroke-width':2}));
+      const dt = el('circle',{r:3.5, fill:c, stroke:'var(--surface-1)','stroke-width':2,
+        visibility:'hidden'});
+      dots.push({i, el:dt}); svg.appendChild(dt);
+    });
+    // 线尾直接标注：贴着各自端点，间距 17px 不挤；被挪位的用同色引导线连回线端点
+    const ends = members().filter(o=>vis[o.i])
+      .map(o=>({r:o.r,i:o.i,c:COL[o.r.ci%COL.length],y:y(o.r.stars)}))
+      .sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++)
+      if(ends[i].y < ends[i-1].y+17) ends[i].y = ends[i-1].y+17;
+    // 溢出时只在局部簇内向上顶（从底部回扫），不整体平移——否则顶端标签会被拖离自己的线
+    // 允许最底部标签探入 x 轴标签上方的空隙，贴着 0 线附近的端点
+    const bot = T+plotH+7;
+    for(let i=ends.length-1;i>=0;i--){
+      if(i===ends.length-1){ if(ends[i].y > bot) ends[i].y = bot; }
+      else if(ends[i].y > ends[i+1].y-17) ends[i].y = ends[i+1].y-17;
+      if(ends[i].y < T+4) ends[i].y = T+4;
+    }
+    ends.forEach(e=>{
+      const ye = y(e.r.stars);
+      const xl = x(D(e.r.history[e.r.history.length-1][0]))+9;
+      if(Math.abs(e.y - ye) > 4)
+        svg.appendChild(el('line',{x1:xl-6, y1:ye, x2:xl-2, y2:e.y, stroke:e.c,
+          'stroke-width':1.2, opacity:.8}));
+      const t1 = el('text',{x:xl, y:e.y+4, class:'flab', 'font-size':'11.5px'});
+      t1.textContent = e.r.short;
+      const tv = el('tspan',{class:'flab2', dx:4});
+      tv.textContent = full(e.r.stars);   // 曲线最后一个点 = 当前 stars（GitHub API 精确值）
+      t1.appendChild(tv); svg.appendChild(t1);
+    });
+    svg.appendChild(cross);
+  }
+  // hover：crosshair + tooltip（只列本图可见系列，按 stars 降序）
+  svg.addEventListener('mousemove', ev=>{
+    const bb = svg.getBoundingClientRect();
+    const px = (ev.clientX-bb.left)*(W/bb.width);
+    if(px<L || px>L+spanX){ hide(); return; }
+    const t = tOf(px);
+    const day = new Date(t).toISOString().slice(0,10);
+    cross.setAttribute('x1',px); cross.setAttribute('x2',px);
+    cross.setAttribute('visibility','visible');
+    dots.forEach(d=>{
+      d.el.setAttribute('cx',px); d.el.setAttribute('cy',y(starsAt(repos[d.i].history,t)));
+      d.el.setAttribute('visibility','visible');
+    });
+    const rows = members().map(o=>({r:o.r,s:starsAt(o.r.history,t)}))
+      .filter(o=>vis[o.i]).sort((a,b)=>b.s-a.s);
+    tip.innerHTML = '<b>'+day+'</b>' + rows.map(o=>
+      `<div class="row"><span class="mark dot" style="width:10px;height:10px;background:${COL[o.r.ci%COL.length]}"></span>${o.r.short} ≈ ${full(Math.round(o.s/10)*10)} ⭐</div>`).join('');
+    tip.style.display='block';
+    tip.style.left = Math.min(ev.clientX+14, innerWidth-260)+'px';
+    tip.style.top = Math.min(ev.clientY+14, innerHeight-320)+'px';
+  });
+  svg.addEventListener('mouseleave', hide);
+  yscale();
+  return { yscale, draw,
+    hide(){ cross.setAttribute('visibility','hidden');
+      dots.forEach(d=>d.el.setAttribute('visibility','hidden')); } };
+}
+const cBig = makeChart('chart-frames-big', true);
+const cSmall = makeChart('chart-frames-small', false);
+function drawAll(){ cBig.yscale(); cSmall.yscale(); cBig.draw(); cSmall.draw(); }
+
+// ---- legend chips: 点击过滤 ----
+const note = document.createElement('span');
+note.textContent = '点图例过滤 · 当前值 = GitHub API 精确 · 历史 = Wayback 快照 + star-history 重建（中间点 ≈）· 手动添加存本浏览器 · 刷新于 '+meta.generated.slice(0,10);
+leg.innerHTML=''; leg.appendChild(note);
+function makeChip(i){
+  const r = repos[i];
+  const b = document.createElement('button');
+  b.className = 'frchip'+(r.user?' user':'');
+  b.innerHTML = `<span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span>${r.short} ${full(r.stars)}`;
+  b.onclick = ()=>{ vis[i] = !vis[i]; b.classList.toggle('off', !vis[i]); hide(); drawAll(); };
+  leg.insertBefore(b, note);
+}
+repos.forEach((r,i)=>makeChip(i));
+
+// ---- hover: crosshair + tooltip（显示中的系列按 stars 降序）----
+const tip = document.getElementById('ftip');
+function starsAt(h, t){
+  if(t <= D(h[0][0])) return h[0][1];
+  if(t >= D(h[h.length-1][0])) return h[h.length-1][1];
+  let lo=0, hi=h.length-1;
+  while(hi-lo>1){ const m=(lo+hi)>>1; (D(h[m][0])<=t)?lo=m:hi=m; }
+  const t0=D(h[lo][0]), t1=D(h[hi][0]);
+  return h[lo][1] + (t-t0)/(t1-t0)*(h[hi][1]-h[lo][1]);
+}
+function hide(){ tip.style.display='none'; cBig.hide(); cSmall.hide(); }
+
+// 表格视图（里程碑 = 首次越过该 star 数的近似日期）
+const MIL = [1000,5000,10000,25000,50000,75000,100000];
+function renderTable(){
+  const box = document.getElementById('ftable'); box.innerHTML='';
+  const t = document.createElement('table');
+  t.innerHTML = '<tr><th>框架</th><th>创建</th><th>当前 stars</th>'+
+    MIL.map(m=>`<th>破 ${lab(m)}</th>`).join('')+'</tr>' +
+    repos.map((r,i)=>{
+      const cross_ = MIL.map(m=>{ const row = r.history.find(p=>p[1]>=m);
+        return `<td class="num">${row? '≈'+row[0] : '—'}</td>`; }).join('');
+      return `<tr><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${r.short}</a>${r.user?'（手动）':''}</td>`+
+        `<td class="num">${r.created}</td><td class="num">${full(r.stars)}</td>${cross_}</tr>`;
+    }).join('');
+  box.appendChild(t);
+}
+renderTable();
+
+// ---- star-history SVG → 历史曲线（tooling/gen_frames_data.py 同款逻辑的 JS 移植）----
+const MON = {January:1,February:2,March:3,April:4,May:5,June:6,July:7,
+             August:8,September:9,October:10,November:11,December:12};
+const DAY = 86400000;
+function parseStarSvg(svg, created, today, exact){
+  const mk = s => Date.parse(s+'T00:00:00Z');
+  const first = mk(created), end = mk(today), endY = new Date(end).getUTCFullYear();
+  let xticks=[], yticks=[];
+  const TRE = /<text[^>]*transform="translate\(([-\d.]+) ([-\d.]+)\)"[^>]*>([^<]*)<\/text>/g;
+  let m2;
+  while((m2 = TRE.exec(svg))){
+    const x=+m2[1], yy=+m2[2], lb=(m2[3]||'').trim();
+    if(yy>400 && (/^20\d\d$/.test(lb) || lb in MON)) xticks.push([x,lb]);
+    else if(x<=0){
+      const v = !lb ? 0 : lb.endsWith('K') ? Math.round(parseFloat(lb)*1000) : parseInt(lb,10);
+      if(!isNaN(v)) yticks.push([yy,v]);
+    }
+  }
+  if(yticks.length<2) return null;
+  yticks.sort((a,b)=>a[0]-b[0]);
+  const zt = yticks.filter(t2=>t2[1]===0); if(!zt.length) return null;
+  const zero = zt[zt.length-1];
+  const top = yticks.reduce((a,b)=>b[1]>a[1]?b:a); if(top[0]===zero[0]) return null;
+  const stars_of = yy => (zero[0]-yy)*top[1]/(zero[0]-top[0]);
+  const iso = (y,mo) => y+'-'+String(mo).padStart(2,'0')+'-01';
+  let px1,t1,px2,t2;
+  if(xticks.length>=2){
+    let best=null;
+    for(let yr=endY; yr>=new Date(first).getUTCFullYear(); yr--){
+      const pts=[]; let cy=yr, pmo=13, ok=true;
+      for(const [,lb] of xticks){
+        let mo;
+        if(/^20\d\d$/.test(lb)){ cy=+lb; mo=1; }
+        else { mo=MON[lb]; if(pts.length && mo<=pmo) cy++; }
+        if(cy>endY){ ok=false; break; }
+        pts.push(mk(iso(cy,mo))); pmo=mo;
+      }
+      if(!ok || pts.length!==xticks.length) continue;
+      if(pts[0]>=first && pts[pts.length-1]<=end+45*DAY){ best=pts; break; }
+    }
+    if(!best) return null;
+    px1=xticks[0][0]; t1=best[0];
+    px2=xticks[xticks.length-1][0]; t2=best[best.length-1];
+  } else if(xticks.length===1){
+    const [px,lb] = xticks[0];
+    let cands;
+    if(/^20\d\d$/.test(lb)) cands=[mk(lb+'-01-01')];
+    else { cands=[];
+      for(let yr=endY; yr>=new Date(first).getUTCFullYear(); yr--) cands.push(mk(iso(yr,MON[lb]))); }
+    const okc = cands.filter(d=>d>=first&&d<=end);
+    const pick = okc.length ? okc[okc.length-1] : cands.filter(d=>d<=end).pop();
+    if(!pick) return null;
+    px1=px; t1=pick; px2=700; t2=end;
+  } else { px1=0; t1=first; px2=700; t2=end; }
+  if(t2===t1 || px2===px1) return null;
+  const ppd = (px2-px1)/((t2-t1)/DAY);
+  const px_of = d => px1 + ((d-t1)/DAY)*ppd;
+  const ds = [...svg.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map(x=>x[1]);
+  if(!ds.length) return null;
+  const d = ds.reduce((a,b)=>b.length>a.length?b:a);
+  const pts=[]; let cx=0,cy=0,subx=0,suby=0,pcx=0,pcy=0,pcmd='';
+  const steps=12;
+  const cubic=(ax,ay,x1,y1,x2,y2,x,y)=>{ for(let k=1;k<=steps;k++){ const t=k/steps;
+    pts.push([(1-t)**3*ax+3*(1-t)**2*t*x1+3*(1-t)*t*t*x2+t**3*x,
+              (1-t)**3*ay+3*(1-t)**2*t*y1+3*(1-t)*t*t*y2+t**3*y]); } cx=x;cy=y; };
+  const quad=(ax,ay,x1,y1,x,y)=>{ for(let k=1;k<=steps;k++){ const t=k/steps;
+    pts.push([(1-t)**2*ax+2*(1-t)*t*x1+t*t*x, (1-t)**2*ay+2*(1-t)*t*y1+t*t*y]); } cx=x;cy=y; };
+  for(const cm of d.matchAll(/([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)/g)){
+    let u = cm[1].toUpperCase();
+    let vals = (cm[2].match(/[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g)||[]).map(Number);
+    while(vals.length){
+      const rel = u!==cm[1]; const oxx = rel?cx:0, oyy = rel?cy:0;
+      const pair = n => vals.slice(0,n).map((v,j)=>v+(j%2?oyy:oxx));
+      if(u==='M'){ cx=oxx+vals[0]; cy=oyy+vals[1]; subx=cx; suby=cy;
+        pts.push([cx,cy]); vals=vals.slice(2); u='L'; continue; }
+      if(u==='L'){ cx=oxx+vals[0]; cy=oyy+vals[1]; pts.push([cx,cy]); vals=vals.slice(2); continue; }
+      if(u==='H'){ cx=oxx+vals[0]; pts.push([cx,cy]); vals=vals.slice(1); continue; }
+      if(u==='V'){ cy=oyy+vals[0]; pts.push([cx,cy]); vals=vals.slice(1); continue; }
+      if(u==='C' && vals.length>=6){ const [x1,y1,x2,y2,x,y]=pair(6);
+        cubic(cx,cy,x1,y1,x2,y2,x,y); pcx=x2; pcy=y2; vals=vals.slice(6); continue; }
+      if(u==='S' && vals.length>=4){ let x1,y1;
+        if(pcmd==='C'||pcmd==='S'){ x1=2*cx-pcx; y1=2*cy-pcy; } else { x1=cx; y1=cy; }
+        const [x2,y2,x,y]=pair(4); cubic(cx,cy,x1,y1,x2,y2,x,y); pcx=x2; pcy=y2; vals=vals.slice(4); continue; }
+      if(u==='Q' && vals.length>=4){ const [x1,y1,x,y]=pair(4);
+        quad(cx,cy,x1,y1,x,y); pcx=x1; pcy=y1; vals=vals.slice(4); continue; }
+      if(u==='T' && vals.length>=2){ let x1,y1;
+        if(pcmd==='Q'||pcmd==='T'){ x1=2*cx-pcx; y1=2*cy-pcy; } else { x1=cx; y1=cy; }
+        const [x,y]=pair(2); quad(cx,cy,x1,y1,x,y); pcx=x1; pcy=y1; vals=vals.slice(2); continue; }
+      if(u==='A' && vals.length>=7){ const x=oxx+vals[5], y=oyy+vals[6];
+        pts.push([x,y]); cx=x; cy=y; vals=vals.slice(7); continue; }
+      if(u==='Z'){ cx=subx; cy=suby; pts.push([cx,cy]); break; }
+      if('CLSQTA'.includes(u)) break;
+      return null;
+    }
+    pcmd = u;
+  }
+  if(pts.length<3) return null;
+  const bk = new Map();
+  for(const [x,y] of pts){ const b=Math.round(x*2)/2;
+    if(!bk.has(b)) bk.set(b,[]); bk.get(b).push(y); }
+  const cxs=[...bk.keys()].sort((a,b)=>a-b);
+  const cys=cxs.map(x=>{ const a=bk.get(x); return a.reduce((p,q)=>p+q,0)/a.length; });
+  const y_at = px => {
+    if(px<cxs[0]||px>cxs[cxs.length-1]) return null;
+    let lo=0, hi=cxs.length-1;
+    while(hi-lo>1){ const mid=(lo+hi)>>1; if(cxs[mid]<=px) lo=mid; else hi=mid; }
+    const tt=(px-cxs[lo])/((cxs[hi]-cxs[lo])||1);
+    return cys[lo]+tt*(cys[hi]-cys[lo]);
+  };
+  const hist=[[created,0]]; let run=0;
+  for(let d0=first+2*DAY; d0<end; d0+=2*DAY){
+    const yy = y_at(px_of(d0)); if(yy==null) continue;
+    const s = Math.max(0, Math.min(stars_of(yy), exact));
+    run = Math.max(run, s);
+    hist.push([new Date(d0).toISOString().slice(0,10), Math.round(run/100)*100]);
+  }
+  if(hist[hist.length-1][0]===today) hist.pop();
+  hist.push([today, exact]);
+  return hist;
+}
+
+// ---- 手动加入框架：验证通过即上图（存 localStorage，刷新自动重抓）----
+const inp = document.getElementById('fr-inp');
+const addBtn = document.getElementById('fr-addbtn');
+const msg = document.getElementById('fr-msg');
+const say = (txt,kind)=>{ msg.textContent = txt; msg.className = 'frmsg '+(kind||''); };
+function normRepo(s){
+  s = (s||'').trim().replace(/\.git$/,'');
+  const m = s.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+  if(m) s = m[1]+'/'+m[2];
+  return /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(s) ? s : null;
+}
+const UKEY = 'hangshi.framesUser';
+const saved = (()=>{ try{ return JSON.parse(localStorage.getItem(UKEY))||[] }catch(e){ return [] } })();
+function saveUser(){
+  try{ const u = repos.filter(r=>r.user).map(r=>r.repo);
+    localStorage.setItem(UKEY, JSON.stringify([...new Set([...saved,...u])])); }catch(e){}
+}
+async function addRepo(path, quiet){
+  if(repos.some(r=>r.repo.toLowerCase()===path.toLowerCase())){
+    if(!quiet) say('已在图上：'+path,'err'); return false; }
+  if(!quiet) say('验证 '+path+' …');
+  let gh;
+  try{
+    const r = await fetch('https://api.github.com/repos/'+path);
+    if(!r.ok) throw new Error(r.status===404 ? '仓库不存在'
+      : r.status===403 ? 'GitHub API 限额（60/小时/IP），稍后再试' : 'GitHub API '+r.status);
+    gh = await r.json();
+  }catch(e){ if(!quiet) say('✗ '+e.message,'err'); return false; }
+  let hist=null;
+  try{
+    const r2 = await fetch('https://api.star-history.com/svg?repos='+gh.full_name);
+    if(r2.ok){
+      const p = parseStarSvg(await r2.text(), gh.created_at.slice(0,10),
+                             meta.generated.slice(0,10), gh.stargazers_count);
+      if(p && p.length>=3) hist = p;
+    }
+  }catch(e){}
+  if(!hist) hist = [[gh.created_at.slice(0,10),0],[meta.generated.slice(0,10),gh.stargazers_count]];
+  repos.push({repo:gh.full_name, short:gh.name, url:gh.html_url,
+              stars:gh.stargazers_count, created:gh.created_at.slice(0,10),
+              history:hist, user:true, ci:manualCi++});
+  vis.push(true);
+  makeChip(repos.length-1); renderTable(); drawAll(); saveUser();
+  if(!quiet) say('✓ '+gh.full_name+' ⭐ '+full(gh.stargazers_count)+' · 已上图'
+    +(hist.length>2?'':'（star-history 无曲线，仅画两点）'),'ok');
+  return true;
+}
+addBtn.onclick = ()=>{ const p = normRepo(inp.value);
+  if(!p) say('格式：owner/repo 或 GitHub 仓库 URL','err'); else addRepo(p); };
+inp.addEventListener('keydown', e=>{ if(e.key==='Enter') addBtn.click(); });
+saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) addRepo(p, true); });
+const qAdd = new URLSearchParams(location.search).get('add');
+if(qAdd){ const p = normRepo(qAdd); if(p) addRepo(p); }
+drawAll();
 })();
 </script>
 </body>
