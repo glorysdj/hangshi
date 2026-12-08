@@ -39,6 +39,7 @@ REPOS = {
     "ai-dynamo/dynamo": "Dynamo",
     "llm-d/llm-d": "llm-d",
     "mit-han-lab/EvolvingInfra": "EvolvingInfra",
+    "simplexai-labs/PolyStrata": "PolyStrata",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "frames.json"
 STEP_DAYS = 2  # 采样步长

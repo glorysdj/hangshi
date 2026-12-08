@@ -89,6 +89,18 @@
   .frmsg { font-size:12.5px; color:var(--text-secondary); }
   .frmsg.ok { color:#2c7a4f; }
   .frmsg.err { color:#b8452e; }
+  /* 框架表格（五栏元数据来自各仓 README 明文，?=未明文） */
+  #ftable { overflow-x:auto; }
+  #ftable table { table-layout:fixed; }
+  #ftable th:nth-child(1) { width:13%; } #ftable th:nth-child(2) { width:7%; }
+  #ftable th:nth-child(3) { width:8%; } #ftable th:nth-child(4) { width:7%; }
+  #ftable th:nth-child(5) { width:16%; } #ftable th:nth-child(6) { width:12%; }
+  #ftable th:nth-child(7) { width:14%; } #ftable th:nth-child(8) { width:23%; }
+  #ftable td { vertical-align:top; line-height:1.45; word-break:break-word; }
+  .frkind { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px;
+            border:1px solid var(--ring); color:var(--text-secondary); white-space:nowrap; }
+  .fq { color:var(--text-secondary); opacity:.62; }   /* ? = README 未明文，不猜 */
+  .frnote { margin-top:6px; font-size:11.5px; color:var(--text-secondary); }
   #tip, #ftip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-top:2px solid var(--accent);
          border-radius:0 0 8px 8px; padding:10px 12px; font-size:13px; max-width:300px;
@@ -250,7 +262,7 @@
     <svg id="chart-frames-small"></svg>
   </div>
   <div id="ftip"></div>
-  <details><summary>表格视图（star 里程碑）</summary><div id="ftable"></div></details>
+  <details open><summary>框架表格 · 当前 ⭐ · 硬件平台 · 来源 · 支持模型 · 核心设计</summary><div id="ftable"></div></details>
 </section>
 <footer class="foot">数字只信官方 config / 模型卡，估算标 ~，拿不准标 ?；GitHub Actions 每日（北京 ~11:30）自动刷新模型、config 与性能分。</footer>
 <script>
@@ -1707,7 +1719,7 @@ const ORDER = ["vllm-project/vllm","sgl-project/sglang","niko1221/strata","justv
   "syv-ai/hyperqwen","ashhart/tensorfold","mw00/project-maya","nvidia/hyperflare-inference",
   "futuremls-lab/flashstates","pegainfer-project/kern","ggml-org/llama.cpp","ollama/ollama",
   "nxtlvlyt/b-line","niluthon/xenithium","atomicbot-ai/atomic-chat",
-  "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra"];
+  "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra","simplexai-labs/polystrata"];
 let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
@@ -1885,21 +1897,46 @@ function starsAt(h, t){
 }
 function hide(){ tip.style.display='none'; cBig.hide(); cSmall.hide(); }
 
-// 表格视图（里程碑 = 首次越过该 star 数的近似日期）
-const MIL = [1000,5000,10000,25000,50000,75000,100000];
+// ---- 表格视图：当前 ⭐ + 四栏元数据（data/frames_meta.json，手工采集自各仓 README 明文）----
+const KIND = {engine:'推理引擎', client:'本地客户端', orchestrator:'编排调度',
+              research:'研究原型', toolkit:'kernel 库', platform:'推理平台'};
+let FMETA = {}, FMETA_GEN = '';
+try {
+  const fm = await fetch('data/frames_meta.json').then(r=>r.json());
+  FMETA_GEN = fm.generated || '';
+  fm.meta.forEach(m=>{ FMETA[m.repo.toLowerCase()] = m; });
+} catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ? 一律显式标出（README 未明文就不猜），数组里带 ? 的条目也标出
+const cell = v => {
+  const parts = (Array.isArray(v) ? v : [v]).map(x=>String(x));
+  if(parts.length===1 && (parts[0]==='?'||parts[0]==='')) return '<span class="fq">?</span>';
+  return parts.map(p=> p==='?' ? '<span class="fq">?（未明文）</span>' : esc(p))
+              .join('<span class="fq"> · </span>');
+};
 function renderTable(){
   const box = document.getElementById('ftable'); box.innerHTML='';
   const t = document.createElement('table');
-  t.innerHTML = '<tr><th>框架</th><th>创建</th><th>当前 stars</th>'+
-    MIL.map(m=>`<th>破 ${lab(m)}</th>`).join('')+'</tr>' +
-    repos.map((r,i)=>{
-      const cross_ = MIL.map(m=>{ const row = r.history.find(p=>p[1]>=m);
-        return `<td class="num">${row? '≈'+row[0] : '—'}</td>`; }).join('');
-      return `<tr><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${r.short}</a>${r.user?'（手动）':''}</td>`+
-        `<td class="num">${r.created}</td><td class="num">${full(r.stars)}</td>${cross_}</tr>`;
+  t.innerHTML = '<tr><th>框架</th><th>类别</th><th>创建</th><th>当前 ⭐</th>'+
+    '<th>硬件平台</th><th>来源</th><th>支持模型</th><th>核心设计</th></tr>' +
+    // 只对表格排序（不动 repos 本体：曲线 dots 与图例 vis 都按下标绑定，重排会串色）
+    repos.slice().sort((a,b)=>b.stars-a.stars).map(r=>{
+      const m = FMETA[r.repo.toLowerCase()];
+      const kind = m && KIND[m.kind] ? `<span class="frkind">${KIND[m.kind]}</span>` : '<span class="fq">?</span>';
+      return `<tr><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${esc(r.short)}</a>${r.user?'（手动）':''}</td>`+
+        `<td>${kind}</td><td class="num">${r.created}</td><td class="num">${full(r.stars)}</td>`+
+        `<td>${cell(m?m.hardware:'?')}</td><td>${cell(m?m.origin:'?')}</td>`+
+        `<td>${cell(m?m.models:'?')}</td><td>${cell(m?m.core_design:'?')}</td></tr>`;
     }).join('');
   box.appendChild(t);
+  const note = document.createElement('div');
+  note.className = 'frnote';
+  note.innerHTML = '四栏只信各仓库 README / 官方描述的<strong>明文</strong>：未写一律标 <span class="fq">?</span>（不推断、不编造）'+
+    ' · 「来源」= GitHub fork/parent + README 里的 based on / rewrite of 等自述 · 当前 ⭐ 每日刷新，元数据抓取于 '+
+    (FMETA_GEN? FMETA_GEN.slice(0,10) : '未生成')+' · 采集与出处见 <code>web/data/frames_meta.json</code> · 排序按当前 ⭐ 降序';
+  box.appendChild(note);
 }
+repos.sort((a,b)=>b.stars-a.stars);   // 表格按当前 ⭐ 降序（图例 chip 与曲线色不受影响）
 renderTable();
 
 // ---- star-history SVG → 历史曲线（tooling/gen_frames_data.py 同款逻辑的 JS 移植）----
