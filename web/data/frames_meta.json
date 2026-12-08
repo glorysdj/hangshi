@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-08",
-  "source": "四栏为结论短句（2026-12-08 采集，只认 README 明文）；原文引证与行号在同条目 evidence 字段。README 未明文标 \"?\"。当前 ⭐ 走 frames.json 每日刷新。",
+  "source": "四栏为结论短句（2026-12-08 采集，只认各仓 README 或官方 docs 明文；README 没写的会去读 docs 补齐，出处文件写在 evidence）。README 未明文标 \"?\"。当前 ⭐ 走 frames.json 每日刷新。",
   "meta": [
     {
       "repo": "vllm-project/vllm",
@@ -47,13 +47,20 @@
       ],
       "origin": "self-authored（借鉴 vLLM / LightLLM / FlashInfer）",
       "models": [
-        "未列家族（LLM · VLM · diffusion）"
+        "Qwen",
+        "Llama",
+        "DeepSeek",
+        "MiniMax",
+        "Mistral · Mixtral",
+        "MiMo",
+        "ERNIE",
+        "VLM / embedding / diffusion 见同目录另页"
       ],
       "core_design": "RadixAttention 前缀缓存 + 结构化解码",
       "evidence": {
         "hardware": "README:51 'supports a wide range of GPUs, TPUs, NPUs, CPUs, and Apple Silicon platforms' + :57-61 Supported Hardware 表逐行",
         "origin": "API fork=false / parent=null + README:120 致谢复用代码",
-        "models": "README:21 只称 'large language, vision-language, and diffusion models'（家族名只出现在 API topics，未采信）",
+        "models": "docs/docs/supported-models/generative_models.mdx（332 行，含 Qwen3 / Llama-3 / DeepSeek / MiniMax-M2 / Mistral / MiMo / ERNIE 等条目）；README:21 只泛指 LLM / VLM / diffusion",
         "core_design": "README 首段 'optimized for agentic workloads, large-scale serving, and RL rollouts' + RadixAttention"
       }
     },
@@ -337,7 +344,16 @@
       "short": "llama.cpp",
       "kind": "engine",
       "hardware": [
-        "README 未列平台清单（细节在 docs/build.md）"
+        "CPU（BLAS：Accelerate · OpenBLAS · BLIS · AOCL · oneMKL · zDNN · ZenDNN · ET）",
+        "Apple Metal",
+        "NVIDIA CUDA",
+        "AMD HIP / ROCm",
+        "Intel（SYCL · OpenVINO：Arc · iGPU · NPU）",
+        "Vulkan",
+        "Huawei Ascend（CANN）",
+        "OpenCL",
+        "Hexagon（Snapdragon）",
+        "s390x · RISC-V · Android"
       ],
       "origin": "built on ggml",
       "models": [
@@ -348,7 +364,8 @@
         "hardware": "现版 README 无平台清单（grep CUDA/Metal/Vulkan 仅命中徽章与链接），按口径标 README 自述语",
         "origin": "API fork=false / parent=null + README:24 明文",
         "models": "README:47 快速开始示例 + :60；GGUF 生态家族列表在 HF 组织页（README 里的 hf 链接 API 404，未采信）",
-        "core_design": "README:22 'enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware'"
+        "core_design": "README:22 'enable LLM (and MLLM) inference with minimal setup and state-of-the-art performance on a wide range of hardware'",
+        "hw": "docs/build.md 小节表（CPU Build / BLAS / Metal / SYCL / CUDA / HIP / Vulkan / CANN / Android / OpenVINO）+ docs/backend/{CANN,OPENCL,OPENVINO,SYCL,AOCL,BLIS,zDNN,ZenDNN,ET,snapdragon}.md + docs/build-s390x.md · build-riscv64-spacemit.md；README 只称 'a wide range of hardware'"
       }
     },
     {
@@ -356,7 +373,11 @@
       "short": "Ollama",
       "kind": "engine",
       "hardware": [
-        "macOS / Linux / Windows / Docker（GPU 未明文）"
+        "macOS / Linux / Windows / Docker",
+        "NVIDIA（cc 5.0+：GB10 DGX Spark · H200 · H100 · A100 · V100…）",
+        "AMD Radeon（ROCm v7：RX 6000–9000 · AI PRO R9700 / R9600D · PRO W 系列）",
+        "Vulkan（补 AMD 支持）",
+        "Apple 设备（Metal 加速）"
       ],
       "origin": "built on llama.cpp",
       "models": [
@@ -376,7 +397,8 @@
         "hardware": "grep gpu / nvidia / cuda / metal 在 README 无声明性命中 → 按口径标 README 自述",
         "origin": "API fork=false / parent=null + README:141-143",
         "models": "API description 'Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models' + README:253 Llama / :345 gemma2",
-        "core_design": "README 首段 'Start building with open models. Access the latest releases locally or in the cloud'"
+        "core_design": "README 首段 'Start building with open models. Access the latest releases locally or in the cloud'",
+        "hw": "docs/gpu.mdx:6 'Nvidia GPUs with compute capability 5.0+'、:55-73 '## AMD Radeon… via the ROCm library' 型号表、:60 'Additional AMD GPU support is provided by the Vulkan Library'、:136-138 '## Metal (Apple GPUs)'；OS 见 README:13-39"
       }
     },
     {
