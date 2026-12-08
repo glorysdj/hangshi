@@ -1976,9 +1976,8 @@ function renderTable(){
   t.addEventListener('mouseleave', ()=>setHl(null));
   const note = document.createElement('div');
   note.className = 'frnote';
-  note.innerHTML = '四栏只信各仓库 README / 官方描述的<strong>明文</strong>：未写一律标 <span class="fq">?</span>（不推断、不编造）'+
-    ' · 「来源」= GitHub fork/parent + README 里的 based on / rewrite of 等自述 · 当前 ⭐ 每日刷新，元数据抓取于 '+
-    (FMETA_GEN? FMETA_GEN.slice(0,10) : '未生成')+' · 采集与出处见 <code>web/data/frames_meta.json</code> · 排序按当前 ⭐ 降序';
+  note.innerHTML = '四栏只取各仓 README 明文，<span class="fq">?</span> = 未明文 · 原文引证见 <code>web/data/frames_meta.json</code> 的 evidence（抓取于 '+
+    (FMETA_GEN? FMETA_GEN.slice(0,10) : '未生成')+'）· 按当前 ⭐ 降序 · hover 行或 chip 高亮对应曲线';
   box.appendChild(note);
 }
 repos.sort((a,b)=>b.stars-a.stars);   // 表格按当前 ⭐ 降序（图例 chip 与曲线色不受影响）
