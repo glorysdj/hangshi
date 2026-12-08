@@ -183,6 +183,16 @@ def main():
     # single "Other" band client-side (labels get a "Family/" prefix there)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'models.json').write_text(json.dumps(rows, ensure_ascii=False))
+    # stamp so the page can show "数据刷新于 …" without guessing from git
+    from datetime import datetime, timezone, timedelta
+    (OUT / 'meta.json').write_text(json.dumps({
+        'generated': datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
+        'tz': 'Asia/Shanghai (CI 容器是 UTC，这里显式换算)',
+        'models': len(rows),
+        'families': len({r['family'] for r in rows}),
+        'note': 'GitHub Actions update-models.yml（cron 30 3 * * * UTC = 北京 ~11:30，实际常延迟数小时）'
+                '重抓图库 / config / 发布日期 / 热度后由本脚本写时间戳；性能分由 tooling/fetch_perf.py 单独刷',
+    }, ensure_ascii=False, indent=1))
     print('wrote', len(rows), 'rows;', sum(1 for r in rows if r['totalB'] is None), 'without size')
 
 

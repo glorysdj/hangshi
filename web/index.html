@@ -210,6 +210,11 @@
              border:1px solid var(--grid); background:var(--page); margin:2px 3px 2px 0;
              font-variant-numeric:tabular-nums; }
   .fw-note { font-size:11.5px; color:var(--text-secondary); margin:10px 4px 0; }
+  /* 数据新鲜度标注（三谱 + 性能谱各自的时间） */
+  .genline { font-size:11.5px; color:var(--text-secondary); margin:0 4px 10px; line-height:1.5; }
+  .genline b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .genline .late { color:var(--accent); }
+  .genline .sep { opacity:.45; padding:0 4px; }
 </style>
 </head>
 <body class="viz-root">
@@ -221,6 +226,7 @@
   <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">框架图</button>
 </div>
 <section id="tab-charts">
+<div class="genline" id="genline"></div>
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
   <span><span class="mark dot fade"></span>config 缺失</span>
@@ -307,16 +313,48 @@ function xpos(v, x0, seg){
   return x0+seg*(TICKS.length-1);
 }
 
+// grab() 顺带留 last-modified：CI 没写时间戳的文件（perf.json）靠它报新鲜度
+async function grab(u){
+  try{
+    const r = await fetch(u);
+    return { data: r.ok ? await r.json() : null, lm: r.headers.get('last-modified') };
+  }catch(e){ return { data:null, lm:null }; }
+}
 Promise.all([
-  fetch('data/models.json').then(r=>r.json()),
+  grab('data/models.json'),
   fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
-  fetch('data/perf.json').then(r=>r.json()).catch(()=>({})),
-]).then(([rows,BRANDS,PERF])=>{
+  grab('data/perf.json'),
+  grab('data/meta.json'),
+]).then(([M,BRANDS,P,META])=>{
+  const rows = M.data || [], PERF = P.data || {};
   const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
   const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
   document.getElementById('meta').textContent =
     `${placed.length} 个模型 / ${new Set(placed.map(r=>r.family)).size} 个家族` +
     (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
+
+  // 数据新鲜度：优先读 CI 写的 data/meta.json，没有就退回 HTTP Last-Modified
+  const stamp = (j, lm) => {
+    const g = j && (j.generated || j.updated);
+    const d = g ? new Date(g) : (lm ? new Date(lm) : null);
+    return d && !isNaN(d) ? d : null;
+  };
+  const bj = d => d.toLocaleString('zh-CN', {timeZone:'Asia/Shanghai', month:'2-digit', day:'2-digit',
+                                             hour:'2-digit', minute:'2-digit', hour12:false});
+  const age = d => { const h = (Date.now()-d)/36e5;
+    if(h < 1) return '刚刚';
+    if(h < 24) return `已 ${Math.round(h)} 小时`;
+    return `已 ${(h/24).toFixed(h/24 < 10 ? 1 : 0)} 天`; };
+  const seg = (lbl, d, caveat) => d
+    ? `${lbl} <b>${bj(d)}</b>（北京）· ${age(d)}` +
+      ((Date.now()-d)/36e5 > 30 ? ` <span class="late">（当日 CI 未落地${caveat||''}）</span>` : '')
+    : `${lbl} <b>?</b>`;
+  const dM = stamp(META.data, M.lm), dP = stamp(P.data, P.lm);
+  if(dM || dP) document.getElementById('genline').innerHTML =
+      seg('谱系图数据刷新', dM) + '<span class="sep">|</span>' +
+      seg('perf.json 上次变化', dP, '，分数没变就不提交') +
+      '<span class="sep">|</span>GitHub Actions 每日北京 ~11:30 自动重抓（GitHub 的 schedule 常延迟几小时）' +
+      ' · 三张谱每次打开现读 <code>data/models.json</code>，不是快照';
 
   // families with no brand color: stable hue hashed from the slug
   const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
@@ -1980,7 +2018,9 @@ function renderTable(){
     (FMETA_GEN? FMETA_GEN.slice(0,10) : '未生成')+'）· 按当前 ⭐ 降序 · hover 行或 chip 高亮对应曲线';
   box.appendChild(note);
 }
-repos.sort((a,b)=>b.stars-a.stars);   // 表格按当前 ⭐ 降序（图例 chip 与曲线色不受影响）
+// 注意：不要在这里 sort(repos) —— chip / vis[] / 曲线系列都按 frames.json 原顺序编号，
+// 就地排序会让它们错位（曾出现 hover Basalt 高亮 Kern、点掉 Basalt 却隐掉别的曲线）。
+// 表格要按 ⭐ 降序，用 renderTable 里的 repos.slice().sort()。
 renderTable();
 
 // ---- star-history SVG → 历史曲线（tooling/gen_frames_data.py 同款逻辑的 JS 移植）----
