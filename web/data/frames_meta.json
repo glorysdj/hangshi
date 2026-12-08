@@ -381,6 +381,97 @@
       }
     },
     {
+      "repo": "jundot/omlx",
+      "short": "oMLX",
+      "kind": "engine",
+      "hardware": ["Apple Silicon（Metal / MLX）", "NVIDIA GPU（作 omlx-cuda-helper 的 Linux 辅助机）"],
+      "origin": "self-authored（Credits 段明言复用 Splash、TensorFold、MTPLX、mlx-serve、dflash-mlx 的 kernel / 做法）",
+      "models": ["DeepSeek（V4.1 / DeepSeek-OCR）", "GLM（5.3 / GLM-OCR）", "Qwen（3.5 / 3.6 / 3.8 含 Flash-Next、27B）", "MiniMax（M3）", "Inkling 2", "MiMo（V2.6，含音频/视频）", "embeddings / rerankers / OCR / VLM"],
+      "core_design": "Apple Silicon 上的 continuous batching + 分层（SSD）KV 缓存，菜单栏管理",
+      "evidence": {
+        "hardware": "API description 'continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar' + README:179-180 'The helper can also be a Linux machine with NVIDIA GPUs running omlx-cuda-helper'",
+        "origin": "API fork=false / parent=null + Credits 列出复用 Splash / TensorFold / MTPLX / mlx-serve 的 kernel",
+        "models": "README:178-179 'DeepSeek V4.1, GLM-5.3, Qwen3.8 Flash-Next, Qwen3.8 27B, MiniMax M3 and Inkling 2' + :184 OCR/VLM + :288 /v1/embeddings",
+        "core_design": "README:184 'the same continuous batching and tiered KV cache stack' + description 菜单栏管理"
+      }
+    },
+    {
+      "repo": "magnitudedev/magnitude",
+      "short": "Magnitude",
+      "kind": "engine",
+      "hardware": ["Apple Silicon", "NVIDIA", "AMD", "Intel", "CPU（无 GPU 也可）", "NVIDIA DGX Spark"],
+      "origin": "self-authored",
+      "models": ["Qwen（3.8）", "DeepSeek（V4.1）", "image 模型"],
+      "core_design": "把模型摊到 GPU / RAM / SSD 三层，日常 Mac 与 PC 就能跑",
+      "evidence": {
+        "hardware": "README:21 'It works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU' + :56 DGX Spark、:73 Intel GPU",
+        "origin": "API fork=false / parent=null，README 无 based-on",
+        "models": "README:56 明文 Qwen 3.8 / DeepSeek V4.1 + :14 image 模型",
+        "core_design": "README:21 / description 'spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs'"
+      }
+    },
+    {
+      "repo": "jesdga95/basalt",
+      "short": "Basalt",
+      "kind": "engine",
+      "hardware": ["NVIDIA Blackwell（compute capability 12.0）", "DGX Spark / GB10（Arm64，12.1）", "Linux x86-64（AVX2）/ Windows 10+ x64", "CPU（专家溢出到系统 RAM）"],
+      "origin": "fork of Niko1221/Strata（README:102 Credits 'the project Basalt forks'），kernel 另复用 Infernix 与 NInfer（FP8 / int8 / expert kernels）、ggml / llama.cpp",
+      "models": ["Qwen（3.8-Flash-Next / 3.8-27B / Qwen4-35B-A3B / 3.6-35B-A3B）", "DeepSeek（V4.1-Flash）", "Gemma 4", "GLM（5.3-Flash）"],
+      "core_design": "Blackwell 专属：MoE 专家溢出到系统 RAM / 多卡，说 OpenAI 与 Anthropic API",
+      "evidence": {
+        "hardware": "README:4 + Requirements 'NVIDIA Blackwell GPU (compute capability 12.0)' / 'DGX Spark or another GB10 machine'",
+        "origin": "API fork=false（GitHub 未标记），但 README:102 Credits 明文 'Strata, the project Basalt forks' + Infernix / NInfer kernel 复用",
+        "models": "README:3 点名 Qwen3.8-Flash-Next / DeepSeek-V4.1-Flash / Qwen3.8-27B / Qwen4-35B-A3B / Qwen3.6-35B-A3B + :73-74 Gemma 4 / GLM-5.3-Flash",
+        "core_design": "README:3-4 'the experts of a mixture-of-experts model in system RAM, and optionally on more GPUs. The server speaks the OpenAI and Anthropic APIs'"
+      }
+    },
+    {
+      "repo": "opensetlabs/openset-llm",
+      "short": "OpenSet-LLM",
+      "kind": "engine",
+      "hardware": ["x86 CPU（AMD Zen 1–5 / EPYC / Ryzen 7000、Intel Ice Lake；AVX-512 最快，AVX2 走 256-bit kernel）", "8 GB 内存起步，无需 GPU"],
+      "origin": "built on PrismML 的 llama.cpp fork（README:70 'a set of new kernels and runtime patches on PrismML's llama.cpp fork'；:52 三元模型本身也是 PrismML 的）",
+      "models": ["Qwen（3.8-27B 三元量化）", "Inkling 2", "llama 架构"],
+      "core_design": "1 bit/权重把 27B 塞进 8 GB 内存，纯 CPU 17–20 tok/s",
+      "evidence": {
+        "hardware": "README:39 / :252-258 CPU 支持表（AMD Zen 1 to 3 / Zen 4 / Zen 5 / EPYC / Ryzen 7000）+ :77 'AVX-512 or newer' + description 'No GPU, 8 GB of RAM'",
+        "origin": "API fork=false / parent=null，但 README:70 明文基于 PrismML 的 llama.cpp fork",
+        "models": "README:55 'Qwen3.8-27B'、:207-218 Inkling 2、:227 llama 架构",
+        "core_design": "README:57 'into 8 GB at 1 bit per weight' + :133 实测图 17–19.7 tok/s（对比 ik_llama.cpp 4–4.6）"
+      }
+    },
+    {
+      "repo": "Luce-Org/lucebox",
+      "short": "Lucebox",
+      "kind": "engine",
+      "hardware": ["AMD Radeon AI PRO R9700", "AMD Ryzen AI MAX+（395）", "两者同机可协同", "NVIDIA CUDA / DGX Spark（仅作为对照基准出现）"],
+      "origin": "self-authored（llama.cpp / Strata / DwarfStar 只出现在对照 benchmark）",
+      "models": ["Qwen（3.8，含 27B Vision）", "DeepSeek（V4 / V4.1）", "Inkling 2 Mini（LuceLoop 26B 基底）", "MOSS-Image"],
+      "core_design": "AMD 专属引擎：R9700 与 Ryzen AI MAX+ 上比 llama.cpp / Strata / DwarfStar 更快",
+      "evidence": {
+        "hardware": "README:20 'an open-source inference engine for AMD's R9700 and Ryzen AI MAX+, on their own or together in one machine'（NVIDIA / DGX Spark 见 :37 / :51 对照行）",
+        "origin": "API fork=false / parent=null，README 无 based-on",
+        "models": "README:20 'runs Qwen 3.8, DeepSeek V4 and V4.1, Inkling 2 Mini, and MOSS-Image' + :51 / :55 模型表",
+        "core_design": "README:20 'generates faster than llama.cpp, Strata and DwarfStar on the same hardware'"
+      }
+    },
+    {
+      "repo": "openlake-project/openlake",
+      "short": "OpenLake",
+      "kind": "storage",
+      "hardware": ["GPU 集群（README 与 NVIDIA / Nebius 合作实测）", "Linux + io_uring", "RDMA（mlx5_ib 设备）", "NVIDIA GB300 NVL72 场景"],
+      "origin": "self-authored（Rust + io_uring 自研）",
+      "models": ["不跑模型：为推理引擎做 KV cache 卸载与 checkpoint 存储（README 以 Gemma4-31B、video 场景举例）"],
+      "core_design": "Rust + io_uring 的分布式存储引擎：百万级 IOPS <1ms，给推理做 KV cache 卸载",
+      "evidence": {
+        "hardware": "README:36 'Distributed storage for GPU workloads… Rust on io_uring… million+ iops within 1ms' + :42 'NVIDIA and Nebius' + :137 mlx5_ib RDMA 配置",
+        "origin": "API fork=false / parent=null，README 无 based-on",
+        "models": "README:110-111 只出现 Gemma4-31B / video 等用例，自身不做模型推理",
+        "core_design": "API description 'high performance storage engine for efficient LLM inference and GPU Training'",
+        "note": "不是推理引擎，是推理栈下面的存储底座；类别标 storage"
+      }
+    },
+    {
       "repo": "nxtlvlyt/b-line",
       "short": "B-Line",
       "kind": "engine",
