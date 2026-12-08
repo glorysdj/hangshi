@@ -43,6 +43,12 @@ REPOS = {
     "antirez/ds4": "DwarfStar",
     "incoai/splash": "Splash",
     "gufo-org/gufo": "Gufo",
+    "jundot/omlx": "oMLX",
+    "magnitudedev/magnitude": "Magnitude",
+    "jesdga95/basalt": "Basalt",
+    "opensetlabs/openset-llm": "OpenSet-LLM",
+    "Luce-Org/lucebox": "Lucebox",
+    "openlake-project/openlake": "OpenLake",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "frames.json"
 STEP_DAYS = 2  # 采样步长
