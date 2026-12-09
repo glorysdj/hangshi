@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（186）
+## category: text-gen（187）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -55,6 +55,7 @@
 | GLM-5.3-Flash (320B) | glm | `models/glm/glm-5-3-flash` | ✓ |
 | GLM-5.4 (~750B) | glm | `models/glm/glm-5-4` | — |
 | Granite 4.1 (30B) | ibm | `models/ibm/granite-4-1-30b` | ✓ |
+| InfiX-V1 (209B-A14B) | infix | `models/infix/infix-v1-209b-a14b` | ✓ |
 | InfiX-V1 (209B-A14B) | infix | `models/infix/infix-v1-base` | ✓ |
 | JetBrains Mellum2 Thinking (12B-A2.5B) | jetbrains | `models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b` | ✓ |
 | Kimi K2-Base | kimi | `models/kimi/kimi-k2-base` | ✓ |
@@ -193,4 +194,4 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, minimax×8, tencent×8, nvidia×7, gemma×6, xiaomi×5, ai2×4, ant×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, meituan×2, meta×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, baidu×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, minimax×8, tencent×8, nvidia×7, gemma×6, xiaomi×5, ai2×4, ant×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, infix×2, meituan×2, meta×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, baidu×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
