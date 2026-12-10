@@ -4,7 +4,7 @@
   ],
   "model_type": "infix_v1",
   "torch_dtype": "bfloat16",
-  "transformers_version": "4.50.0",
+  "transformers_version": "4.56.2",
   "hidden_size": 4096,
   "intermediate_size": 15488,
   "num_attention_heads": 64,
