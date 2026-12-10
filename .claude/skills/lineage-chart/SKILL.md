@@ -60,7 +60,7 @@ https://glorysdj.github.io/hangshi/
 - **时间谱** = 家族品牌色（brands.json）。
 - **尺寸谱** = 家族按色相排序后映射进冷色窗 `TINT.size=[168,262]`，S/L 夹紧 [34,80]/[41,64]。
 - **性能谱** = 暖色窗 `TINT.score=[10,58]`。同一家族跨图颜色不同是**设计**，不是 bug。
-- `hasConfig false → opacity .45`（图例 "config 缺失"）：官方发布但权重没放（如 MiniMax M4）就会淡一截——排查"某家族颜色不统一"先查这里，修法见坑 §6。
+- **config 缺失**（官方发布但权重未放，如 MiniMax M4）：`hasConfig false` → **不降透明度**（会让同家族颜色跳变），改在两个画图处（drawAxis / drawScore）加虚线描边 `stroke=var(--text-secondary), width 1.4, dasharray 2.6 2.2`；图例同款（虚线圈 swatch）。排查"某家族颜色不统一"先数 `circle[stroke-dasharray]` 对不对。
 
 ## Step 6 · 高亮 / chip / 淡显规则（index.html ~503-545, 404-409）
 
@@ -82,8 +82,8 @@ https://glorysdj.github.io/hangshi/
 python3 -I tooling/gen_web_data.py                     # rows 数 + "0 without size"
 python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/hasConfig
 ```
-本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`。
-无头验收（无 GUI 时用 node，先 `npm i -g puppeteer` 或复用 repo 里的 node 环境）：断言 ① `#meta` 模型数 ② 三图 label 总数（`svg text` 计数）③ 新 key 出现在时间/尺寸谱 label 里 ④ 无 console error。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席，别当 bug 修。
+本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`（先跑 `python3 -I tooling/sync_figures.py`，不然 tooltip 图 404）。
+无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② `circle[stroke-dasharray]` 计数 = models.json 里 `hasConfig:false` 数 ×（2 或 3，看有无 Elo）③ hover 透明 hit 圈（`circle[fill="transparent"]`，先 `scroll_into_view_if_needed()` 再 `mouse.move`）→ `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席，别当 bug 修。
 
 ## 已知坑（2026-12 盘点）
 
@@ -91,7 +91,7 @@ python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/
 2. **org 名盲区**：见 Step 3，MiniMaxAI / inclusionAI 两案。
 3. Raschka 图库对新模型收录滞后；模型卡里的图常挂内网 CDN（`intranetproxy.alipay.com` → 不可达），`figure:null` 就行。
 4. "谱系图没发现新模型"三连问排查顺序：① 在 manifest/models.json 吗 ② `totalB` 有值吗 ③ 性能谱的话 perf.json 有 Elo 吗；都过了还"看不见"多半是 90 天高亮门槛让它没标注、没光环。
-5. "某家族颜色不统一"：先查 `hasConfig`（opacity .45）；再确认是不是跨图换色系（Step 5）。想改淡显样式就用描边/虚线标记代替整圈降透明度，保住家族色一致性。
+5. "某家族颜色不统一"：2026-12-10 已修——config 缺失改用虚线描边（Step 5），家族色不再跳；若又见淡圈，是回退了这个改动。跨图色系不同仍是设计（Step 5）。
 6. CI 自动 commit 会抢 push：提交前 `git fetch && git rebase origin/main`。push 失败别反复重试，本地攒 commit 网络稳了一次推。
 
 ## 提交规范
