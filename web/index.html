@@ -229,7 +229,7 @@
 <div class="genline" id="genline"></div>
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
-  <span><span class="mark dot fade"></span>config 缺失</span>
+  <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线圈）</span>
   <span>颜色 = 家族品牌色（取自官方 logo）</span>
   <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
   <span class="modes">
@@ -246,6 +246,7 @@
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 </section>
 <section id="tab-forward" hidden>
+  <div class="genline" id="genline-fwd"></div>
   <h2 class="cap" id="cap-fw">Llama-3.1-8B · 一次 forward · 每个算子列出计算式 · shape 记法 [B,S,H] · 矩阵乘 FLOPs = 2·M·K·N</h2>
   <div class="sub">数值全部由官方 config.json（H=4096, L=32, heads 32/KV 8, d=128, inter=14336, V=128256）推导；代码锚点 = transformers / vLLM / SGLang main 分支指定 commit，悬停 T·V·S 字母看出处。</div>
   <details id="pipe">
@@ -263,6 +264,7 @@
   </div>
 </section>
 <section id="tab-frames" hidden>
+  <div class="genline" id="genline-frames"></div>
   <h2 class="cap">框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆两张图：≥10k ⭐ 每 20k 一档，&lt;10k ⭐ 每 1k 一档 · 开源推理框架 star 增长</h2>
   <div class="legend" id="fr-legend"></div>
   <div class="fr-addrow">
@@ -325,7 +327,7 @@ Promise.all([
   fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
   grab('data/perf.json'),
   grab('data/meta.json'),
-]).then(([M,BRANDS,P,META])=>{
+]).then(async ([M,BRANDS,P,META])=>{
   const rows = M.data || [], PERF = P.data || {};
   const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
   const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
@@ -341,20 +343,22 @@ Promise.all([
   };
   const bj = d => d.toLocaleString('zh-CN', {timeZone:'Asia/Shanghai', month:'2-digit', day:'2-digit',
                                              hour:'2-digit', minute:'2-digit', hour12:false});
-  const age = d => { const h = (Date.now()-d)/36e5;
-    if(h < 1) return '刚刚';
-    if(h < 24) return `已 ${Math.round(h)} 小时`;
-    return `已 ${(h/24).toFixed(h/24 < 10 ? 1 : 0)} 天`; };
-  const seg = (lbl, d, caveat) => d
-    ? `${lbl} <b>${bj(d)}</b>（北京）· ${age(d)}` +
-      ((Date.now()-d)/36e5 > 30 ? ` <span class="late">（当日 CI 未落地${caveat||''}）</span>` : '')
-    : `${lbl} <b>?</b>`;
-  const dM = stamp(META.data, M.lm), dP = stamp(P.data, P.lm);
-  if(dM || dP) document.getElementById('genline').innerHTML =
-      seg('谱系图数据刷新', dM) + '<span class="sep">|</span>' +
-      seg('perf.json 上次变化', dP, '，分数没变就不提交') +
-      '<span class="sep">|</span>GitHub Actions 每日北京 ~11:30 自动重抓（GitHub 的 schedule 常延迟几小时）' +
-      ' · 三张谱每次打开现读 <code>data/models.json</code>，不是快照';
+  // 只要一个"最后更新时间 + 更新者"（GitHub Action / Ice Bear）；超 30 小时没刷才标 late
+  const fresh = (d, by) => d
+    ? `最后更新 <b>${bj(d)}</b>（北京）${by?` · ${by}`:''}` +
+      ((Date.now()-d)/36e5 > 30 ? ` <span class="late">（${((Date.now()-d)/864e5).toFixed(0)} 天没刷）</span>` : '')
+    : '最后更新 <b>?</b>';
+  const dM = stamp(META.data, M.lm);
+  document.getElementById('genline').innerHTML = fresh(dM, META.data && META.data.by);
+  // 模型图 = 手写 JS 条目，新鲜度取 index.html 自己的 Last-Modified（CI 从不改这个文件）
+  const head = async u => { try{ return (await fetch(u,{method:'HEAD',cache:'no-store'})).headers.get('last-modified'); }catch(e){ return null; } };
+  const dF = stamp(null, await head('index.html'));
+  document.getElementById('genline-fwd').innerHTML = fresh(dF, 'Ice Bear');
+  // 框架图：frames.json 自带 generated + by（gen_frames_data.py 写）
+  const FR = await grab('data/frames.json');
+  const dFr = stamp(FR.data, FR.lm);
+  document.getElementById('genline-frames').innerHTML =
+      fresh(dFr, (FR.data && FR.data.by) || 'GitHub Action');
 
   // families with no brand color: stable hue hashed from the slug
   const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
@@ -437,7 +441,8 @@ Promise.all([
   const show=(ev,r)=>{
     const cfg = r.hasConfig
       ? 'config ✓' : 'config ✗';
-    const fig = r.figure ? `<img src="../categories/${r.figure}" alt="">` : '';
+    // 架构图随 Pages 产物发布（pages.yml 拷 categories/**/architecture.webp → web/categories/…）
+    const fig = r.figure ? `<img src="categories/${r.figure}" alt="">` : '';
     const p = PERF[r.key], e = elo(r);
     const cats = p ? Object.keys(CN).filter(c=>p[c]).map(c=>`${CN[c]} ${p[c].mu}`).join(' · ') : '';
     const bench = p&&p.bench ? Object.entries(p.bench).map(([b,v])=>`${BN[b]||b} ${(v*100).toFixed(1)}%`).join(' · ') : '';
@@ -576,7 +581,9 @@ Promise.all([
     const szf = szfOf(r);
     // one shape for all models (MoE is told apart by the -AxxB in its name)
     const m=el('circle',{cx:r.dx,cy:r.dy,r:(r.hl ? 7.5 : 6)*szf,fill,stroke:'var(--surface-1)','stroke-width':2});
-    if(!r.hasConfig) m.setAttribute('opacity','.45');
+    // config 缺失：保住家族色（整圈降透明度会让同家族颜色看起来不一致），改虚线描边标记
+    if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
+      m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
     if(r.hl) svg.appendChild(el('circle',{cx:r.dx,cy:r.dy,r:12*szf,fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
     svg.appendChild(m);
     const hit=el('circle',{cx:r.dx,cy:r.dy,r: Math.max(13, 10*szf+3),fill:'transparent'});
@@ -739,7 +746,8 @@ Promise.all([
       const f=szf(r);
       const m=el('circle',{cx:r.sx,cy:r.sy,r:(r.hl?7.5:6)*f,fill,
         stroke:'var(--surface-1)','stroke-width':2});
-      if(!r.hasConfig) m.setAttribute('opacity','.45');
+      if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
+        m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
       if(r.hl) svg.appendChild(el('circle',{cx:r.sx,cy:r.sy,r:12*f,fill:'none',
         stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
       svg.appendChild(m);

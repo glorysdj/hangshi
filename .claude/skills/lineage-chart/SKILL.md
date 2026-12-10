@@ -69,9 +69,12 @@ https://glorysdj.github.io/hangshi/
 - chip：黄 = `hl ∧ family∈TOP`；绿 = label 含 `flash`（不分大小写）∧ 发布 ≤6 个月（`NOW6M`）。
 - 尺寸谱时间轴圆半径 `szfOf = clamp(√(min(totalB,3000))/√300, 0.5, 2.2)`；hit 圈半径 `max(13,10·szf+3)`。
 
-## Step 7 · 数据新鲜度（genline 徽标）
+## Step 7 · 数据新鲜度（三个 tab 各一行 genline）
 
-`meta.json`（gen_web_data 写 `generated`，含北京时间 tz 注释）优先，缺则 HTTP `Last-Modified`（perf.json 靠它）。超期显示 `.late` 强调色。改 CI 时间口径记得同步 `README` 里的新鲜度规则说明。
+口径（glorysdj 2026-12-10 定的）：**只要一个"最后更新时间 + 更新者"**，不要 age/perf/CI 说明那套长文案；超 30 小时没刷才追加 `.late` 标注。
+- 谱系图 `#genline`：`meta.json.generated`（gen_web_data 写，北京时间戳）+ `meta.json.by`（`GITHUB_ACTIONS` 环境变量 → `GitHub Action`，否则 `Ice Bear`）。
+- 模型图 `#genline-fwd`：`index.html` 自身 Last-Modified（HEAD 请求，CI 从不改这个文件）→ 固定标 `Ice Bear`。
+- 框架图 `#genline-frames`：`frames.json.generated` + `by`（gen_frames_data.py 同样写 by）。
 
 ## Step 8 · 验收（每次入库都跑）
 
@@ -84,7 +87,7 @@ python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/
 
 ## 已知坑（2026-12 盘点）
 
-1. **tooltip 架构图 404**：页面用 `<img src="../categories/${r.figure}">`，但 `pages.yml` artifact 只打包 `web/` → 线上必 404。修向：CI 里把 `categories/**/architecture.webp` 拷进产物（~18MB/105 张，可接受）并把 src 改成站点根相对路径；本地预览一切正常，别被骗。
+1. **tooltip 架构图**：src 是 `categories/${r.figure}`（相对站点根，勿写 `../`）。`pages.yml` 部署前有一步 "Ship architecture figures"：`find categories -name architecture.webp -exec cp --parents {} web/ \;`（~18MB/105 张进 artifact）。本地预览要先跑 `python3 -I tooling/sync_figures.py`（产物 `web/categories/` 已 gitignore，别提交）。
 2. **org 名盲区**：见 Step 3，MiniMaxAI / inclusionAI 两案。
 3. Raschka 图库对新模型收录滞后；模型卡里的图常挂内网 CDN（`intranetproxy.alipay.com` → 不可达），`figure:null` 就行。
 4. "谱系图没发现新模型"三连问排查顺序：① 在 manifest/models.json 吗 ② `totalB` 有值吗 ③ 性能谱的话 perf.json 有 Elo 吗；都过了还"看不见"多半是 90 天高亮门槛让它没标注、没光环。

@@ -356,6 +356,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "by": "GitHub Action" if os.environ.get("GITHUB_ACTIONS") else "Ice Bear",
         "source": "当前值/创建点 = GitHub API 精确；历史 = Wayback 快照精确读数为主，"
                   "star-history.com SVG 重建补中间点（±~0.3k）",
         "repos": repos}, ensure_ascii=False) + "\n")
