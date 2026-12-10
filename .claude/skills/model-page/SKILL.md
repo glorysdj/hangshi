@@ -18,7 +18,7 @@ description: 端到端生成行什「模型图」tab 的一个模型页——数
 3. `tooling/derive_<key>.py`：字节级对账 **diff 0**（不达标不进页面）
 4. 架构图 `web/arch/<key>.webp`（Raschka 图库优先，缺图走 Step 3 兜底）
 5. 管线图 `assets/<key>-pipeline.excalidraw` + 同名 PNG → 拷 `web/arch/<key>-pipeline.png`（用同 repo 的 `excalidraw-diagram` skill 生成）
-6. `web/index.html`：模型工厂函数 + `MODELS` 注册（`const MODELS={...}`，约 1464 行）+ 顶部锚点注释块补该模型的 T/V/S commit
+6. `web/index.html`：模型工厂函数 + `MODELS` 注册（`const MODELS={...}`）+ **`MDATE` 与 `MSHORT` 两张表同步补该 key**（`let cur=MODELS...` 之后；tab 按 `MDATE` 发布时间倒序排、按钮显示短名+日期角标，`MDATE` 值必须与 manifest/models.json 的 date 一致）+ 顶部锚点注释块补该模型的 T/V/S commit
 7. README「两个 tab」段的"目前有 …"列表更新
 8. 本地预览验收（Step 6）后 commit + push
 
