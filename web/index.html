@@ -1181,9 +1181,7 @@ function dsv4pModel(){
                     + C.NHCA*4*QD*(C.WIN + sq/C.CRH)),
   arch:{img:'arch/deepseek-v4-pro.webp',
    note:'图源 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4-Pro</a>（Raschka 图库 2026-12-05 收录）。本页解剖由四层证据链推导：<code>categories/text-gen/models/deepseek/deepseek-v4-pro/source_evidence.md</code> + <code>tooling/derive_deepseek_v4_pro.py</code>（145,116 个张量、98 个张量类，字节对账 <b>diff 0</b>，不下载权重）。',
-   // pipe 卡待自绘管线图（assets/deepseek-v4-pro-pipeline.excalidraw）落盘后打开：
-   // pipe:{img:'arch/deepseek-v4-pro-pipeline.png',note:'自绘前向管线图 · 61 层全部带 KV 压缩器：CSA×30（4:1 + Indexer Top-1024）/ HCA×31（128:1）· mHC 4 流双随机残差（Sinkhorn×20）· 384 选 6+1（前 3 层 hash 查表）· 每盒装计算式/矩阵流/weight/flops · 数字与本页卡片同一套'}
-  },
+   pipe:{img:'arch/deepseek-v4-pro-pipeline.png',note:'自绘前向管线图 · 61 层全部带 KV 压缩器：CSA×30（4:1 重叠压缩 + Indexer 选 Top-1024 组）/ HCA×31（128:1）· mHC 4 流双随机残差（Sinkhorn×20 · 塔顶 hc_head）· 384 选 6+1（前 3 层 hash 查表 tid2eid）· 分组低秩输出 · 左 = 主管线（每盒装计算式/矩阵流/weight/flops，四带 p/a/o/f）、旁路虚线卡 = 两级压缩 KV / hash-MoE / MTP，右 = 实测证据栏（参数拆解 · 每 token 缓存 · MoE 与量化 · mHC · 字节对账 diff 0 · 锚点）—— 数字与本页卡片、。<a href="https://github.com/glorysdj/hangshi/blob/main/assets/deepseek-v4-pro-pipeline.excalidraw" target="_blank" rel="noopener">excalidraw 源（可编辑）</a>'}},
   REF:{T:{f:'transformers:src/transformers/models/deepseek_v4/modeling_deepseek_v4.py',sha:'ed2cd1f4 2026-12-08'},
        V:{f:'vllm:vllm/models/deepseek_v4/nvidia/model.py（+attention·compressor·sparse_mla·mtp·dspark）',sha:'75b6ad67 2026-12-08'},
        S:{f:'sglang:python/sglang/srt/models/deepseek_v4.py（+layers/attention/dsv4/·deepseek_v4_mhc.py）',sha:'3d4f0658 2026-12-08'}},
@@ -1221,7 +1219,7 @@ function dsv4pModel(){
       'flops = 可忽略（循环外一次算好）',
       {T:'configuration :286-296 main/compress · 调用 1130-1131'},'partial RoPE：512 维里只有 64 维旋转（qk_rope_head_dim=64）；CSA/HCA 压缩键用 compress θ，主注意力用 rope_theta'),
     R('L','norm','mHC：4 流 → 1 流（塌缩）','x̂ = pre ⊙ x̃ · pre = sigmoid(fn·RMSNorm(x))+ε',
-      `x [B,${Q},${C.HC*C.H}=28672]⊗fnᵀ[28672,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
+      `x [B,${Q},${C.HC*C.H}]⊗fnᵀ[28672,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
       `weight = fn ${(2+C.HC)*C.HC}×${C.HC*C.H} fp32 = ${p((2+C.HC)*C.HC*C.HC*C.H)}（每层 attn/ffn 两组）`,
       {T:'680 HyperConnection · 调用 962',V:'632-668 hc_attn_* · 699-734 fused mHC',S:'models/deepseek_v4_mhc.py（融合）'},
       'mHC 取代普通残差：残差是 hc_mult=4 条 7168 宽流；UnweightedRMSNorm 后投影出 pre/post/comb（eps=1e-6）'),
@@ -1387,8 +1385,7 @@ function dsv41fModel(){
   attFlops:(B,Q,sq)=>B*Q*RAT.reduce((s,_,i)=>s+attOne(sq,i),0),
   arch:{img:'arch/deepseek-v4-1-flash.webp',
    note:'图源 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash</a>（Raschka 图库 2026-12-05 收录）。解剖由四层证据链推导：<code>categories/text-gen/models/deepseek/deepseek-v4-1-flash/source_evidence.md</code> + <code>tooling/derive_deepseek_v41_flash.py</code>（96,085 个张量、120 个张量类，字节对账 <b>diff 0</b>，不下载权重）。<b>transformers main 未支持 deepseek_v41</b>（2026-12-10 复查），锚点只有 vLLM/SGLang。',
-   // pipe 卡待自绘管线图（assets/deepseek-v4-1-flash-pipeline.excalidraw）落盘后打开
-  },
+   pipe:{img:'arch/deepseek-v4-1-flash-pipeline.png',note:'自绘前向管线图 · 40 层里只有 4 个 KV 源层带压缩器（ratio 2×18 / ratio 1×20）+ 8 个 Index 源层，其余层复用 max(s≤i) 的缓存；Engram n-gram 记忆表只在第 1、14 层（196.6B 参数，gather 查表）；mHC 4 流但没有 hc_head；384 选 6+1（gate.bias + bias_vl，无 hash-MoE）；MTP×3 = DSpark 草稿塔 · 左 = 主管线（每盒装计算式/矩阵流/weight/flops，四带 p/a/o/f）+ 旁路虚线卡（源层复用 / Engram / DSpark），右 = 实测证据栏（参数拆解 · 每 token 缓存 · MoE 与量化 · mHC · 每 token 速览 · 552B/A18B 口径复现 · 锚点）—— 数字与本页卡片、derive 脚本同一套。<a href="https://github.com/glorysdj/hangshi/blob/main/assets/deepseek-v4-1-flash-pipeline.excalidraw" target="_blank" rel="noopener">excalidraw 源（可编辑）</a>'}},
   REF:{V:{f:'vllm:vllm/models/deepseek_v41/（attention·compressor·sparse_mla·nvidia/model·nvidia/dspark·common/engram）',sha:'75b6ad67 2026-12-08'},
        S:{f:'sglang:python/sglang/srt/models/deepseek_v4.py（+layers/engram.py·layers/attention/dsv4/）',sha:'3d4f0658 2026-12-08（engram.py @be2cd8ae 12-10）'}},
   chips:['H=5120','layers=40','heads=64 · kv_heads=1','head_dim=512（rope 64）','q_lora=1280',
@@ -1423,7 +1420,7 @@ function dsv41fModel(){
       'flops = 可忽略（循环外一次算好）',
       {V:'common/rope.py',S:'get_rope wrapper（deepseek_v4.py）'},'partial RoPE：512 维里只有 64 维旋转；压缩键另用 compress_rope_theta=1.6e5'),
     R('L','norm','mHC：4 流 → 1 流（塌缩）','x̂ = pre ⊙ x̃ · pre = sigmoid(fn·RMSNorm(x))+ε',
-      `x [B,${Q},${C.HC*C.H}=20480]⊗fnᵀ[20480,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
+      `x [B,${Q},${C.HC*C.H}]⊗fnᵀ[20480,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
       `weight = fn ${(2+C.HC)*C.HC}×${C.HC*C.H} fp32 = ${p((2+C.HC)*C.HC*C.HC*C.H)}（每层 attn/ffn 两组）`,
       {V:'nvidia/model.py:378-426（层构造）· amd/mhc.py',S:'deepseek_v4_mhc.py（融合 mHC）'},
       'mHC 取代普通残差：4 条 5120 宽流；与 V4-Pro 同一套（fn[24,20480]）'),
