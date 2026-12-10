@@ -12,15 +12,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SINCE = '2026-10-01'
 
 ORGS = [
- 'Qwen', 'deepseek-ai', 'moonshotai', 'zai-org', 'MiniMax', 'MiniMaxIO',
+ 'Qwen', 'deepseek-ai', 'inclusionAI', 'moonshotai', 'zai-org', 'MiniMax', 'MiniMaxIO',
  'meituan-longcat', 'Tencent-Hunyuan', 'XiaomiMiMo', 'openbmb', 'google',
  'mistralai', 'nvidia', 'openai', 'stepfun-ai', 'baidu', 'AmazonScience',
  'ThinkingMachines', 'liquid-ai', 'nanbeige', 'allenai', 'CohereLabs',
  'meta-llama', 'salute-dev', 'ZhipuAI', 'Xiaomi', 'ERNIE', 'OpenCSG',
 ]
-SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|dspark|-demo|eagle|lora'
-                  r'|merged|retry|abliterated|exl|bench|draft|tokenizer'
-                  r'|nemo-guard|embed|rerank|asr|tts|ocr|guard', re.I)
+SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eagle|lora'
+                  r'|merged|retry|abliterated|exl|bench|draft|tokenizer|probe|singprobe'
+                  r'|nemo-guard|embed|rerank|asr|tts|ocr|guard|ubtree|distill'
+                  r'|bio|proteina|rfd|robot|dlss|kimodo|soma|timestral|transcribe|realtime'
+                  r'|lidstral|video|avatar|image|singvl|lemondecider|invoker|zoomgain|duo-|lbs-', re.I)
 MULTIMODAL_SKIP = re.compile(r'^minicpm-(v|o)|^glm-4\.[15]v|vision|image', re.I)
 
 # our catalog, normalized for dedup

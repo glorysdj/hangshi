@@ -49,6 +49,8 @@ OVERRIDE_SIZE_B = {
  'minicpm-2b-128k': (2.4, None),
  # label '8x2B' misparses; total/active from config structure (27.7GB bf16 repo)
  'minicpm-moe-8x2b': (13.9, 4.3),
+ # 官方模型卡 Parameter Scale 表（config 结构估算会低估激活：512 专家选 8 + 前 4 层 dense）
+ 'ling-3-1-flash': (560.0, 25.0), 'ling-3-0-flash': (124.0, 5.1),
 }
 # size must be a standalone token like "12B" / "1.6T": the trailing \b stops
 # the "2 T" in "Mellum2 Thinking" from parsing (T glued into "Thinking")
