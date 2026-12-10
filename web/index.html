@@ -833,6 +833,11 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
                    S SGLang       @3d4f0658 (2026-12-08) sglang/srt/models/deepseek_v4.py（+layers/attention/dsv4/{compressor,indexer}·deepseek_v4_mhc.py）
                    解剖已上线：61 层全带 KV 压缩器（CSA×30 4:1+Indexer Top-1024 / HCA×31 128:1）· mHC 4 流 Sinkhorn×20 · 384选6+1（前3层 hash 查表）· MTP×1
                    证据链：deepseek-v4-pro/source_evidence.md · tooling/derive_deepseek_v4_pro.py（145,116 张量 / 98 类，字节 diff 0）
+     DeepSeek-V4.1-Flash T transformers —— 未支持（main 无 deepseek_v41 目录，2026-12-10 复查）
+                   V vLLM         @75b6ad67 (2026-12-08) vllm/models/deepseek_v41/（attention.py:417-462 源层复用 · compressor.py:303-348 · nvidia/model·dspark · common/engram · sparse_mla）
+                   S SGLang       @3d4f0658 (2026-12-08) sglang/srt/models/deepseek_v4.py（V4.1 类同居此文件 · :3427/4073/4108 Engram）+ srt/layers/engram.py @be2cd8ae (2026-12-10) :2018-2027
+                   解剖已上线：40 层，只有 4 个 KV 源层带压缩器（ratio 2×18 / 1×20）+ 8 个 Index 源层，其余复用 max(s≤i) · Engram n-gram 表只在第 1/14 层（196.6B 参数，gather）· mHC 无 hc_head · 384选6+1（无 hash-MoE，带 bias_vl）· MTP×3 = DSpark 草稿
+                   证据链：deepseek-v4-1-flash/source_evidence.md · tooling/derive_deepseek_v41_flash.py（96,085 张量 / 120 类，字节 diff 0；官方 552B = 主干不含 Engram 表）
      DeepSeek V3   T transformers @08641c5b (2026-12-04) models/deepseek_v3/modeling_deepseek_v3.py
                    V vLLM         @f3698f2c (2026-12-05) model_executor/models/deepseek_v2.py（V3 与 V2 同文件）
                    S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py
@@ -1171,8 +1176,9 @@ function dsv4pModel(){
   wLabel:'读权重（fp8 注意力 · fp4 专家 · fp32 mHC · lm_head 全表）',
   kvTokTot:KVT, kvRead:st=>st.B*st.SP*KVT/2,
   kvRow:`读缓存（官方 fp8 · 压缩 state）B·S′·${pb(KVT/2)}/token`,
-  attFlops:(B,Q,sq)=>C.NCSA*4*QD*(C.WIN*C.HD + Math.min(sq/C.CRC,C.ITOPK)*PDC)
-                    + C.NHCA*4*QD*(C.WIN*C.HD + (sq/C.CRH)*PDH),
+  // 注意力 FLOPs = 4·(nh·head_dim)·条目数（QD 已含 head_dim，不再乘 head_dim）· 12-10 修正：旧式多乘一次 head_dim、且漏了 B·Q
+  attFlops:(B,Q,sq)=>B*Q*(C.NCSA*4*QD*(C.WIN + Math.min(sq/C.CRC,C.ITOPK))
+                    + C.NHCA*4*QD*(C.WIN + sq/C.CRH)),
   arch:{img:'arch/deepseek-v4-pro.webp',
    note:'图源 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4-Pro</a>（Raschka 图库 2026-12-05 收录）。本页解剖由四层证据链推导：<code>categories/text-gen/models/deepseek/deepseek-v4-pro/source_evidence.md</code> + <code>tooling/derive_deepseek_v4_pro.py</code>（145,116 个张量、98 个张量类，字节对账 <b>diff 0</b>，不下载权重）。',
    // pipe 卡待自绘管线图（assets/deepseek-v4-pro-pipeline.excalidraw）落盘后打开：
@@ -1200,8 +1206,8 @@ function dsv4pModel(){
   const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
   const B=st.B, b=q=>`[${B},${q},${C.H}]`;
   const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
-  const attCsa=4*QD*(C.WIN*C.HD + Math.min(Sbar/C.CRC,C.ITOPK)*PDC);
-  const attHca=4*QD*(C.WIN*C.HD + (Sbar/C.CRH)*PDH);
+  const attCsa=B*Sq*4*QD*(C.WIN + Math.min(Sbar/C.CRC,C.ITOPK));
+  const attHca=B*Sq*4*QD*(C.WIN + Sbar/C.CRH);
   return [
     R('pre','io','input_ids','',
       `int64 [B,${Q}]`,
@@ -1248,7 +1254,7 @@ function dsv4pModel(){
       '给 attention 选块，不改 attention 本身；30 个 CSA 层各有独立小压缩器（index_head_dim=128）'),
     R('L','attn','Attention：滑窗 128 + 选中压缩条目 + attn_sink','A = softmax(QKᵀ/√512 + sink) · O = A·V',
       `Q [B,128,${Q},512]⊗K（压缩条目 state_dim：CSA 2048 / HCA 1024 维，取 kv_state 半段）→ scores →softmax→ ⊗V→ O [B,128,${Q},512]`,
-      `flops ≈ CSA 4·65536·(128·512 + min(S̄/4,1024)·1024) = ${pf(attCsa)} · HCA ${pf(attHca)}（S̄：因果取 S/2、decode 取 S′）`,
+      `flops ≈ CSA 4·B·Q·65536·(128 + min(S̄/4,1024)) = ${pf(attCsa)} · HCA ${pf(attHca)}（条目数已含 head_dim 于 65536=nh·head_dim；S̄：因果取 S/2、decode 取 S′）`,
       {T:'610 attn_sink · 979 调用',V:'attention.py:137 Attention · :176 forward_mqa',S:'1010 MqaAttentionBase · 1464 MQALayer'},
       '不扫全序列：滑窗 + Top-1024 条压缩 KV；attn_sink[128] fp32 给每头一个可学习 sink'),
     R('L','proj','o_a 分组低秩 + o_b','o → 16 组 ×(4096→1024) → concat 16384 → ⊗W_obᵀ → y',
@@ -1323,6 +1329,210 @@ function dsv4pModel(){
 <tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*KVT/2)}（fp8）</td></tr>
 <tr><td>拉满 ctx=${C.CTX.toLocaleString('en-US')}</td><td class="num">${pb(C.CTX*KVT/2)}/条序列（fp8）</td></tr>
 <tr><td>对照 DeepSeek-V3（MLA latent 576，不压缩）</td><td class="num">${pb(v3)}/token → ×${(v3/(KVT/2)).toFixed(1)}</td></tr>`;}
+ };
+}
+
+function dsv41fModel(){
+ const C={H:5120,L:40,NH:64,NKV:1,HD:512,QL:1280,OL:1024,OG:8,PE:64,
+          E:384,AK:6,SE:1,EI:2304,IHN:32,IHD:128,ITOPK:512,WIN:128,
+          KVS:[2,8,14,20],IDXS:[2,8,14,20,24,28,32,36],ENG:[1,14],ENN:[384006168,384016682],
+          NGN:4,NGH:8,NHD:256,HC:4,SK:20,MTP:3,ME:128,MAK:3,MRK:256,
+          V:129280,DT:2,CTX:1048576,HB:32};   // HB：fp8 权重块 32×32（V4-Pro 是 128）
+ const RAT=[0,0,...Array(18).fill(2),...Array(20).fill(1)];   // compress_ratios[:40]
+ const QD=C.NH*C.HD;
+ const WQA=C.H*C.QL, WQB=C.QL*QD, WKV=C.H*C.HD, WOA=C.OL*QD, WOB=C.H*C.OG*C.OL;
+ const IWQB=C.QL*C.IHN*C.IHD, IWP=C.H*C.IHN, IWK=C.IHD*C.HD;
+ const WR=C.H*C.E, EXP3=3*C.H*C.EI;
+ const HCPR=(2+C.HC)*C.HC*(C.HC*C.H) + (2+C.HC)*C.HC + 3;     // fn[24,20480]+base+scale（fp32）
+ const ENGP=n=>n*C.NHD + ((C.NGN-1)*C.NGH*C.NHD)*(C.H*(C.HC+1)) + 2*C.HC*C.H;   // 表+wkv+q/k
+ const ENG_TABLE=C.ENN.reduce((s,n)=>s+n*C.NHD,0);
+ const ap0=WQA+WQB+WKV+WOA+WOB+C.QL+C.HD+C.NH;
+ const compP=i=>(RAT[i]>1?2:1)*C.HD*C.H + C.HD;                        // ratio=1 无 wgate
+ const idxP=i=>IWQB+IWP+(C.KVS.includes(i)?IWK+C.IHD:0);
+ const fp=(a,e)=>{const EE=e||C.E, A=a?(e?C.MAK:C.AK):EE;
+   return EE*C.H + 2*EE + A*EXP3 + C.SE*EXP3;};
+ const layP=a=>RAT.reduce((s,r,i)=>s + ap0 + (C.KVS.includes(i)?compP(i):0)
+   + (C.IDXS.includes(i)?idxP(i):0) + fp(a) + 2*HCPR + (C.ENG.includes(i)?ENGP(C.ENN[C.ENG.indexOf(i)]):0), 0);
+ const mtpP=ap0+fp(false,C.ME)+2*HCPR, mtpPa=ap0+fp(true,C.ME)+2*HCPR;
+ const mainP=C.H*C.MTP*C.H + 2*C.H;                    // mtp.0 main_proj[5120,15360] + main_norm
+ const mkvP=2*C.V*C.MRK + (C.H+C.MRK);                 // mtp.2 markov_head + confidence_head
+ const TOT=2*C.V*C.H + C.H + layP(false) + C.MTP*mtpP + mainP + mkvP;
+ const LIN=2*C.V*C.H + C.H + layP(true) - ENG_TABLE;   // 主干激活（= derive actB_no_mtp 16.79B；Engram 表是 gather，不计 FLOPs）
+ // 官方量化字节：fp8 块 32×32；专家 fp4 打包 + 每 32 参数一个 E8M0
+ const F8=(r,c)=>r*c+Math.ceil(r/C.HB)*Math.ceil(c/C.HB);
+ const P4W=(r,c)=>r*c/2, P4S=(r,c)=>r*(c/32);
+ const readAtt=F8(C.QL,C.H)+F8(QD,C.QL)+F8(C.HD,C.H)+F8(C.OG*C.OL,QD/C.OG)+F8(C.H,C.OG*C.OL)
+             + 2*C.QL + 2*C.HD + 4*C.NH + 2*4*HCPR;
+ const readMOE=C.AK*(2*P4W(C.EI,C.H)+P4W(C.H,C.EI)) + 2*P4S(C.EI,C.H)+P4S(C.H,C.EI)
+             + 2*F8(C.EI,C.H)+F8(C.H,C.EI) + 2*C.E*C.H + 8*C.E;
+ const wBytes=C.L*(readAtt+readMOE)
+   + C.KVS.reduce((s,i)=>s + 2*((RAT[i]>1?2:1)*C.HD*C.H) + 2*C.HD, 0)
+   + C.IDXS.reduce((s,i)=>s + F8(C.IHN*C.IHD,C.QL) + 2*C.IHN*C.H
+        + (C.KVS.includes(i)? 2*IWK + 2*C.IHD : 0), 0)
+   + C.ENG.reduce((s,i)=>{const inf=(C.NGN-1)*C.NGH*C.NHD, outf=C.H*(C.HC+1);
+       return s + F8(outf,inf) + 4*C.HC*C.H + (C.NGN-1)*C.NGH*C.NHD;}, 0)
+   + 2*C.V*C.H;                                        // lm_head 全表；embed 只读一行
+ const kvSrc=C.KVS.reduce((s,i)=>s + (RAT[i]>1?2:1)*C.HD*C.DT/RAT[i], 0);        // 4096
+ const kvIdx=C.IDXS.reduce((s,i)=>s + C.IHD*C.DT/RAT[i], 0);                     // 1664
+ const KVT=kvSrc+kvIdx;
+ // 每层实际读哪一层压缩出的 KV：复用 max(s ≤ i) 的 KV 源层
+ const SR=RAT.map((_,i)=>{const s=C.KVS.filter(x=>x<=i); return s.length? RAT[s[s.length-1]] : 0;});
+ // 注意力 FLOPs = 4·(nh·head_dim)·条目数（QD=32768 已含 head_dim）
+ const attOne=(sq,i)=>4*QD*(C.WIN + (SR[i]? Math.min(sq/SR[i],C.ITOPK) : 0));
+ return {
+  name:'DeepSeek-V4.1-Flash（552B-A18B）', C, LIN, TOT, wBytes,
+  wLabel:'读权重（fp8 注意力 · fp4 专家 · fp32 mHC · 只 4/8 层读压缩器/Indexer）',
+  kvTokTot:KVT, kvRead:st=>st.B*st.SP*KVT/2,
+  kvRow:`读缓存（官方 fp8 · 只 4 层存 KV）B·S′·${pb(KVT/2)}/token`,
+  attFlops:(B,Q,sq)=>B*Q*RAT.reduce((s,_,i)=>s+attOne(sq,i),0),
+  arch:{img:'arch/deepseek-v4-1-flash.webp',
+   note:'图源 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4.1-Flash</a>（Raschka 图库 2026-12-05 收录）。解剖由四层证据链推导：<code>categories/text-gen/models/deepseek/deepseek-v4-1-flash/source_evidence.md</code> + <code>tooling/derive_deepseek_v41_flash.py</code>（96,085 个张量、120 个张量类，字节对账 <b>diff 0</b>，不下载权重）。<b>transformers main 未支持 deepseek_v41</b>（2026-12-10 复查），锚点只有 vLLM/SGLang。',
+   // pipe 卡待自绘管线图（assets/deepseek-v4-1-flash-pipeline.excalidraw）落盘后打开
+  },
+  REF:{V:{f:'vllm:vllm/models/deepseek_v41/（attention·compressor·sparse_mla·nvidia/model·nvidia/dspark·common/engram）',sha:'75b6ad67 2026-12-08'},
+       S:{f:'sglang:python/sglang/srt/models/deepseek_v4.py（+layers/engram.py·layers/attention/dsv4/）',sha:'3d4f0658 2026-12-08（engram.py @be2cd8ae 12-10）'}},
+  chips:['H=5120','layers=40','heads=64 · kv_heads=1','head_dim=512（rope 64）','q_lora=1280',
+   'o_lora=1024 · o_groups=8','KV 源层 2/8/14/20 · Index 源层 ×8','ratio 2×18 · ratio 1×20 · 无压缩×2',
+   'sliding_window=128','indexer 32×128 · top-512','experts=384（选 6）+1 shared','moe_inter=2304',
+   'sqrtsoftplus · noaux_tc · ×1.5','gate.bias + gate.bias_vl','swiglu_limit=10','hc_mult=4 · sinkhorn×20（无 hc_head）',
+   'Engram 第 1、14 层 · 表 3.84 亿行 ×2','MTP×3（DSpark · 128 专家 top-3）','专家 fp4 · fp8 块 32×32',
+   'ctx=1M（YaRN×16）','多模态：vision 32×1024 + aligner'],
+  flownote:'注：官方权重 fp8（32×32 块）+ 专家 fp4 + norm/hc/sink/bias fp32·bf16 混合；FLOPs 按参数量算（2·B·S·激活参数），字节口径见 decode 卡（与 ckpt total_size diff 0）。40 层里只有 4 层自带压缩器、8 层自带 Indexer，其余层复用 max(s≤i) 的源层缓存——所以压缩器/Indexer 的权重与 KV 都只按源层计。Engram 大表（196.6B 参数）是 gather 查表：每 token 只读 (n−1)·n_heads=24 行，不计入激活 FLOPs。注意力 FLOPs 为近似口径：每层 4·(nh·head_dim)·条目数，条目 = 滑窗 128 + 至多 index_topk=512 条压缩条目。线性 FLOPs 只数主干 40 层（= 16.79B/token，对账 derive actB_no_mtp）；MTP/DSpark 草稿塔不在主干解剖路径，其激活 0.81B 只计入参数卡的 A18B 口径。',
+  bands:[
+   {cls:'p',n:6,h:`mHC 塌缩 + attn norm + MLA 压缩投影（vLLM 把 q_a∥wkv 融成 fused_wqa_wkv）· partial RoPE 64/512 · 每层两组 mHC 各 ${p(HCPR)}（fp32）`},
+   {cls:'a',n:4,h:`压缩稀疏注意力：Compressor（只在 KV 源层 2/8/14/20；ratio 2 带 wgate，ratio 1 没有）→ Indexer（8 层）选 Top-512 组 → 滑窗+选块 → o_a 分组低秩(8×1024)+o_b`},
+   {cls:'o',n:2,h:`mHC 注回 4 流（post=2·sigmoid · comb softmax→Sinkhorn×20）+ ffn norm`},
+   {cls:'f',n:6,h:`Engram（仅第 1、14 层）+ MoE：sqrtsoftplus top-6 + 1 shared（fp4 · clamped SwiGLU · bias 与 bias_vl）· 每层激活 ${p(fp(true))}`}],
+  head:st=>`Transformer 层 × ${C.L} · KV 源层 ${C.KVS.join('/')}（ratio 2 或 1）· 其余层复用最近源层的压缩 KV · `+
+    `Index 源层 ×${C.IDXS.length} · Engram 在第 ${C.ENG.join('、')} 层 · 残差是 ${C.HC} 条 ${C.H} 宽 mHC 流 · `+
+    (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
+  rows(st){
+  const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
+  const B=st.B, b=q=>`[${B},${q},${C.H}]`;
+  const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
+  return [
+    R('pre','io','input_ids','',
+      `int64 [B,${Q}]`,
+      'tokenize 之后',null,'取值 0..129279；多模态时 image_token_id=129264 的槽位由 vision+aligner 填'),
+    R('pre','lookup','Embedding 查表','eₜ = E[t]（按 token id 取第 t 行）',
+      `[B,${Q}] →gather(E)→ e ${b(Q)}`,
+      `weight = ${C.V}×${C.H} = ${p(C.V*C.H)}`,
+      {V:'nvidia/model.py:965 VocabParallelEmbedding',S:'4026 embed_tokens'},'config untied；embed 是 BF16；gather 查表，每 token 只读一行'),
+    R('pre','rope','RoPE cos/sin 预计算','主：θ=10000 · 压缩键：θ=160000 + YaRN×16',
+      `[B,${Q},64] ×2（main / compress 两套）`,
+      'flops = 可忽略（循环外一次算好）',
+      {V:'common/rope.py',S:'get_rope wrapper（deepseek_v4.py）'},'partial RoPE：512 维里只有 64 维旋转；压缩键另用 compress_rope_theta=1.6e5'),
+    R('L','norm','mHC：4 流 → 1 流（塌缩）','x̂ = pre ⊙ x̃ · pre = sigmoid(fn·RMSNorm(x))+ε',
+      `x [B,${Q},${C.HC*C.H}=20480]⊗fnᵀ[20480,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
+      `weight = fn ${(2+C.HC)*C.HC}×${C.HC*C.H} fp32 = ${p((2+C.HC)*C.HC*C.HC*C.H)}（每层 attn/ffn 两组）`,
+      {V:'nvidia/model.py:378-426（层构造）· amd/mhc.py',S:'deepseek_v4_mhc.py（融合 mHC）'},
+      'mHC 取代普通残差：4 条 5120 宽流；与 V4-Pro 同一套（fn[24,20480]）'),
+    R('L','norm','attn RMSNorm','y = x·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H}（fp32）`,
+      {S:'1010 MqaAttentionBase 内 attn_norm'},'rms_norm_eps=1e-20（config）；逐元素，无 matmul'),
+    R('L','proj','q_a_proj + q_norm','q̂ = x·W_qaᵀ → RMSNorm(q̂)',`x [B,${Q},5120]⊗W_qaᵀ[5120,1280]→ q̂ [B,${Q},1280] →q_norm→`,
+      `weight = 5120×1280 = ${p(WQA)} \nflops = 2·S·5120·1280 = ${pf(2*B*Sq*WQA)}`,
+      {V:'attention.py:472 fused_wqa_wkv（与 wkv 融成一次 GEMM）',S:'1126 wq_a'},
+      'vLLM 把 q_a 与 wkv 融成一个 MergedColumnParallelLinear','mla'),
+    R('L','proj','wkv + kv_norm（单 KV 头）','c = x·W_kvᵀ → RMSNorm(c)',`x [B,${Q},5120]⊗W_kvᵀ[5120,512]→ c [B,${Q},512]`,
+      `weight = 5120×512 = ${p(WKV)} \nflops = 2·S·5120·512 = ${pf(2*B*Sq*WKV)}`,
+      {V:'attention.py:472 fused_wqa_wkv',S:'1133 wkv'},
+      'kv_heads=1：一个 512 维 latent 广播给 64 个头','mla'),
+    R('L','proj','q_b_proj','q = q̂·W_qbᵀ',`q̂ [B,${Q},1280]⊗W_qbᵀ[1280,32768]→ q [B,${Q},32768]（64 头 ×512）`,
+      `weight = 1280×32768 = ${p(WQB)} \nflops = 2·S·1280·32768 = ${pf(2*B*Sq*WQB)}`,
+      {V:'attention.py:481 wq_b',S:'1141 wq_b'},'每头 512 维，只有 64 维带 RoPE'),
+    R('L','rope','partial RoPE（主注意力）','q′ = q·cos + rot(q₆₄)·sin',
+      `[B,64,${Q},512] 只转 64 维`,
+      'flops = 可忽略',
+      {V:'common/rope.py'},'θ=1e4；压缩键 θ=1.6e5（YaRN×16）'),
+    R('L','attn','Compressor（仅 KV 源层 2/8/14/20）','k̄‖s̄ = RMSNorm(W_kv·x ‖ W_g·x) ⊙ (RoPE_compress)',
+      `ratio=2（层 2-19）：x⊗[5120,512]×2→ 每 2 token 1 条 state 1024 维 · ratio=1（层 20）：只有 wkv、无 wgate → 每 token 1 条 512 维`,
+      `weight = wkv 512×5120 + wgate（仅 ratio>1）= ${p(compP(2))} / ${p(compP(20))}（bf16） \nflops = 2·S·5120·1024 = ${pf(2*B*Sq*2*C.HD*C.H)}（仅 4 层）`,
+      {V:'compressor.py:303-309 ratio∈{1,2} · :317 has_gate · :344 state_dim=2·head_dim',S:'1550 compressor · :1576 源层判定'},
+      '其余 36 层不建压缩器，直接复用 max(s≤i) 源层的 state（V attention.py:454-458）'),
+    R('L','attn','Indexer 打分 → Top-512 组（8 个源层）','s = (W_s·x)·Ŵᵢ/√32 · 选 index_topk=512 条',
+      `q̂ [B,${Q},1280]⊗W_ibᵀ[1280,4096]→ [B,${Q},32×128] · KV 源层另有 wk[128,512] 投影自己的键 →top-512→ idx`,
+      `weight = wq_b 4096×1280 + weights_proj 32×5120（+ wk/k_norm 仅 4 个 KV 源层）= ${p(idxP(2))} / ${p(idxP(24))} \nflops = 可忽略（小 GEMM）`,
+      {V:'attention.py:417-462（kv/index 源层 + 复用 max(s≤i)）',S:'1563 indexer · :1583 源层判定 · dsv4/v41_indexer/'},
+      'index_topk 512（V4-Pro 是 1024）；层 24/28/32/36 只有打分头，键来自复用'),
+    R('L','attn','Attention：滑窗 128 + 选中压缩条目 + attn_sink','A = softmax(QKᵀ/√512 + sink) · O = A·V',
+      `Q [B,64,${Q},512]⊗K（state 的 kv_state 半段，512 维/条）→ scores →softmax→ ⊗V→ O [B,64,${Q},512]`,
+      `flops ≈ 每层 4·B·Q·32768·(128 + min(S̄/ratio,512))：ratio2 层 ${pf(B*Sq*attOne(Sbar,4))} · ratio1 层 ${pf(B*Sq*attOne(Sbar,25))}（条目数已含 head_dim 于 32768=nh·head_dim；S̄：因果取 S/2、decode 取 S′）`,
+      {V:'attention.py:417-462（复用规则）· sparse_mla.py · nvidia/flashmla.py',S:'1464 MQALayer · 1010 MqaAttentionBase'},
+      '第 0、1 层不压缩：只有滑窗 128；attn_sink[64] fp32 每头一个可学习 sink'),
+    R('L','proj','o_a 分组低秩 + o_b','o → 8 组 ×(4096→1024) → concat 8192 → ⊗W_obᵀ → y',
+      `O [B,${Q},32768]⊗W_oaᵀ→ [B,${Q},8192]⊗W_obᵀ[8192,5120]→ y ${b(Q)}`,
+      `weight = wo_a ${p(WOA)}（8 组）+ wo_b ${p(WOB)} \nflops = 2·S·(32768·1024 + 8192·5120) = ${pf(2*B*Sq*(QD*C.OL+C.OG*C.OL*C.H))}`,
+      {V:'attention.py:491 DeepseekV4GroupedWoA · :505 wo_b',S:'1150 wo_a · 1181 wo_b'},
+      'o_groups=8（V4-Pro 是 16）'),
+    R('L','elem','mHC 注回 4 流（Sinkhorn×20）','x⁺ = post⊙x_sub + combᵀ·x · post = 2·sigmoid · comb = softmax→Sinkhorn(20)',
+      `1 流 [B,${Q},5120] → 4 流 [B,${Q},20480]`,
+      '逐元素 + 每 token 一次 24×24 Sinkhorn（行列交替归一 20 轮）',
+      {V:'amd/mhc.py · nvidia/model.py（融合路径）',S:'deepseek_v4_mhc.py'},
+      'comb 约束成近似双随机矩阵；<b>本模型没有 hc_head</b>（塔顶如何收回 4 流未定，见证据链「未知」）'),
+    R('L','norm','ffn RMSNorm','y = x⁺₁·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H}（fp32）`,
+      {S:'ffn_norm（deepseek_v4.py DecoderLayer）'},'逐元素，无 matmul'),
+    R('L','lookup','Engram：n-gram 记忆表（仅第 1、14 层）','h = hash(t-n+1..t) 的 24 个行号 → gather → ⊗W_kv → 注入 4 条残差流',
+      `[B,${Q}] →hash→ 24 行 id →gather([3.84 亿,256])→ [B,${Q},24×256=6144]⊗W_kvᵀ[6144,25600]→ 4 流×H`,
+      `weight = 表 384,006,168×256（fp8，${pb(384006168*256)}）+ wkv 25600×6144 fp8 + q/k_weight[4,5120] \nflops = 2·S·6144·25600 = ${pf(2*B*Sq*6144*25600)}（仅 2 层；表是 gather）`,
+      {V:'nvidia/model.py:399-406 Engram · :975 EngramLayout · common/engram.py',S:'3427-3435 Engram 层 · :4108 EngramHasher · layers/engram.py:2009-2027'},
+      'max_ngram 4 × n_heads 8 → 每 token 24 行；表 196.6B 参数是查表不是 GEMM —— 这就是 "552B 不含表" 的口径来源'),
+    R('L','moe','MoE 路由（sqrtsoftplus top-6）','s = √softplus(x·W_r) → top-6 → 归一 ×1.5（bias 与 bias_vl 各一份）',
+      `x [B,${Q},5120]⊗W_rᵀ[5120,384]→ logits [B,${Q},384] →top-6→ w [B,${Q},6]`,
+      `weight = gate 384×5120 bf16 = ${p(WR)} + bias + bias_vl \nflops = 可忽略（小 GEMM）`,
+      {V:'nvidia/model.py（FusedMoE 装配）',S:'MoEGate / TopK（deepseek_v4.py）'},
+      '与 V4-Pro 不同：<b>没有 hash-MoE</b>，40 层全是计算路由；routed_scaling_factor=1.5'),
+    R('L','moe','routed experts gate/up（fp4）','g = x·W_gᵀ · u = x·W_uᵀ',
+      `x⊗W_gᵀ[5120,2304]→ [B,${Q},2304] ×6`,
+      `weight = 每专家 3×5120×2304 = ${p(EXP3)}（fp4 打包 ≈0.5 B/参数 + 每 32 参数一个 E8M0） \nflops = 2·S·6×2×5120×2304 = ${pf(2*B*Sq*2*C.AK*C.H*C.EI)}`,
+      {V:'nvidia/model.py FusedMoE 装配 · amd/akr_experts.py',S:'FusedMoE（srt/layers）'},
+      'expert_dtype=fp4：384 个专家里每 token 只读 6+1 份','gu'),
+    R('L','elem','SiLU(clamp≤10) × clamp(±10)','h = SiLU(clamp(g,≤10)) ⊙ clamp(u,±10)',
+      `[B,${Q},2304] ×6 · 逐元素`,
+      '逐元素（swiglu_limit=10）',
+      {S:'SiluAndMul / FusedMoE 内'},'clamped SwiGLU，同 V4-Pro','gu'),
+    R('L','moe','down ×6 + shared + 路由加权求和','m = Σᵢ wᵢ·(hᵢ·W_dᵀ) + shared(x)（fp8）',
+      `h [B,${Q},2304]×6⊗W_dᵀ[2304,5120]→ Σw→ m ${b(Q)}`,
+      `weight = 每专家 down 5120×2304 = ${p(C.H*C.EI)} · shared 3×5120×2304 = ${p(C.SE*EXP3)}（fp8） \nflops = 2·S·(6+1)·5120×2304 = ${pf(2*B*Sq*(C.AK+C.SE)*C.H*C.EI)}`,
+      {V:'nvidia/model.py FusedMoE',S:'FusedMoE'},
+      '激活 6+1/384 ⇒ A18B：推导每 token 计算参数 16.79B（主干）/ 17.60B（含 MTP 草稿）'),
+    R('L','norm','mHC(ffn)：塌缩 + 注回','pre 塌缩进 MoE，子层输出 post/comb 注回 4 流（Sinkhorn×20）',
+      `4 流 [B,${Q},20480] → 1 流 ${b(Q)} → 4 流 [B,${Q},20480]`,
+      `weight = 与 attn 侧同形 ${p((2+C.HC)*C.HC*C.HC*C.H)}`,
+      {V:'amd/mhc.py',S:'deepseek_v4_mhc.py'},'每层两组 mHC（attn 前后 + ffn 前后）'),
+    R('post','norm','final RMSNorm','y = x₄·γ / √(mean(x²)+ε)',`4 流 → ${b(Q)}（收回方式未知，无 hc_head 权重）`,
+      `γ ${C.H}`,
+      {S:'4003 Model 末端 norm'},'ckpt 无 hc_head_* 张量：4 流如何在塔顶收敛未在源码定到（见证据链「未知」）'),
+    R('post','head','lm_head','logits = h·W_lmᵀ',`h [B,${Q},${C.H}]⊗W_lmᵀ[${C.H},${C.V}]→ logits [B,${Q},${C.V}]`,
+      `weight = ${C.H}×${C.V} = ${p(C.H*C.V)} \nflops = 2·S·${C.H}·${C.V} = ${pf(2*B*Sq*C.H*C.V)}`,
+      {V:'nvidia/model.py:1864 DeepseekV41LLMForCausalLM · :1906 ParallelLMHead',S:'4996 ForCausalLM · 5072 lm_head'},
+      'DSpark 草稿（MTP×3：main_proj[5120,15360] + 128 专家 top-3 + markov_head[V,256] + confidence_head）不在主干解剖路径'),
+    R('post','io','logits → 采样 / DSpark 草稿','p = softmax(logits/T) · 草稿塔给 5 token 块（dspark_block_size=5）',
+      `logits [B,${Q},${C.V}]`,
+      'softmax/top-p/top-k + 草稿打分',null,'vLLM nvidia/dspark.py；SGLang deepseek_v4_dspark.py'),
+  ];},
+  paramTable(){return `
+<tr><td>Embedding + lm_head（bf16，untied）</td><td class="num">${p(2*C.V*C.H)}</td></tr>
+<tr><td>每层 attention（MLA，64 头）</td><td class="num">${p(ap0)}</td></tr>
+<tr><td>每层 mHC ×2 组（fp32）</td><td class="num">${p(2*HCPR)}</td></tr>
+<tr><td>每层 MoE（384 路由+1 共享+gate/bias_vl）</td><td class="num">${p(fp(false))}</td></tr>
+<tr><td>压缩器 ×4 源层 + Indexer ×8 层</td><td class="num">${p(C.KVS.reduce((s,i)=>s+compP(i),0)+C.IDXS.reduce((s,i)=>s+idxP(i),0))}</td></tr>
+<tr><td>Engram ×2 层（表 ${p(ENG_TABLE)} + wkv/q/k）</td><td class="num">${p(C.ENG.reduce((s,i)=>s+ENGP(C.ENN[C.ENG.indexOf(i)]),0))}</td></tr>
+<tr><td><b>文本主干（40 层 + embed/head，含 Engram 表）</b></td><td class="num"><b>${((2*C.V*C.H+C.H+layP(false))/1e9).toFixed(2)}B</b></td></tr>
+<tr><td>　同上但<b>不含</b> Engram 查询表 → 对官方标称 552B</td><td class="num"><b>${((2*C.V*C.H+C.H+layP(false)-ENG_TABLE)/1e9).toFixed(2)}B</b>（误差 0.02%）</td></tr>
+<tr><td>MTP/DSpark ×3 层（128 专家 top-3 + Markov 头）</td><td class="num">${p(C.MTP*mtpP+mainP+mkvP)}</td></tr>
+<tr><td>vision 32 层 + aligner（多模态入口，另计）</td><td class="num">0.30B</td></tr>
+<tr><td><b>文本侧全量参数（96,085 张量里除 vision/aligner）</b></td><td class="num"><b>${(TOT/1e9).toFixed(2)}B</b></td></tr>
+<tr><td>激活参数（主干 top-6+1 · Engram 按 gather · 对账 derive actB_no_mtp）</td><td class="num">${p(LIN)}｜含 MTP 草稿 ${p(LIN+C.MTP*mtpPa)} ≈ 官方 A18B</td></tr>
+<tr><td>ckpt 字节（fp8 32×32 + fp4 · 96,085 张量 · 120 类）</td><td class="num">${pb(510286023000)} · diff 0</td></tr>`;},
+  kvTable(st){const v4p=38896;return `
+<tr><td>KV 源层（4 个）压缩 state：ratio2 ×3 + ratio1 ×1</td><td class="num">${pb(kvSrc)}/token</td></tr>
+<tr><td>Index 源层（8 个）index 键（128 维/条）</td><td class="num">${pb(kvIdx)}/token</td></tr>
+<tr><td>其余 36 层：复用 max(s≤i) 源层</td><td class="num">0（不另存）</td></tr>
+<tr><td>全模型（bf16 口径）</td><td class="num">${pb(KVT)}/token</td></tr>
+<tr><td>官方 fp8 缓存口径</td><td class="num">${pb(KVT/2)}/token</td></tr>
+<tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*KVT/2)}（fp8）</td></tr>
+<tr><td>拉满 ctx=${C.CTX.toLocaleString('en-US')}</td><td class="num">${pb(C.CTX*KVT/2)}/条序列（fp8）</td></tr>
+<tr><td>对照 DeepSeek-V4-Pro（每层自己存）</td><td class="num">${pb(v4p)}/token → ×${(v4p/KVT).toFixed(1)}</td></tr>`;}
  };
 }
 
@@ -1789,6 +1999,7 @@ const MODELS={
       inj2:'1535 injection',mixer:'1604/1687 hyper_connection_mixer',lm:'2607 ForConditionalGeneration'}}),
   q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
   q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
+  dsv41f:dsv41fModel(),
   dsv4p:dsv4pModel(),
   dsv3:dsModel(),
   llama31:llamaModel()};
