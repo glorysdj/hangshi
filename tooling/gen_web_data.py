@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build web/data/models.json from category manifests (size parsed, flags set)."""
 import json
+import os
 import pathlib
 import re
 
@@ -190,6 +191,7 @@ def main():
     (OUT / 'meta.json').write_text(json.dumps({
         'generated': datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
         'tz': 'Asia/Shanghai (CI 容器是 UTC，这里显式换算)',
+        'by': 'GitHub Action' if os.environ.get('GITHUB_ACTIONS') else 'Ice Bear',
         'models': len(rows),
         'families': len({r['family'] for r in rows}),
         'note': 'GitHub Actions update-models.yml（cron 30 3 * * * UTC = 北京 ~11:30，实际常延迟数小时）'

@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Ship architecture figures into the Pages artifact
+        # 谱系图 tooltip 引用 categories/<cat>/models/<fam>/<key>/architecture.webp
+        run: find categories -name architecture.webp -exec cp --parents {} web/ \;
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web
