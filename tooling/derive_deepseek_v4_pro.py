@@ -111,9 +111,12 @@ mtp_p_a = attn_params('sliding') + ffn_params(True)  + 2*hc_params() + hc_head_p
 hash_tab_p = NHASH*V*6
 total_p = 2*V*H + H + hc_head_params() + lay_p + NMTP*mtp_p + hash_tab_p
 act_p   = 2*V*H + H + hc_head_params() + lay_p_a + NMTP*mtp_p_a
-# 每 token 的 KV：CSA 每 4 token 一条(2·head_dim)，HCA 每 128 token 一条(head_dim)；CSA 另存 indexer 压缩键
-kv_tok = sum((2 if t=='csa' else 1)*HD*2//CR[t] + (4*IHD*2//CR[t] if t=='csa' else 0) for t in lt)
-idx_tok = sum(IHD*2//CR[t] for t in lt if t=='csa')
+# 每 token 的缓存：压缩器每条目只存 1 个向量 state_dim = 2·coff·head_dim（kv_state‖score_state；
+#   coff = 1+(ratio==4)，vLLM vllm/models/deepseek_v4/compressor.py:207,351 + MLAAttentionSpec :232-239）
+#   CSA 每 4 token 一条(2048 维)，HCA 每 128 token 一条(1024 维)；CSA 另存 indexer 自己的小压缩器 state(512 维)
+COFF = {'csa':2, 'hca':1}
+kv_tok  = sum(2*COFF[t]*HD*2//CR[t] + (2*2*IHD*2//CR[t] if t=='csa' else 0) for t in lt)
+idx_tok = sum(2*2*IHD*2//CR[t] for t in lt if t=='csa')
 
 EXPECTED = 864704792696                     # ckpt metadata.total_size（2026-12-08 抓 hf-mirror）
 if len(sys.argv) > 1:

@@ -828,6 +828,11 @@ const statsShort=r=>!r.stats?'—':r.stats.downloads30d!=null?fmtN(r.stats.downl
      Llama-3.1-8B  T transformers @bdc94eee (2026-11-25) models/llama/modeling_llama.py
                    V vLLM         @b936e142 (2026-11-09) model_executor/models/llama.py
                    S SGLang       @486ba57c (2026-12-03) sglang/srt/models/llama.py
+     DeepSeek-V4-Pro T transformers @ed2cd1f4 (2026-12-08) models/deepseek_v4/modeling_deepseek_v4.py（+configuration :28-32/144/262-275）
+                   V vLLM         @75b6ad67 (2026-12-08) vllm/models/deepseek_v4/（nvidia/model·mtp·dspark + attention/compressor/sparse_mla + ops/*_cutedsl）
+                   S SGLang       @3d4f0658 (2026-12-08) sglang/srt/models/deepseek_v4.py（+layers/attention/dsv4/{compressor,indexer}·deepseek_v4_mhc.py）
+                   解剖已上线：61 层全带 KV 压缩器（CSA×30 4:1+Indexer Top-1024 / HCA×31 128:1）· mHC 4 流 Sinkhorn×20 · 384选6+1（前3层 hash 查表）· MTP×1
+                   证据链：deepseek-v4-pro/source_evidence.md · tooling/derive_deepseek_v4_pro.py（145,116 张量 / 98 类，字节 diff 0）
      DeepSeek V3   T transformers @08641c5b (2026-12-04) models/deepseek_v3/modeling_deepseek_v3.py
                    V vLLM         @f3698f2c (2026-12-05) model_executor/models/deepseek_v2.py（V3 与 V2 同文件）
                    S SGLang       @4d2b0aea (2026-12-05) sglang/srt/models/deepseek_v2.py
@@ -1119,6 +1124,205 @@ function dsModel(){
 <tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*this.kvTokTot)}</td></tr>
 <tr><td>拉满 ctx=${C.CTX}</td><td class="num">${pb(C.CTX*this.kvTokTot)}/条序列</td></tr>
 <tr><td>对照：若展开缓存（128 头 K192+V128）</td><td class="num">${pb(ex)}/token（×${Math.round(ex/this.kvTokTot)}）</td></tr>`;}
+ };
+}
+
+function dsv4pModel(){
+ const C={H:7168,L:61,NH:128,NKV:1,HD:512,QL:1536,OL:1024,OG:16,PE:64,
+          E:384,AK:6,SE:1,EI:3072,IHN:64,IHD:128,ITOPK:1024,WIN:128,
+          CRC:4,CRH:128,NCSA:30,NHCA:31,NHASH:3,MTP:1,HC:4,SK:20,
+          V:129280,DT:2,CTX:1048576};
+ const QD=C.NH*C.HD, PDC=2*C.HD, PDH=C.HD;   // CSA 压缩投影 1024（重叠双序列）· HCA 512
+ const WQA=C.H*C.QL, WQB=C.QL*QD, WKV=C.H*C.HD, WOA=C.OL*QD, WOB=C.H*C.OG*C.OL;
+ const CMPC=2*PDC*C.H, CMPH=2*PDH*C.H;                 // compressor wkv‖wgate（bf16）
+ const IWQB=C.QL*C.IHN*C.IHD, IWP=C.H*C.IHN, ICM=4*C.IHD*C.H;   // indexer wq_b / 打分头 / 小压缩器
+ const WR=C.H*C.E, EXP3=3*C.H*C.EI;
+ const HCPR=(2+C.HC)*C.HC*(C.HC*C.H) + (2+C.HC)*C.HC + 3;   // 一组 mHC：fn[24,28672]+base+scale（fp32）
+ const HCHEADP=C.HC*C.HC*C.H + C.HC + 1;
+ const AP0=WQA+WQB+WKV+WOA+WOB+C.QL+C.HD+C.NH;
+ const ap=t=>t==='sla'?AP0
+   :AP0 + (2*(t==='csa'?PDC:PDH)*C.H + (t==='csa'?C.CRC:C.CRH)*(t==='csa'?PDC:PDH) + C.HD)
+        + (t==='csa' ? IWQB+IWP+ICM+C.CRC*2*C.IHD+C.IHD : 0);
+ const fp=a=>C.E*C.H + C.E + (a?C.AK:C.E)*EXP3 + C.SE*EXP3;   // gate + bias + 激活/全部专家 + shared
+ const layP=a=>C.NCSA*ap('csa')+C.NHCA*ap('hca') + C.L*(fp(a)+2*HCPR);
+ const mtpP=ap('sla')+fp(false)+2*HCPR+HCHEADP+2*C.H*C.H+3*C.H;   // MTP 无压缩器/indexer（ckpt 实测）
+ const mtpPa=ap('sla')+fp(true)+2*HCPR+HCHEADP+2*C.H*C.H+3*C.H;   // 激活口径：MTP 也只走 6+1 专家
+ const LIN=2*C.V*C.H + C.H + HCHEADP + layP(true)  + C.MTP*mtpPa; // 激活参数（对账 derive actB 50.65B）
+ const TOT=2*C.V*C.H + C.H + HCHEADP + layP(false) + C.MTP*mtpP + C.NHASH*C.V*C.AK;  // + hash 表
+ // 官方量化字节：fp8 权重 + 128×128 块 scale；专家 fp4 打包 + 每 32 参数一个 E8M0
+ const F8=(r,c)=>r*c+Math.ceil(r/128)*Math.ceil(c/128);
+ const F4=(r,c)=>r*c/2+r*(c/32);
+ const readAtt=t=>{let s=F8(C.QL,C.H)+F8(QD,C.QL)+F8(C.HD,C.H)+F8(C.OG*C.OL,QD/C.OG)+F8(C.H,C.OG*C.OL)
+     + 2*C.QL + 2*C.HD + 4*C.NH;
+   const pd=t==='csa'?PDC:PDH, cr=t==='csa'?C.CRC:C.CRH;
+   s+=2*(2*pd*C.H) + 4*cr*pd + 2*C.HD;
+   if(t==='csa') s+=F8(C.IHN*C.IHD,C.QL)+2*C.IHN*C.H+2*ICM+4*C.CRC*2*C.IHD+2*C.IHD;
+   return s;};
+ const readMOE=C.AK*(2*F4(C.EI,C.H)+F4(C.H,C.EI)) + 2*F8(C.EI,C.H)+F8(C.H,C.EI) + 2*C.E*C.H + 4*C.E;
+ const wBytes=C.NCSA*(readAtt('csa')+2*4*HCPR) + C.NHCA*(readAtt('hca')+2*4*HCPR)
+             + C.L*readMOE + 2*C.V*C.H + 4*HCHEADP + 2*C.H;   // lm_head 全表；embed 每 token 只读一行
+ // 缓存条目 = 单向量 state_dim=2·coff·head_dim（kv_state‖score_state；coff：CSA 2 / HCA 1）
+ // V vLLM compressor.py:207 coff=1+(ratio==4) · :351 state_dim · :232-239 MLAAttentionSpec
+ const kvCSA=(2*2*C.HD)*C.DT/C.CRC + (2*2*C.IHD)*C.DT/C.CRC;  // 1024 + 256
+ const kvHCA=(2*1*C.HD)*C.DT/C.CRH;                           // 16
+ const KVT=C.NCSA*kvCSA + C.NHCA*kvHCA;
+ return {
+  name:'DeepSeek-V4-Pro（1.6T-A58B）', C, LIN, TOT, wBytes,
+  wLabel:'读权重（fp8 注意力 · fp4 专家 · fp32 mHC · lm_head 全表）',
+  kvTokTot:KVT, kvRead:st=>st.B*st.SP*KVT/2,
+  kvRow:`读缓存（官方 fp8 · 压缩 state）B·S′·${pb(KVT/2)}/token`,
+  attFlops:(B,Q,sq)=>C.NCSA*4*QD*(C.WIN*C.HD + Math.min(sq/C.CRC,C.ITOPK)*PDC)
+                    + C.NHCA*4*QD*(C.WIN*C.HD + (sq/C.CRH)*PDH),
+  arch:{img:'arch/deepseek-v4-pro.webp',
+   note:'图源 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">deepseek-ai/DeepSeek-V4-Pro</a>（Raschka 图库 2026-12-05 收录）。本页解剖由四层证据链推导：<code>categories/text-gen/models/deepseek/deepseek-v4-pro/source_evidence.md</code> + <code>tooling/derive_deepseek_v4_pro.py</code>（145,116 个张量、98 个张量类，字节对账 <b>diff 0</b>，不下载权重）。',
+   // pipe 卡待自绘管线图（assets/deepseek-v4-pro-pipeline.excalidraw）落盘后打开：
+   // pipe:{img:'arch/deepseek-v4-pro-pipeline.png',note:'自绘前向管线图 · 61 层全部带 KV 压缩器：CSA×30（4:1 + Indexer Top-1024）/ HCA×31（128:1）· mHC 4 流双随机残差（Sinkhorn×20）· 384 选 6+1（前 3 层 hash 查表）· 每盒装计算式/矩阵流/weight/flops · 数字与本页卡片同一套'}
+  },
+  REF:{T:{f:'transformers:src/transformers/models/deepseek_v4/modeling_deepseek_v4.py',sha:'ed2cd1f4 2026-12-08'},
+       V:{f:'vllm:vllm/models/deepseek_v4/nvidia/model.py（+attention·compressor·sparse_mla·mtp·dspark）',sha:'75b6ad67 2026-12-08'},
+       S:{f:'sglang:python/sglang/srt/models/deepseek_v4.py（+layers/attention/dsv4/·deepseek_v4_mhc.py）',sha:'3d4f0658 2026-12-08'}},
+  chips:['H=7168','layers=61','heads=128 · kv_heads=1','head_dim=512（rope 64）','q_lora=1536',
+   'o_lora=1024 · o_groups=16','CSA rate 4 ×30 · HCA rate 128 ×31','sliding_window=128',
+   'indexer 64×128 · top-1024','experts=384（选 6）+1 shared','moe_inter=3072',
+   'sqrtsoftplus · noaux_tc · ×2.5','swiglu_limit=10','前 3 层 hash-MoE','hc_mult=4 · sinkhorn×20',
+   'MTP×1','vocab=129280 · untied','专家 fp4 · 其余 fp8(128×128)','ctx=1M（YaRN×16）',
+   'θ=1e4 · compress θ=1.6e5'],
+  flownote:'注：官方权重是 fp8(128×128 块)+专家 fp4+norm/ape/mHC/sink fp32 混合，FLOPs 按参数量算（2·B·S·激活参数），字节口径见 decode 卡（与 ckpt total_size diff 0）。注意力 FLOPs 为近似口径：每查询 = 滑窗 128 + 至多 index_topk=1024 条压缩条目（条目宽按存储 1024/512 维计），Indexer 打分的小 GEMM 计入线性项；Embedding 查表每 token 只读一行，lm_head 按全表读；MTP 层不在解剖路径内。',
+  bands:[
+   {cls:'p',n:6,h:`mHC 塌缩成 1 流 + attn norm + MLA 压缩投影（q_a∥wkv→q_b）· partial RoPE 64/512 · 每层两组 mHC 各 ${p(HCPR)}（fp32）`},
+   {cls:'a',n:4,h:`压缩稀疏注意力：Compressor（CSA 4:1 重叠双序列 / HCA 128:1）→ Indexer 选 Top-1024 组 → 滑窗+选块 attention → o_a 分组低秩(16×1024)+o_b`},
+   {cls:'o',n:2,h:`mHC 注回 4 流（post=2·sigmoid · comb softmax→Sinkhorn×20）+ ffn norm`},
+   {cls:'f',n:6,h:`MoE：sqrtsoftplus top-6 + 1 shared（fp4 专家 · clamped SwiGLU）· 前 3 层查 tid2eid[V,6] · 每层激活 ${p(fp(true))}`}],
+  head:st=>`Transformer 层 × ${C.L} · CSA ${C.NCSA}（4:1 压缩 + Indexer）· HCA ${C.NHCA}（128:1）· 前 ${C.NHASH} 层 hash-MoE · `+
+    `残差是 ${C.HC} 条 ${C.H} 宽 mHC 流（4×7168=${C.HC*C.H}） · `+
+    (st.mode==='prefill'?`S=${st.S}（因果平均 S̄=${st.S/2}）`:`查询长度 1，S′=${st.SP}`),
+  rows(st){
+  const pre=st.mode==='prefill', Q=pre?'S':'1', Sq=pre?st.S:1, Sbar=pre?st.S/2:st.SP;
+  const B=st.B, b=q=>`[${B},${q},${C.H}]`;
+  const R=(g,kind,nm,calc,shp,fl,rf,note,par)=>({g,kind,nm,calc,shp,fl,rf,note,par});
+  const attCsa=4*QD*(C.WIN*C.HD + Math.min(Sbar/C.CRC,C.ITOPK)*PDC);
+  const attHca=4*QD*(C.WIN*C.HD + (Sbar/C.CRH)*PDH);
+  return [
+    R('pre','io','input_ids','',
+      `int64 [B,${Q}]`,
+      'tokenize 之后',null,'取值 0..129279（config.vocab_size）；无 matmul'),
+    R('pre','lookup','Embedding 查表','eₜ = E[t]（按 token id 取第 t 行）',
+      `[B,${Q}] →gather(E)→ e ${b(Q)}`,
+      `weight = ${C.V}×${C.H} = ${p(C.V*C.H)}`,
+      {T:'1069 embed_tokens · 1100',V:'894 / 964',S:'4026 embed_tokens'},'config untied：lm_head 不共享；embed 是 BF16；gather 查表，每 token 只读一行'),
+    R('pre','rope','RoPE cos/sin 预计算','主：θ=10000 · 压缩键：θ=160000 + YaRN×16',
+      `[B,${Q},64] ×2（main / compress 两套）`,
+      'flops = 可忽略（循环外一次算好）',
+      {T:'configuration :286-296 main/compress · 调用 1130-1131'},'partial RoPE：512 维里只有 64 维旋转（qk_rope_head_dim=64）；CSA/HCA 压缩键用 compress θ，主注意力用 rope_theta'),
+    R('L','norm','mHC：4 流 → 1 流（塌缩）','x̂ = pre ⊙ x̃ · pre = sigmoid(fn·RMSNorm(x))+ε',
+      `x [B,${Q},${C.HC*C.H}=28672]⊗fnᵀ[28672,24]→ [B,${Q},24]（pre4∥post4∥comb16）→ 塌缩 1 流 ${b(Q)}`,
+      `weight = fn ${(2+C.HC)*C.HC}×${C.HC*C.H} fp32 = ${p((2+C.HC)*C.HC*C.HC*C.H)}（每层 attn/ffn 两组）`,
+      {T:'680 HyperConnection · 调用 962',V:'632-668 hc_attn_* · 699-734 fused mHC',S:'models/deepseek_v4_mhc.py（融合）'},
+      'mHC 取代普通残差：残差是 hc_mult=4 条 7168 宽流；UnweightedRMSNorm 后投影出 pre/post/comb（eps=1e-6）'),
+    R('L','norm','attn RMSNorm','y = x·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H}（fp32）`,
+      {T:'963 attn_norm'},'eps=1e-6；逐元素，无 matmul'),
+    R('L','proj','q_a_proj + q_norm','q̂ = x·W_qaᵀ → RMSNorm(q̂)',`x [B,${Q},7168]⊗W_qaᵀ[7168,1536]→ q̂ [B,${Q},1536] →q_norm→`,
+      `weight = 7168×1536 = ${p(WQA)} \nflops = 2·S·7168·1536 = ${pf(2*B*Sq*WQA)}`,
+      {T:'600 self.wq_a · 611 q_norm',S:'1126 wq_a'},
+      'MLA 家族：先把 7168 压到 1536 latent','mla'),
+    R('L','proj','wkv + kv_norm（单 KV 头）','c = x·W_kvᵀ → RMSNorm(c)',`x [B,${Q},7168]⊗W_kvᵀ[7168,512]→ c [B,${Q},512]`,
+      `weight = 7168×512 = ${p(WKV)} \nflops = 2·S·7168·512 = ${pf(2*B*Sq*WKV)}`,
+      {T:'602 wkv · kv_norm',S:'1133 wkv'},
+      'num_key_value_heads=1：一个 512 维 latent 广播给 128 个头','mla'),
+    R('L','proj','q_b_proj + q_norm','q = q̂·W_qbᵀ → RMSNorm',`q̂ [B,${Q},1536]⊗W_qbᵀ[1536,65536]→ q [B,${Q},65536]（128 头 ×512）`,
+      `weight = 1536×65536 = ${p(WQB)} \nflops = 2·S·1536·65536 = ${pf(2*B*Sq*WQB)}`,
+      {T:'604 wq_b',S:'1141 wq_b'},'每头 512 维，其中只有 64 维带 RoPE'),
+    R('L','rope','partial RoPE（主注意力）','q′ = q·cos + rot(q₆₄)·sin',
+      `[B,128,${Q},512] 只转 64 维`,
+      'flops = 可忽略',
+      {T:'1130 main rope'},'θ=1e4；压缩键另用 θ=1.6e5（YaRN×16）'),
+    R('L','attn','Compressor：每 m 个 token 压成一条 KV','k̄‖v̄ = RMSNorm(W_kv·x ‖ W_g·x) ⊙ (ape + RoPE_compress)',
+      `x [B,${Q},7168]⊗[7168,1024]×2→ CSA 每 4 token 1 条 [B,${Q}/4,1024]（重叠双序列 Ca‖Cb）· HCA ⊗[7168,512]×2→ 每 128 token 1 条 [B,${Q}/128,512]`,
+      `weight = CSA 2×1024×7168 = ${p(CMPC)} · HCA 2×512×7168 = ${p(CMPH)}（bf16）+ ape fp32 \nflops = 2·S·7168·2048 = ${pf(2*B*Sq*CMPC)}（CSA 层）`,
+      {T:'452 Compressor（docstring 4-token 示例）· 963 调用',V:'compressor.py:262 DeepseekCompressor · :187 StateCache',S:'1550 compressor · layers/attention/dsv4/compressor.py'},
+      '61 层全部带压缩器；CSA projection_dim=2·head_dim（重叠），HCA=head_dim；缓存每条目只存 1 个向量 state_dim=2·coff·head_dim（CSA 2048 / HCA 1024 维 = kv_state‖score_state，vLLM compressor.py:232-239）'),
+    R('L','attn','Indexer 打分 → Top-1024 组（仅 CSA 层）','s = (W_s·x)·Ŵᵢ/√64 · 选 index_topk=1024 条压缩条目',
+      `q̂ [B,${Q},1536]⊗W_ibᵀ[1536,8192]→ [B,${Q},64×128] · 与自带小压缩器键打分 →top-1024→ idx`,
+      `weight = wq_b 8192×1536 + weights_proj 64×7168 + 小压缩器 4×256×7168 = ${p(IWQB+IWP+ICM)} \nflops = 可忽略（小 GEMM）`,
+      {T:'370 Indexer · select_topk_indices 186',V:'sparse_mla.py:42 SparseMLABackend',S:'78 C4Indexer · 1563 indexer'},
+      '给 attention 选块，不改 attention 本身；30 个 CSA 层各有独立小压缩器（index_head_dim=128）'),
+    R('L','attn','Attention：滑窗 128 + 选中压缩条目 + attn_sink','A = softmax(QKᵀ/√512 + sink) · O = A·V',
+      `Q [B,128,${Q},512]⊗K（压缩条目 state_dim：CSA 2048 / HCA 1024 维，取 kv_state 半段）→ scores →softmax→ ⊗V→ O [B,128,${Q},512]`,
+      `flops ≈ CSA 4·65536·(128·512 + min(S̄/4,1024)·1024) = ${pf(attCsa)} · HCA ${pf(attHca)}（S̄：因果取 S/2、decode 取 S′）`,
+      {T:'610 attn_sink · 979 调用',V:'attention.py:137 Attention · :176 forward_mqa',S:'1010 MqaAttentionBase · 1464 MQALayer'},
+      '不扫全序列：滑窗 + Top-1024 条压缩 KV；attn_sink[128] fp32 给每头一个可学习 sink'),
+    R('L','proj','o_a 分组低秩 + o_b','o → 16 组 ×(4096→1024) → concat 16384 → ⊗W_obᵀ → y',
+      `O [B,${Q},65536]⊗W_oaᵀ→ [B,${Q},16384]⊗W_obᵀ[16384,7168]→ y ${b(Q)}`,
+      `weight = wo_a ${p(WOA)}（16 组 GroupedLinear）+ wo_b ${p(WOB)} \nflops = 2·S·(65536·1024 + 16384·7168) = ${pf(2*B*Sq*(QD*C.OL+C.OG*C.OL*C.H))}`,
+      {T:'606-608 wo_a（GroupedLinear）· wo_b',S:'1150 wo_a · 1181 wo_b'},
+      'o_groups=16 · o_lora=1024：输出投影也走低秩，省一半输出 GEMM'),
+    R('L','elem','mHC 注回 4 流（Sinkhorn×20）','x⁺ = post⊙x_sub + combᵀ·x · post = 2·sigmoid · comb = softmax→Sinkhorn(20)',
+      `1 流 [B,${Q},7168] → 4 流 [B,${Q},28672]`,
+      '逐元素 + 每 token 一次 24×24 Sinkhorn（行列交替归一 20 轮）',
+      {T:'680-780 · 771-776 sinkhorn',V:'699-734 fused mHC',S:'models/deepseek_v4_mhc.py'},
+      'comb 被约束成近似双随机矩阵（行列和≈1），保住多条残差流的数值稳定'),
+    R('L','norm','ffn RMSNorm','y = x⁺₁·γ / √(mean(x²)+ε)',`${b(Q)} → 同 shape`,`γ ${C.H}（fp32）`,
+      {T:'979 ffn_norm'},'逐元素，无 matmul'),
+    R('L','moe','MoE 路由（top-6 · 前 3 层查表）','hash 层：e = tid2eid[t]（冻结表）· 其余：s = √softplus(x·W_r) → top-6 → 归一 ×2.5',
+      `hash：[B,${Q}] →gather(tid2eid)→ 6 专家 id · 其余：x [B,${Q},7168]⊗W_rᵀ[7168,384]→ logits →top-6→ w [B,${Q},6]`,
+      `weight = gate 384×7168 bf16 = ${p(WR)} · tid2eid [129280,6] I64（仅 3 层，无 gate.bias） \nflops = 可忽略（小 GEMM / 查表）`,
+      {T:'863 TopKRouter · 884 HashRouter',V:'276 GateLinear · 300 tid2eid',S:'114 FusedMoE'},
+      'ckpt 不含 e_score_correction_bias（推理期 bias=0）；hash-MoE 是训练期产物，推理只查表'),
+    R('L','moe','routed experts gate/up（fp4）','g = x·W_gᵀ · u = x·W_uᵀ',
+      `x⊗W_gᵀ[7168,3072]→ [B,${Q},3072] ×6（每 token 6 个路由专家）`,
+      `weight = 每专家 3×7168×3072 = ${p(EXP3)}（fp4 打包 ≈0.5 B/参数 + 每 32 参数一个 E8M0） \nflops = 2·S·6×2×7168·3072 = ${pf(2*B*Sq*2*C.AK*C.H*C.EI)}`,
+      {T:'821 Experts · 909 SparseMoeBlock',V:'432/447 FusedMoEFactory',S:'114 FusedMoE'},
+      'expert_dtype=fp4：384 个专家里每 token 只读 6+1 份','gu'),
+    R('L','elem','SiLU(clamp≤10) × clamp(±10)','h = SiLU(clamp(g,≤10)) ⊙ clamp(u,±10)',
+      `[B,${Q},3072] ×6 · 逐元素`,
+      '逐元素（swiglu_limit=10）',
+      {T:'812-816 swiglu_limit · 855-861'},'clamped SwiGLU：先夹再激活，fp4 大模型稳训练/稳推理','gu'),
+    R('L','moe','down ×6 + shared + 路由加权求和','m = Σᵢ wᵢ·(hᵢ·W_dᵀ) + shared(x)（fp8）',
+      `h [B,${Q},3072]×6⊗W_dᵀ[3072,7168]→ Σw→ m ${b(Q)}`,
+      `weight = 每专家 down 7168×3072 = ${p(C.H*C.EI)} · shared 3×7168×3072 = ${p(C.SE*EXP3)}（fp8） \nflops = 2·S·(6+1)·7168·3072 = ${pf(2*B*Sq*(C.AK+C.SE)*C.H*C.EI)}`,
+      {T:'821 down · 909 SparseMoeBlock',V:'212 MoE · 432/447',S:'114'},
+      '激活 6+1/384：这是 A58B 标称的来源（按 top-6 推导激活 50.65B，见证据链「推断」）'),
+    R('L','norm','mHC(ffn)：4 流 → 1 流','同 attn 侧塌缩（pre = sigmoid+ε）',
+      `x [B,${Q},28672]⊗fnᵀ[28672,24]→ 1 流 ${b(Q)}`,
+      `weight = 与 attn 侧同形 ${p((2+C.HC)*C.HC*C.HC*C.H)}`,
+      {T:'980 ffn_hc'},'ffn 子层前后各一组 mHC；每层共 2 组'),
+    R('L','elem','mHC(ffn) 注回 4 流','x⁺ = post⊙m + combᵀ·x（Sinkhorn×20）',
+      `1 流 [B,${Q},7168] → 4 流 [B,${Q},28672]`,
+      '逐元素 + 24×24 Sinkhorn',
+      {T:'981 ffn_hc',V:'699-734 fused',S:'deepseek_v4_mhc.py'},''),
+    R('post','norm','hc_head：4 流 → H + final RMSNorm','h = hc_head(x)（fn[4,28672] 塌缩）→ RMSNorm(h)·γ',
+      `[B,${Q},28672] → ${b(Q)} → RMSNorm`,
+      `weight = fn 4×${C.HC*C.H} = ${p(C.HC*C.HC*C.H)}（fp32）+ γ ${C.H}`,
+      {T:'1076 hc_head · 1145 norm(hc_head(…)) · 783'},'把 4 条残差流收回到 1 条，再进 lm_head'),
+    R('post','head','lm_head','logits = h·W_lmᵀ',`h [B,${Q},${C.H}]⊗W_lmᵀ[${C.H},${C.V}]→ logits [B,${Q},${C.V}]`,
+      `weight = ${C.H}×${C.V} = ${p(C.H*C.V)} \nflops = 2·S·${C.H}·${C.V} = ${pf(2*B*Sq*C.H*C.V)}`,
+      {T:'1232 lm_head · 1286',V:'1386 ParallelLMHead · 1416',S:'4996 ForCausalLM · 5072 lm_head'},
+      'MTP 层（num_nextn_predict_layers=1）另带 e_proj‖h_proj[7168,7168] fp8 + enorm/hnorm，无压缩器；推理解剖不计'),
+    R('post','io','logits → 采样','p = softmax(logits/T) · top-k/top-p 重采样',
+      `logits [B,${Q},${C.V}]`,
+      'softmax/top-p/top-k',null,'vLLM/SGLang 的 sampler 在调度层；MTP 草稿可选，不在本解剖路径'),
+  ];},
+  paramTable(){return `
+<tr><td>Embedding V×H（bf16）</td><td class="num">${p(C.V*C.H)}</td></tr>
+<tr><td>每 CSA 层 attention（MLA+压缩器+Indexer）</td><td class="num">${p(ap('csa'))}</td></tr>
+<tr><td>每 HCA 层 attention（MLA+压缩器）</td><td class="num">${p(ap('hca'))}</td></tr>
+<tr><td>每层 mHC ×2 组（fp32）</td><td class="num">${p(2*HCPR)}</td></tr>
+<tr><td>每层 MoE（384 路由+1 共享+gate）</td><td class="num">${p(fp(false))}</td></tr>
+<tr><td>× 61 层小计（30 CSA + 31 HCA）</td><td class="num">${p(layP(false))}</td></tr>
+<tr><td>hash 路由表 3×[V,6]（I64）</td><td class="num">${p(C.NHASH*C.V*C.AK)}</td></tr>
+<tr><td>MTP 层（无压缩器）</td><td class="num">${p(mtpP)}</td></tr>
+<tr><td>hc_head + lm_head + norm</td><td class="num">${p(HCHEADP+C.H*C.V+C.H)}</td></tr>
+<tr><td><b>总参数（对官方 1.6T）</b></td><td class="num"><b>${(TOT/1e9).toFixed(2)}B</b></td></tr>
+<tr><td>激活参数（top-6 · 含 embed/lm_head/MTP）</td><td class="num">${p(LIN)}（官方标 A58B，见证据链「推断」）</td></tr>
+<tr><td>ckpt 字节（fp8+fp4 混合 · 145,116 张量）</td><td class="num">${pb(864704792696)} · diff 0</td></tr>`;},
+  kvTable(st){const v3=61*(512+64)*2;return `
+<tr><td>CSA 层 每 token：压缩 state 1024 + Indexer state 256</td><td class="num">${pb(kvCSA)}</td></tr>
+<tr><td>HCA 层 每 token（128:1 · state 1024 维/条）</td><td class="num">${pb(kvHCA)}</td></tr>
+<tr><td>全 61 层（bf16 口径）</td><td class="num">${pb(KVT)}/token</td></tr>
+<tr><td>官方 fp8 缓存口径</td><td class="num">${pb(KVT/2)}/token</td></tr>
+<tr><td>S′=${st.SP} 时</td><td class="num">${pb(st.SP*KVT/2)}（fp8）</td></tr>
+<tr><td>拉满 ctx=${C.CTX.toLocaleString('en-US')}</td><td class="num">${pb(C.CTX*KVT/2)}/条序列（fp8）</td></tr>
+<tr><td>对照 DeepSeek-V3（MLA latent 576，不压缩）</td><td class="num">${pb(v3)}/token → ×${(v3/(KVT/2)).toFixed(1)}</td></tr>`;}
  };
 }
 
@@ -1585,6 +1789,7 @@ const MODELS={
       inj2:'1535 injection',mixer:'1604/1687 hyper_connection_mixer',lm:'2607 ForConditionalGeneration'}}),
   q36d:qwen36Model({H:5120,L:64,NH:24,NKV:4,HD:256,NKL:16,KDL:128,NVL:48,VDL:128,K:4,I:17408,moe:false,V:248320,DT:2,CTX:262144}),
   q36m:qwen36Model({H:2048,L:40,NH:16,NKV:2,HD:256,NKL:16,KDL:128,NVL:32,VDL:128,K:4,E:256,AK:8,EI:512,SEI:512,moe:true,V:248320,DT:2,CTX:262144}),
+  dsv4p:dsv4pModel(),
   dsv3:dsModel(),
   llama31:llamaModel()};
 let cur=MODELS.q4m;
@@ -1674,7 +1879,8 @@ function upd(){
 <tr><td>${m.wLabel}</td><td class="num">${pb(wB)}</td></tr>
 <tr><td>${m.kvRow||`读 KV B·S′·${pb(m.kvTokTot)}/token`}</td><td class="num">${pb(kvB)}</td></tr>
 <tr><td>访存下限 @2TB/s · 算力 @312TF</td><td class="num">≈${((wB+kvB)/2e12*1e3).toFixed(1)}ms · ${(totD/312e12*1e3).toFixed(2)}ms</td></tr>
-<tr><td>结论</td><td class="num">慢 ${Math.round((wB+kvB)/2e12/(totD/312e12))}× → 带宽受限</td></tr>`;
+<tr><td>结论</td><td class="num">${(()=>{const r=(wB+kvB)/2e12/(totD/312e12);
+  return r>=1.2?`慢 ${Math.round(r)}× → 带宽受限`:'访存与算力同量级（稀疏/压缩注意力把 FLOPs 抬上来了）';})()}</td></tr>`;
   document.getElementById('tKv').innerHTML=m.kvTable(st);
 }
 function ctl(){

@@ -28,7 +28,7 @@ S SGLang       @3d4f0658 (2026-12-08) sglang/srt/models/deepseek_v4.py:1010 MqaA
 - **hash-MoE（前 3 层）**：`num_hash_layers=3` → `mlp_layer_types` 前 3 层为 `hash_moe`（T configuration:272-275），路由不靠计算而是查 **`gate.tid2eid [129280,6] I64`** 固定表（token id → 6 个专家 id），权重仍由 `gate.weight` 的分数 gather 归一（T:884-907）。ckpt 实测：`tid2eid`×3、`gate.bias`×58（hash 层没有 bias）✓
 - **MTP 1 层**（`num_nextn_predict_layers=1`）：`e_proj[7168,7168]` + `h_proj[7168,7168]` + `enorm/hnorm/norm` + 自带 attn/MoE/双 mHC/hc_head，**无 compressor/indexer** ✓
 - **参数与字节对账**：文本核心 + MTP = **1598.84B 参数**（≈官方 "1.6T"），fp8(1B)+fp4(0.5B) 混合 → **864,704,792,696 B**，与 `total_size` **diff 0**；98 个张量类逐类 diff 0。
-- **每 token 状态（fp8 口径）**：CSA 每 4 token 一条压缩 KV（2·512）+ HCA 每 128 token 一条（512）→ **23,288 B/token**；另 CSA 的 indexer 压缩键 **1,920 B/token**。
+- **每 token 缓存布局（bf16 口径，官方 fp8 折半）**：压缩器每条缓存只存 **1 个向量** `state_dim = 2·coff·head_dim`（= kv_state‖score_state；`coff = 1 + (compress_ratio==4)` → CSA 2048 维/每 4 token、HCA 1024 维/每 128 token；V compressor.py:207,351，且 :232-239 `MLAAttentionSpec` 注释 "only has one vector instead of K + V"）→ CSA 1024 + HCA 16 B/token，另 CSA 的 indexer 小压缩器（head=128、同 4:1）256 B/token ⇒ **38,896 B/token（bf16）≈ 19.4 KB（fp8）**；indexer 单项 **7,680 B/token**。（12-08 初稿曾写 23,288/1,920：把 state_dim 当成 projection_dim 少算一半，12-10 由 vLLM cache spec 纠正。）
 - **跨框架**：vLLM `vllm/models/deepseek_v4/`（CSA 走 `sparse_mla.py` 的 FlashMLA/cute-DSL kernel、compressor 是独立 `AttentionBackend`+StateCache）；SGLang `srt/models/deepseek_v4.py` + `srt/layers/attention/dsv4/{compressor,indexer}.py` + `deepseek_v4_mhc.py`（融合 mHC）。
 
 ## 推断（单一来源或命名约定）
