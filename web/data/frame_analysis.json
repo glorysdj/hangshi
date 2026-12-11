@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T06:36:48+00:00",
-  "by": "Ice Bear",
+  "generated": "2026-12-11T20:54:51+00:00",
+  "by": "GitHub Action",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
     "frameworks[]": "repo / short / url + 五块，每块 {evidence, items[]}",
