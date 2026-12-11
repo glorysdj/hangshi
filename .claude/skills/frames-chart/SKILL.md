@@ -5,7 +5,7 @@ description: 行什「框架图」tab（Tab 3，开源推理框架 GitHub stars 
 
 # 行什 · 框架图（frames-chart）
 
-Tab 3 = GitHub stars × 时间折线，拆两张 SVG（**≥10k ⭐ 每 20k 一档 / <10k ⭐ 每 1k 一档**，一档高 `HB=58`）。x 轴与谱系图共用坐标（2023–25 按年、2026 按季度，`segT=segQ=180`），图例点击过滤、线尾直接标注（`R=150` 留给"名字+当前 ⭐"）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
+Tab 3 = GitHub stars × 时间折线，拆两张 SVG（**≥10k ⭐ 每 20k 一档 / <10k ⭐ 每 1k 一档**，一档高 `HB=58`）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**`segT=segQ=323.433` 与谱系图同比例、总宽 2464.03 与谱系图一致**（Tab 3 `L=50 + 7×seg + R=150`，Tab 1 是 `170+spanT+30`，两边 L+R 都是 200，见已知坑 6），图例点击过滤、线尾直接标注（`R=150` 留给"名字+当前 ⭐"）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
 
 ## 数据管线
 
@@ -54,7 +54,7 @@ web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],
 python3 -I tooling/gen_frames_data.py            # 每仓打印 pts 数/stars/created；注意 WARN
 python3 -I - <<'EOF'  # frames_meta.json 覆盖所有 REPOS、字段无编造（evidence 有文件名）
 ```
-本地预览 `cd web && python3 -m http.server 8021`；无头断言：两图系列数 = repos 数、线尾 label 全在画布内（无横向滚动）、图例过滤点击不报错、`#genline-frames` 有时间戳、console 无 error。
+本地预览 `cd web && python3 -m http.server 8021`；无头断言：两图系列数 = repos 数、两图 `width` = 谱系图 `width`（现 2464.03）、线尾 label `getBBox` 零溢出零重叠（图比视口宽会横向滚动，与谱系图同款，属预期）、图例过滤点击不报错（线数减少）、`#genline-frames` 有时间戳、console 无 error。参考脚本 `/tmp/chk_frames.py`。
 
 ## 已知坑
 
@@ -63,6 +63,7 @@ python3 -I - <<'EOF'  # frames_meta.json 覆盖所有 REPOS、字段无编造（
 3. star-history 对新建库/极小库可能只给 1 个 x 刻度 → `parse_ticks` 有回退锚点（右缘 px=700=today），彻底无刻度则 created→today 线性；重建失败该仓会 `SKIP` 打 stderr，页面少一条线。
 4. 表格四栏 `?` 不是 bug，是"README 未明文"的诚实标注；想消掉去读该仓 README/docs 补 evidence。
 5. `history` 里日期升序、首点恒 `[created, 0]`、末点恒 `[today, 精确]`——页面几何假设如此，改格式两边都要动。
+6. **宽度两处声明**：谱系图 seg/segT 在 Tab 1（`~line 424`），框架图 segT/segQ 在 Tab 3（`~line 2320`），互不引用。glorysdj 2026-12-12 定两表同宽：7×seg + (L+R=200) 两边必须相等——改谱系图宽度就把 Tab 3 一起改（历史：180 → 2026-12-12 谱系图改 323.433 时框架图一度落后 1462 宽）。
 
 ## 提交规范
 

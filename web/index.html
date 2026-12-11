@@ -2317,9 +2317,11 @@ let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
 // ---- geometry: x 轴照谱系图坐标 —— 2026 以前按年分段，2026 按季度分段 ----
-const L=52, R=150, T=18, BOT=34, segT=180, segQ=180;
-// seg=180（谱系图结构：23-25 按年、26 按季度）让整图含线尾标签都落在容器内，无需横向滚动
-// R=150 放「名字 + 当前 stars」；曲线都在"今天"收尾，距 2027 刻度还有 ~47px
+// 与谱系图同宽同比例（glorysdj 2026-12-12）：segT/segQ 与 Tab1 的 323.433 一致，
+// W = 50 + 7×323.433 + 150 = 2464.03 = 谱系图宽（Tab1 是 L=170+spanT+R=30，两边 L+R 都是 200）。
+// ⚠ 改谱系图宽度时两处都要动：Tab1 的 seg/segT（~line 424）与这里的 segT/segQ。
+const L=50, R=150, T=18, BOT=34, segT=323.433, segQ=323.433;
+// R=150 放「名字 + 当前 stars」；曲线都在"今天"收尾，2026 段变宽后右侧更从容
 const yr0 = Math.min(2025, new Date(Math.min(...repos.map(r=>D(r.created)))).getUTCFullYear());
 const spanX = (2026-yr0)*segT + 4*segQ;
 const x = t => {
