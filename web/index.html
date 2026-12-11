@@ -10,8 +10,8 @@
     color-scheme: light;
     --serif: "Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
     --page: #f6f5f1; --surface-1: #fdfcf9;
-    --bg-time: #fdfcf9; --bg-size: #f1f5f7; --bg-score: #faf5e9;
-    --g-size: #dde4e8; --g-score: #eae3d0;
+    --bg-time: #fdfcf9; --bg-size: #f1f5f7; --bg-score: #faf5e9; --bg-aa: #eff5ee;
+    --g-size: #dde4e8; --g-score: #eae3d0; --g-aa: #d9e4d5;
     --text-primary: #1d1f21; --text-secondary: #5c6066;
     --grid: #e5e3dc; --axis: #c4c1b8; --ring: rgba(29,31,33,.13);
     --accent: #14675f; --gold: #c89b3c;
@@ -23,8 +23,8 @@
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
       --page: #101317; --surface-1: #191d21;
-      --bg-time: #191d21; --bg-size: #16222b; --bg-score: #211d13;
-      --g-size: #232f38; --g-score: #2e2a1d;
+      --bg-time: #191d21; --bg-size: #16222b; --bg-score: #211d13; --bg-aa: #15201a;
+      --g-size: #232f38; --g-score: #2e2a1d; --g-aa: #243027;
       --text-primary: #e8e6df; --text-secondary: #9aa0a6;
       --grid: #262b30; --axis: #3c4248; --ring: rgba(255,255,255,.12);
       --accent: #46a396; --gold: #c9a24a;
@@ -49,7 +49,7 @@
   .legend .mark { display:inline-block; margin-right:6px; vertical-align:middle; }
   .dot { width:12px; height:12px; border-radius:50%; background:var(--text-secondary); }
   .fade { opacity:.45; }
-  #chartwrap, #chartwrap2, #chartwrap3, .framewrap { border:1px solid var(--ring);
+  #chartwrap, #chartwrap2, #chartwrap3, #chartwrap4, .framewrap { border:1px solid var(--ring);
                border-radius:10px; padding:8px 8px 4px; overflow-x:auto; }
   .framewrap { background:var(--surface-1); }
   .frsub { margin:16px 0 5px; font-size:13.5px; font-weight:700; color:var(--text-primary); }
@@ -60,11 +60,13 @@
   #chartwrap2 { background:var(--bg-time); }
   #chartwrap  { background:var(--bg-size); --surface-1:var(--bg-size); --grid:var(--g-size); }
   #chartwrap3 { background:var(--bg-score); --surface-1:var(--bg-score); --grid:var(--g-score); }
+  #chartwrap4 { background:var(--bg-aa); --surface-1:var(--bg-aa); --grid:var(--g-aa); }
   .cap { font-family:var(--serif); font-size:13.5px; font-weight:600; color:var(--text-primary);
          margin:20px 4px 8px; border-left:3px solid var(--gold); padding-left:9px; }
   .cap.t-time  { border-left-color:var(--axis); }
   .cap.t-size  { border-left-color:var(--dense); }
   .cap.t-score { border-left-color:var(--gold); }
+  .cap.t-aa    { border-left-color:hsl(130,32%,42%); }
   svg text { font-family: inherit; }
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
@@ -246,6 +248,8 @@
 <div id="chartwrap"><svg id="chart"></svg></div>
 <h2 class="cap t-score" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗）</h2>
 <div id="chartwrap3"><svg id="chart-score"></svg></div>
+<h2 class="cap t-aa" id="cap-aa">AA 性能谱 · 加载中…</h2>
+<div id="chartwrap4"><svg id="chart-aa"></svg></div>
 <div id="tip"></div>
 <details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
 </section>
@@ -331,8 +335,12 @@ Promise.all([
   fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
   grab('data/perf.json'),
   grab('data/meta.json'),
-]).then(async ([M,BRANDS,P,META])=>{
+  grab('data/aa.json'),
+]).then(async ([M,BRANDS,P,META,A])=>{
   const rows = M.data || [], PERF = P.data || {};
+  // AA 智能指数（tooling/fetch_aa.py 抓 artificialanalysis.ai，按 catalog key 关联）
+  const AA = {};
+  (A.data && A.data.rows || []).forEach(a=>{ AA[a.key] = a; });
   const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
   const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
   document.getElementById('meta').textContent =
@@ -386,7 +394,7 @@ Promise.all([
   };
   const FAMS = [...new Set(placed.map(r=>r.family))]
     .sort((a,b)=>HEX2HSL(colorOf(a))[0]-HEX2HSL(colorOf(b))[0]);
-  const TINT = { size:[168,262], score:[10,58] };
+  const TINT = { size:[168,262], score:[10,58], aa:[96,150] };
   const fillFor = (fam, chart) => {
     if(chart==='time') return colorOf(fam);
     const i=FAMS.indexOf(fam), n=FAMS.length-1;
@@ -455,6 +463,7 @@ Promise.all([
       <div class="row">总参 ${fmtB(r.totalB)}${r.activeB?` · 激活 ${r.actApprox?'约':''}${fmtB(r.activeB)}`:''}</div>
       <div class="row">发布 ${r.date||'?'}${r.hl?(mode==='pop'?' · 家族热度Top':' · 家族最新一代'):''}</div>
       ${e?`<div class="row">Elo（${p.reasoning?'reasoning':'general'}）${e.mu}（CI ${e.lo}–${e.hi} · ${e.games}局）</div>`:''}
+      ${AA[r.key]?`<div class="row">AA 智能指数 ${AA[r.key].idx}${AA[r.key].idxMin?`（最低 effort ${AA[r.key].idxMin}）`:''}${AA[r.key].ctx?` · 上下文 ${AA[r.key].ctx>=1e6?(AA[r.key].ctx/1e6).toFixed(1)+'M':Math.round(AA[r.key].ctx/1000)+'k'}`:''}</div>`:''}
       ${cats?`<div class="row">${cats}</div>`:''}
       ${bench?`<div class="row">${bench}</div>`:''}
       <div class="row">${statsLine(r)}</div>
@@ -467,6 +476,7 @@ Promise.all([
   };
   for(const axis of ['size','time']) drawAxis(mode, axis);
   drawScore();
+  drawAA();
 
   function drawAxis(mode, axis){
   const span = axis==='size' ? seg*(TICKS.length-1) : spanT;
@@ -783,6 +793,99 @@ Promise.all([
         }
       });
   }  // end drawScore
+
+  // fourth chart: y = Artificial Analysis Intelligence Index (web/data/aa.json)
+  function drawAA(){
+    const svg=document.getElementById('chart-aa');
+    svg.innerHTML='';
+    const scored = placed.filter(r=>AA[r.key] && AA[r.key].idx!=null);
+    const dA = stamp(A.data, A.lm);
+    document.getElementById('cap-aa').textContent =
+      `AA 性能谱 · 纵轴 = Artificial Analysis 智能指数（默认 effort，细灰线 = 最低 effort）· 横轴 = 发布时间 · ` +
+      `图示面积 ∝ 总参数量 · 色系 = 青绿（家族色映射入窗） · 已收录 ${scored.length}/${placed.length}（其余 AA 未评测）` +
+      (A.data ? ` · AA 数据 ${dA?bj(dA):'?'}（${A.data.by||''}）` : '');
+    if(!scored.length) return;   // aa.json 缺失/为空：留标题，不画空图
+    const L2=52, R=30, T=20, B=44, HH=420;
+    const W=L2+spanT+R, H=T+HH+B;
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const mus=scored.map(r=>AA[r.key].idx);
+    const yMin=Math.floor(Math.min(...mus)-3), yMax=Math.ceil(Math.max(...mus)+3);
+    const yOf=s=> T + (yMax-s)/(yMax-yMin)*HH;
+    const step=(yMax-yMin)>50?10:5;
+    for(let v=Math.ceil(yMin/step)*step; v<=yMax; v+=step){
+      const y=yOf(v);
+      svg.appendChild(el('line',{x1:L2,y1:y,x2:L2+spanT,y2:y,stroke:'var(--grid)'}));
+      const t=el('text',{x:L2-8,y:y+3.5,'text-anchor':'end',class:'tick'});
+      t.textContent=v; svg.appendChild(t);
+    }
+    const xt=Array.from({length:3},(_,i)=>({x:L2+segT*i, lab:String(23+i)}))
+      .concat(Array.from({length:4},(_,i)=>({x:L2+3*segT+i*segQ, lab:'26Q'+(i+1)})))
+      .concat([{x:L2+spanT, lab:'27'}]);
+    xt.forEach(({x,lab})=>{
+      svg.appendChild(el('line',{x1:x,y1:T,x2:x,y2:T+HH,stroke:'var(--grid)'}));
+      const t=el('text',{x,y:T+HH+22,'text-anchor':'middle',class:'tick'});
+      t.textContent=lab; svg.appendChild(t);
+    });
+    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)));
+    const spots=[];
+    [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || AA[b.key].idx-AA[a.key].idx)
+      .forEach(r=>{
+        const f=szf(r); r.amr=f*(r.hl?7.5:6);
+        const x=xTimeAt(r,L2), y0=yOf(AA[r.key].idx);
+        r.ax=x; r.ay=y0;
+        for(const [ox,oy] of [[0,0],[0,-12],[0,12],[0,-24],[0,24],[-9,0],[9,0],[-9,-12],[9,12]]){
+          if(y0+oy < T+4 || y0+oy > T+HH-4) continue;
+          if(spots.some(p=>Math.hypot(p.x-x-ox, p.y-y0-oy) < p.mr+r.amr+2)) continue;
+          r.ax=x+ox; r.ay=y0+oy; break;
+        }
+        spots.push({x:r.ax,y:r.ay,mr:r.amr});
+      });
+    // effort span: default effort down to lowest effort (only where AA gives the range)
+    scored.forEach(r=>{
+      const a=AA[r.key];
+      if(a.idxMin!=null && a.idxMin<a.idx)
+        svg.appendChild(el('line',{x1:r.ax,y1:yOf(a.idx),x2:r.ax,y2:yOf(a.idxMin),
+          stroke:'#8a8a8a','stroke-width':2,'stroke-opacity':.3}));
+    });
+    [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
+      const fill=fillFor(r.family,'aa');
+      const f=szf(r);
+      const m=el('circle',{cx:r.ax,cy:r.ay,r:(r.hl?7.5:6)*f,fill,
+        stroke:'var(--surface-1)','stroke-width':2});
+      if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
+        m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
+      if(r.hl) svg.appendChild(el('circle',{cx:r.ax,cy:r.ay,r:12*f,fill:'none',
+        stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
+      svg.appendChild(m);
+      const hit=el('circle',{cx:r.ax,cy:r.ay,r:Math.max(13,10*f+3),fill:'transparent'});
+      hit.addEventListener('mouseenter',ev=>show(ev,r));
+      hit.addEventListener('mousemove',move);
+      hit.addEventListener('mouseleave',()=>tip.style.display='none');
+      svg.appendChild(hit);
+    });
+    // labels: highlighted models only (latest gen per family), dodge-placed
+    const rects=[];
+    scored.filter(r=>r.hl).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+      .forEach(r=>{
+        const name=fullName(r), chip=chipOf(r)||inTop(r), w=name.length*6.8+8+(chip?6:0);
+        for(const [sx,anchor] of [[10,'start'],[-10,'end']]){
+          let done=false;
+          for(const oy of [0,-14,14,-28,28]){
+            const cx=r.ax+sx, cy=r.ay+oy+3.5;
+            const x0=anchor==='start'?cx:cx-w, x1=anchor==='start'?cx+w:cx;
+            if(x1>L2+spanT+14 || x0<L2-6) continue;
+            const y0=cy-9, y1=cy+3;
+            if(rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2)) continue;
+            if(spots.some(p=>p.x+p.mr>x0-4 && p.x-p.mr<x1+4 && p.y+p.mr>y0-2 && p.y-p.mr<y1+2
+                             && Math.hypot(p.x-r.ax, p.y-r.ay)>p.mr+r.amr)) continue;
+            addLabel(svg,name,cx,cy,anchor,true,chip);
+            rects.push([x0,y0,x1,y1]); done=true; break;
+          }
+          if(done) break;
+        }
+      });
+  }  // end drawAA
   }  // end render
 
   const bD=document.getElementById('m-date'), bP=document.getElementById('m-pop');
