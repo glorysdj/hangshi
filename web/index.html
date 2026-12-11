@@ -419,9 +419,9 @@ Promise.all([
     const strip = s => s.toLowerCase().replace(/[\s\/-]/g,'');
     return strip(n).startsWith(strip(p)) ? n : p+'/'+n;
   };
-  // seg=228.69: 尺寸谱 span = 228.69×10 = 2286.9 = spanT，四张图统一 2486.9 宽、x 起点同列
-  // (2026-12-12 glorysdj 定：绘图区在原 1400 基础上 ×1.5 ×1.1 ×0.99；边距 L/R 不变)
-  const L=170, R=30, T=34, BOT=44, ROW=44, seg=228.69, segT=326.7;
+  // seg=226.4031: 尺寸谱 span = 226.4031×10 = 2264.031 = spanT，四图统一 2464.03 宽、x 起点同列
+  // (2026-12-12 glorysdj 定：绘图区在原 1400 基础上 ×1.5 ×1.1 ×0.99 ×0.99；边距 L/R 不变)
+  const L=170, R=30, T=34, BOT=44, ROW=44, seg=226.4031, segT=323.433;
   const segQ = segT;                     // 2026 quarterly segment
   const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
   const yrow = i => bandTop(i) + RH(fams[i])/2;
