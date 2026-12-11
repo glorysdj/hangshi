@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: text-gen（191）
+## category: text-gen（192）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -24,6 +24,7 @@
 | Arcee AI Trinity Large (400B) | arcee | `models/arcee/arcee-ai-trinity-large-400b` | ✓ |
 | BTL-3 (27B) | badtheorylabs | `models/badtheorylabs/btl-3-27b` | ✓ |
 | ERNIE 5.5 Flash Base (280B) | baidu | `models/baidu/ernie-5-5-flash-base` | ✓ |
+| ERNIE 5.5 Flash Preview (280B-A14B) | baidu | `models/baidu/ernie-5-5-flash-preview` | ✓ |
 | FLUNG (9B) | blackforest | `models/blackforest/flung-8b` | ✓ |
 | Caveling 2 Mini (~25B) | caveman | `models/caveman/caveling-2-mini` | ✓ |
 | Command A+ (218B-A25B) | cohere | `models/cohere/command-a-218b-a25b` | ✓ |
@@ -198,4 +199,4 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, ant×8, minimax×8, tencent×8, nvidia×7, gemma×6, xiaomi×5, ai2×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, infix×2, meituan×2, meta×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, baidu×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, llama×13, mistral×12, kimi×11, minicpm×11, deepseek×9, glm×9, ant×8, minimax×8, tencent×8, nvidia×7, gemma×6, xiaomi×5, ai2×4, cohere×4, liquid×4, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, meta×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
