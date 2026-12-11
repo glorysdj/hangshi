@@ -641,9 +641,20 @@ Promise.all([
           };
           const clean = c => fits(c) && marksClear(c);
           let best = cand.find(clean);
-          // dense band fallback: labels must stay apart from each other, but may
-          // cross over other models' dots — showing beats hiding
-          if(!best && band) best = cand.find(c=>fits(c));
+          // fallback (all rows; glorysdj 2026-12-12 全员标注): labels must stay apart
+          // from each other, but may cross over other models' dots — showing beats hiding
+          if(!best) best = cand.find(c=>fits(c));
+          // last resort: wider search field, still label-vs-label clean
+          if(!best){
+            const wide=[];
+            for(const [sx,anchor] of [[10,'start'],[-10,'end']])
+              for(const oy of [0,-13,13,-26,26,-39,39,-52,52,-65,65])
+                for(const step of [0,20,45,75,110,150,190,230])
+                  wide.push({x: dx + sx + (sx>0? step : -step), y: dy + oy + 3.5,
+                             anchor, d: Math.abs(sx+(sx>0?step:-step)) + Math.abs(oy)});
+            wide.sort((a,b)=>a.d-b.d);
+            best = wide.find(c=>fits(c));
+          }
           // no clean slot: hl labels always place (forced right/left), but
           // plain labels are dropped — newer ones claimed the slots first
           if(!best){
@@ -689,6 +700,54 @@ Promise.all([
   document.getElementById('table').appendChild(t);
   }  // end table-if
   }  // end drawAxis
+
+  // 全员标注放置器（性能谱/AA 谱共用；时间/尺寸谱有自己的带行版）：
+  // glorysdj 2026-12-12 要求图上尽量都显示模型名。hl 点先占位（粗体+chip），
+  // 其余按新→旧排队；标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），
+  // 全撞才放弃——只有普通标签会被放弃，hl 必画。
+  function placeLabels(svg, pts, X0, X1, Y0, Y1){
+    const rects=[];
+    pts.slice().sort((a,b)=>(b.self.hl?1:0)-(a.self.hl?1:0) ||
+                            (b.self.date||'').localeCompare(a.self.date||''))
+      .forEach(p=>{
+        const r=p.self, name=fullName(r), chip=chipOf(r);
+        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(chip?6:0);
+        const cand=[];
+        for(const [sx,anchor] of [[10,'start'],[-10,'end']])
+          for(const oy of [0,-13,13,-26,26,-39,39,-52,52])
+            for(const step of [0,20,45,75,110,150])
+              cand.push({x:p.x+sx+(sx>0?step:-step), y:p.y+oy+3.5, anchor,
+                         d:Math.abs(sx+step)+Math.abs(oy)});
+        cand.sort((a,b)=>a.d-b.d);
+        const hh = r.hl ? [9,3] : [7.5,2.5];
+        const rectOf = c => c.anchor==='end'
+          ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
+        const fits = c => {
+          const [x0,y0,x1,y1]=rectOf(c);
+          if(x1>X1 || x0<X0 || y0<Y0 || y1>Y1) return false;
+          return !rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2);
+        };
+        const marksClear = c => {
+          const [x0,y0,x1,y1]=rectOf(c);
+          return !pts.some(m=>m===p ? false :
+            m.x+m.mr+2>x0-4 && m.x-m.mr-2<x1+4 && m.y+m.mr+2>y0-2 && m.y-m.mr-2<y1+2);
+        };
+        let best = cand.find(c=>fits(c)&&marksClear(c)) || cand.find(fits);
+        if(!best){
+          if(!r.hl) return;
+          best = (p.x+10+w<=X1) ? {x:p.x+10, y:p.y+3.5, anchor:'start'}
+                                : {x:p.x-10, y:p.y+3.5, anchor:'end'};
+        }
+        const [x0,y0,x1,y1]=rectOf(best);
+        rects.push([x0,y0,x1,y1]);
+        const tx=best.anchor==='start'?x0:x1, ty=(y0+y1)/2;
+        const vdx=tx-p.x, vdy=ty-p.y, len=Math.hypot(vdx,vdy);
+        if(len>20) svg.appendChild(el('line',{x1:p.x+vdx/len*(p.mr+4), y1:p.y+vdy/len*(p.mr+4),
+          x2:tx-vdx/len*3, y2:ty-vdy/len*3,
+          stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
+        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip);
+      });
+  }
 
   // third chart: y = llm-stats composite Elo (general), x = release time
   function drawScore(){
@@ -755,27 +814,9 @@ Promise.all([
       hit.addEventListener('mouseleave',()=>tip.style.display='none');
       svg.appendChild(hit);
     });
-    // labels: highlighted models only (latest gen per family), dodge-placed
-    const rects=[];
-    scored.filter(r=>r.hl).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
-      .forEach(r=>{
-        const name=fullName(r), chip=chipOf(r)||inTop(r), w=name.length*6.8+8+(chip?6:0);
-        for(const [sx,anchor] of [[10,'start'],[-10,'end']]){
-          let done=false;
-          for(const oy of [0,-14,14,-28,28]){
-            const cx=r.sx+sx, cy=r.sy+oy+3.5;
-            const x0=anchor==='start'?cx:cx-w, x1=anchor==='start'?cx+w:cx;
-            if(x1>L2+spanT+14 || x0<L2-6) continue;
-            const y0=cy-9, y1=cy+3;
-            if(rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2)) continue;
-            if(spots.some(p=>p.x+p.mr>x0-4 && p.x-p.mr<x1+4 && p.y+p.mr>y0-2 && p.y-p.mr<y1+2
-                             && Math.hypot(p.x-r.sx, p.y-r.sy)>p.mr+r.smr)) continue;
-            addLabel(svg,name,cx,cy,anchor,true,chip);
-            rects.push([x0,y0,x1,y1]); done=true; break;
-          }
-          if(done) break;
-        }
-      });
+    // labels: 全员标注，避让放置（见 placeLabels）
+    placeLabels(svg, scored.map(r=>({x:r.sx,y:r.sy,mr:r.smr,self:r})),
+                L2-6, L2+spanT+14, T+2, T+HH+8);
   }  // end drawScore
 
   // fourth chart: y = Artificial Analysis Intelligence Index (web/data/aa.json)
@@ -848,27 +889,9 @@ Promise.all([
       hit.addEventListener('mouseleave',()=>tip.style.display='none');
       svg.appendChild(hit);
     });
-    // labels: highlighted models only (latest gen per family), dodge-placed
-    const rects=[];
-    scored.filter(r=>r.hl).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
-      .forEach(r=>{
-        const name=fullName(r), chip=chipOf(r)||inTop(r), w=name.length*6.8+8+(chip?6:0);
-        for(const [sx,anchor] of [[10,'start'],[-10,'end']]){
-          let done=false;
-          for(const oy of [0,-14,14,-28,28]){
-            const cx=r.ax+sx, cy=r.ay+oy+3.5;
-            const x0=anchor==='start'?cx:cx-w, x1=anchor==='start'?cx+w:cx;
-            if(x1>L2+spanT+14 || x0<L2-6) continue;
-            const y0=cy-9, y1=cy+3;
-            if(rects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2)) continue;
-            if(spots.some(p=>p.x+p.mr>x0-4 && p.x-p.mr<x1+4 && p.y+p.mr>y0-2 && p.y-p.mr<y1+2
-                             && Math.hypot(p.x-r.ax, p.y-r.ay)>p.mr+r.amr)) continue;
-            addLabel(svg,name,cx,cy,anchor,true,chip);
-            rects.push([x0,y0,x1,y1]); done=true; break;
-          }
-          if(done) break;
-        }
-      });
+    // labels: 全员标注，避让放置（见 placeLabels）
+    placeLabels(svg, scored.map(r=>({x:r.ax,y:r.ay,mr:r.amr,self:r})),
+                L2-6, L2+spanT+14, T+2, T+HH+8);
   }  // end drawAA
   }  // end render
 

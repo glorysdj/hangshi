@@ -64,7 +64,8 @@ https://glorysdj.github.io/hangshi/
 
 ## Step 6 · 高亮 / chip / 淡显规则（index.html ~503-545, 404-409）
 
-- 高亮 `hl`：date 模式取家族"最新一代"（最新日期 −45 天窗口内、≤6 个）；pop 模式取热度 `pop=downloads30d||likes*1000` 前 3。共同硬门槛 **`CUTOFF` = 发布 ≤90 天**——三个月前的模型一律不高亮、不画高亮环。
+- 高亮 `hl`：date 模式取家族"最新一代"（最新日期 −45 天窗口内、≤6 个）；pop 模式取热度 `pop=downloads30d||likes*1000` 前 3。共同硬门槛 **`CUTOFF` = 发布 ≤90 天**——三个月前的模型一律不高亮、不画高亮环（高亮只影响粗细/chip/光环，**不再是标注的门槛**）。
+- **全员标注**（glorysdj 2026-12-12："图上尽可能都显示模型的名字"）：四图每个点都尝试放标签，贪心避让——hl 先占位（粗体 `hllab`+chip），其余按新→旧排队（小字 `modelab`）；标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），全撞才丢普通标签。性能谱/AA 谱走共用放置器 `placeLabels`（候选网格 右/左×oy±52×step≤150 + leader line >20px）；时间/尺寸谱用自己的带行版（候选→放宽躲点→宽场 step≤230 三级 fallback）。宽度 ×1.65 后当前数据 **100% 全标**（192/192、192/192、75/75、40/40，重叠 0）。
 - 同尺寸去重：±30% 以内只留更新的那代拿标注。
 - chip：黄 = `hl ∧ family∈TOP`；绿 = label 含 `flash`（不分大小写）∧ 发布 ≤6 个月（`NOW6M`）。
 - 尺寸谱时间轴圆半径 `szfOf = clamp(√(min(totalB,3000))/√300, 0.5, 2.2)`；hit 圈半径 `max(13,10·szf+3)`。
@@ -83,7 +84,7 @@ python3 -I tooling/gen_web_data.py                     # rows 数 + "0 without s
 python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/hasConfig
 ```
 本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`（先跑 `python3 -I tooling/sync_figures.py`，不然 tooltip 图 404）。
-无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2510）。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
+无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2510）⑦ 标注覆盖：每图 `text.hllab + text.modelab` 数 = 该图点数（全员标注）；`text` 标签 getBBox 两两相交（2px 容差）应为 0 对。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
 
 ## 已知坑（2026-12 盘点）
 
