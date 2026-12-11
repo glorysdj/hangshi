@@ -13,6 +13,7 @@ SINCE = '2026-10-01'
 
 ORGS = [
  'Qwen', 'deepseek-ai', 'inclusionAI', 'moonshotai', 'zai-org', 'MiniMax', 'MiniMaxIO',
+ 'MiniMaxAI',
  'meituan-longcat', 'Tencent-Hunyuan', 'XiaomiMiMo', 'openbmb', 'google',
  'mistralai', 'nvidia', 'openai', 'stepfun-ai', 'baidu', 'AmazonScience',
  'ThinkingMachines', 'liquid-ai', 'nanbeige', 'allenai', 'CohereLabs',

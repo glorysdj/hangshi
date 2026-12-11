@@ -255,6 +255,21 @@
     }
   },
   {
+    "key": "ernie-5-5-flash-preview",
+    "label": "ERNIE 5.5 Flash Preview (280B-A14B)",
+    "family": "baidu",
+    "path": "models/baidu/ernie-5-5-flash-preview",
+    "figure": null,
+    "config": "https://hf-mirror.com/baidu/ERNIE-5.5-Flash-Preview/resolve/main/config.json",
+    "date": "2026-11-23",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 18162,
+      "likes": 444,
+      "src": "hf"
+    }
+  },
+  {
     "key": "kimi-k3-1-pro",
     "label": "Kimi K3.1 Pro (2.8T)",
     "family": "kimi",

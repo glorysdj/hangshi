@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-11T02:43:22+08:00",
+ "generated": "2026-12-12T05:27:58+08:00",
  "tz": "Asia/Shanghai (CI 容器是 UTC，这里显式换算)",
- "by": "GitHub Action",
- "models": 191,
+ "by": "Ice Bear",
+ "models": 192,
  "families": 53,
  "note": "GitHub Actions update-models.yml（cron 30 3 * * * UTC = 北京 ~11:30，实际常延迟数小时）重抓图库 / config / 发布日期 / 热度后由本脚本写时间戳；性能分由 tooling/fetch_perf.py 单独刷"
 }
