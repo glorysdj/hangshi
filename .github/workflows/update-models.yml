@@ -36,6 +36,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -I tooling/gen_frames_data.py
+      - name: Refresh framework analysis auto fields (框架分析 tab)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -I tooling/gen_frame_analysis.py
       - name: Org-watch for new models (summary only)
         continue-on-error: true
         run: |
