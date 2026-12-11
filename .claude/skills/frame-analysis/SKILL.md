@@ -40,3 +40,4 @@ Tab 4 = 对 glorysdj 指定的框架逐个做五块分析，**框架一个一个
 3. search API 单查失败只 warn 跳过该源（`[skip]`），已有数据保留——某块突然变空先查 rate limit。
 4. 页面 genline 超 30h 没刷标 `late`；`generated` 是带时区 ISO（脚本写 `datetime.now(timezone.utc).isoformat()`）。
 5. 测试脚本别写进仓库数据：`FRAME_ANALYSIS_OUT=/tmp/x.json python3 -I tooling/gen_frame_analysis.py <repo>`。
+6. **预览看不到新改动先想浏览器缓存**：`python -m http.server` 不带 Cache-Control，浏览器启发式缓存会一直吐旧 index.html（服务端 curl 验证字节是新的也没用）。预览用带 no-store 头的 handler 起服务（`SimpleHTTPRequestHandler.end_headers` 加 `Cache-Control: no-store`），验收时若没有先强刷。
