@@ -59,7 +59,7 @@ https://glorysdj.github.io/hangshi/
 
 - **四图统一家族品牌色**：`fillFor = (fam, chart) => colorOf(fam)`（glorysdj 2026-12-12 定：模型色跨四图一致，靠背景色区分图；旧的 `HEX2HSL/FAMS/TINT` 三套色窗映射已删，**别加回去**）。`fillFor` 保留 `(fam, chart)` 签名，将来要按图配色再改一处。
 - **区分四图靠背景**：CSS `--bg-time/--bg-size/--bg-score/--bg-aa` + 网格线 `--g-*`，挂在 `#chartwrap2/#chartwrap/#chartwrap3/#chartwrap4` 四段上；各图 caption 的 `色系 = 家族品牌色（四图一致）` 字样同步。
-- **几何同构**：四张 SVG 全 2486.9 宽、x 起点同列（`L=170`，score/AA 内部 `L2=170`），`seg=228.69, segT=326.7` 使尺寸谱 span = 2286.9 = `spanT`，四图可纵向对齐比对。宽度演变（glorysdj 2026-12-12）：原 140/200 → span 1400 总宽 1600；×1.5 → 210/300；×1.1 → 231/330（总宽 2510）；×0.99 → 228.69/326.7（总宽 2486.9）——只放/缩绘图区，边距不动。图比视口宽时 `#chartwrap*` 的 `overflow-x:auto` 出横向滚动，属预期。
+- **几何同构**：四张 SVG 全 2464.03 宽、x 起点同列（`L=170`，score/AA 内部 `L2=170`），`seg=226.4031, segT=323.433` 使尺寸谱 span = 2264.031 = `spanT`，四图可纵向对齐比对。宽度演变（glorysdj 2026-12-12）：原 140/200（总宽 1600）→ ×1.5 → ×1.1（2510）→ ×0.99 → ×0.99（现 2464.03）——只放/缩绘图区，边距不动。图比视口宽时 `#chartwrap*` 的 `overflow-x:auto` 出横向滚动，属预期。
 - **config 缺失**（官方发布但权重未放，如 MiniMax M4）：`hasConfig false` → **不降透明度**（会让同家族颜色跳变），改在各画图处（`drawAxis` 的时间/尺寸、`drawScore`、`drawAA`）加虚线描边 `stroke=var(--text-secondary), width 1.4, dasharray 2.6 2.2`；图例同款（虚线圈 swatch）。排查"某家族颜色不统一"先数 `circle[stroke-dasharray]` 对不对。
 
 ## Step 6 · 高亮 / chip / 淡显规则（index.html ~503-545, 404-409）
@@ -84,7 +84,7 @@ python3 -I tooling/gen_web_data.py                     # rows 数 + "0 without s
 python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/hasConfig
 ```
 本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`（先跑 `python3 -I tooling/sync_figures.py`，不然 tooltip 图 404）。
-无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2486.9）⑦ 标注覆盖：每图 `text.hllab + text.modelab` 数 = 该图点数（全员标注）；`text` 标签 getBBox 两两相交（2px 容差）应为 0 对。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
+无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2464.03）⑦ 标注覆盖：每图 `text.hllab + text.modelab` 数 = 该图点数（全员标注）；`text` 标签 getBBox 两两相交（2px 容差）应为 0 对。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
 
 ## 已知坑（2026-12 盘点）
 
