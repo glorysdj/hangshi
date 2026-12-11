@@ -221,6 +221,29 @@
   .genline b { color:var(--text); font-variant-numeric:tabular-nums; }
   .genline .late { color:var(--accent); }
   .genline .sep { opacity:.45; padding:0 4px; }
+  /* ---- 框架分析 tab（Tab 4）---- */
+  #fa-cards { display:flex; flex-direction:column; gap:18px; }
+  .fa-card { background:var(--surface-1); border:1px solid var(--ring); border-radius:10px;
+             padding:14px 16px; }
+  .fa-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .fa-head h3 { margin:0; font-family:var(--serif); font-size:16px; color:var(--text-primary); }
+  .fa-head .fa-repo { font-size:11.5px; color:var(--text-secondary);
+                      font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .fa-secs { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:14px 18px;
+             margin-top:10px; }
+  .fa-sec h4 { margin:0 0 6px; font-size:12.5px; font-weight:700; color:var(--text-primary);
+               border-left:3px solid var(--accent); padding-left:8px; }
+  .fa-sec .fa-ev { font-size:11px; color:var(--text-secondary); margin:5px 2px 0; line-height:1.5; }
+  .fa-sec ul { margin:0; padding-left:18px; }
+  .fa-sec li { font-size:12.5px; line-height:1.55; margin:3px 0; }
+  .fa-sec table { margin-top:0; }
+  .fa-empty { font-size:12px; color:var(--text-secondary); opacity:.8; margin:2px; }
+  .fa-chip { display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:999px;
+             border:1px solid var(--grid); background:var(--page); margin-right:4px;
+             font-variant-numeric:tabular-nums; }
+  .fa-date { font-variant-numeric:tabular-nums; color:var(--text-secondary); }
+  .fa-hint { background:var(--surface-1); border:1px dashed var(--axis); border-radius:10px;
+             padding:16px 18px; font-size:13px; color:var(--text-secondary); line-height:1.7; }
 </style>
 </head>
 <body class="viz-root">
@@ -229,7 +252,7 @@
   <span class="tagline">开源模型架构谱系 · 模型图 / text-generation</span></h1>
 <div class="sub" id="meta"></div>
 <div class="tabs">
-  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">框架图</button>
+  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">框架图</button><button id="tb-analysis">框架分析</button>
 </div>
 <section id="tab-charts">
 <div class="genline" id="genline"></div>
@@ -288,6 +311,11 @@
   </div>
   <div id="ftip"></div>
   <details open><summary>框架表格 · 当前 ⭐ · 硬件平台 · 来源 · 支持模型 · 核心设计</summary><div id="ftable"></div></details>
+</section>
+<section id="tab-analysis" hidden>
+  <div class="genline" id="genline-ana"></div>
+  <h2 class="cap">框架分析 · 对指定框架逐个分析：roadmap / RFC 讨论 / release 时间 / release feature / 热门技术讨论 · 数据只信明文，未明文标 ?</h2>
+  <div id="fa-cards"></div>
 </section>
 <footer class="foot">数字只信官方 config / 模型卡，估算标 ~，拿不准标 ?；GitHub Actions 每日（北京 ~11:30）自动刷新模型、config 与性能分。</footer>
 <script>
@@ -2284,13 +2312,15 @@ side(); ctl(); flow(); upd();
 // ---- tab switching ----
 const tc=document.getElementById('tab-charts'), tf=document.getElementById('tab-forward');
 const tfr=document.getElementById('tab-frames');
+const tfa=document.getElementById('tab-analysis');
 const b1=document.getElementById('tb-charts'), b2=document.getElementById('tb-forward');
-const b3=document.getElementById('tb-frames');
+const b3=document.getElementById('tb-frames'), b4=document.getElementById('tb-analysis');
 const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward'; tfr.hidden=w!=='frames';
+  tfa.hidden=w!=='analysis';
   b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');
-  b3.classList.toggle('on',w==='frames');};
+  b3.classList.toggle('on',w==='frames'); b4.classList.toggle('on',w==='analysis');};
 b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
-b3.onclick=()=>setTab('frames');
+b3.onclick=()=>setTab('frames'); b4.onclick=()=>setTab('analysis');
 const lb=document.createElement('div'); lb.id='fw-lb'; lb.innerHTML='<img alt="放大图">';
 document.body.appendChild(lb);
 const lbImg=lb.querySelector('img');
@@ -2312,6 +2342,7 @@ document.getElementById('fw-side').addEventListener('click',e=>{
 });
 if(location.hash==='#forward') setTab('forward');
 if(location.hash==='#frames') setTab('frames');
+if(location.hash==='#analysis') setTab('analysis');
 })();
 </script>
 <script>
@@ -2789,6 +2820,83 @@ saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) ad
 const qAdd = new URLSearchParams(location.search).get('add');
 if(qAdd){ const p = normRepo(qAdd); if(p) addRepo(p); }
 drawAll();
+})();
+</script>
+<script>
+/* ============ Tab 4 · 框架分析（data/frame_analysis.json）============
+   每个入库框架一张卡片，固定五块：roadmap / RFC 讨论 / release 时间 /
+   release feature / 热门技术讨论。releases、rfc、hot 由 tooling/gen_frame_analysis.py
+   自动抓 GitHub API；roadmap 与 features 人工整理，只认仓库明文。
+   未生成 / 未整理的块一律标 ?（.fq），不猜。框架逐个添加。*/
+(async function(){
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const q = s => `<span class="fq">${esc(s)}</span>`;
+const box = document.getElementById('fa-cards');
+let D;
+try { D = await fetch('data/frame_analysis.json').then(r=>r.json()); }
+catch(e){ box.innerHTML = '<div class="fa-hint">frame_analysis.json 未生成：先运行 <code>tooling/gen_frame_analysis.py &lt;owner/repo&gt;</code></div>'; return; }
+
+// 新鲜度行（同其它 tab：最后更新（北京）+ 更新者，超 30h 标 late）
+const g = D.generated ? new Date(D.generated) : null;
+document.getElementById('genline-ana').innerHTML = g
+  ? '最后更新 <b>' + g.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}) + '</b>（北京）'
+    + (D.by?' · '+esc(D.by):'')
+    + ((Date.now()-g)/36e5>30?` <span class="late">（${((Date.now()-g)/864e5).toFixed(0)} 天没刷）</span>`:'')
+  : '最后更新 <b>?</b>';
+
+if(!D.frameworks || !D.frameworks.length){
+  box.innerHTML = '<div class="fa-hint">尚未指定框架。指定 <code>owner/repo</code> 后运行 '
+    + '<code>python3 -I tooling/gen_frame_analysis.py &lt;owner/repo&gt;</code> 即自动填入 '
+    + 'release 时间 / RFC 候选 / 热门技术讨论三块；roadmap 与 release feature 由 Ice Bear 人工整理后入库。'
+    + '一个框架一张卡片，逐个添加。</div>';
+  return;
+}
+
+const link = it => it.url ? `<a href="${esc(it.url)}" target="_blank">${esc(it.title)}</a>` : esc(it.title);
+const ev = blk => blk && blk.evidence ? `<div class="fa-ev">出处：${esc(blk.evidence)}</div>` : '';
+const list = (blk, render) => {
+  if(!blk || !blk.items || !blk.items.length) return '<div class="fa-empty">'+q('?')+'（未整理）</div>';
+  return '<ul>' + blk.items.map(it=>`<li>${render(it)}</li>`).join('') + '</ul>';
+};
+
+for(const fw of D.frameworks){
+  const card = document.createElement('div'); card.className = 'fa-card';
+  const rel = fw.releases && fw.releases.items ? fw.releases.items.slice() : [];
+  // release 间隔（天）：items 按日期升序计算，展示仍按数据原顺序
+  const gapOf = {};
+  const asc = rel.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  for(let i=1;i<asc.length;i++){
+    const d = (Date.parse(asc[i].date) - Date.parse(asc[i-1].date))/864e5;
+    if(!isNaN(d)) gapOf[asc[i].version] = Math.round(d);
+  }
+  card.innerHTML =
+    `<div class="fa-head"><h3><a href="${esc(fw.url||('https://github.com/'+fw.repo))}" target="_blank">${esc(fw.short||fw.repo)}</a></h3>`
+    + `<span class="fa-repo">${esc(fw.repo)}</span>`
+    + (fw.releases&&fw.releases.cadence?`<span class="fa-chip">发布节奏 ${esc(fw.releases.cadence)}</span>`:'')
+    + `</div>`
+    + '<div class="fa-secs">'
+    + `<div class="fa-sec"><h4>① Roadmap</h4>`
+      + list(fw.roadmap, it => `<span class="fa-date">${esc(it.time||'?')}</span> · ${link(it)}`
+        + ` <span class="fa-chip">${esc(it.status||'?')}</span>`) + ev(fw.roadmap) + '</div>'
+    + `<div class="fa-sec"><h4>② RFC 讨论</h4>`
+      + list(fw.rfc, it => `${esc(it.id||'')} ${link(it)} <span class="fa-date">${esc(it.date||'?')}</span>`
+        + ` <span class="fa-chip">${esc(it.state||'?')}</span>` + (it.summary?`<br>${esc(it.summary)}`:'')) + ev(fw.rfc) + '</div>'
+    + `<div class="fa-sec"><h4>③ Release 时间</h4>`
+      + (rel.length ? '<table><tr><th>版本</th><th>日期</th><th>距上一版</th></tr>'
+        + rel.map(it=>`<tr><td><a href="${esc(it.url||'#')}" target="_blank">${esc(it.version)}</a></td>`
+          + `<td class="num">${esc(it.date||'?')}</td>`
+          + `<td class="num">${gapOf[it.version]!=null?gapOf[it.version]+' 天':'?'}</td></tr>`).join('')
+        + '</table>' : '<div class="fa-empty">'+q('?')+'（未抓取）</div>') + ev(fw.releases) + '</div>'
+    + `<div class="fa-sec"><h4>④ Release feature 分析</h4>`
+      + list(fw.features, it => `<b>${esc(it.version)}</b> <span class="fa-date">${esc(it.date||'?')}</span>`
+        + '<br>' + (it.highlights||[]).map(h=>'· '+esc(h)).join('<br>')) + ev(fw.features) + '</div>'
+    + `<div class="fa-sec"><h4>⑤ 热门技术讨论</h4>`
+      + list(fw.hot, it => `<span class="fa-chip">${esc(it.kind||'?')}</span> ${link(it)}`
+        + ` <span class="fa-date">${esc(it.date||'?')}</span>`
+        + (it.heat?` · ${esc(it.heat)}`:'') + (it.topic?` · <i>${esc(it.topic)}</i>`:'')) + ev(fw.hot) + '</div>'
+    + '</div>';
+  box.appendChild(card);
+}
 })();
 </script>
 </body>

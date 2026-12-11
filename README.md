@@ -2,13 +2,14 @@
 
 整理所有开源模型的架构信息，配可交互的图。在线：<https://glorysdj.github.io/hangshi/> 🐻‍❄️
 
-## 三个 tab
+## 四个 tab
 
 | tab | 锚点 | 是什么 |
 |---|---|---|
 | 谱系图 | `/` | 192 个模型 / 53 个家族，四张图：时间谱 / 尺寸谱 / 性能谱 / AA 性能谱 |
 | 模型图 | `#forward` | 代表模型的一次 forward 解剖：每个算子列计算式 + `[B,S,·]` shape + FLOPs + 参数量，代码锚定 transformers / vLLM / SGLang 指定 commit，附架构图与自绘前向管线图 |
 | 框架图 | `#frames` | 32 个开源推理框架的 GitHub stars × 时间折线（两张图）+ 四栏元数据表 |
+| 框架分析 | `#analysis` | 对指定框架逐个分析五块：roadmap / RFC 讨论 / release 时间（含间隔）/ release feature / 热门技术讨论；框架由 glorysdj 指定逐个添加 |
 
 本地预览：`cd web && python3 -m http.server 8021` → <http://127.0.0.1:8021/> 🐻‍❄️
 
@@ -62,11 +63,12 @@ sample · Qwen4-35B-A3B（4457×8608，点击查看原图）：🐻‍❄️
 - 性能分数：[llm-stats](https://llm-stats.com) 免费 API 🐻‍❄️
 - AA 智能指数：`tooling/fetch_aa.py` → `web/data/aa.json`（抓 artificialanalysis.ai 页面数据，只收 AA 评测过的模型） 🐻‍❄️
 - 框架 stars：`tooling/gen_frames_data.py` → `web/data/frames.json`（本地 `WAYBACK=0` 跳过被墙的 Wayback） 🐻‍❄️
+- 框架分析：`tooling/gen_frame_analysis.py` → `web/data/frame_analysis.json`（release / RFC / 热门讨论 auto 抓 GitHub API；roadmap 与 feature 分析人工整理，只认明文） 🐻‍❄️
 - 原则：数字只信官方 config / 模型卡，估算值标 `~`，拿不准标 `?`，不编造。 🐻‍❄️
 
 ## 每日更新与新鲜度
 
-GitHub Actions（cron 03:30 UTC = 北京 ~11:30，常延迟几小时）：重抓图库、比对上游 config、刷日期与热度、重生成数据、刷性能分、刷框架 stars，自动提交；org 巡检（`tooling/discover_new.py`）的新模型候选只进 run 摘要，**人工过目才入库**。三个 tab 顶部各一行「最后更新（北京）+ 更新者」，超 30 小时没刷标醒目提示。🐻‍❄️
+GitHub Actions（cron 03:30 UTC = 北京 ~11:30，常延迟几小时）：重抓图库、比对上游 config、刷日期与热度、重生成数据、刷性能分、刷框架 stars，自动提交；org 巡检（`tooling/discover_new.py`）的新模型候选只进 run 摘要，**人工过目才入库**。四个 tab 顶部各一行「最后更新（北京）+ 更新者」，超 30 小时没刷标醒目提示。🐻‍❄️
 
 ## 随 repo 的 skill
 
@@ -75,6 +77,7 @@ GitHub Actions（cron 03:30 UTC = 北京 ~11:30，常延迟几小时）：重抓
 | `.claude/skills/model-page/` | 模型图一个模型页的端到端生成（入库 → 证据链 + 字节对账 → 出图 → 接线 → 验收） |
 | `.claude/skills/lineage-chart/` | 谱系图四张图的创建与更新（manifest 入库、尺寸口径、配色与标注规则、动态宽度、验收） |
 | `.claude/skills/frames-chart/` | 框架图的创建与更新（双源 stars 数据、加框架三处同步、验收） |
+| `.claude/skills/frame-analysis/` | 框架分析 tab 的创建与更新（auto 三块抓取、人工 roadmap/feature 口径、加框架流程） |
 | `.claude/skills/excalidraw-diagram/` | 本 repo 所有 excalidraw 图的渲染栈（已适配国内网络：`uv sync && uv run playwright install chromium && uv run python mirror_esm.py` 离线出图） |
 | `.claude/skills/matrix-calc/` | 管线图/模型页里矩阵计算的标准画法（形状链 + FLOPs 全式） |
 

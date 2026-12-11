@@ -1,0 +1,481 @@
+{
+  "generated": "2026-12-11T06:36:48+00:00",
+  "by": "Ice Bear",
+  "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
+  "schema": {
+    "frameworks[]": "repo / short / url + 五块，每块 {evidence, items[]}",
+    "roadmap.items[]": "time / title / status(done|doing|planned|?) / url",
+    "rfc.items[]": "id / title / date / state(open|merged|closed|?) / summary / url",
+    "releases": "cadence(如 ~monthly) + items[] = version / date / url（脚本自动，间隔由页面计算）",
+    "features.items[]": "version / date / highlights[] / url（人工归纳自 release notes）",
+    "hot.items[]": "kind(issue|pr|discussion) / title / date / heat / topic / url（脚本自动：按 reactions+comments 排序）"
+  },
+  "frameworks": [
+    {
+      "repo": "vllm-project/vllm",
+      "short": "vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "releases": {
+        "evidence": "GitHub releases API（抓取于 2026-12-11）· 间隔由页面按日期计算",
+        "items": [
+          {
+            "version": "v0.35.0",
+            "date": "2026-12-08",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+          },
+          {
+            "version": "v0.34.0",
+            "date": "2026-11-16",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"
+          },
+          {
+            "version": "v0.32.0",
+            "date": "2026-10-18",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0"
+          },
+          {
+            "version": "v0.31.0",
+            "date": "2026-10-05",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.31.0"
+          },
+          {
+            "version": "v0.30.0",
+            "date": "2026-09-22",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.30.0"
+          },
+          {
+            "version": "v0.29.0",
+            "date": "2026-09-09",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.29.0"
+          },
+          {
+            "version": "v0.28.0",
+            "date": "2026-08-26",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.28.0"
+          },
+          {
+            "version": "v0.27.1",
+            "date": "2026-08-11",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.27.1"
+          },
+          {
+            "version": "v0.27.0",
+            "date": "2026-08-10",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.27.0"
+          },
+          {
+            "version": "v0.26.0",
+            "date": "2026-07-27",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.26.0"
+          },
+          {
+            "version": "v0.25.1",
+            "date": "2026-07-14",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.1"
+          },
+          {
+            "version": "v0.25.0",
+            "date": "2026-07-11",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.0"
+          },
+          {
+            "version": "v0.24.0",
+            "date": "2026-06-29",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.24.0"
+          },
+          {
+            "version": "v0.23.0",
+            "date": "2026-06-15",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.23.0"
+          },
+          {
+            "version": "v0.22.1",
+            "date": "2026-06-05",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.22.1"
+          },
+          {
+            "version": "v0.22.0",
+            "date": "2026-05-29",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.22.0"
+          },
+          {
+            "version": "v0.21.0",
+            "date": "2026-05-15",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.21.0"
+          },
+          {
+            "version": "v0.20.2",
+            "date": "2026-05-10",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.20.2"
+          },
+          {
+            "version": "v0.20.1",
+            "date": "2026-05-04",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.20.1"
+          },
+          {
+            "version": "v0.20.0",
+            "date": "2026-04-27",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.20.0"
+          },
+          {
+            "version": "v0.19.1",
+            "date": "2026-04-18",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.19.1"
+          },
+          {
+            "version": "v0.19.0",
+            "date": "2026-04-03",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.19.0"
+          },
+          {
+            "version": "v0.18.1",
+            "date": "2026-03-31",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.18.1"
+          },
+          {
+            "version": "v0.18.0",
+            "date": "2026-03-20",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.18.0"
+          },
+          {
+            "version": "v0.17.1",
+            "date": "2026-03-11",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.17.1"
+          },
+          {
+            "version": "v0.17.0",
+            "date": "2026-03-07",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.17.0"
+          },
+          {
+            "version": "v0.16.0",
+            "date": "2026-02-25",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.16.0"
+          },
+          {
+            "version": "v0.15.1",
+            "date": "2026-02-04",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.15.1"
+          },
+          {
+            "version": "v0.15.0",
+            "date": "2026-01-29",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.15.0"
+          },
+          {
+            "version": "v0.14.1",
+            "date": "2026-01-24",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.14.1"
+          }
+        ],
+        "cadence": "~biweekly（约每 2 周一版 minor，patch 见缝插针；近 30 版间隔中位数 11 天）"
+      },
+      "rfc": {
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-11）· summary 为正文首行截断，非人工归纳",
+        "items": [
+          {
+            "id": "#42770",
+            "title": "[RFC]: Changes in vLLM Model Development",
+            "date": "2026-05-15",
+            "state": "closed",
+            "summary": "### Motivation. vLLM has long pursued the goal of building a unified, fast inference engine across diverse models and hardware. We remain co",
+            "url": "https://github.com/vllm-project/vllm/issues/42770"
+          },
+          {
+            "id": "#40846",
+            "title": "[RFC]: Rust front-end",
+            "date": "2026-04-24",
+            "state": "open",
+            "summary": "### Motivation vLLM has always had a strong python bias to make it accessible to a wide range of contributors, and to exploit ML libraries i",
+            "url": "https://github.com/vllm-project/vllm/issues/40846"
+          },
+          {
+            "id": "#38175",
+            "title": "[RFC]: Support ViT Full CUDA Graph (Tracker)",
+            "date": "2026-03-26",
+            "state": "open",
+            "summary": "### Motivation. Multimodal large language models (e.g., Qwen3-VL, Qwen3.5, GLM-V, Kimi K2.5) rely on a Vision Transformer (ViT) encoder to p",
+            "url": "https://github.com/vllm-project/vllm/issues/38175"
+          },
+          {
+            "id": "#34303",
+            "title": "[RFC]: CUDA Checkpoint/Restore for Near-Zero Cold Starts",
+            "date": "2026-02-11",
+            "state": "open",
+            "summary": "### Motivation. > **Issue:** [vllm-project/vllm#33930](https://github.com/vllm-project/vllm/issues/33930) > **Scope:** v1 engine only > **St",
+            "url": "https://github.com/vllm-project/vllm/issues/34303"
+          },
+          {
+            "id": "#19854",
+            "title": "[RFC]: KV cache offloading",
+            "date": "2025-06-19",
+            "state": "open",
+            "summary": "### Motivation. Currently, in vLLM v1 there is no in-house solution for offloading KV cache data from the GPU memory to other medium (in par",
+            "url": "https://github.com/vllm-project/vllm/issues/19854"
+          },
+          {
+            "id": "#18571",
+            "title": "[RFC]: Deprecating vLLM V0",
+            "date": "2025-05-22",
+            "state": "closed",
+            "summary": "vLLM V1 has been the default engine since version v0.8.0, released approximately three months ago. With substantial user adoption and overwh",
+            "url": "https://github.com/vllm-project/vllm/issues/18571"
+          },
+          {
+            "id": "#8779",
+            "title": "vLLM's V1 Engine Architecture",
+            "date": "2024-09-24",
+            "state": "open",
+            "summary": "This issues describes the high level directions that \"create LLM Engine V1\". We want the design to be as transparent as possible and created",
+            "url": "https://github.com/vllm-project/vllm/issues/8779"
+          },
+          {
+            "id": "#6226",
+            "title": "[RFC] Drop beam search support",
+            "date": "2024-07-08",
+            "state": "closed",
+            "summary": "~~**TL;DR: To reduce system complexity and enable future optimizations, we propose discontinuing beam search support.**~~ **Due to strong pu",
+            "url": "https://github.com/vllm-project/vllm/issues/6226"
+          },
+          {
+            "id": "#5557",
+            "title": "[RFC]: Implement disaggregated prefilling via KV cache transfer",
+            "date": "2024-06-14",
+            "state": "closed",
+            "summary": "### Motivation. There are more and more use cases, where we need to transfer KV caches between vLLM instances, or store KV caches for future",
+            "url": "https://github.com/vllm-project/vllm/issues/5557"
+          },
+          {
+            "id": "#4194",
+            "title": "[RFC]: Multi-modality Support on vLLM",
+            "date": "2024-04-19",
+            "state": "open",
+            "summary": "## Scheduled meetings We host a community sync every two weeks on 21:00-22:00 Pacific Time. Meeting link and notes can be found [here](https",
+            "url": "https://github.com/vllm-project/vllm/issues/4194"
+          }
+        ]
+      },
+      "hot": {
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-11）· topic 待人工归纳",
+        "items": [
+          {
+            "kind": "pr",
+            "title": "[New Model][Nvidia] Add SM12x support for DeepSeek V4 Flash with essential fixes",
+            "date": "2026-05-06",
+            "heat": "46 👍 · 446 💬",
+            "topic": "新模型×新硬件适配",
+            "url": "https://github.com/vllm-project/vllm/pull/41834"
+          },
+          {
+            "kind": "issue",
+            "title": "[Feature]: Add TurboQuant Support for KV Cache Quantization",
+            "date": "2026-03-26",
+            "heat": "252 👍 · 53 💬",
+            "topic": "KV cache 量化",
+            "url": "https://github.com/vllm-project/vllm/issues/38171"
+          },
+          {
+            "kind": "pr",
+            "title": "[Feature] TRITON_MLA_SPARSE backend for SM8x/11x/12x DSA Sparse MLA Support",
+            "date": "2026-03-29",
+            "heat": "12 👍 · 220 💬",
+            "topic": "稀疏注意力后端",
+            "url": "https://github.com/vllm-project/vllm/pull/38476"
+          },
+          {
+            "kind": "issue",
+            "title": "Support Multiple Models",
+            "date": "2023-06-28",
+            "heat": "110 👍 · 104 💬",
+            "topic": "多模型同时服务",
+            "url": "https://github.com/vllm-project/vllm/issues/299"
+          },
+          {
+            "kind": "pr",
+            "title": "[Feature] OpenAI-Compatible Tools API + Streaming for Hermes & Mistral models",
+            "date": "2024-06-18",
+            "heat": "38 👍 · 171 💬",
+            "topic": "OpenAI 工具调用 API",
+            "url": "https://github.com/vllm-project/vllm/pull/5649"
+          },
+          {
+            "kind": "pr",
+            "title": "[Model][VLM] Add Qwen2-VL model support",
+            "date": "2024-08-27",
+            "heat": "11 👍 · 197 💬",
+            "topic": "多模态模型支持",
+            "url": "https://github.com/vllm-project/vllm/pull/7905"
+          },
+          {
+            "kind": "issue",
+            "title": "Does vllm support the Mac/Metal/MPS? ",
+            "date": "2023-10-21",
+            "heat": "86 👍 · 115 💬",
+            "topic": "Apple Silicon/Metal 支持",
+            "url": "https://github.com/vllm-project/vllm/issues/1441"
+          },
+          {
+            "kind": "pr",
+            "title": "Add multi-LoRA support",
+            "date": "2023-11-28",
+            "heat": "91 👍 · 93 💬",
+            "topic": "multi-LoRA 服务",
+            "url": "https://github.com/vllm-project/vllm/pull/1804"
+          },
+          {
+            "kind": "issue",
+            "title": "+34% higher throughput?",
+            "date": "2023-07-10",
+            "heat": "128 👍 · 46 💬",
+            "topic": "性能基准争议",
+            "url": "https://github.com/vllm-project/vllm/issues/421"
+          },
+          {
+            "kind": "pr",
+            "title": "[Attention Backend] TurboQuant: 2-bit KV cache compression with 4x capacity",
+            "date": "2026-03-29",
+            "heat": "51 👍 · 111 💬",
+            "topic": "KV cache 2-bit 压缩",
+            "url": "https://github.com/vllm-project/vllm/pull/38479"
+          },
+          {
+            "kind": "issue",
+            "title": "[Roadmap] vLLM Roadmap Q2 2024",
+            "date": "2024-04-04",
+            "heat": "87 👍 · 39 💬",
+            "topic": "官方路线图",
+            "url": "https://github.com/vllm-project/vllm/issues/3861"
+          },
+          {
+            "kind": "issue",
+            "title": "[Roadmap] vLLM Roadmap Q1 2024",
+            "date": "2024-01-31",
+            "heat": "103 👍 · 15 💬",
+            "topic": "官方路线图",
+            "url": "https://github.com/vllm-project/vllm/issues/2681"
+          }
+        ]
+      },
+      "roadmap": {
+        "evidence": "vLLM 官方季度 roadmap issue #61024（Q4 2026，2026-10-10 开）· status 按正文 [x]/[ ] 勾选推断（[x]=done，[ ]=planned）· Q3 见 #48168 · 采集于 2026-12-12",
+        "items": [
+          {
+            "time": "2026 Q4",
+            "title": "SIG Core：Model Runner V1 完全移除，补 MRV2 剩余缺口",
+            "status": "done",
+            "url": "https://github.com/vllm-project/vllm/issues/47172"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Core：可扩展 KV cache + 可插拔 KVCacheConfigBuilder、更好的 SWA 投机缓存分组",
+            "status": "done",
+            "url": "https://github.com/vllm-project/vllm/pull/56492"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Core：Rust frontend 推进为默认（Responses API 就绪与对齐）",
+            "status": "done",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Core：简化并加固 model loop / 数据并行 / 调度器，改进流式输入可靠性",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG LSS：agent hints 扩展到 Dynamo/llm-d 路由与 KV connector（多租户、缓存层 TTL、预取/逐出控制）",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG LSS：发布生产部署配方（P/D 分离、KV offload），AMD 与新硬件 agentic 负载 SOTA",
+            "status": "done",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Model Perf：前沿模型冲刺 DeepSeek V4.1 / GLM 5.3 / Qwen3.8，持续跟踪",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Model Perf：FP4 KV cache 扩到更多模型 + 磁盘级 KV offload",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Quant：生产级 FP4/低比特 KV 配置发布；checkpoint requantization（任意精度在线量化 API）闭环",
+            "status": "done",
+            "url": "https://github.com/vllm-project/vllm/issues/59062"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Quant：LUT-B（W3A8）Rubin 落地：NVIDIA 格式规范 + 校准配方 + dense/MoE 优化 kernel",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "SIG Spec Decode：自适应验证扩展到 Mamba2/GDN/QSA；block rejection sampling 与概率验证默认开启",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/61024"
+          },
+          {
+            "time": "2026 Q4",
+            "title": "RL 生态：执行 Q4 vLLM×RL 路线图（权重更新、训推一致性、LoRA for RL）",
+            "status": "planned",
+            "url": "https://github.com/vllm-project/vllm/issues/58990"
+          }
+        ]
+      },
+      "features": {
+        "evidence": "各版本官方 release notes 的 Highlights / TL;DR 段人工摘录（每版 5-6 条），日期为 GitHub release 日期 · 采集于 2026-12-12",
+        "items": [
+          {
+            "version": "v0.35.0",
+            "date": "2026-12-08",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+            "highlights": [
+              "Kimi K3.1 Pro / 腾讯 HY4 / Inkling 2 Small(594B-A17B, 1M ctx) 等新模型全线可服务，覆盖 Blackwell 与 MI355X",
+              "Docker 默认栈大升级：Python 3.14 + CUDA 13.2.1 + ROCm 10.1",
+              "NVIDIA 大幅提速：GLM-5.3-Flash GB300 latency_specialized 默认开（+27% E2E）、Qwen4Exp Blackwell FP8 QSA（decode/verify 2.63×）、Hopper SM90 MegaMoE（MXFP4/block-FP8）",
+              "AMD：DeepSeek-V4.1-Flash monokernel TP8 decode 2.16×、mxfp4_mla KV cache 密度 3.76×、RDNA4 Octave KV",
+              "引擎：DSpine 投机解码、HiSparse 扩到 GLM-5.3-Flash/HY4 Flash/QSA、GDS KV offload、跨引擎 NVLink/RDMA Engram & PLE 池",
+              "安全加固 24 个 PR；移除 Mamba1 与 lm-format-enforcer，grpc_server/api_server/TorchAO backend 进入弃用倒计时"
+            ]
+          },
+          {
+            "version": "v0.34.0",
+            "date": "2026-11-16",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.34.0",
+            "highlights": [
+              "Extensible KV cache 默认开启：按 warmup 后真实空闲显存定 KV 容量（H200 上 433k→672k token），官方建议多数配置删掉 gpu_memory_utilization",
+              "Model Runner V1 正式移除，V2 成为唯一 GPU runner",
+              "默认 block-size 16→64；Blackwell/MI355X 提速最高 1.95× decode（Step5 GB200）",
+              "10 个新模型：Mistral Large 4（1T-A52B, FP8/NVFP4）、MiniMax-M3.1-Flash、LFM3 系列等",
+              "ROCm 7.2 构件下线；huggingface_hub>=2.0.0 成硬依赖"
+            ]
+          },
+          {
+            "version": "v0.32.0",
+            "date": "2026-10-18",
+            "url": "https://github.com/vllm-project/vllm/releases/tag/v0.32.0",
+            "highlights": [
+              "新增 /v1/systemone 结构化决策端点（choice/noul/score）与 hf 通用 tool/reasoning parser（读 checkpoint response_template，免模型专用 parser）",
+              "低精度 KV cache 全平台铺开：NVFP4 到 SM8x/SM90/SM12x，ROCm 4-bit ultraquant_4bit（≈2× FP8 密度）",
+              "MRV2 成 ROCm 默认；GPU n-gram speculator（变长草稿）、Elastic EP 上线",
+              "启动与服务提速：download-kernels 预编译 FlashInfer、preload-autotune 保温、--api-server-count 多 API worker（短请求 +43-85% req/s）",
+              "Breaking：Python 3.10 弃支持、CORS 默认收紧、cascade attention 与 AsyncTP pass 移除"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
