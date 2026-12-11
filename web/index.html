@@ -437,7 +437,8 @@ Promise.all([
     const strip = s => s.toLowerCase().replace(/[\s\/-]/g,'');
     return strip(n).startsWith(strip(p)) ? n : p+'/'+n;
   };
-  const L=170, R=30, T=34, BOT=44, ROW=44, seg=118, segT=200;
+  // seg=140: 尺寸谱 span = 140×10 = 1400 = spanT，四张图统一 1600 宽、x 起点同列
+  const L=170, R=30, T=34, BOT=44, ROW=44, seg=140, segT=200;
   const segQ = segT;                     // 2026 quarterly segment
   const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
   const yrow = i => bandTop(i) + RH(fams[i])/2;
@@ -714,7 +715,7 @@ Promise.all([
     document.getElementById('cap-score').textContent =
       `性能谱 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
       `图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗） · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
-    const L2=52, R=30, T=20, B=44, HH=420;
+    const L2=170, R=30, T=20, B=44, HH=420;   // L2=170: 与时间谱 x 起点对齐，四图同宽
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -805,7 +806,7 @@ Promise.all([
       `图示面积 ∝ 总参数量 · 色系 = 青绿（家族色映射入窗） · 已收录 ${scored.length}/${placed.length}（其余 AA 未评测）` +
       (A.data ? ` · AA 数据 ${dA?bj(dA):'?'}（${A.data.by||''}）` : '');
     if(!scored.length) return;   // aa.json 缺失/为空：留标题，不画空图
-    const L2=52, R=30, T=20, B=44, HH=420;
+    const L2=170, R=30, T=20, B=44, HH=420;   // L2=170: 与时间谱 x 起点对齐，四图同宽
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
