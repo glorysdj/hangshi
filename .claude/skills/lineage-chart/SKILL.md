@@ -1,11 +1,11 @@
 ---
 name: lineage-chart
-description: 行什「谱系图」tab（Tab 1，时间谱/尺寸谱/性能谱三张图）的创建与更新——manifest 入库、尺寸口径、家族与配色注册、高亮/chip 规则、每日 CI、验收与已知坑。Use when 新增/更新谱系图里的模型或家族、修谱系图显示问题、回答"谱系图为什么没有/淡了/颜色不统一 XX"。
+description: 行什「谱系图」tab（Tab 1，时间谱/尺寸谱/性能谱/AA性能谱四张图）的创建与更新——manifest 入库、尺寸口径、家族与配色注册、高亮/chip 规则、每日 CI、验收与已知坑。Use when 新增/更新谱系图里的模型或家族、修谱系图显示问题、回答"谱系图为什么没有/淡了/颜色不统一 XX"。
 ---
 
 # 行什 · 谱系图（lineage-chart）
 
-Tab 1 = 三张 SVG 图（`web/index.html` Tab 1，IIFE 从 `~line 316` 起）：**时间谱系**（x=发布日期，圆面积∝总参数）、**尺寸谱**（x=总参数）、**性能谱**（y=Elo，带 95% CI 竖线）。
+Tab 1 = 四张 SVG 图（`web/index.html` Tab 1，IIFE 从 `~line 316` 起）：**时间谱系**（x=发布日期，圆面积∝总参数）、**尺寸谱**（x=总参数）、**性能谱**（y=Elo，带 95% CI 竖线）、**AA 性能谱**（y=Artificial Analysis 智能指数，细灰线=最低 effort，数据 `web/data/aa.json` ← `tooling/fetch_aa.py`）。
 铁律：**页面不手写谱系数据**。唯一数据源是各 category 的 manifest，页面只 `fetch('data/models.json')`。模型图 tab（Tab 2）是手写 JS，两边都要动才算一个模型入完库（见 model-page skill）。
 
 ## 数据管线（一图）
@@ -17,6 +17,7 @@ categories/<cat>/data/manifest.json          ← 人工/CI 维护，唯一入口
         ▼
 web/data/models.json  + web/data/meta.json   ← 重生成物，别手改
 web/data/perf.json     ← tooling/fetch_perf.py（llm-stats Elo，CI 每日）
+web/data/aa.json       ← tooling/fetch_aa.py（AA 智能指数，页面 RSC 抓取；目前手动跑，未接 CI）
 web/logos/brands.json  ← tooling/fetch_logos.py / sample_colors.py（家族 logo+品牌色）
         │  pages.yml：push web/** → 部署（artifact path 只有 web/）
         ▼
@@ -30,7 +31,7 @@ https://glorysdj.github.io/hangshi/
 1. 目录 `categories/text-gen/models/<family>/<key>/`：`config.json`（hf-mirror 抓）+ 可选 `architecture.webp` + `source.md`（来源、日期、官方标称、config 结构一行摘要）。key 小写连字符。
 2. `categories/text-gen/data/manifest.json` 加条目（照抄现有字段）：
    `key, label（含官方标称尺寸 "Xxx (560B-A25B)"）, family, path, figure(null=无图), config(直链), date, dateSource('hf'), stats{downloads30d,likes,src}`。
-3. 重生成：`python3 -I tooling/gen_web_data.py` → 看输出 `wrote N rows; 0 without size`。**"without size" 必须为 0**，否则该模型不进三张图。
+3. 重生成：`python3 -I tooling/gen_web_data.py` → 看输出 `wrote N rows; 0 without size`。**"without size" 必须为 0**，否则该模型不进图。
 4. `web/data/models.json` + `meta.json` 一起提交。
 
 ## Step 2 · 尺寸口径（诚实是底线）
@@ -54,13 +55,12 @@ https://glorysdj.github.io/hangshi/
 3. `web/index.html` `TOP`（~line 396）：主力家族钉独立行；不加就挤进 "Other" 共享带、label 带 `Family/` 前缀。
 4. `web/logos/` 放 logo + `brands.json` 写品牌色（`fetch_logos.py`/`sample_colors.py`）。`colorOf` 缺色会退回生成色。
 
-## Step 5 · 三套颜色 + 淡显（"颜色不统一"类问题的答案都在这）
+## Step 5 · 配色 + 背景 + 淡显（"颜色不统一"类问题的答案都在这）
 
-`fillFor(fam, chart)`：
-- **时间谱** = 家族品牌色（brands.json）。
-- **尺寸谱** = 家族按色相排序后映射进冷色窗 `TINT.size=[168,262]`，S/L 夹紧 [34,80]/[41,64]。
-- **性能谱** = 暖色窗 `TINT.score=[10,58]`。同一家族跨图颜色不同是**设计**，不是 bug。
-- **config 缺失**（官方发布但权重未放，如 MiniMax M4）：`hasConfig false` → **不降透明度**（会让同家族颜色跳变），改在两个画图处（drawAxis / drawScore）加虚线描边 `stroke=var(--text-secondary), width 1.4, dasharray 2.6 2.2`；图例同款（虚线圈 swatch）。排查"某家族颜色不统一"先数 `circle[stroke-dasharray]` 对不对。
+- **四图统一家族品牌色**：`fillFor = (fam, chart) => colorOf(fam)`（glorysdj 2026-12-12 定：模型色跨四图一致，靠背景色区分图；旧的 `HEX2HSL/FAMS/TINT` 三套色窗映射已删，**别加回去**）。`fillFor` 保留 `(fam, chart)` 签名，将来要按图配色再改一处。
+- **区分四图靠背景**：CSS `--bg-time/--bg-size/--bg-score/--bg-aa` + 网格线 `--g-*`，挂在 `#chartwrap2/#chartwrap/#chartwrap3/#chartwrap4` 四段上；各图 caption 的 `色系 = 家族品牌色（四图一致）` 字样同步。
+- **几何同构**：四张 SVG 全 2510 宽、x 起点同列（`L=170`，score/AA 内部 `L2=170`），`seg=231, segT=330` 使尺寸谱 span = 231×10 = 2310 = `spanT`，四图可纵向对齐比对。宽度演变（glorysdj 2026-12-12）：原 140/200 → span 1400 总宽 1600；×1.5 → 210/300；再 ×1.1 → 231/330 → span 2310 总宽 2510（只放绘图区，边距不动）。图变宽后 `#chartwrap*` 的 `overflow-x:auto` 会出横向滚动，属预期。
+- **config 缺失**（官方发布但权重未放，如 MiniMax M4）：`hasConfig false` → **不降透明度**（会让同家族颜色跳变），改在各画图处（`drawAxis` 的时间/尺寸、`drawScore`、`drawAA`）加虚线描边 `stroke=var(--text-secondary), width 1.4, dasharray 2.6 2.2`；图例同款（虚线圈 swatch）。排查"某家族颜色不统一"先数 `circle[stroke-dasharray]` 对不对。
 
 ## Step 6 · 高亮 / chip / 淡显规则（index.html ~503-545, 404-409）
 
@@ -83,7 +83,7 @@ python3 -I tooling/gen_web_data.py                     # rows 数 + "0 without s
 python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/hasConfig
 ```
 本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`（先跑 `python3 -I tooling/sync_figures.py`，不然 tooltip 图 404）。
-无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② `circle[stroke-dasharray]` 计数 = models.json 里 `hasConfig:false` 数 ×（2 或 3，看有无 Elo）③ hover 透明 hit 圈（`circle[fill="transparent"]`，先 `scroll_into_view_if_needed()` 再 `mouse.move`）→ `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席，别当 bug 修。
+无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2510）。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
 
 ## 已知坑（2026-12 盘点）
 
@@ -91,8 +91,9 @@ python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/
 2. **org 名盲区**：见 Step 3，MiniMaxAI / inclusionAI 两案。
 3. Raschka 图库对新模型收录滞后；模型卡里的图常挂内网 CDN（`intranetproxy.alipay.com` → 不可达），`figure:null` 就行。
 4. "谱系图没发现新模型"三连问排查顺序：① 在 manifest/models.json 吗 ② `totalB` 有值吗 ③ 性能谱的话 perf.json 有 Elo 吗；都过了还"看不见"多半是 90 天高亮门槛让它没标注、没光环。
-5. "某家族颜色不统一"：2026-12-10 已修——config 缺失改用虚线描边（Step 5），家族色不再跳；若又见淡圈，是回退了这个改动。跨图色系不同仍是设计（Step 5）。
+5. "某家族颜色不统一"：2026-12-10 已修——config 缺失改用虚线描边（Step 5），家族色不再跳；若又见淡圈，是回退了这个改动。2026-12-12 glorysdj 又把四图模型色统一成品牌色（旧"跨图色窗不同是设计"作废）——若四图同家族颜色又不一样，是有人把色窗加回来了。
 6. CI 自动 commit 会抢 push：提交前 `git fetch && git rebase origin/main`。push 失败别反复重试，本地攒 commit 网络稳了一次推。
+7. **AA 性能谱**（2026-12-12 上线）：`tooling/fetch_aa.py` 抓 `artificialanalysis.ai/models/releases` 的 Next.js RSC payload（`self.__next_f.push`，官方 API 付费 401）。匹配只用**精确 norm() + ALIAS**，禁前缀匹配（曾把 Step 5→Step-5-Preview、Qwen4 Max→Qwen4 35B-A3B 等 7 对不同模型粘错）；脚本对结构变化和 key 重复都 assert/sys.exit 硬失败，绝不写半份数据。AA 会清掉已弃用模型的分数（含 DeepSeek 旧版本）→ 图上无点是常态，不许编分补上。fetch_aa.py 尚未接进每日 CI（Ice Bear 建议接，等 glorysdj 点头）。
 
 ## 提交规范
 
