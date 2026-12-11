@@ -59,13 +59,14 @@ https://glorysdj.github.io/hangshi/
 
 - **四图统一家族品牌色**：`fillFor = (fam, chart) => colorOf(fam)`（glorysdj 2026-12-12 定：模型色跨四图一致，靠背景色区分图；旧的 `HEX2HSL/FAMS/TINT` 三套色窗映射已删，**别加回去**）。`fillFor` 保留 `(fam, chart)` 签名，将来要按图配色再改一处。
 - **区分四图靠背景**：CSS `--bg-time/--bg-size/--bg-score/--bg-aa` + 网格线 `--g-*`，挂在 `#chartwrap2/#chartwrap/#chartwrap3/#chartwrap4` 四段上；各图 caption 的 `色系 = 家族品牌色（四图一致）` 字样同步。
-- **几何同构**：四张 SVG 全 2464.03 宽、x 起点同列（`L=170`，score/AA 内部 `L2=170`），`seg=226.4031, segT=323.433` 使尺寸谱 span = 2264.031 = `spanT`，四图可纵向对齐比对。宽度演变（glorysdj 2026-12-12）：原 140/200（总宽 1600）→ ×1.5 → ×1.1（2510）→ ×0.99 → ×0.99（现 2464.03）——只放/缩绘图区，边距不动。图比视口宽时 `#chartwrap*` 的 `overflow-x:auto` 出横向滚动，属预期。
+- **宽度动态（glorysdj 2026-12-12："宽度用百分比不要固定大小"）**：`segT = max(200, (hangshiAvail()−L−R)/7)`，`seg=0.7·segT`，`spanT=7·segT`——`hangshiAvail()` 是 Tab1/Tab3 共用宽度探针（量 `#chartwrap*`/`.framewrap` clientWidth，tab 隐藏时按页面几何退回推导）。每次 `render()` 内 `setSeg()` 重算；resize 防抖 200ms 重画。`L=170, R=30`（score/AA 内部 `L2=170, R=30`），保底**总宽 1720**（`span = max(1720, avail) − L − R`，不是 segT 夹 200），更窄走 `#chartwrap*` 的 `overflow-x:auto`。Tab3 框架图 `L=50, R=270`——两边 L+R 不同（200 vs 320），**靠同一下限 1720 保证同宽**（1920 视口实测六图全 1822）。旧的固定常数演变（140/200→×1.5→×1.1→×0.99×0.99=323.433）已废，别再写死宽度。
+- **纵坐标只在左侧（glorysdj 2026-12-12 定）**：曾按"所有图纵坐标出现在两侧"给谱系图加过右侧家族名/刻度镜像，当天下令回退（"框架图保留此修改，谱系图放弃"）——**别给 Tab1 加右侧纵坐标列**；框架图（Tab3）的右侧刻度列保留。
 - **config 缺失**（官方发布但权重未放，如 MiniMax M4）：`hasConfig false` → **不降透明度**（会让同家族颜色跳变），改在各画图处（`drawAxis` 的时间/尺寸、`drawScore`、`drawAA`）加虚线描边 `stroke=var(--text-secondary), width 1.4, dasharray 2.6 2.2`；图例同款（虚线圈 swatch）。排查"某家族颜色不统一"先数 `circle[stroke-dasharray]` 对不对。
 
 ## Step 6 · 高亮 / chip / 淡显规则（index.html ~503-545, 404-409）
 
 - 高亮 `hl`：date 模式取家族"最新一代"（最新日期 −45 天窗口内、≤6 个）；pop 模式取热度 `pop=downloads30d||likes*1000` 前 3。共同硬门槛 **`CUTOFF` = 发布 ≤90 天**——三个月前的模型一律不高亮、不画高亮环（高亮只影响粗细/chip/光环，**不再是标注的门槛**）。
-- **全员标注**（glorysdj 2026-12-12："图上尽可能都显示模型的名字"）：四图每个点都尝试放标签，贪心避让——hl 先占位（粗体 `hllab`+chip），其余按新→旧排队（小字 `modelab`）；标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），全撞才丢普通标签。性能谱/AA 谱走共用放置器 `placeLabels`（候选网格 右/左×oy±52×step≤150 + leader line >20px）；时间/尺寸谱用自己的带行版（候选→放宽躲点→宽场 step≤230 三级 fallback）。宽度 ×1.65 后当前数据 **100% 全标**（192/192、192/192、75/75、40/40，重叠 0）。
+- **全员标注**（glorysdj 2026-12-12："图上尽可能都显示模型的名字"）：四图每个点都尝试放标签，贪心避让——**全局两遍**：先放全部 hl（粗体 `hllab`+chip，新→旧），再放全部普通标签（小字 `modelab`，新→旧）。曾经外层按家族分组导致 hl 优先只在家族内生效、后处理家族的 hl 压过先处理家族的普通标签（2026Q4 右缘重叠 2 对），已改全局两遍。标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），全撞才丢普通标签。性能谱/AA 谱走共用放置器 `placeLabels`（候选网格 右/左×oy±52×step≤150 + leader line >20px）；时间/尺寸谱用自己的带行版（候选→放宽躲点→宽场 step≤230→带内 forced→逃带 forced 五级 fallback）。宽容器下基本 100% 全标；保底 1720 窄态可丢个位数普通标签（2026Q4 右缘堆积），重叠仍须 0。
 - 同尺寸去重：±30% 以内只留更新的那代拿标注。
 - chip：黄 = `hl ∧ family∈TOP`；绿 = label 含 `flash`（不分大小写）∧ 发布 ≤6 个月（`NOW6M`）。
 - 尺寸谱时间轴圆半径 `szfOf = clamp(√(min(totalB,3000))/√300, 0.5, 2.2)`；hit 圈半径 `max(13,10·szf+3)`。
@@ -84,7 +85,7 @@ python3 -I tooling/gen_web_data.py                     # rows 数 + "0 without s
 python3 - <<'EOF'  # models.json 里核对新模型的 totalB/activeB/actApprox/hasConfig
 ```
 本地预览：`cd web && python3 -m http.server 8021` → `http://127.0.0.1:8021/`（先跑 `python3 -I tooling/sync_figures.py`，不然 tooltip 图 404）。
-无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性一致（现 2464.03）⑦ 标注覆盖：每图 `text.hllab + text.modelab` 数 = 该图点数（全员标注）；`text` 标签 getBBox 两两相交（2px 容差）应为 0 对。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
+无头验收用 excalidraw skill 现成的 playwright 环境：`cd .claude/skills/excalidraw-diagram/references && uv run python -I /tmp/chk.py`（chromium 已装）。断言清单：① `#meta` 模型数 ② 每张图 `circle[stroke-dasharray]` 计数 = 该图出现的 `hasConfig:false` 模型数（四图模型数不同，虚线数允许不等）③ hover 透明 hit 圈（`circle[fill="transparent"]`）：`page.evaluate` 里只有 JS 的 `scrollIntoView()`，`scroll_into_view_if_needed` 是 playwright API、写进去必报错；tooltip 用向 hit 圈 `dispatchEvent(new MouseEvent('mouseenter',{clientX,clientY}))` 触发最稳 → `#tip` display:block 且 `#tip img.naturalWidth>0`（figure:null 的模型没 img 属正常）④ `#genline/#genline-fwd/#genline-frames` 三行有时间戳 ⑤ console errors 空 ⑥ 四图 `width` 属性彼此一致、且=容器可用宽（1920 视口 1822；窄窗保底 1720），并与框架图两表同宽⑦ 标注覆盖：每图 `text.hllab + text.modelab` 数 = 该图点数（全员标注）；`text` 标签 getBBox 两两相交（2px 容差）应为 0 对。**性能谱没有新模型是正常**——perf.json 没有它的 Elo 就自动缺席；**AA 谱没有某模型也正常**——aa.json 只收 AA 评测过且有分的。
 
 ## 已知坑（2026-12 盘点）
 

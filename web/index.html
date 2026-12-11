@@ -291,6 +291,20 @@
 </section>
 <footer class="foot">数字只信官方 config / 模型卡，估算标 ~，拿不准标 ?；GitHub Actions 每日（北京 ~11:30）自动刷新模型、config 与性能分。</footer>
 <script>
+// 两 tab 共用的宽度探针（glorysdj 2026-12-12："宽度用百分比，不要固定大小"）：
+// 优先量实际容器 clientWidth；所在 tab 被 hidden 时量为 0，退回按页面几何推导等效值。
+// 返回值 = 容器 padding 内的可用宽（clientWidth − 8×2）。
+function hangshiAvail(){
+  for(const id of ['chartwrap2','chartwrap','chartwrap3','chartwrap4']){
+    const w = document.getElementById(id).clientWidth;
+    if(w > 200) return w - 16;
+  }
+  const fw = document.querySelector('.framewrap');
+  if(fw && fw.clientWidth > 200) return fw.clientWidth - 16;
+  const vw = document.documentElement.clientWidth;
+  const p = Math.min(40, Math.max(12, vw*0.03));   // .viz-root 横向 padding clamp(12px,3vw,40px)
+  return vw - 2*p - 18;                            // 18 = wrap 边框 2 + padding 16
+}
 const TICKS = [0,1,7,14,32,100,300,500,1000,2000,3000];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const el = (t,a={}) => { const n=document.createElementNS(SVGNS,t);
@@ -419,11 +433,17 @@ Promise.all([
     const strip = s => s.toLowerCase().replace(/[\s\/-]/g,'');
     return strip(n).startsWith(strip(p)) ? n : p+'/'+n;
   };
-  // seg=226.4031: 尺寸谱 span = 226.4031×10 = 2264.031 = spanT，四图统一 2464.03 宽、x 起点同列
-  // (2026-12-12 glorysdj 定：绘图区在原 1400 基础上 ×1.5 ×1.1 ×0.99 ×0.99；边距 L/R 不变)
-  const L=170, R=30, T=34, BOT=44, ROW=44, seg=226.4031, segT=323.433;
-  const segQ = segT;                     // 2026 quarterly segment
-  const spanT = segT*3 + segQ*4;         // 2023-2025 yearly + 2026 quarterly
+  // 宽度自适应（glorysdj 2026-12-12）：seg 按容器 clientWidth 算，四图宽 ≈ 容器宽、x 起点同列。
+  // 只拉伸绘图区，字号/圆点/行高恒定；segT=(avail−L−R)/7 与 Tab3 框架图同思路、同保底总宽 1720 → 六图同宽。
+  // 谱系图纵坐标只画左侧（glorysdj 2026-12-12："框架图保留两侧，谱系图放弃"）；窗口比 1720 窄走 wrap 横向滚动。
+  const L=170, R=30, T=34, BOT=44, ROW=44;
+  let seg=226.4031, segT=323.433, segQ=segT, spanT=segT*7;   // spanT = 3年×segT + 4季度×segQ = 7×segT
+  function setSeg(){
+    const span = Math.max(1720, hangshiAvail()) - L - R;   // 1720 保底与框架图同一下限，两边 L+R 不同也同宽
+    segT = segQ = span/7; spanT = span;
+    seg = segT*0.7;                      // 尺寸谱 10 档 span = seg×10 = spanT，与时间轴对齐
+  }
+  setSeg();   // 每次 render 按当前容器宽度重算 seg（resize / 切模式都经过 render）
   const yrow = i => bandTop(i) + RH(fams[i])/2;
   const xTimeAt = (r, Lb) => { const d=r.date||'2023-01';
     const y=+d.slice(0,4), mo=+(d.slice(5,7)||1), day=+(d.slice(8,10)||15);
@@ -593,19 +613,19 @@ Promise.all([
 
   // direct labels (drawn last, above everything): canonical names via dispName()
   // every model gets a label: highlights first (chip+bold), then plain small ones
-  const byF = {};
-  placed.forEach(r => (byF[r.family] ??= []).push(r));
   const placedRects = [];   // label boxes claimed so far
   const rightEdge = L + span;
-  Object.entries(byF).forEach(([fam,list])=>{
-    const names = list.map(fullName);
-    const fi = bandIdx(fam);
-    const marks = placed.filter(r=>bandIdx(r.family)===fi)
-                        .map(r=>({x:r.dx, y:r.dy, mr:r.mr||7.5, self:r}));
-    list.map((r,i)=>({r,name:names[i]}))
-        .sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||'') ||
-                     (b.r.hl?1:0)-(a.r.hl?1:0))  // newest models claim label slots first
-        .forEach(({r,name})=>{
+  // 全局两遍贪心：先放全部 hl（新→旧），再放全部普通标签（新→旧）。
+  // 旧版外层按家族分组，hl 优先只在家族内生效——后处理家族的 hl 会压过先处理家族的普通标签
+  // （2026Q4 右缘挤在一起时实测重叠 2 对）。glorysdj 2026-12-12 "全员标注零重叠"修复。
+  const items = placed.map(r=>({r, name: fullName(r), fi: bandIdx(r.family)}));
+  const marksCache = {};
+  const marksOf = fi => marksCache[fi] ??= placed.filter(m0=>bandIdx(m0.family)===fi)
+                         .map(m0=>({x:m0.dx, y:m0.dy, mr:m0.mr||7.5, self:m0}));
+  const byDate = (a,b)=>(b.r.date||'').localeCompare(a.date||'');
+  [items.filter(o=>o.r.hl).sort(byDate), items.filter(o=>!o.r.hl).sort(byDate)]
+    .forEach(list=>list.forEach(({r,name,fi})=>{
+    const marks = marksOf(fi);
           const dy = r.dy, dx = r.dx;
           const band = fams[fi]==='other';
           const chip = chipOf(r);
@@ -673,8 +693,21 @@ Promise.all([
               }
               if(best) break;
             }
-            if(!best) best = {x: dx+10, y: dy+3.5, anchor:'start'};
-            if(best.x + w > rightEdge + 14) best = {x: dx-10, y: dy+3.5, anchor:'end'};
+            if(!best){
+              // 带内塞不下（窄容器保底 1600 时会发生）：允许纵向逃出家族带，仍彼此避让
+              scan: for(const oy of [0,-13,13,-26,26,-39,39,-52,52,-65,65,-78,78,-91,91,-104,104,-117,117,-130,130])
+                for(const sx of [10,28,50,75,100,130])
+                  for(const [ox,anchor] of [[sx,'start'],[-sx,'end']]){
+                    const c={x:dx+ox, y:dy+oy+3.5, anchor};
+                    const [bx0,by0,bx1,by1]=rectOf(c);
+                    if(bx0 < L-60 || bx1 > rightEdge+14) continue;
+                    if(by0 < T+2 || by1 > H-BOT+10) continue;
+                    if(placedRects.some(q=>q[2]>bx0-4 && q[0]<bx1+4 && q[3]>by0-2 && q[1]>by1+2)) continue;
+                    best = c; break scan;
+                  }
+            }
+            if(!best){ best = {x: dx+10, y: dy+3.5, anchor:'start'};
+              if(best.x + w > rightEdge + 14) best = {x: dx-10, y: dy+3.5, anchor:'end'}; }
           }
           const [x0,y0,x1,y1] = rectOf(best);
           placedRects.push([x0,y0,x1,y1]);
@@ -688,8 +721,7 @@ Promise.all([
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
           addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip);
-        });
-  });
+    }));
 
   // table view (built once, from the size-axis pass)
   if(axis==='size'){
@@ -697,7 +729,7 @@ Promise.all([
   t.innerHTML='<tr><th>模型</th><th>家族</th><th>发布</th><th class="num">总参</th><th class="num">激活</th><th>类型</th><th class="num">热度</th><th class="num">综合Elo</th><th class="num">推理</th><th class="num">代码</th><th>config</th></tr>'+
     placed.sort((a,b)=>a.family.localeCompare(b.family)||(b.date||'').localeCompare(a.date||''))
       .map(r=>`<tr><td>${fullName(r)}${r.hl?' ★':''}</td><td>${prefOf(r)}</td><td>${r.date||'?'}</td><td class="num">${fmtB(r.totalB)}</td><td class="num">${r.activeB?(r.actApprox?'~':'')+fmtB(r.activeB):'—'}</td><td>${r.moe?'MoE':'Dense'}</td><td class="num">${statsShort(r)}</td><td class="num">${(PERF[r.key]&&PERF[r.key].general)?PERF[r.key].general.mu:'—'}</td><td class="num">${(PERF[r.key]&&PERF[r.key].reasoning)?PERF[r.key].reasoning.mu:'—'}</td><td class="num">${(PERF[r.key]&&PERF[r.key].code)?PERF[r.key].code.mu:'—'}</td><td>${r.hasConfig?'✓':'✗'}</td></tr>`).join('');
-  document.getElementById('table').appendChild(t);
+  const tb=document.getElementById('table'); tb.innerHTML=''; tb.appendChild(t);   // 先清空再挂：render 会重跑（模式切换/resize），别叠表
   }  // end table-if
   }  // end drawAxis
 
@@ -905,6 +937,8 @@ Promise.all([
   }
   bD.onclick=()=>setMode('date'); bP.onclick=()=>setMode('pop');
   setMode(location.hash==='#pop' ? 'pop' : 'date');
+  // 容器宽度变了 → 重算 seg 重画整图（防抖 200ms；render 内部先 setSeg）
+  let rzT; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>render(mode),200); });
 });
 
 const FAM={ant:'Ant (Ling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tencent',openai:'OpenAI',llama:'Llama',liquid:'Liquid AI',misc:'其它',community:'社区',meituan:'LongCat',stepfun:'StepFun',jetbrains:'JetBrains'};
@@ -2317,13 +2351,18 @@ let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
 // ---- geometry: x 轴照谱系图坐标 —— 2026 以前按年分段，2026 按季度分段 ----
-// 与谱系图同宽同比例（glorysdj 2026-12-12）：segT/segQ 与 Tab1 的 323.433 一致，
-// W = 50 + 7×323.433 + 150 = 2464.03 = 谱系图宽（Tab1 是 L=170+spanT+R=30，两边 L+R 都是 200）。
-// ⚠ 改谱系图宽度时两处都要动：Tab1 的 seg/segT（~line 424）与这里的 segT/segQ。
-const L=50, R=150, T=18, BOT=34, segT=323.433, segQ=323.433;
-// R=150 放「名字 + 当前 stars」；曲线都在"今天"收尾，2026 段变宽后右侧更从容
+// 宽度自适应（glorysdj 2026-12-12）：segT = (容器宽 − L − R)/7，与 Tab1 同一公式，
+// 与谱系图永远同宽：动态公式 + 同一保底总宽 1720（两边 L+R 不同也同宽），不再有"固定常数要两处同步"的坑（已知坑 6 已消）。
+// 框架图保留右侧纵坐标（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）；窗口比 1720 窄走 .framewrap 横向滚动。
+const L=50, R=270, T=18, BOT=34;
+// R=270 = 右侧纵坐标刻度列（~40）+「名字 + 当前 stars」列；曲线都在"今天"收尾，右侧留足
 const yr0 = Math.min(2025, new Date(Math.min(...repos.map(r=>D(r.created)))).getUTCFullYear());
-const spanX = (2026-yr0)*segT + 4*segQ;
+let segT, segQ, spanX;
+function setSeg(){
+  segT = segQ = (Math.max(1720, hangshiAvail()) - L - R)/7;   // 保底总宽 1720，与 Tab1 同一下限
+  spanX = (2026-yr0)*segT + 4*segQ;
+}
+setSeg();
 const x = t => {
   const yy = new Date(t).getUTCFullYear();
   if(yy < 2026){ const a=D(yy+'-01-01'), b=D((yy+1)+'-01-01');
@@ -2389,9 +2428,12 @@ function makeChart(svgId, big){
       svg.appendChild(el('line',{x1:L,y1:gy,x2:L+spanX,y2:gy,stroke:'var(--grid)'}));
       const ty = el('text',{x:L-8, y:gy+4, 'text-anchor':'end', class:'tick'});
       ty.textContent = v? lab(v) : '0'; svg.appendChild(ty);
+      const tyr = el('text',{x:L+spanX+8, y:gy+4, 'text-anchor':'start', class:'tick'});   // 右侧纵坐标镜像
+      tyr.textContent = v? lab(v) : '0'; svg.appendChild(tyr);
     }
     svg.appendChild(el('line',{x1:L,y1:T+plotH,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));
     svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:T+plotH,stroke:'var(--axis)'}));
+    svg.appendChild(el('line',{x1:L+spanX,y1:T,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));   // 右轴
     dots = [];
     members().forEach(({r,i})=>{
       if(!vis[i]) return;
@@ -2425,9 +2467,11 @@ function makeChart(svgId, big){
     }
     ends.forEach(e=>{
       const ye = y(e.r.stars);
-      const xl = x(D(e.r.history[e.r.history.length-1][0]))+9;
+      // 标注列钉死在右侧纵坐标刻度列（~40 宽）之后：曲线收在"今天"不在右缘，跟端点走会撞进刻度列
+      const xe = x(D(e.r.history[e.r.history.length-1][0]));
+      const xl = L+spanX+56;
       if(Math.abs(e.y - ye) > 4)
-        svg.appendChild(el('line',{x1:xl-6, y1:ye, x2:xl-2, y2:e.y, stroke:e.c,
+        svg.appendChild(el('line',{x1:xe+3, y1:ye, x2:xl-4, y2:e.y, stroke:e.c,
           'stroke-width':1.2, opacity:.8,'data-s':e.i}));
       const t1 = el('text',{x:xl, y:e.y+4, class:'flab', 'font-size':'11.5px','data-s':e.i});
       t1.textContent = e.r.short;
@@ -2482,6 +2526,8 @@ function makeChart(svgId, big){
 const cBig = makeChart('chart-frames-big', true);
 const cSmall = makeChart('chart-frames-small', false);
 function drawAll(){ cBig.yscale(); cSmall.yscale(); cBig.draw(); cSmall.draw(); }
+// 容器宽度变了 → 重算 seg 重画（防抖 200ms）。tab 隐藏时探针退回页面几何推导，切回来宽度也已对
+let rzT2; addEventListener('resize',()=>{ clearTimeout(rzT2); rzT2=setTimeout(()=>{ setSeg(); drawAll(); },200); });
 
 // ---- hover 联动：表格行 / chip / 线尾标签 → 两张图只突出这条曲线 ----
 function setHl(i){
