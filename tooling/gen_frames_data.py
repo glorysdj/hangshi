@@ -12,9 +12,17 @@
 用法：python3 -I tooling/gen_frames_data.py
 输出：web/data/frames.json
 """
-import json, os, re, subprocess, sys, time, urllib.request
+import json, os, re, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
+
+
+def gh_bin():
+    p = shutil.which("gh")
+    return p or str(Path.home() / "glorysdj" / "bin" / "gh")
+
+
+GH = gh_bin()
 
 REPOS = {
     "vllm-project/vllm": "vLLM",
@@ -58,7 +66,7 @@ MONTHS = {m: i + 1 for i, m in enumerate(
 
 
 def repo_meta(repo):
-    r = subprocess.run(["gh", "api", f"repos/{repo}"],
+    r = subprocess.run([GH, "api", f"repos/{repo}"],
                        capture_output=True, text=True, check=True)
     m = json.loads(r.stdout)
     return m["html_url"], int(m["stargazers_count"]), m["created_at"][:10]

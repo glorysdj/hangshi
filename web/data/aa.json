@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T05:41:31+08:00",
+ "generated": "2026-12-12T10:44:13+08:00",
  "by": "Ice Bear",
  "source": "https://artificialanalysis.ai/models/releases",
  "count": 40,
@@ -507,7 +507,7 @@
    "aaSlug": "qwen4-35b-a3b",
    "aaName": "Qwen4 35B A3B",
    "idx": 24.71,
-   "idxMin": null,
+   "idxMin": 13.69,
    "ctx": 983616,
    "date": "2026-12-04"
   },

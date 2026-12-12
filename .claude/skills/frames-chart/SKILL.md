@@ -63,7 +63,7 @@ python3 -I - <<'EOF'  # frames_meta.json 覆盖所有 REPOS、字段无编造（
 3. star-history 对新建库/极小库可能只给 1 个 x 刻度 → `parse_ticks` 有回退锚点（右缘 px=700=today），彻底无刻度则 created→today 线性；重建失败该仓会 `SKIP` 打 stderr，页面少一条线。
 4. 表格四栏 `?` 不是 bug，是"README 未明文"的诚实标注；想消掉去读该仓 README/docs 补 evidence。
 5. `history` 里日期升序、首点恒 `[created, 0]`、末点恒 `[today, 精确]`——页面几何假设如此，改格式两边都要动。
-6. **宽度（2026-12-12 已改动态，旧"两处常数要同步"的坑消失）**：Tab 1 / Tab 3 各自 `setSeg()`，同一公式 `segT=max(200,(hangshiAvail()−L−R)/7)`，探针 `hangshiAvail()` 声明在第一个 `<script>` 顶部共用。唯一要守的不变量：**两 tab 保底总宽相同（现 1720）**——两边 L+R 不同（Tab1 200 / Tab3 320），正常态 W=容器宽自动相等，保底态靠同一个 `max(1720, avail)` 下限相等。框架图右侧纵坐标列保留（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）。历史教训（固定常数年代）：180 → 谱系图改 323.433 时框架图一度落后 1462 宽。
+7. **`gh` 不在 PATH → 全员 SKIP 且 frames.json 被写成 `repos:[]`、退出码仍是 0**（2026-12-12 本地踩坑：SKIP 行打 `No such file or directory: 'gh'`）。脚本已加 `gh_bin()` 兜底（退到 `~/glorysdj/bin/gh`，同 gen_frame_analysis）。手动重跑后 commit 前必查 `repos` 条数 ≈ REPOS 数；写坏了 `git checkout -- web/data/frames.json` 恢复。：Tab 1 / Tab 3 各自 `setSeg()`，同一公式 `segT=max(200,(hangshiAvail()−L−R)/7)`，探针 `hangshiAvail()` 声明在第一个 `<script>` 顶部共用。唯一要守的不变量：**两 tab 保底总宽相同（现 1720）**——两边 L+R 不同（Tab1 200 / Tab3 320），正常态 W=容器宽自动相等，保底态靠同一个 `max(1720, avail)` 下限相等。框架图右侧纵坐标列保留（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）。历史教训（固定常数年代）：180 → 谱系图改 323.433 时框架图一度落后 1462 宽。
 
 ## 提交规范
 
