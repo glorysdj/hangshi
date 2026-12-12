@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T20:54:51+00:00",
-  "by": "GitHub Action",
+  "generated": "2026-12-12T02:44:07+00:00",
+  "by": "Ice Bear",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
     "frameworks[]": "repo / short / url + 五块，每块 {evidence, items[]}",
@@ -16,7 +16,7 @@
       "short": "vllm",
       "url": "https://github.com/vllm-project/vllm",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-11）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2026-12-12）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.35.0",
@@ -172,7 +172,7 @@
         "cadence": "~biweekly（约每 2 周一版 minor，patch 见缝插针；近 30 版间隔中位数 11 天）"
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-11）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-12）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#42770",
@@ -257,7 +257,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-11）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-12）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
