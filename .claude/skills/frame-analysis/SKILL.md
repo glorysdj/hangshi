@@ -40,4 +40,4 @@ Tab 4 = 对 glorysdj 指定的框架逐个做五块分析，**框架一个一个
 3. search API 单查失败只 warn 跳过该源（`[skip]`），已有数据保留——某块突然变空先查 rate limit。
 4. 页面 genline 超 30h 没刷标 `late`；`generated` 是带时区 ISO（脚本写 `datetime.now(timezone.utc).isoformat()`）。
 5. 测试脚本别写进仓库数据：`FRAME_ANALYSIS_OUT=/tmp/x.json python3 -I tooling/gen_frame_analysis.py <repo>`。
-6. **预览看不到新改动先想浏览器缓存**：`python -m http.server` 不带 Cache-Control，浏览器启发式缓存会一直吐旧 index.html（服务端 curl 验证字节是新的也没用）。预览用带 no-store 头的 handler 起服务（`SimpleHTTPRequestHandler.end_headers` 加 `Cache-Control: no-store`），验收时若没有先强刷。
+6. **预览看不到新改动先想浏览器缓存**：`python -m http.server` 不带 Cache-Control，浏览器启发式缓存会一直吐旧 index.html（服务端 curl 验证字节是新的也没用）。预览用带 no-store 头的 handler 起服务（`SimpleHTTPRequestHandler.end_headers` 加 `Cache-Control: no-store`），验收时若没有先强刷。**必须用 `ThreadingHTTPServer`**（2026-12-12 实测：默认 `http.server` 单线程，Chrome 每域 6 条 keep-alive 连接，首条不关后面全排队——表现为"打开后图显示特别慢"，`load` 事件 30s 不触发、连 curl 根路径都超时；换 ThreadingHTTPServer 后 load 45ms、fetch 全 2ms）。
