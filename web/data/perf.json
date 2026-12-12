@@ -154,45 +154,6 @@
   },
   "llm": "Inkling 2 Small"
  },
- "ernie-5-5-flash-preview": {
-  "general": {
-   "mu": 54.38,
-   "lo": 51.8,
-   "hi": 56.95,
-   "games": 13
-  },
-  "reasoning": {
-   "mu": 53.08,
-   "lo": 50.19,
-   "hi": 55.96,
-   "games": 10
-  },
-  "math": {
-   "mu": 38.72,
-   "lo": 30.53,
-   "hi": 46.91,
-   "games": 1
-  },
-  "code": {
-   "mu": 42.63,
-   "lo": 38.75,
-   "hi": 46.51,
-   "games": 5
-  },
-  "tool_calling": {
-   "mu": 37.4,
-   "lo": 33.64,
-   "hi": 41.16,
-   "games": 6
-  },
-  "agents": {
-   "mu": 41.74,
-   "lo": 39.02,
-   "hi": 44.46,
-   "games": 12
-  },
-  "llm": "ERNIE 5.5 Flash Preview"
- },
  "kimi-k3-1-pro": {
   "general": {
    "mu": 56.17,
@@ -1836,6 +1797,45 @@
    "humanity's-last-exam": 0.502
   },
   "llm": "Kimi K2.5"
+ },
+ "ernie-5-5-flash-preview": {
+  "general": {
+   "mu": 54.38,
+   "lo": 51.8,
+   "hi": 56.95,
+   "games": 13
+  },
+  "reasoning": {
+   "mu": 53.08,
+   "lo": 50.19,
+   "hi": 55.96,
+   "games": 10
+  },
+  "math": {
+   "mu": 38.72,
+   "lo": 30.53,
+   "hi": 46.91,
+   "games": 1
+  },
+  "code": {
+   "mu": 42.63,
+   "lo": 38.75,
+   "hi": 46.51,
+   "games": 5
+  },
+  "tool_calling": {
+   "mu": 37.4,
+   "lo": 33.64,
+   "hi": 41.16,
+   "games": 6
+  },
+  "agents": {
+   "mu": 41.74,
+   "lo": 39.02,
+   "hi": 44.46,
+   "games": 12
+  },
+  "llm": "ERNIE 5.5 Flash Preview"
  },
  "qwen3-14b": {
   "general": {
