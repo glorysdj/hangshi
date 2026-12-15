@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T10:44:13+08:00",
+ "generated": "2026-12-15T09:51:32+08:00",
  "by": "Ice Bear",
  "source": "https://artificialanalysis.ai/models/releases",
  "count": 40,
@@ -278,8 +278,8 @@
    "date": "2026-10-16"
   },
   {
-   "key": "deepseek-v4-1-flash",
-   "label": "DeepSeek V4.1-Flash (552B)",
+   "key": "deepseek-v4-1-flash-1017",
+   "label": "DeepSeek-V4.1-Flash-1017 (552B)",
    "family": "deepseek",
    "totalB": 552.0,
    "activeB": 17.8,

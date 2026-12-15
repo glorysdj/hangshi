@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T20:53:51+00:00",
-  "by": "GitHub Action",
+  "generated": "2026-12-15T01:58:53+00:00",
+  "by": "Ice Bear",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
     "frameworks[]": "repo / short / url + 五块，每块 {evidence, items[]}",
@@ -16,7 +16,7 @@
       "short": "vllm",
       "url": "https://github.com/vllm-project/vllm",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-14）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2026-12-15）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.35.0",
@@ -172,7 +172,7 @@
         "cadence": "~biweekly（约每 2 周一版 minor，patch 见缝插针；近 30 版间隔中位数 11 天）"
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-14）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-15）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#42770",
@@ -257,7 +257,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-14）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-15）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -358,7 +358,7 @@
         ]
       },
       "roadmap": {
-        "evidence": "vLLM 官方季度 roadmap issue #61024（Q4 2026，2026-10-10 开）· status 按正文 [x]/[ ] 勾选推断（[x]=done，[ ]=planned）· Q3 见 #48168 · 采集于 2026-12-12",
+        "evidence": "统计口径:各季度总纲 issue 顶层 checkbox 条目 — Q1 2026 #32455(2026-01-16 开、04-13 关)· Q2 2026 #39749(04-13 开、07-09 关)· Q3 2026 #48168(07-09 开、10-10 关)· Q4 2026 #61024(10-10 开,进行中)。theme 按 issue 内 ### SIG 分区归并(CI/构建/发布、Core、LSS 等)。下方 items 列表仍是 Q4 2026 人工精选(出处 #61024,正文勾选推断)。2027 Q1 总纲未发布(按季度节奏预计 2027-01 开),下次更新补。采集于 2026-12-12",
         "items": [
           {
             "time": "2026 Q4",
@@ -432,7 +432,360 @@
             "status": "planned",
             "url": "https://github.com/vllm-project/vllm/issues/58990"
           }
-        ]
+        ],
+        "stats": {
+          "axis": [
+            "2026 Q1",
+            "2026 Q2",
+            "2026 Q3",
+            "2026 Q4",
+            "2027 Q1"
+          ],
+          "quarters": [
+            {
+              "q": "2026 Q1",
+              "total": 67,
+              "done": 15,
+              "planned": 50,
+              "dropped": 2
+            },
+            {
+              "q": "2026 Q2",
+              "total": 57,
+              "done": 17,
+              "planned": 40,
+              "dropped": 0
+            },
+            {
+              "q": "2026 Q3",
+              "total": 35,
+              "done": 18,
+              "planned": 17,
+              "dropped": 0
+            },
+            {
+              "q": "2026 Q4",
+              "total": 56,
+              "done": 13,
+              "planned": 43,
+              "dropped": 0
+            },
+            null
+          ],
+          "matrix": [
+            {
+              "theme": "Core",
+              "cells": [
+                {
+                  "total": 12,
+                  "done": 2,
+                  "planned": 10,
+                  "dropped": 0
+                },
+                {
+                  "total": 7,
+                  "done": 4,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                {
+                  "total": 7,
+                  "done": 5,
+                  "planned": 2,
+                  "dropped": 0
+                },
+                {
+                  "total": 7,
+                  "done": 5,
+                  "planned": 2,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "LSS 大规模服务",
+              "cells": [
+                {
+                  "total": 8,
+                  "done": 2,
+                  "planned": 5,
+                  "dropped": 1
+                },
+                {
+                  "total": 8,
+                  "done": 3,
+                  "planned": 5,
+                  "dropped": 0
+                },
+                {
+                  "total": 8,
+                  "done": 5,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                {
+                  "total": 5,
+                  "done": 3,
+                  "planned": 2,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "CI/构建/发布",
+              "cells": [
+                {
+                  "total": 7,
+                  "done": 4,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                {
+                  "total": 9,
+                  "done": 0,
+                  "planned": 9,
+                  "dropped": 0
+                },
+                {
+                  "total": 4,
+                  "done": 1,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                {
+                  "total": 8,
+                  "done": 0,
+                  "planned": 8,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "量化",
+              "cells": [
+                {
+                  "total": 5,
+                  "done": 1,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                {
+                  "total": 6,
+                  "done": 4,
+                  "planned": 2,
+                  "dropped": 0
+                },
+                {
+                  "total": 3,
+                  "done": 1,
+                  "planned": 2,
+                  "dropped": 0
+                },
+                {
+                  "total": 7,
+                  "done": 3,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "torch.compile",
+              "cells": [
+                {
+                  "total": 7,
+                  "done": 3,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                {
+                  "total": 12,
+                  "done": 0,
+                  "planned": 12,
+                  "dropped": 0
+                },
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "theme": "投机解码",
+              "cells": [
+                {
+                  "total": 2,
+                  "done": 1,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 4,
+                  "done": 4,
+                  "planned": 0,
+                  "dropped": 0
+                },
+                {
+                  "total": 6,
+                  "done": 5,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 6,
+                  "done": 0,
+                  "planned": 6,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "多模态/Omni",
+              "cells": [
+                {
+                  "total": 2,
+                  "done": 1,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 5,
+                  "done": 0,
+                  "planned": 5,
+                  "dropped": 0
+                },
+                {
+                  "total": 4,
+                  "done": 0,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                {
+                  "total": 4,
+                  "done": 0,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "模型性能",
+              "cells": [
+                {
+                  "total": 4,
+                  "done": 0,
+                  "planned": 3,
+                  "dropped": 1
+                },
+                {
+                  "total": 3,
+                  "done": 2,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 2,
+                  "done": 1,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 5,
+                  "done": 2,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "社区/项目运营",
+              "cells": [
+                {
+                  "total": 12,
+                  "done": 0,
+                  "planned": 12,
+                  "dropped": 0
+                },
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "theme": "RL 生态",
+              "cells": [
+                {
+                  "total": 4,
+                  "done": 0,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                {
+                  "total": 3,
+                  "done": 0,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                {
+                  "total": 1,
+                  "done": 0,
+                  "planned": 1,
+                  "dropped": 0
+                },
+                {
+                  "total": 3,
+                  "done": 0,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "前端/API",
+              "cells": [
+                {
+                  "total": 4,
+                  "done": 1,
+                  "planned": 3,
+                  "dropped": 0
+                },
+                null,
+                null,
+                {
+                  "total": 4,
+                  "done": 0,
+                  "planned": 4,
+                  "dropped": 0
+                },
+                null
+              ]
+            },
+            {
+              "theme": "硬件(AMD)",
+              "cells": [
+                null,
+                null,
+                null,
+                {
+                  "total": 7,
+                  "done": 0,
+                  "planned": 7,
+                  "dropped": 0
+                },
+                null
+              ]
+            }
+          ],
+          "note": "完成/条目数;[x]=done、[ ]=planned、划线=dropped(计入条目数)。Q4 2026 进行中,完成数以抓取日为准。2027 Q1 总纲未发布,留空待下次更新。"
+        }
       },
       "features": {
         "evidence": "各版本官方 release notes 的 Highlights / TL;DR 段人工摘录（每版 5-6 条），日期为 GitHub release 日期 · 采集于 2026-12-12",
