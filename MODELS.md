@@ -45,7 +45,7 @@
 | DeepSeek-V4.1-Flash-1214 (552B) | deepseek | `models/deepseek/deepseek-v4-1-flash-1214` | ✓ |
 | Domyn Edge (3.93B) | domyn | `models/domyn/domyn-edge-3-93b` | ✓ |
 | Antares (1B) | fdtn | `models/fdtn/antares-1b` | ✓ |
-| DiffusionGemma-it (26B-A4B) | gemma | `models/gemma/diffusion-gemma-26b-a4b-it` | — |
+| DiffusionGemma-it (26B-A4B) | gemma | `models/gemma/diffusion-gemma-26b-a4b-it` | ✓ |
 | Gemma 4 (12B) | gemma | `models/gemma/gemma-4-12b` | ✓ |
 | Gemma 4 (26B-A4B) | gemma | `models/gemma/gemma-4-26b-a4b` | ✓ |
 | Gemma 4 (31B) | gemma | `models/gemma/gemma-4-31b` | ✓ |
