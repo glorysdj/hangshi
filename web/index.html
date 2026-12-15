@@ -244,6 +244,33 @@
   .fa-date { font-variant-numeric:tabular-nums; color:var(--text-secondary); }
   .fa-hint { background:var(--surface-1); border:1px dashed var(--axis); border-radius:10px;
              padding:16px 18px; font-size:13px; color:var(--text-secondary); line-height:1.7; }
+  /* ---- roadmap 五季热力图 ---- */
+  .viz-root { --rm1:#dcebe7; --rm2:#b5d5cd; --rm3:#87bfb3; --rm4:#4d9c8f; --rm5:#14675f; }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      --rm1:#22332f; --rm2:#2c4a45; --rm3:#3d6f66; --rm4:#46a396; --rm5:#6fbcb0; }
+  }
+  .rm-wrap { overflow-x:auto; margin:2px 0 8px; }
+  svg.rm { min-width:470px; display:block; }
+  .rm text { font-size:10.5px; fill:var(--text-primary); }
+  .rm .rm-th { font-weight:600; }
+  .rm .rm-sub { fill:var(--text-secondary); font-size:9.5px; }
+  .rm .rm-cell { stroke:none; }
+  .rm .rm-s1 { fill:var(--rm1); } .rm .rm-s2 { fill:var(--rm2); } .rm .rm-s3 { fill:var(--rm3); }
+  .rm .rm-s4 { fill:var(--rm4); } .rm .rm-s5 { fill:var(--rm5); }
+  .rm .rm-s5 text { fill:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .rm .rm-s4 text,
+    :root:where(:not([data-theme="light"])) .rm .rm-s5 text { fill:#101317; }
+  }
+  .rm .rm-none rect { fill:none; stroke:var(--grid); } .rm .rm-none text { fill:var(--text-secondary); }
+  .rm .rm-pend rect { fill:none; stroke:var(--axis); stroke-dasharray:4 3; }
+  .rm .rm-pend text { fill:var(--text-secondary); }
+  .rm .rm-track { fill:var(--grid); } .rm .rm-bar { fill:var(--accent); }
+  .rm .rm-sum { fill:var(--text-secondary); }
+  .rm-legend { display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:10.5px;
+               color:var(--text-secondary); margin:0 0 8px; }
+  .rm-legend i { display:inline-block; width:14px; height:10px; border-radius:2px; }
 </style>
 </head>
 <body class="viz-root">
@@ -2852,6 +2879,57 @@ if(!D.frameworks || !D.frameworks.length){
   return;
 }
 
+// roadmap 五季热力图：行=SIG 主题，列=季度，格=完成/条目数，色深=条目数
+function roadmapChart(st){
+  if(!st || !st.matrix || !st.matrix.length) return '';
+  const AX=st.axis||[], Q=st.quarters||[], M=st.matrix;
+  const LW=120, CW=64, CH=30, GAP=4, RH=CH+GAP, TOP=28, BOT=54, RW=46;
+  const W=LW+AX.length*CW+RW, H=TOP+M.length*RH+BOT;
+  const bucket=t => t>=9?5 : t>=7?4 : t>=5?3 : t>=3?2 : 1;
+  const cellX=i => LW+i*CW+2, cellW=CW-4;
+  let s=`<svg class="rm" viewBox="0 0 ${W} ${H}" role="img" aria-label="季度 roadmap 热力矩阵：主题×季度，格内完成/条目数">`;
+  AX.forEach((q,i)=>{ s+=`<text x="${LW+i*CW+CW/2}" y="14" text-anchor="middle" class="rm-th">${esc(q)}</text>`; });
+  M.forEach((row,r)=>{
+    const y=TOP+r*RH;
+    s+=`<text x="${LW-8}" y="${y+CH/2+3.5}" text-anchor="end">${esc(row.theme)}</text>`;
+    let sum=0;
+    (row.cells||[]).forEach((c,i)=>{
+      if(c && Q[i]){
+        sum+=c.total;
+        const b=bucket(c.total);
+        s+=`<g class="rm-s${b}"><rect class="rm-cell" x="${cellX(i)}" y="${y+2}" width="${cellW}" height="${CH-4}" rx="4"/>`
+         + `<text x="${LW+i*CW+CW/2}" y="${y+CH/2+3.5}" text-anchor="middle">${c.done}/${c.total}</text>`
+         + `<title>${esc(row.theme)} · ${esc(AX[i]||'')}：共 ${c.total} 项（完成 ${c.done}、进行 ${c.planned||0}`
+         + (c.dropped?`、砍掉 ${c.dropped}`:'') + `）</title></g>`;
+      } else if(!Q[i]){ /* 未发布季度的空格子在整列块里画 */ }
+      else s+=`<g class="rm-none"><rect x="${cellX(i)}" y="${y+2}" width="${cellW}" height="${CH-4}" rx="4"/>`
+           + `<text x="${LW+i*CW+CW/2}" y="${y+CH/2+3.5}" text-anchor="middle">—</text></g>`;
+    });
+    s+=`<text class="rm-sum" x="${LW+AX.length*CW+8}" y="${y+CH/2+3.5}">Σ${sum}</text>`;
+  });
+  // 未发布季度：整列虚线框 + 居中说明
+  Q.forEach((qq,i)=>{ if(!qq){
+    const x=LW+i*CW+2, h=M.length*RH-4;
+    s+=`<g class="rm-pend"><rect x="${x}" y="${TOP+2}" width="${cellW}" height="${h}" rx="4"/>`
+     + `<text x="${LW+i*CW+CW/2}" y="${TOP+h/2}" text-anchor="middle" transform="rotate(-90 ${LW+i*CW+CW/2} ${TOP+h/2})">未发布 · 待更新</text></g>`;
+  }});
+  // 季度合计行：完成/总数 + 完成率条
+  const by=TOP+M.length*RH+14;
+  s+=`<text class="rm-sub" x="${LW-8}" y="${by+9}" text-anchor="end">季度合计</text>`;
+  Q.forEach((qq,i)=>{
+    const cx=LW+i*CW+CW/2;
+    if(qq){
+      const pct=Math.round(qq.done/qq.total*100);
+      s+=`<rect class="rm-track" x="${LW+i*CW+7}" y="${by}" width="${CW-14}" height="5" rx="2.5"/>`
+       + `<rect class="rm-bar" x="${LW+i*CW+7}" y="${by}" width="${(CW-14)*qq.done/qq.total}" height="5" rx="2.5"/>`
+       + `<text class="rm-sub" x="${cx}" y="${by+18}" text-anchor="middle">${qq.done}/${qq.total} 条 · ${pct}%</text>`;
+    } else s+=`<text class="rm-sub" x="${cx}" y="${by+9}" text-anchor="middle">?</text>`;
+  });
+  s+='</svg>';
+  const sw=[1,2,3,4,5].map(b=>`<i class="rm-s${b}" style="background:var(--rm${b})"></i>`).join('');
+  return `<div class="rm-wrap">${s}</div><div class="rm-legend">格内 = 完成/条目数 ${sw} 色深 = 条目数 0→12+${st.note?` · ${esc(st.note)}`:''}</div>`;
+}
+
 const link = it => it.url ? `<a href="${esc(it.url)}" target="_blank">${esc(it.title)}</a>` : esc(it.title);
 const ev = blk => blk && blk.evidence ? `<div class="fa-ev">出处：${esc(blk.evidence)}</div>` : '';
 const list = (blk, render) => {
@@ -2876,6 +2954,7 @@ for(const fw of D.frameworks){
     + `</div>`
     + '<div class="fa-secs">'
     + `<div class="fa-sec"><h4>① Roadmap</h4>`
+      + roadmapChart(fw.roadmap && fw.roadmap.stats)
       + list(fw.roadmap, it => `<span class="fa-date">${esc(it.time||'?')}</span> · ${link(it)}`
         + ` <span class="fa-chip">${esc(it.status||'?')}</span>`) + ev(fw.roadmap) + '</div>'
     + `<div class="fa-sec"><h4>② RFC 讨论</h4>`
