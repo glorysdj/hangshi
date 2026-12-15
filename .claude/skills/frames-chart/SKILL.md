@@ -1,11 +1,11 @@
 ---
 name: frames-chart
-description: 行什「框架图」tab（Tab 3，开源推理框架 GitHub stars × 时间双图）的创建与更新——gen_frames_data.py 双源数据（GitHub API + Wayback + star-history 重建）、加框架的三处同步、颜色槽/表格/手动上图规则、验收与坑。Use when 新增/更新框架图里的框架或 stars 数据、修框架图显示问题、回答"框架图多久没更新/颜色怎么对不上"。
+description: 行什「框架图」tab（Tab 3，开源推理框架 GitHub stars × 时间三图）的创建与更新——gen_frames_data.py 双源数据（GitHub API + Wayback + star-history 重建）、加框架的三处同步、颜色槽/表格/手动上图规则、验收与坑。Use when 新增/更新框架图里的框架或 stars 数据、修框架图显示问题、回答"框架图多久没更新/颜色怎么对不上"。
 ---
 
 # 行什 · 框架图（frames-chart）
 
-Tab 3 = GitHub stars × 时间折线，拆两张 SVG（**≥10k ⭐ 每 20k 一档 / <10k ⭐ 每 1k 一档**，一档基础高 `HB=58`；`yscale()` 里按可见系列数自动拉高 `stepH=max(HB,(n×17+12)/档数)`——线尾标注避让是 17px/条，系列一多（66 仓全景时小图 54 条）58/档装不下，会成片重叠，必须保证净高 ≥ n×17）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**宽度动态：`segT=segQ=max(200,(hangshiAvail()−L−R)/7)`，与谱系图同一公式**（Tab 3 `L=50, R=270`，Tab 1 `L=170, R=30`，两边 L+R 不同但保底总宽同 1720 → 六图永远同宽，见已知坑 6），图例点击过滤、线尾直接标注（`R=270` = 右侧纵坐标刻度列 ~40 + "名字+当前 ⭐"列，标注 x 钉死在 `L+spanX+56`——曲线收在"今天"不在右缘，跟端点走会撞刻度列）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
+Tab 3 = GitHub stars × 时间折线，拆三张 SVG（**≥10k ⭐ 每 20k 一档 / 2k–10k ⭐ 每 1k 一档 / <2k ⭐ 每 500 一档**——<2k 单独一张是 glorysdj 2026-12-15 全景扫描后定的；一档基础高 `HB=58`；`yscale()` 里按可见系列数自动拉高 `stepH=max(HB,(n×17+12)/档数)`——线尾标注避让是 17px/条，系列一多（66 仓全景时小图 54 条）58/档装不下，必须保证净高 ≥ n×17。**<1k ⭐ 小仓上小图有门槛**（glorysdj 2026-12-15）：只画「与 Intel/Arc 有关」(`INTEL_ARC` 人工集合) 或「近30天涨星≥100」(`FAST30`，`g30()` 从 history 算) 的；≥1k 照旧全画、手动系列照画；被挡的小仓不上图例、只留在表格。294 仓全景下小图 51 条线（挡掉 187 条）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**宽度动态：`segT=segQ=max(200,(hangshiAvail()−L−R)/7)`，与谱系图同一公式**（Tab 3 `L=50, R=270`，Tab 1 `L=170, R=30`，两边 L+R 不同但保底总宽同 1720 → 六图永远同宽，见已知坑 6），图例点击过滤、线尾直接标注（`R=270` = 右侧纵坐标刻度列 ~40 + "名字+当前 ⭐"列，标注 x 钉死在 `L+spanX+56`——曲线收在"今天"不在右缘，跟端点走会撞刻度列）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
 
 ## 数据管线
 
@@ -47,6 +47,7 @@ web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],
 - **手动上图**（页面右下角输入框）：`normRepo` 归一 → GitHub API 验证存在 → 拉 star-history SVG 现场重建 history → 追加系列标 `user:true`，画**虚线**（`stroke-dasharray 7 4`）；存 `localStorage['hangshi.framesUser']`，刷新自动重加。这是访客临时行为，**不落库**；要永久收录走 Step 1。
 - 手动系列 API 限额：浏览器直连 api.github.com 60/小时/IP，403 时报"限额稍后再试"。
 - 表格 hover 行 → 图上高亮（`setHl`）；`frames.json` 缺失时图例区直接提示先跑脚本。
+- **小图门槛**：`makeChart(svgId, lo, hi, step, keep)` 第 5 参 = 区间外附加过滤，小图传 `smallKeep`；`INTEL_ARC` 集合（小写 repo）= 逐仓核对 GitHub description/topics/README 后人工圈定（Arc Pro/Battlemage/SYCL 引擎、OpenVINO/Intel 官方、Intel Core Ultra NPU；只提 "x86 / Intel Mac / intelligent" 不算）。新加 Arc 相关仓进 REPOS 时**记得同步进这个集合**；仓涨过 1k 自动进门槛外照画，不用摘。
 
 ## Step 4 · 验收
 
@@ -54,16 +55,17 @@ web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],
 python3 -I tooling/gen_frames_data.py            # 每仓打印 pts 数/stars/created；注意 WARN
 python3 -I - <<'EOF'  # frames_meta.json 覆盖所有 REPOS、字段无编造（evidence 有文件名）
 ```
-本地预览 `cd web && python3 -m http.server 8021`；无头断言：两图系列数 = repos 数、两图 `width` = 谱系图 `width`（动态等宽：1920 视口 1822，保底 1720）、右侧刻度列存在（`text.tick` 有 x>L+spanX 的镜像）、线尾 `flab` 的 bbox.x ≥ L+spanX+40（不压刻度列）、线尾 label `getBBox` 零溢出零重叠（图比视口宽会横向滚动，与谱系图同款，属预期）、图例过滤点击不报错（线数减少）、`#genline-frames` 有时间戳、console 无 error。参考脚本 `/tmp/chk_frames.py`。
+本地预览 `cd web && python3 -m http.server 8021`；无头断言：三图系列数之和 = 图例 chip 数 = repos 数 −（被 <1k 门槛挡掉的小仓数，`smallKeep` 口径）、三图 `width` = 谱系图 `width`（动态等宽：1920 视口 1822，保底 1720）、右侧刻度列存在（`text.tick` 有 x>L+spanX 的镜像）、线尾 `flab` 的 bbox.x ≥ L+spanX+40（不压刻度列）、线尾 label `getBBox` 零溢出零重叠（图比视口宽会横向滚动，与谱系图同款，属预期）、图例过滤点击不报错（线数减少）、`#genline-frames` 有时间戳、console 无 error。参考脚本 `/tmp/chk_frames.py`。
 
 ## 已知坑
 
 1. `ORDER` 忘小写 → 该库颜色漂到手动槽位；`REPOS` 加了没加 `ORDER` 同理。两处成对改。
 2. Wayback 在本机（大陆网络）经常拿不到 → 全靠 star-history 重建（历史点全 ≈），不算 bug；CI 容器里能拿到，历史精度会更高。
-3. star-history 对新建库/极小库可能只给 1 个 x 刻度 → `parse_ticks` 有回退锚点（右缘 px=700=today），彻底无刻度则 created→today 线性；重建失败该仓会 `SKIP` 打 stderr，页面少一条线。
+3. star-history 对新建库/极小库可能只给 1 个 x 刻度 → `parse_ticks` 有回退锚点（右缘 px=700=today），彻底无刻度则 created→today 线性；刻度轴退化（t1==t2 / px1==px2，如单刻度正压在右锚上）也会退回线性锚点（2026-12-15 补，gpustack/shimmy/xllm 曾因这被 SKIP）；重建真失败该仓才 `SKIP` 打 stderr，页面少一条线。
 4. 表格四栏 `?` 不是 bug，是"README 未明文"的诚实标注；想消掉去读该仓 README/docs 补 evidence。
 5. `history` 里日期升序、首点恒 `[created, 0]`、末点恒 `[today, 精确]`——页面几何假设如此，改格式两边都要动。
 7. **`gh` 不在 PATH → 全员 SKIP 且 frames.json 被写成 `repos:[]`、退出码仍是 0**（2026-12-12 本地踩坑：SKIP 行打 `No such file or directory: 'gh'`）。脚本已加 `gh_bin()` 兜底（退到 `~/glorysdj/bin/gh`，同 gen_frame_analysis）。手动重跑后 commit 前必查 `repos` 条数 ≈ REPOS 数；写坏了 `git checkout -- web/data/frames.json` 恢复。：Tab 1 / Tab 3 各自 `setSeg()`，同一公式 `segT=max(200,(hangshiAvail()−L−R)/7)`，探针 `hangshiAvail()` 声明在第一个 `<script>` 顶部共用。唯一要守的不变量：**两 tab 保底总宽相同（现 1720）**——两边 L+R 不同（Tab1 200 / Tab3 320），正常态 W=容器宽自动相等，保底态靠同一个 `max(1720, avail)` 下限相等。框架图右侧纵坐标列保留（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）。历史教训（固定常数年代）：180 → 谱系图改 323.433 时框架图一度落后 1462 宽。
+8. **`yr0` 必须钳在 ≥2023**（2026-12-15 踩坑）：x 轴按"2023–25 按年 + 2026 按季度 = 7 段"布局；REPOS 里出现 2019–2022 建库的（OpenNMT/CTranslate2/textgen 等）时，动态 `yr0=min(最早建库年)` 会把段数撑到 11 → `spanX=11×seg` 而等宽公式按 7 段算，三图变 2520、谱系图仍 1720，六图同宽当场破。已改成 `Math.max(2023, …)` 钳住 + `clipPath`（`svgId+'-clip'` 矩形 = 绘图区）裁掉 2023 前的曲线段。加老仓库进 REPOS 不用再动这里。
 
 ## 提交规范
 
