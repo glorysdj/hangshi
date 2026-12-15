@@ -19,6 +19,10 @@ Tab 4 = 对 glorysdj 指定的框架逐个做五块分析，**框架一个一个
 
 每个块的 `evidence` 记出处与抓取日期。roadmap/features 没整理时页面显示 `?（未整理）`，不算 bug。
 
+## roadmap.stats（五季热力图，人工）
+
+`roadmap.stats = {axis, quarters[], matrix[{theme,cells[]}], note}`：行=SIG 主题（issue 内 `###` 分区归并）、列=最近 5 个季度、格=`{total,done,planned,dropped}`；某季没设该主题 → cell `null`（页面画 `—`）；季度总纲未发布 → `quarters` 该项 `null`（页面画整列虚线「未发布 · 待更新」，如 vLLM 2027 Q1，开了 issue 再补）。口径：只数总纲 issue 顶层 `- [ ]` 条目（嵌套子条目不计），`[x]`=done、划线 `~~x~~`=dropped。vLLM 四季总纲：#32455(Q1)/#39749(Q2)/#48168(Q3)/#61024(Q4)。页面渲染函数 `roadmapChart()`（index.html Tab 4），色阶变量 `--rm1..--rm5` 浅/暗各一套，格内文字对比已核（浅 s1–4 深墨/s5 白墨；暗 s1–3 浅墨/s4–5 深墨）。刷新 stats：重抓四 issue 正文 → 解析顶层 checkbox → 只更新 stats 与 evidence，items 精选列表不动。
+
 ## 加一个框架（glorysdj 指定后）
 
 1. `python3 -I tooling/gen_frame_analysis.py <owner/repo>` → 建条目 + 填 auto 三块（脚本**只覆盖 releases/rfc/hot**，人工字段不动）。
