@@ -2404,7 +2404,15 @@ const ORDER = ["vllm-project/vllm","sgl-project/sglang","niko1221/strata","justv
   "ai-dynamo/dynamo","llm-d/llm-d","mit-han-lab/evolvinginfra","simplexai-labs/polystrata",
   "antirez/ds4","incoai/splash","gufo-org/gufo",
   "jundot/omlx","magnitudedev/magnitude","jesdga95/basalt",
-  "opensetlabs/openset-llm","luce-org/lucebox","openlake-project/openlake"];
+  "opensetlabs/openset-llm","luce-org/lucebox","openlake-project/openlake",
+  "fareedkhan-dev/kimi-k3-in-c","drumih/turbo-fieldfare","raullenchai/rapid-mlx","covex-code/covex-neuron",
+  "youssofal/mtplx","wici-ai/inferssd","nace-ai/kapitsa","staylamebro/backburner","runanywhereai/trnrt",
+  "peonist-ai/halogen-flash-server","peonist-ai/halogen-server","jjang-ai/mlxstudio","warpfront/hipfire",
+  "pegainfer-project/pegainfer","avarok-cybersecurity/atlas","prabanta-dev/janas","zhongkaifu/tensorsharp",
+  "carloslfu/slotstream","ekzhang/resin","zengxiao-he/tessera","brontoguana/krasis","sfumato-ai/tela",
+  "sfumato-ai/seppia","enwove/flyx","veloresearch/kinetic","justrach/nanoattention","tensorfish/squid5090",
+  "landpai/cwick","zyora-dev/zse","giannisanni/pulsar","satellitedown/qwengine","infermatrixlab/vllm-rlt",
+  "modelplaneai/modelplane","sandermage/sndr_core_engine"];
 let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
@@ -2462,18 +2470,21 @@ function makeChart(svgId, big){
   const step = big ? 20000 : 1000;
   const inG = r => big ? r.stars >= 10000 : r.stars < 10000;
   const members = () => repos.map((r,i)=>({r,i})).filter(o=>inG(o.r));
-  let top=0, plotH=0, W=0, H=0;
+  let top=0, plotH=0, W=0, H=0, stepH=HB;
   function yscale(){
     const ms = members();
     const maxS = ms.length ? Math.max(...ms.map(o=>o.r.stars)) : step;
     top = 0; while(top <= maxS) top += step;
-    plotH = top/step*HB;
+    // 线尾标签避让需要 17px/条：系列多时自动拉高一档高度，保证标签零重叠（全景扫描 66 仓后小图必需）
+    const nVis = ms.filter(o=>vis[o.i]).length;
+    stepH = Math.max(HB, (nVis*17+12)/(top/step));
+    plotH = top/step*stepH;
     W = L+spanX+R; H = T+plotH+BOT;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   }
   const y = v => { v = Math.max(0, Math.min(v, top));
-    return T + plotH - v/step*HB; };
+    return T + plotH - v/step*stepH; };
   const cross = el('line',{y1:T,y2:T,stroke:'var(--text-secondary)','stroke-width':1,
     'stroke-dasharray':'3 3', visibility:'hidden'});
   let dots = [];
