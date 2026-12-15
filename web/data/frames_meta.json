@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T02:34:41+00:00",
- "source": "四栏为结论短句（2026-12-08 采集，只认各仓 README 或官方 docs 明文；README 没写的会去读 docs 补齐，出处文件写在 evidence）。README 未明文标 \"?\"。当前 ⭐ 走 frames.json 每日刷新。",
+ "generated": "2026-12-15T08:09:29+00:00",
+ "source": "四栏为结论短句（2026-12-08 采集，只认各仓 README 或官方 docs 明文；README 没写的会去读 docs 补齐，出处文件写在 evidence）。README 未明文标 \"?\"。当前 ⭐ 走 frames.json 每日刷新；294 仓元数据逐仓 README/API 明文回填，228 新仓 evidence 带 README:行号引证，未明文一律 \"?\"",
  "meta": [
   {
    "repo": "vllm-project/vllm",
@@ -1663,6 +1663,4709 @@
     "origin": "L161: \"A **drop-in runtime patcher** for vLLM. It pins to a specific vLLM nightly commit\"; L168–169: \"It is **not** a fork of vLLM, a quantizer, a new inference engine, or a training framework.\"; L606–607: \"**vLLM** — the upstream engine SNDR Core patches. Genesis is an overlay, not a fork\"; L587: \"Vendored upstream kernel source (a curated subset of TurboMind's int4 grouped-MoE GEMM…)\"; gh api fork=false",
     "models": "L8–9: \"**Qwen3.6** (7B · 27B · 35B-A3B) and **Gemma 4** (26B · 31B · DiffusionGemma)\"",
     "core_design": "L59–62: \"**Turn a consumer NVIDIA card into a production local-AI server.** SNDR Core transforms the open-source [vLLM] engine *in memory at boot* — no fork, no rebuild\"; L70: \"329 patches across ~23 families\"; L132: \"**~1.5× the tokens/sec of stock vLLM — measured, not projected**\""
+   }
+  },
+  {
+   "repo": "mlc-ai/web-llm",
+   "short": "web-llm",
+   "kind": "engine",
+   "hardware": [
+    "浏览器 · WebGPU"
+   ],
+   "origin": "self-authored（Apache TVM / WebGPU 生态）",
+   "models": [
+    "Llama",
+    "Phi",
+    "Gemma",
+    "Mistral",
+    "Qwen"
+   ],
+   "core_design": "浏览器内完成全部推理不经服务端：WebGPU 加速 + WASM 内实现的 JSON 结构化生成",
+   "evidence": {
+    "hardware": "README:20 'no server support and is accelerated with WebGPU' / :38",
+    "origin": "API fork=false + README:9 关联 MLC-LLM / :540 致谢 TVM Unity 与 WebGPU 社区",
+    "models": "README:44 'Llama 3, Phi 3, Gemma, Mistral, Qwen' + :62-66 Models 列表",
+    "core_design": "README:38 'in-browser ... leverages WebGPU' + :42 'JSON mode ... WebAssembly portion'"
+   }
+  },
+  {
+   "repo": "NVIDIA/TensorRT-LLM",
+   "short": "TensorRT-LLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU · CUDA（Blackwell）"
+   ],
+   "origin": "self-authored（NVIDIA 官方）",
+   "models": [
+    "DeepSeek",
+    "Qwen",
+    "gpt-oss"
+   ],
+   "core_design": "Python API 定义模型 + 常见算子专用 kernel + Python/C++ 双 runtime 编排推理",
+   "evidence": {
+    "hardware": "API description 'inference efficiently on NVIDIA GPUs' + README:11 CUDA 13.5 badge",
+    "origin": "API fork=false + owner=NVIDIA",
+    "models": "README:57 DeepSeek-V4 / :82 DeepSeek-V3.2 / :99 GPT-OSS-120B / :33 Qwen3.5",
+    "core_design": "README:5 'specialized kernels ... efficient runtime ... pythonic framework'"
+   }
+  },
+  {
+   "repo": "gpustack/gpustack",
+   "short": "GPUStack",
+   "kind": "orchestrator",
+   "hardware": [
+    "GPU 集群（NVIDIA CUDA · AMD ROCm · 华为昇腾）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen（内置目录示例）"
+   ],
+   "core_design": "GPU 集群管理器：配置并编排 vLLM/SGLang/TensorRT-LLM 等引擎，按需开 SSH 可达 GPU 实例",
+   "evidence": {
+    "hardware": "README:30 'GPU cluster manager' + topics cuda/rocm/ascend/mindie",
+    "origin": "API fork=false",
+    "models": "README:166 'Select the Qwen3.5-0.8B model from ... available models'",
+    "core_design": "README:30-34 'configures and orchestrates inference engines — vLLM, SGLang, TensorRT-LLM' + Multi-Cluster"
+   }
+  },
+  {
+   "repo": "Michael-A-Kuykendall/shimmy",
+   "short": "shimmy",
+   "kind": "engine",
+   "hardware": [
+    "WebGPU（任意 GPU）",
+    "Apple M1 Metal（认证）· NVIDIA WSL Vulkan"
+   ],
+   "origin": "self-authored（不用 llama.cpp）",
+   "models": [
+    "Qwen3",
+    "Llama 3.2"
+   ],
+   "core_design": "单二进制纯 Rust/WGSL 的本地 GGUF 推理服务器（OpenAI 兼容），平台按全 logit 认证测试（198/198）",
+   "evidence": {
+    "hardware": "API description 'Pure-Rust WebGPU ... runs on any GPU' + README:62 'Apple M1 ... Metal / NVIDIA/WSL Vulkan'",
+    "origin": "API description 'No Python. No llama.cpp.' + fork=false",
+    "models": "README:53 'Qwen3-0.6B/Qwen3-1.7B and Llama 3.2 3B Q4_K_M'",
+    "core_design": "README:8 'Local GPU inference — Rust/WGSL' + :62 '198/198 full-logit comparisons'"
+   }
+  },
+  {
+   "repo": "ModelTC/LightLLM",
+   "short": "LightLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（OpenAI Triton）"
+   ],
+   "origin": "self-authored（ModelTC）",
+   "models": [
+    "DeepSeek",
+    "Qwen"
+   ],
+   "core_design": "轻量 Python 推理/serving 框架，主打高速与易扩展（H200 单机跑出最快 DeepSeek-R1）",
+   "evidence": {
+    "hardware": "README:31 'single H200 machine' + topics openai-triton",
+    "origin": "API fork=false + org ModelTC",
+    "models": "README:31 'fastest DeepSeek-R1' / :60 'LightLLM+Qwen3-8B'",
+    "core_design": "API description 'lightweight design, easy scalability, and high-speed performance'"
+   }
+  },
+  {
+   "repo": "PaddlePaddle/FastDeploy",
+   "short": "FastDeploy",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU",
+    "昆仑芯 XPU",
+    "海光 DCU",
+    "天数智芯 GPU",
+    "燧原 GCU",
+    "沐曦 GPU",
+    "Intel Gaudi"
+   ],
+   "origin": "self-authored（基于 PaddlePaddle）",
+   "models": [
+    "ERNIE",
+    "Qwen",
+    "DeepSeek",
+    "PaddleOCR-VL"
+   ],
+   "core_design": "PaddlePaddle 系 LLM/VLM 推理引擎：KV Cache 调度、PD 分离、CUDA Graph、MTP 投机解码、多国产硬件后端",
+   "evidence": {
+    "hardware": "README:49 'NVIDIA GPU、昆仑芯XPU、海光DCU、天数智芯GPU、燧原GCU、沐曦GPU、英特尔Gaudi' + :58",
+    "origin": "API description 'based on PaddlePaddle'",
+    "models": "README:30 Qwen3-VL / :32 DeepSeek V3 与 Qwen3-MoE / :34 ERNIE-4.5-VL 与 PaddleOCR-VL / :36 ERNIE",
+    "core_design": "README:38 '全新的KV Cache调度策略，更多模型支持PD分离和CUDA Graph' + :32 'MTP 投机解码'"
+   }
+  },
+  {
+   "repo": "thu-pacman/chitu",
+   "short": "chitu",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（旗舰到旧款）",
+    "华为昇腾 910B",
+    "沐曦",
+    "海光",
+    "摩尔线程",
+    "CPU+GPU 异构"
+   ],
+   "origin": "self-authored（清华 thu-pacman）",
+   "models": [
+    "DeepSeek",
+    "Qwen",
+    "GLM",
+    "Kimi"
+   ],
+   "core_design": "多元算力适配 + 全场景可伸缩：FP4 在线转 FP8 算子、CPU+GPU 异构混合实现单卡推 DeepSeek-R1 671B，纯 CPU 到集群均可部署",
+   "evidence": {
+    "hardware": "README:14 '适配摩尔线程' / :27 'NVIDIA ... 也为国产芯片' / :28 '纯 CPU ... 大规模集群' / :16 '适配昇腾、英伟达、沐曦、海光'",
+    "origin": "API fork=false + org thu-pacman",
+    "models": "README:16 '支持 DeepSeek、Qwen、GLM、Kimi 等模型' + :17 GLM-4.5 / :18 Qwen3",
+    "core_design": "README:19 'FP4 在线转 FP8' + :20 'CPU+GPU 异构混合推理 ... 单卡推理 DeepSeek-R1 671B'"
+   }
+  },
+  {
+   "repo": "ddalcu/mlx-serve",
+   "short": "mlx-serve",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon · MLX"
+   ],
+   "origin": "self-authored（Zig 后端 + Swift 前端）",
+   "models": [
+    "Gemma",
+    "DeepSeek"
+   ],
+   "core_design": "Mac 本地多媒体服务器：OpenAI/Anthropic/Ollama 三 API 兼容、免 Python 离线运行，chat/图像/视频/音乐/语音一站",
+   "evidence": {
+    "hardware": "API description 'Native LLM inference server for Apple Silicon' + README:1",
+    "origin": "API description 'Zig backend, Swift frontend' + fork=false",
+    "models": "README:37 'mlx-serve run gemma4' + topics deepseek-v4",
+    "core_design": "README:5 'speaks the OpenAI, Anthropic and Ollama APIs ... runs offline, needs no Python'"
+   }
+  },
+  {
+   "repo": "dphnAI/sonar",
+   "short": "sonar",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA",
+    "AMD ROCm",
+    "Intel XPU",
+    "CPU",
+    "Apple Silicon Metal",
+    "Google TPU"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "连续批处理 + paged KV-cache 管理 + 优化 kernel/量化 + 投机解码 + 分布式 serving（HF 兼容模型）",
+   "evidence": {
+    "hardware": "README:40 'NVIDIA CUDA, AMD ROCm, or CPU ... Apple silicon macOS (Metal)' + :43 'Intel XPU, CPU, Apple silicon, Google TPU'",
+    "origin": "API fork=false",
+    "models": "README:49 'sonar serve Qwen/Qwen3-0.6B'（HF 兼容模型为例）",
+    "core_design": "README:5-8 'continuous batching, paged KV-cache management, optimized kernels, quantization, speculative decoding, and distributed serving'"
+   }
+  },
+  {
+   "repo": "signerlabs/Klee",
+   "short": "Klee",
+   "kind": "client",
+   "hardware": [
+    "Apple Silicon（M1+ · MLX）"
+   ],
+   "origin": "self-authored（Built with ShipSwift）",
+   "models": [
+    "Qwen",
+    "Gemma",
+    "DeepSeek"
+   ],
+   "core_design": "Apple Silicon 本地 4-bit MLX 聊天应用（免云端），按 16–96GB+ 统一内存分档配模型，支持 MCP",
+   "evidence": {
+    "hardware": "README:13 'MLX ... directly on Apple Silicon' + :33 'Apple Silicon (M1 or later)'",
+    "origin": "API description 'Built with ShipSwift' + fork=false",
+    "models": "README:40-43 'Qwen 3.5/3.6、Gemma 4/3、DeepSeek R1' 分档表",
+    "core_design": "README:74 'All models are 4-bit quantized variants from mlx-community' + :40-43 RAM 分档"
+   }
+  },
+  {
+   "repo": "nobodywho-ooo/nobodywho",
+   "short": "NobodyWho",
+   "kind": "engine",
+   "hardware": [
+    "Vulkan · Metal · CUDA · GPU · CPU（跨平台）"
+   ],
+   "origin": "self-authored（基于 llama.cpp）",
+   "models": [
+    "Gemma",
+    "Qwen",
+    "Mistral"
+   ],
+   "core_design": "把 llama.cpp 封装成多平台 SDK（Dart/Python/Swift/Godot/React Native），iOS/Android/Vision Pro/Watch 本地跑任意 GGUF",
+   "evidence": {
+    "hardware": "README:66 'Hardware Vulkan · Metal · CUDA · GPU · CPU' + :76 'GPU-accelerated ... Vulkan or Metal'",
+    "origin": "README:78 'Powered by the wonderful llama.cpp' + fork=false",
+    "models": "README:24 'Gemma, Qwen, Mistral and more' + :130 Qwen3 0.6B 起步",
+    "core_design": "README:63-66 架构 'CORE → llama.cpp text · vision · embeddings' + :80 iOS/Android/Vision Pro/Watch"
+   }
+  },
+  {
+   "repo": "waybarrios/vllm-mlx",
+   "short": "vllm-mlx",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon · Metal（MLX 统一内存）"
+   ],
+   "origin": "self-authored（vLLM 风格的 MLX 实现）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "DeepSeek",
+    "Gemma"
+   ],
+   "core_design": "vLLM 式服务器搬到 Apple Silicon：连续批处理 + paged KV + 前缀缓存 + SSD 分层缓存，单进程同开 OpenAI 与 Anthropic API",
+   "evidence": {
+    "hardware": "README:18 'on Metal with unified memory, no conversion step' + badge Apple Silicon",
+    "origin": "README:3 'vLLM-style' + fork=false",
+    "models": "README:32 Llama-3.2 示例 / :63 Qwen3.8-27B / :74 'Qwen, DeepSeek, Gemma' 解析器",
+    "core_design": "README:18 'continuous batching, paged KV cache, prefix caching, and SSD-tiered cache ... both OpenAI and Anthropic'"
+   }
+  },
+  {
+   "repo": "xLLM-AI/xllm",
+   "short": "xLLM",
+   "kind": "engine",
+   "hardware": [
+    "华为昇腾 NPU A2/A3",
+    "摩尔线程 MUSA S5000",
+    "天数智芯 CoreX BI150 等多元加速器"
+   ],
+   "origin": "self-authored（OpenAtom 基金会托管）",
+   "models": [
+    "GLM",
+    "DeepSeek",
+    "MiniMax",
+    "Qwen"
+   ],
+   "core_design": "面向多元 AI 加速器的 LLM/VLM/DiT 推理引擎，新模型 Day-0 支持",
+   "evidence": {
+    "hardware": "README:64 'Ascend NPU A2, A3' / :66 'Moore Threads GPU MUSA S5000' / :69 'Iluvatar CoreX BI150' + description 'diverse AI accelerators'",
+    "origin": "API description 'hosted in OpenAtom Foundation'",
+    "models": "README:28 GLM-5.3-Flash / :30 MiniMax-M3 / :35 DeepSeek-V4 / :36 GLM-5 均 Day-0",
+    "core_design": "API description 'LLM, VLM and DiT models, optimized for diverse AI accelerators' + README:28-37 Day-0 列表"
+   }
+  },
+  {
+   "repo": "Helldez/BigMoeOnEdge",
+   "short": "BigMoeOnEdge",
+   "kind": "engine",
+   "hardware": [
+    "CPU · 集显 · NPU · 任意厂商 GPU（手机到数据中心）"
+   ],
+   "origin": "self-authored（基于 llama.cpp）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "跑大于内存的 MoE：专家从闪存流式加载 + 热专家缓存，stock llama.cpp 上无损的自适应流式优化器，本地 OpenAI 兼容服务",
+   "evidence": {
+    "hardware": "README:22-23 'from a phone to a datacenter GPU: the CPU alone, an integrated GPU, an NPU, or one or more graphics cards from any vendor'",
+    "origin": "README:24 'It is built on llama.cpp' + fork=false",
+    "models": "README:31 '12 GB Android phone with Qwen3.6-35B-A3B' 案例",
+    "core_design": "API description 'Run MoE models bigger than your RAM ... An adaptive streaming optimizer' + README:31 'experts stream from flash with a 4.2 GiB cache'"
+   }
+  },
+  {
+   "repo": "synchopate/llama-modchip",
+   "short": "ModChip",
+   "kind": "engine",
+   "hardware": [
+    "纯 CPU（AVX-512 / DDR5 / Apple Silicon）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "GLM",
+    "DeepSeek",
+    "Nemotron",
+    "Inkling"
+   ],
+   "core_design": "零 GPU 纯 CPU MoE 推理：MaxQ 三档内存矩阵（16–64GB）、DDR5 权重消除（1-bit W_up 筛查）、RouteCrack 2.0 路由、1-bit LM Head",
+   "evidence": {
+    "hardware": "API description 'Zero-GPU CPU inference ... AVX-512' + topics avx512/apple-silicon",
+    "origin": "API fork=false + README:1 独立引擎名",
+    "models": "README:5 'Qwen4-35B-A3B, GLM-5.3-Flash, DeepSeek-V4 284B, Nemotron-24B/30B & Inkling-2-Mini'",
+    "core_design": "README:6 'DDR5 Weight-Elimination Engine ... live 1-bit W_up screening' + RouteCrack 2.0 + :17 '3-Tier RAM Matrix'"
+   }
+  },
+  {
+   "repo": "GradientHQ/parallax",
+   "short": "Parallax",
+   "kind": "engine",
+   "hardware": [
+    "异构多设备分布式集群（GPU 经 SGLang/vLLM · Mac 经 MLX）"
+   ],
+   "origin": "self-authored（GradientHQ）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "Kimi",
+    "MiniMax",
+    "GLM",
+    "Llama"
+   ],
+   "core_design": "分布式 serving：把模型切到自己任意凑的 AI 集群上跑，GPU 后端复用 SGLang/vLLM，Mac 后端复用 MLX LM",
+   "evidence": {
+    "hardware": "README:48 'GPU backend powered by SGLang and vLLM' / :49 'Mac backend powered by MLX LM' + topics blackwell",
+    "origin": "API fork=false + org GradientHQ",
+    "models": "topics qwen/deepseek/kimi/glm/minimax/llama + README:76 MiniMax-M3 / :64 Qwen/Qwen3.5-0.8B",
+    "core_design": "API description 'distributed model serving framework that lets you build your own AI cluster anywhere'"
+   }
+  },
+  {
+   "repo": "tjake/Jlama",
+   "short": "Jlama",
+   "kind": "engine",
+   "hardware": [
+    "JVM 纯 Java（CPU SIMD · WebGPU 实验性）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Gemma",
+    "Llama",
+    "Mistral",
+    "Qwen",
+    "Granite"
+   ],
+   "core_design": "Java 生态的现代 LLM 推理引擎：SIMD 加速，linux/macos/windows x86_64/aarch64，附 WebGPU 后端",
+   "evidence": {
+    "hardware": "README:43 'WebGPU (optional, experimental)' + topics simd",
+    "origin": "API fork=false + README:1 'A modern LLM inference engine for Java'",
+    "models": "README:17-21 Gemma/Llama/Mistral&Mixtral/Qwen2/IBM Granite",
+    "core_design": "README:1 + :127 'supports linux-x86_64, macos-x86_64/aarch_64, windows-x86_64'"
+   }
+  },
+  {
+   "repo": "jmaczan/tiny-vllm",
+   "short": "tiny-vllm",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（C++/CUDA）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "从零手写 C++/CUDA 的 vLLM 小兄弟：全 CUDA kernel 计算、PagedAttention、连续批处理，附完整教学 course",
+   "evidence": {
+    "hardware": "README:21 'all computation with CUDA kernels' + topics cuda",
+    "origin": "API fork=false",
+    "models": "README:19/97 'Llama 3.2 1B Instruct'",
+    "core_design": "README:3 'build a high performance LLM inference engine with C++ and CUDA ... smaller sibling of vLLM' + :7 'a course where I lead you through'"
+   }
+  },
+  {
+   "repo": "lmstudio-ai/mlx-engine",
+   "short": "mlx-engine",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（Apple MLX）"
+   ],
+   "origin": "self-authored（LM Studio；基于 mlx-lm + Outlines）",
+   "models": [
+    "Llama",
+    "Mistral"
+   ],
+   "core_design": "LM Studio 的 MLX LLM 引擎：基于 Apple MLX mlx-lm 跑 4bit MLX 模型，Outlines 结构化输出",
+   "evidence": {
+    "hardware": "README:7 'Apple MLX LLM Engine for LM Studio' + topics mlx",
+    "origin": "README:17-18 致谢 'mlx-lm - Apple MLX inference engine' / 'Outlines - Structured output'",
+    "models": "README:59/66 示例 Meta-Llama-3.1-8B-Instruct-4bit / Mistral-Small-Instruct-4bit",
+    "core_design": "API description 'LM Studio Apple MLX engine' + README:12 'MLX engine for LM Studio'"
+   }
+  },
+  {
+   "repo": "RustingStudio/RustingStrata",
+   "short": "RustingStrata",
+   "kind": "engine",
+   "hardware": [
+    "CUDA · Vulkan GPU + CPU 混合（溢出专家落 CPU）"
+   ],
+   "origin": "self-authored（纯 Rust，无 C++/ggml）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "GLM",
+    "Gemma",
+    "MiniCPM",
+    "GigaChat"
+   ],
+   "core_design": "纯 Rust GGUF 引擎：大于 VRAM 的 MoE 未驻留专家在 CPU 与 GPU 并行跑，MTP 草稿加速，OpenAI/Anthropic 兼容服务",
+   "evidence": {
+    "hardware": "README:6 'It runs on CUDA and Vulkan' + README:5-6 'Experts that do not fit in VRAM run on the CPU at the same time as the GPU work'",
+    "origin": "README:5 'pure-Rust inference engine' + :6-7 'no C++ build step and no ggml'",
+    "models": "README:9-10 支持列表 Qwen3…Qwen4 / MiniCPM5 / Gemma 4 / DeepSeek-V4.1-Flash / GLM-5.3-Flash / GigaChat 4 等",
+    "core_design": "API description 'Runs models bigger than your VRAM on CUDA and Vulkan, with MTP drafts' + README:7 'OpenAI-compatible server'"
+   }
+  },
+  {
+   "repo": "MoonshotAI/checkpoint-engine",
+   "short": "checkpoint-engine",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA GPU 集群（H2D · CUDA IPC · mooncake P2P）"
+   ],
+   "origin": "self-authored（Moonshot AI）",
+   "models": [
+    "Kimi",
+    "GLM",
+    "Qwen",
+    "DeepSeek"
+   ],
+   "core_design": "RL 权重热更新中间件：in-place 更新推理引擎权重，broadcast+H2D 流水线重叠，1T Kimi-K2 数千 GPU 约 20s",
+   "evidence": {
+    "hardware": "README:4 'across thousands of GPUs' / :23-24 'H2D' + 'CUDA IPC buffer' / :18 'mooncake-transfer-engine to P2P send weights'",
+    "origin": "API org=MoonshotAI fork=false",
+    "models": "README:4 Kimi-K2 / :49 GLM-4.5-Air / :50 Qwen3-235B / :51 DeepSeek-V3.1",
+    "core_design": "API description 'simple middleware to update model weights in LLM inference engines' + README:3 'inplace weight update'"
+   }
+  },
+  {
+   "repo": "vllm-project/speculators",
+   "short": "speculators",
+   "kind": "toolkit",
+   "hardware": [
+    "?"
+   ],
+   "origin": "self-authored（vLLM 项目）",
+   "models": [
+    "Nemotron"
+   ],
+   "core_design": "投机解码草稿模型的训练/评估/存储统一库：训好的 speculator 直接部署到 vLLM 等引擎，无损加速",
+   "evidence": {
+    "hardware": "README 未明说硬件（只说部署到 vLLM 等引擎）",
+    "origin": "API org=vllm-project fork=false",
+    "models": "README:73 示例 NVIDIA-Nemotron-3.5-Super-VL-120B-A12B + DSpark speculator",
+    "core_design": "API description 'unified library for building, evaluating, and storing speculative decoding algorithms for LLM inference in vLLM'"
+   }
+  },
+  {
+   "repo": "efeslab/Nanoflow",
+   "short": "Nanoflow",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA GPU（A100 80GB 实测）"
+   ],
+   "origin": "self-authored（论文原型 arXiv:2408.12757）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "Mixtral"
+   ],
+   "core_design": "吞吐优先的设备内并行：nano-batching 按算子粒度切请求重叠计算/访存/网络 + 设备级流水线按执行单元调度 + 异步 CPU 调度 + KV-cache 主动卸载 SSD",
+   "evidence": {
+    "hardware": "README:80 'We implement NanoFlow on NVIDIA GPUs' + :51 '8xA100 (80GB)'",
+    "origin": "README:7 'Paper' arXiv:2408.12757 + fork=false",
+    "models": "README:20 Llama2/3/3.1 70B·8B + Qwen2 72B / :80 Mixtral 8×7B",
+    "core_design": "README:80 'exploits intra-device parallelism ... nano-batching ... device-level pipeline with execution unit scheduling' + :15 异步 CPU 调度 + :45 KV-cache offload 到 SSD"
+   }
+  },
+  {
+   "repo": "zhihu/ZhiLight",
+   "short": "ZhiLight",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（PCIe 卡重点优化）· AMD GPU（ROCm/HIP）"
+   ],
+   "origin": "self-authored（知乎 + ModelBest）",
+   "models": [
+    "Llama",
+    "DeepSeek"
+   ],
+   "core_design": "面向 PCIe GPU 高度优化的 Llama 系推理引擎，DeepSeek-R1 FP8 块量化/AWQ/GPTQ，支持 DeepSeek-VL2 多模态",
+   "evidence": {
+    "hardware": "README:3 'especially on PCIe-based GPUs' + :47-48 'builds for AMD GPUs through ROCm/HIP'",
+    "origin": "README:3 'developed by Zhihu and ModelBest Inc'",
+    "models": "README:6-9 DeepSeek-V3/R1 FP8·AWQ·GPTQ / DeepSeek-VL2 / LLaMA3.1-3.3",
+    "core_design": "API description 'highly optimized LLM inference acceleration engine for Llama and its variants' + README:3 对 vLLM 的性能优势"
+   }
+  },
+  {
+   "repo": "mukel/llama3.java",
+   "short": "llama3.java",
+   "kind": "engine",
+   "hardware": [
+    "JVM 纯 Java（CPU SIMD）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "单 Java 文件实现 Llama 3/3.1/3.2 推理：自带 GGUF Q4_0/Q8_0 解析与 SIMD 推理",
+   "evidence": {
+    "hardware": "topics java/simd + README:21 'GGUF format parser'",
+    "origin": "API fork=false + README:3 'implemented in a single Java file'",
+    "models": "README:3 Llama 3/3.1/3.2 + README:47-50 Llama-3.2-1B/3B、3.1-8B GGUF",
+    "core_design": "README:3 + :21 GGUF parser，description 'Llama 3+ inference in pure Java'"
+   }
+  },
+  {
+   "repo": "SharpAI/SwiftLM",
+   "short": "SwiftLM",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（MLX Swift / Metal）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "原生 Swift 的 MLX 推理服务器：OpenAI 兼容 API、SSD 流式跑 100B+ MoE、TurboQuant KV 压缩、macOS+iOS 应用",
+   "evidence": {
+    "hardware": "README:5 'bare-metal Apple Silicon performance' + topics metal/mlx/apple-sili",
+    "origin": "API fork=false + README:5 'No Python runtime'",
+    "models": "README:26 Qwen2.5-3B / :48/101 gemma-4-26b-a4b / :102 Qwen3.6-35B-A3B",
+    "core_design": "API description 'SSD streaming for 100B+ MoE models, TurboQuant KV cache compression, MACOS + iOS iPhone app'"
+   }
+  },
+  {
+   "repo": "madroidmaq/mlx-omni-server",
+   "short": "MLX-Omni",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（M 系列，MLX）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "Apple Silicon 本地推理服务：OpenAI 与 Anthropic 双 API 兼容，function calling",
+   "evidence": {
+    "hardware": "README:5 'optimized for Apple Silicon' + API description 'designed for Apple Silicon (M-series chips)'",
+    "origin": "API fork=false",
+    "models": "README:56/186 示例 gemma-3-1b-it-4bit-DWQ",
+    "core_design": "README:14 'dual API compatibility with both OpenAI and Anthropic APIs' + topics function-calling"
+   }
+  },
+  {
+   "repo": "ServerlessLLM/ServerlessLLM",
+   "short": "ServerlessLLM",
+   "kind": "orchestrator",
+   "hardware": [
+    "NVIDIA GPU（H100 + NVMe SSD 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "Llama"
+   ],
+   "core_design": "serverless 多模型 serving：加载比 SafeTensors 快 6–10x、GPU 多路复用快速切换调度，1 GPU 跑 10 模型、base + 数百 LoRA",
+   "evidence": {
+    "hardware": "README:84 'Results obtained on NVIDIA H100 GPUs with NVMe SSD' + topics cuda",
+    "origin": "API org=ServerlessLLM fork=false",
+    "models": "README:49 Qwen3-32B / :62 DeepSeek-R1-Distill-Qwen-32B / :75 Llama-3.1-8B",
+    "core_design": "README:35 'loads models 6-10x faster than SafeTensors' + :88-94 'GPU Multiplexing ... Serve 10 models on 1 GPU ... base model + 100s of LoRA adapters'"
+   }
+  },
+  {
+   "repo": "hybridgroup/yzma",
+   "short": "yzma",
+   "kind": "toolkit",
+   "hardware": [
+    "CUDA · Metal · OpenVINO · Vulkan · ROCm；浏览器 TinyGo WASM/WebGPU"
+   ],
+   "origin": "self-authored（llama.cpp 的 Go 绑定）",
+   "models": [
+    "SmolLM2"
+   ],
+   "core_design": "Go 应用直接集成 llama.cpp 做全本地 GGUF 推理：自动下载预编译库并探测 CUDA/ROCm，支持 VLM 与 WASM",
+   "evidence": {
+    "hardware": "README:10 'CUDA, Metal, OpenVINO, or Vulkan' + :11 'TinyGo and WebAssembly, on the CPU or on the GPU with WebGPU'",
+    "origin": "README:7 'write Go applications that directly integrate llama.cpp' + :13 'Works with the newest llama.cpp releases'",
+    "models": "README:17 SmolLM2-135M-GGUF 示例（模型走 GGUF 通用）",
+    "core_design": "API description + README:100 'downloads the llama.cpp prebuilt libraries ... auto-detection for CUDA and ROCm'"
+   }
+  },
+  {
+   "repo": "Nehanth/pooled",
+   "short": "pooled",
+   "kind": "engine",
+   "hardware": [
+    "浏览器 WebGPU（自写 WGSL kernel）· WebRTC P2P · SSD 流式"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "浏览器 P2P 拼设备跑大模型：各设备分持有部分层、token 间小 hidden state 走 WebRTC；大于显存的 MoE 专家存 SSD + GPU 缓存流式读取；内置 draft 投机解码",
+   "evidence": {
+    "hardware": "README:19 badge 'runs on WebGPU + WebRTC' + topics webgpu/wgsl/webrtc",
+    "origin": "API fork=false",
+    "models": "README:46-49 Qwen3.8 27B / Qwen3.6 35B MoE / Qwen3 1.7B / :49 Qwen3.8 Flash 125B",
+    "core_design": "README:26 'each hold some of the model's layers' + :30 'hidden state ... passes from tab to tab over direct WebRTC' + :55 'stores its share of the model's experts on its SSD ... reads the rest from disk'"
+   }
+  },
+  {
+   "repo": "andrewkchan/yalm",
+   "short": "yalm",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（C++/CUDA，RTX 4090 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Mistral"
+   ],
+   "core_design": "除权重读写外不用任何库的 C++/CUDA LLM 推理实现：FP16 Mistral-7B 63.8 tok/s；教学导向、非生产用",
+   "evidence": {
+    "hardware": "README:1 'C++/CUDA, using no libraries except to load and save' + :7 'RTX 4090'",
+    "origin": "API fork=false",
+    "models": "README:7/25 Mistral-7B-Instruct-v0.2 + topics llama/mistral",
+    "core_design": "README:2 'intended as an educational exercise' + :4 'not meant to be run in production'"
+   }
+  },
+  {
+   "repo": "Trans-N-ai/swama",
+   "short": "Swama",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon Mac（MLX Swift，macOS 15.4+）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Mac 原生 Swift 的 MLX 本地 AI runtime：OpenAI 兼容 API（流式/tool calling/图像输入）、模型别名首次使用自动下载",
+   "evidence": {
+    "hardware": "README:10 'local AI runtime for Apple Silicon Macs, written in Swift on Apple's MLX' + :22 'macOS 15.4 or later'",
+    "origin": "API fork=false",
+    "models": "README:68 mlx-community/Qwen3.5-9B-4bit 等 + :82 qwen3.5 图像输入",
+    "core_design": "README:14 'OpenAI-compatible API: chat completions (streaming, tool calling, image input)' + :17 Model aliases"
+   }
+  },
+  {
+   "repo": "ibrahimcetin/reins",
+   "short": "Reins",
+   "kind": "client",
+   "hardware": [
+    "iPhone / iPad / Mac（端上 MLX）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "Apple 全家桶本地 AI 聊天应用：可连 Ollama / LM Studio / 任意 OpenAI 兼容服务，或直接在设备上跑 MLX 模型；带工具与网页搜索",
+   "evidence": {
+    "hardware": "API description 'Local AI chat for iPhone, iPad and Mac ... run MLX models on-device' + topics ios/ipados/macos/mlx",
+    "origin": "API fork=false",
+    "models": "README 未明文具体模型",
+    "core_design": "API description 'Connect Ollama, LM Studio or any OpenAI-compatible server, or run MLX models on-device. Includes tools and web search.'"
+   }
+  },
+  {
+   "repo": "SearchSavior/OpenArc",
+   "short": "OpenArc",
+   "kind": "engine",
+   "hardware": [
+    "Intel 设备 CPU/GPU/NPU（OpenVINO）"
+   ],
+   "origin": "self-authored（社区驱动）",
+   "models": [
+    "Whisper",
+    "Kokoro",
+    "Qwen"
+   ],
+   "core_design": "OpenVINO 驱动的多模态 OpenAI 端点服务：LLM/VLM/Whisper/Kokoro-TTS/Qwen-TTS·ASR/embedding/rerank/图像生成同服务器共存",
+   "evidence": {
+    "hardware": "README:5 badge 'Devices-CPU/GPU/NPU' + description 'Inference engine for Intel devices' + topics openvino-genai/toolkit",
+    "origin": "README:22 'community-driven effort' + fork=false",
+    "models": "README:20 Whisper/Kokoro-TTS/Qwen-TTS/Qwen-ASR + :53-55 qwen3_asr, kokoro, qwen3-embedding",
+    "core_design": "README:20 'host speech to text, text to speech and an LLM on the same server, at the same time' + OpenAI-compatible endpoints"
+   }
+  },
+  {
+   "repo": "FMInference/H2O",
+   "short": "H2O",
+   "kind": "research",
+   "hardware": [
+    "GPU（KV cache 驻留显存）"
+   ],
+   "origin": "self-authored（NeurIPS'23 论文代码）",
+   "models": [
+    "OPT",
+    "LLaMA",
+    "GPT-NeoX"
+   ],
+   "core_design": "KV cache 稀疏化：Heavy-Hitter Oracle 保留高累积注意力 token + 近期 token，大幅缩 KV 内存近似无损",
+   "evidence": {
+    "hardware": "README:13 'cache, is stored in GPU memory in addition to model parameters'",
+    "origin": "README:5 'Code for the paper' + API description '[NeurIPS'23] H2O'",
+    "models": "README:23 'OPT, LLaMA, and GPT-NeoX'",
+    "core_design": "README 引论文摘要：'Heavy-Hitter Oracle' + topics heavy-hitters/kv-cache/sparsity"
+   }
+  },
+  {
+   "repo": "kkokosa/dotLLM",
+   "short": "dotLLM",
+   "kind": "engine",
+   "hardware": [
+    "CPU（C# SIMD · NUMA）· CUDA GPU（PTX 经 Driver API）· ROCm 独立包"
+   ],
+   "origin": "self-authored（非 llama.cpp 包装）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Phi",
+    "Qwen",
+    "DeepSeek"
+   ],
+   "core_design": "C#/.NET 原生引擎：纯 C# 编排+CPU 计算、PTX kernel 经 CUDA Driver API 加载、GGUF mmap 毫秒加载、FSM 约束解码、CPU/GPU 混合卸载",
+   "evidence": {
+    "hardware": "README:20 'SIMD-optimized CPU and CUDA GPU backends' + 'no native shared library' + :46 'separate packages per backend (CPU, CUDA, ROCm)'",
+    "origin": "README:20 'not a wrapper around llama.cpp or Python libraries'",
+    "models": "README:20/33 Llama, Mistral, Phi, Qwen, DeepSeek",
+    "core_design": "README:29 'Memory-mapped model loading' + :42 FSM/PDA constrained decoding + :22 'CPU/GPU hybrid offloading and KV-cache quantization'"
+   }
+  },
+  {
+   "repo": "ome-projects/ome",
+   "short": "OME",
+   "kind": "orchestrator",
+   "hardware": [
+    "GPU 集群（K8s，AcceleratorClass 硬件感知调度）"
+   ],
+   "origin": "self-authored（topics 含 oracle-cloud）",
+   "models": [
+    "DeepSeek",
+    "Kimi",
+    "Llama",
+    "Qwen"
+   ],
+   "core_design": "LLM serving 的 Kubernetes operator：对接 SGLang/vLLM/TensorRT-LLM/Triton，GPU bin-packing 调度 + 加速器选型策略 + P/D 分离",
+   "evidence": {
+    "hardware": "API description 'GPU scheduling' + README:28 'Specialized GPU bin-packing scheduling' / :32 'AcceleratorClass resources that define GPU capabilities'",
+    "origin": "API org=ome-projects fork=false + topics oracle-cloud",
+    "models": "topics deepseek/kimi-k2/llama/qwen/sglang/vllm",
+    "core_design": "API description 'Kubernetes operator for LLM serving ... Works with SGLang, vLLM, TensorRT-LLM, and Triton' + topics pd-disaggregation"
+   }
+  },
+  {
+   "repo": "localai-org/vllm.cpp",
+   "short": "vllm.cpp",
+   "kind": "engine",
+   "hardware": [
+    "CUDA · CPU · Metal · Vulkan（EXL3 有 ROCm 路径）"
+   ],
+   "origin": "self-authored（LocalAI 团队）",
+   "models": [
+    "Qwen",
+    "Llama",
+    "Kolibri"
+   ],
+   "core_design": "C++ 的 vLLM 1:1 复刻：连续批处理、paged KV、RadixAttention、GGUF/EXL3、cache-aware 调度、n-gram 投机解码，全程无 Python",
+   "evidence": {
+    "hardware": "README:11 'Continuous batching, paged KV, CUDA / CPU / Metal / Vulkan. No Python anywhere' + :70 'EXL3 gains a native ROCm path'",
+    "origin": "README:22 'Brought to you by the LocalAI team'",
+    "models": "README:16 Qwen3.6-27B / :63 Qwen3-VL / :40 Kolibri-1 / :70 Llama-3.2-1B",
+    "core_design": "API description '1:1, vLLM-alike (Continuous batching, paged KV) engine in C++ ... GGUF, RadixAttention, Cache-aware scheduling'"
+   }
+  },
+  {
+   "repo": "naklecha/simple-llm",
+   "short": "simple-llm",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA H100 80GB（Triton kernel）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "gpt-oss"
+   ],
+   "core_design": "1351 行 Python 从零最小引擎：官方 MXFP4 ckpt 直接加载不重量化，全部 GPU kernel 用 Triton，decode 比 vLLM 快 11–15%",
+   "evidence": {
+    "hardware": "README:3 'on a single NVIDIA H100' + :16 'one NVIDIA H100 (80 GB), CUDA 12.8+'",
+    "origin": "API fork=false",
+    "models": "README:3/5 gpt-oss-20b / gpt-oss-120b",
+    "core_design": "API description '~1300 line, minimal, extensible LLM inference engine built from scratch' + README:5 'loads the official MXFP4 checkpoints without re-quantizing' + :7 vLLM 对比"
+   }
+  },
+  {
+   "repo": "chiennv2000/orthrus",
+   "short": "Orthrus",
+   "kind": "research",
+   "hardware": [
+    "CUDA GPU · MLX（Apple Silicon）"
+   ],
+   "origin": "self-authored（NeurIPS 2026 Spotlight 官方实现）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "双视角扩散解码：AR base 模型保真 + 扩散并行出 token，模型内精确共识机制保证严格无损，1.7B–8B 提速 4.25–5.36x",
+   "evidence": {
+    "hardware": "README:50 device_map='cuda' + :108 'MLX (Apple Silicon)'",
+    "origin": "README:7 'Official implementation and model checkpoints' + API description '[NeurIPS 2026 Spotlight]'",
+    "models": "README:17 'All models use a Qwen3 backbone' + :21-23 1.7B/4B/8B",
+    "core_design": "README:7 'unifies the exact generation fidelity of autoregressive LLMs with the high-speed parallel token generation of diffusion models' + :73 'Strictly Lossless Generation'"
+   }
+  },
+  {
+   "repo": "AI-Hypercomputer/JetStream",
+   "short": "JetStream",
+   "kind": "engine",
+   "hardware": [
+    "TPU（XLA：JAX MaxText / PyTorch 引擎）"
+   ],
+   "origin": "self-authored（Google；2026-02-01 归档并入 tpu-inference）",
+   "models": [
+    "Gemma",
+    "Llama"
+   ],
+   "core_design": "XLA 设备吞吐/内存优化的 LLM 推理引擎，TPU 起步；MaxText 与 PyTorch 两种后端，GKE 上跑 Gemma",
+   "evidence": {
+    "hardware": "API description 'LLM inference on XLA devices, starting with TPUs' + README:30-31 v5e Cloud TPU VM",
+    "origin": "README:7 'we will be archiving Jetstream on February 1st 2026 ... migrated to tpu-inference'",
+    "models": "topics gemma/llama/llama2 + README:32 'Serve Gemma using TPUs on GKE'",
+    "core_design": "API description 'throughput and memory optimized engine' + README:30/31 MaxText 与 PyTorch 教程"
+   }
+  },
+  {
+   "repo": "xaskasdf/ntransformer",
+   "short": "ntransformer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（RTX 3090 / H100）+ NVMe 直读；Apple Silicon Metal（实验性 ANE prefill）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama",
+    "GLM",
+    "DeepSeek"
+   ],
+   "core_design": "经 PCIe 流式换入换出层：24GB 单卡跑 Llama 70B；gpu-nvme-direct 绕过 CPU 从裸 NVMe 直读专家（320B MoE）；除 CUDA Toolkit 外零依赖",
+   "evidence": {
+    "hardware": "README:8 'RTX 3090 (24GB VRAM) ... NVMe direct I/O' / :26 '2× H100 SXM5' + :12-13 'Metal Llama backend and an opt-in, experimental ANE prefill path'",
+    "origin": "API fork=false",
+    "models": "README:8 Llama 70B / GLM-5.3-Flash / DeepSeek-V4.1-Flash",
+    "core_design": "README:8 'streaming model layers through GPU memory via PCIe' + :25 'experts via gpu-nvme-direct' + :34 'Zero external dependencies beyond CUDA Toolkit'"
+   }
+  },
+  {
+   "repo": "huawei-csl/MACaQ",
+   "short": "MACaQ",
+   "kind": "toolkit",
+   "hardware": [
+    "通用：llama.cpp（含 CPU）· vLLM · Diffusers · PyTorch；topics 含 Ascend"
+   ],
+   "origin": "self-authored（华为 CSL；AAAI'27）",
+   "models": [
+    "Qwen",
+    "Llama"
+   ],
+   "core_design": "模型无关校准量化 MACaQ + 现成 GGUF 精修 MACaQ-R：2/3/4-bit GGUF 兼容标准 llama.cpp，文本/图像/视频/音频模型通吃",
+   "evidence": {
+    "hardware": "README:16 'run text, image, video and audio models with llama.cpp, vLLM, Diffusers and PyTorch' + :49 'llama.cpp also supports CPU execution' + topics ascend",
+    "origin": "API description 'accepted at AAAI'27' + org=huawei-csl",
+    "models": "README:10 Qwen4-35B-A3B MACaQ-R GGUF / :19 Llama-3-8B",
+    "core_design": "README:14 'Model-agnostic quantization beyond text' + :22-24 'MACaQ-R ... match standard llama.cpp compatibility' + :19 '11× less' 数据"
+   }
+  },
+  {
+   "repo": "preternatural-explore/mlx-swift-chat",
+   "short": "MLX-Swift-Chat",
+   "kind": "client",
+   "hardware": [
+    "Apple Silicon（macOS/iOS SwiftUI，MLX）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Mistral",
+    "Llama",
+    "Gemma"
+   ],
+   "core_design": "多平台 SwiftUI 原生应用跑 MLX 本地模型：app 内下载模型即时对话，Llama/Mistral 支持、Gemma 实验性",
+   "evidence": {
+    "hardware": "README:12 'fully native SwiftUI app ... on Apple silicon' + topics ios/macos/mlx-swift",
+    "origin": "API fork=false",
+    "models": "README:49-52 支持表 Mistral/Llama/Gemma + :27 Nous-Hermes-2-Mistral 推荐",
+    "core_design": "API description 'multi-platform SwiftUI frontend for running local LLMs with Apple's MLX framework'"
+   }
+  },
+  {
+   "repo": "quantumaikr/quant.cpp",
+   "short": "quant.cpp",
+   "kind": "engine",
+   "hardware": [
+    "纯 CPU（NEON，零依赖纯 C，无 GPU）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Phi",
+    "SmolLM",
+    "Llama"
+   ],
+   "core_design": "无损 KV cache 压缩（6.4x）换 7x 长上下文：M1 Pro 16GB 上 128K 上下文占 9.5GB；单头文件可嵌入；RLV 五阶段管线破长上下文悬崖",
+   "evidence": {
+    "hardware": "README:68 'No API key, no GPU' + :52 'Q4 NEON fused dot path' + topics pure-c/embeddable",
+    "origin": "API fork=false",
+    "models": "README:52 Qwen3-4B / phi3.5 / smollm2 / llama3.2:1b",
+    "core_design": "API description '7x longer context ... Lossless KV cache compression + single-header library' + README:108 '128K in 9.5 GB' + :164 RLV 管线"
+   }
+  },
+  {
+   "repo": "facebookresearch/LayerSkip",
+   "short": "LayerSkip",
+   "kind": "research",
+   "hardware": [
+    "?"
+   ],
+   "origin": "self-authored（Meta 脸书研究；ACL 2024）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "层跳过训练配方：layer drop + early exit + 自投机解码（浅层当 draft、全层一次验证），同质量提速",
+   "evidence": {
+    "hardware": "README 未明文硬件",
+    "origin": "README:4 'implementation of LayerSkip ... ACL 2024' + org=facebookresearch",
+    "models": "README:31-36 layerskip-llama2-7B/13B/70B + codellama-7B checkpoint",
+    "core_design": "API description 'Enabling Early Exit Inference and Self-Speculative Decoding' + README:146 self-speculative 等价性验证脚本"
+   }
+  },
+  {
+   "repo": "interestingLSY/swiftLLM",
+   "short": "swiftLLM",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA GPU（Python + OpenAI Triton kernel；A100 / RTX 4090 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "2k 行 Python+Triton 达到 vLLM 级性能的最小引擎（vLLM 代码量的 2%）：Engine/Scheduler 控制面 + worker 数据面 + KV cache/swap，为研究而生的可改可扩基座",
+   "evidence": {
+    "hardware": "README:15 'written in Python and OpenAI Triton' + :97 'NVIDIA A100 80G PCIE / RTX 4090' + :39 限制：非 NVIDIA GPU 未支持",
+    "origin": "API description + README:5 'tailored for researching purpose'",
+    "models": "README:23 LLaMA/LLaMA2/LLaMA3 及变体",
+    "core_design": "README:7 'vLLM-equivalent performance with only 2k lines of code (2% of vLLM)' + :49 控制面/数据面结构"
+   }
+  },
+  {
+   "repo": "cubist38/mlx-openai-server",
+   "short": "mlx-openai",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon macOS（MLX/Metal）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Whisper",
+    "Qwen",
+    "Darwin"
+   ],
+   "core_design": "MLX 模型的 OpenAI 兼容 API 服务器：文本/多模态/图像/embedding/Whisper 端点 + 连续批处理",
+   "evidence": {
+    "hardware": "README:6 'local MLX models on Apple Silicon' + :8 'Requires macOS on Apple Silicon' + topics apple-silicon",
+    "origin": "API fork=false",
+    "models": "README:6 Whisper/embedding + :33 Darwin-36B-Opus + :66 Qwen3-Coder-Next",
+    "core_design": "API description 'OpenAI-compatible endpoints for MLX models' + topics continuous-batching"
+   }
+  },
+  {
+   "repo": "Mininglamp-AI/cider",
+   "short": "cider",
+   "kind": "toolkit",
+   "hardware": [
+    "Apple Silicon（M5 闲置 INT8 TensorOps · MLX/Metal）"
+   ],
+   "origin": "self-authored（构建于 MLX 之上）",
+   "models": [
+    "?"
+   ],
+   "core_design": "补 MLX 缺失的在线激活量化：W8A8/W4A8 INT8 TensorOps 自定义原语（全 lazy evaluation），FlashInfer 风格 GQA decode SDPA kernel，prefill 快 1.2–1.9x",
+   "evidence": {
+    "hardware": "API description 'unlocking unused INT8 TensorOps in M5 ... built as MLX custom primitives' + topics apple-silicon/metal",
+    "origin": "README:3 'developed on top of MLX for macOS'",
+    "models": "README 未明文具体模型",
+    "core_design": "README:5-6 两条要点：'Online activation quantization (W8A8/W4A8) absent in MLX' + 'Optimized SDPA decode kernel inspired by FlashInfer'"
+   }
+  },
+  {
+   "repo": "scouzi1966/maclocal-api",
+   "short": "AFM-API",
+   "kind": "orchestrator",
+   "hardware": [
+    "Apple Silicon Mac（Apple Foundation Models / MLX；macOS 26+）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Apple Foundation Models",
+    "Qwen"
+   ],
+   "core_design": "afm CLI 把 Mac 变私有 OpenAI 兼容服务器：Foundation Models 与 MLX 双 provider、Gateway 统一 Ollama/LM Studio/Jan 模型列表、支持视觉与管道单发推理",
+   "evidence": {
+    "hardware": "README:3 'local AI infrastructure for Apple Silicon' + :6 'macOS 26+' + :17 'provider runtimes for Apple Foundation Models, MLX'",
+    "origin": "API fork=false",
+    "models": "README:97 mlx-community/Qwen3-0.6B-4bit + :36 \"Apple's on-device Foundation Model\"",
+    "core_design": "API description 'single aggregated OpenAI-compatible API endpoint ... local AI API aggregator' + README:175 Gateway 行"
+   }
+  },
+  {
+   "repo": "thushan/olla",
+   "short": "olla",
+   "kind": "orchestrator",
+   "hardware": [
+    "路由层：接 llama.cpp · Ollama · LM Studio · vLLM-MLX · oMLX 等本地/远端后端"
+   ],
+   "origin": "self-authored（Go）",
+   "models": [
+    "?"
+   ],
+   "core_design": "轻量 LLM 代理 + 负载均衡：智能路由、自动 failover、跨本地/远端统一模型发现；Sherpa/Olla 双代理引擎（熔断、连接池）",
+   "evidence": {
+    "hardware": "README:8/13/15/18 badge 原生支持 llama.cpp/vLLM-MLX/Ollama/oMLX + :85-91 集成表 + topics nvidia/amd/intel",
+    "origin": "API fork=false",
+    "models": "README 未明文具体模型（模型无关路由）",
+    "core_design": "API description 'lightweight proxy and load balancer ... Intelligent routing, automatic failover and unified model discovery' + README:36 Sherpa/Olla 双引擎"
+   }
+  },
+  {
+   "repo": "Epistates/pmetal",
+   "short": "pmetal",
+   "kind": "platform",
+   "hardware": [
+    "Apple Silicon GPU · ANE（MLX + 自研 Metal kernel；多 Mac RDMA 集群）"
+   ],
+   "origin": "self-authored（纯 Rust，无 Python/CUDA）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Rust 'Powdered Metal' 一体化：LoRA/QLoRA/DoRA/GRPO/DPO/蒸馏训练 + OpenAI/Anthropic/Ollama 三 API 家族服务，NVFP4/GGUF 量化、SSD MoE/PLE 流式、热插多 LoRA",
+   "evidence": {
+    "hardware": "README:5 'macOS 14+ (Apple Silicon)' + :11 \"on the Mac's GPU and Neural Engine, with no Python or CUDA\" + description 'multi-Mac RDMA clusters'",
+    "origin": "API fork=false + README:9 'written in Rust'",
+    "models": "README:32-46 Qwen/Qwen3-0.6B 训练/推理/服务示例",
+    "core_design": "description 全句（fine-tuning 列表 + serving 三 API 家族）+ README:20 'One server, three API families ... hot-swappable multi-LoRA adapters'"
+   }
+  },
+  {
+   "repo": "llamastash/llamastash",
+   "short": "Llamastash",
+   "kind": "orchestrator",
+   "hardware": [
+    "本地（Rust 单二进制；后端 llama.cpp · Ollama · LM Studio，GGUF）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "零开销终端原生 orchestrator：一个 Rust 二进制 = TUI+CLI+daemon+OpenAI 兼容代理，init 向导统管任意引擎任意模型",
+   "evidence": {
+    "hardware": "README:22 'One Rust binary that's a TUI, a CLI, a daemon, and an OpenAI-compatible proxy ... Bring any model and any engine: llama.cpp' + topics gguf/llamacpp/ollama/lmstudio",
+    "origin": "API fork=false",
+    "models": "README 未明文具体模型（引擎/模型无关）",
+    "core_design": "README:3 description 原句 'Zero-overhead, terminal-native local-LLM orchestrator. Run any engine, any model via the same proxy.'"
+   }
+  },
+  {
+   "repo": "beehive-lab/jitllm",
+   "short": "jitllm",
+   "kind": "engine",
+   "hardware": [
+    "任意 GPU：TornadoVM 运行期 JIT 编 CUDA / OpenCL / HIP / Apple Metal"
+   ],
+   "origin": "self-authored（Beehive Lab，JIT LLM toolkit）",
+   "models": [
+    "Qwen",
+    "GLM",
+    "Kimi",
+    "DeepSeek",
+    "Llama",
+    "Granite"
+   ],
+   "core_design": "JVM 原生推理+serving：纯 Java 写代码，TornadoVM 把热 transformer kernel JIT 编译到 CUDA/OpenCL/HIP/Metal，无 JNI、无二次工具链；'vLLM 但纯 Java'",
+   "evidence": {
+    "hardware": "README:1 'on any GPU' + :9-12 CUDA/ROCm HIP/Metal badge + :27 'JIT-compiles ... CUDA, OpenCL, HIP, or Apple Metal'",
+    "origin": "README:1 + org beehive-lab（TornadoVM 团队）fork=false",
+    "models": "README:48 'Qwen 3 to 3.8, Gemma 4, GLM-4.7/5.3-Flash, Kimi Linear, LFM2, Devstral, Granite, Llama 3, Mistral, Phi-3, DeepSeek-R1-Distill'",
+    "core_design": "README:25 'Think vLLM — but pure Java, and it runs on any GPU' + :42 量化权重驻留 + tensor-core kernel"
+   }
+  },
+  {
+   "repo": "mohitsoni48/TurboLLM",
+   "short": "TurboLLM",
+   "kind": "platform",
+   "hardware": [
+    "本地 GPU（RTX 5070 Ti 实测；按 GPU 自动调参）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Claude/Codex 风格本地 AI 工作台：自动调 llama.cpp 及社区 fork（ik_llama/TurboQuant/KoboldCpp/llamafile/MLX/vLLM），Web UI + OpenAI/Anthropic API，一条命令接 Claude Code，无 Electron/Python",
+   "evidence": {
+    "hardware": "README:73 'Same GPU (RTX 5070 Ti 16 GB) ... auto-tunes the launch flags on your hardware' + description 'auto-tuned to your GPU'",
+    "origin": "API fork=false",
+    "models": "README:77/82 Qwen3.6-35B-A3B / Qwen3.6-27B 基准",
+    "core_design": "API description + README:89 'llama.cpp, ik_llama.cpp, TurboQuant, KoboldCpp, llamafile, MLX, vLLM' + :59 Claude Code 指向本机"
+   }
+  },
+  {
+   "repo": "alibaba/tair-kvcache",
+   "short": "Tair-KVCache",
+   "kind": "storage",
+   "hardware": [
+    "GPU 集群生产部署（legacy 验证 H20 + SGLang）；HiSim 模拟器纯 CPU"
+   ],
+   "origin": "self-authored（阿里云 Tair）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "生产级 KVCache 系统：全局缓存管理 + LLM-aware 匹配（前缀/反向滚动滑窗/Mamba·SWA 混合注意力 block key）+ HiSim trace 重放预测 TTFT/TPOT 误差 <5%",
+   "evidence": {
+    "hardware": "README:104 'HiSim ... CPU-based simulation ... without requiring actual GPU resources' + 'SGLang ... on H20 GPUs'",
+    "origin": "API description 'Alibaba Cloud's high-performance KVCache system' + org=alibaba",
+    "models": "README:104 'Qwen3 Dense series models'",
+    "core_design": "API description 'global cache management, inference simulation(HiSim)' + README:21 'LLM-aware matching: prefix matching, reverse rolling sliding-window ... hybrid attention (Mamba/SWA)'"
+   }
+  },
+  {
+   "repo": "gpustack/llama-box",
+   "short": "llama-box",
+   "kind": "engine",
+   "hardware": [
+    "llama.cpp/GGML 栈（CPU + GPU，GGUF）"
+   ],
+   "origin": "self-authored（GPUStack；基于 llama.cpp 系 *.cpp）",
+   "models": [
+    "ChatGLM"
+   ],
+   "core_design": "基于 llama.cpp 的推理服务器：多模态图像、embedding/reranker 扩展、OpenAI 兼容 API；已停止维护、建议直接用 llama.cpp",
+   "evidence": {
+    "hardware": "API description 'based on *.cpp' + :3 建议改用 llama.cpp + topics gguf",
+    "origin": "README:1-2 'not longer actively maintained' + org=gpustack",
+    "models": "README:61 ChatGLM4 Series + :69/72 image/reranker 模型集合",
+    "core_design": "API description + topics openai-compatible-api/diffusion + README:69-72 多模态与 reranker 支持"
+   }
+  },
+  {
+   "repo": "OrbitInfra/OrbitKV",
+   "short": "OrbitKV",
+   "kind": "storage",
+   "hardware": [
+    "GPU 显存 · DRAM · SSD · 对等主机跨层（CUDA 主机；RDMA/GDS 需硬件，CPU/TCP 与 io_uring 已 CI 覆盖）"
+   ],
+   "origin": "self-authored（OrbitInfra）",
+   "models": [
+    "?"
+   ],
+   "core_design": "高性能 KV Cache 系统：prefix/文档/对话的可复用 KV 存到 GPU 之外，自研 OrbiTE 传输引擎搬运，对接 vLLM 0.33 / SGLang 0.5.23",
+   "evidence": {
+    "hardware": "README:31 架构图 'move KV data between GPU memory, DRAM, SSDs and peer hosts' + :64-65 'Linux CUDA 13 host ... RDMA and GDS still require hardware'",
+    "origin": "API org=OrbitInfra fork=false",
+    "models": "README 未明文模型（对接引擎为 vLLM/SGLang）",
+    "core_design": "API description 'High Performance KV Cache System for LLM Inference' + README:23 'keeps reusable KV ... beyond GPU memory' + :64 'beta targets vLLM 0.33.0 and SGLang 0.5.23'"
+   }
+  },
+  {
+   "repo": "defilantech/LLMKube",
+   "short": "LLMKube",
+   "kind": "orchestrator",
+   "hardware": [
+    "异构集群：NVIDIA CUDA · AMD Vulkan · Intel · Apple Silicon Metal（macOS 原生进程非容器）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "K8s operator 统管异构 GPU 集群推理：Model+InferenceService 两份 YAML 搞定下载/缓存/调度/扩缩，Metal Agent 管 macOS 原生 llama-server/mlx-server，ModelRouter 本地↔外部策略路由",
+   "evidence": {
+    "hardware": "README:8 'Run models across NVIDIA, Apple Silicon, and AMD' + :10 'heterogeneous fleets of NVIDIA, AMD (Vulkan), Intel, and Apple Silicon'",
+    "origin": "API fork=false + description 'Kubernetes operator for self-hosted LLM inference'",
+    "models": "README 未明文模型（runtime：llama.cpp/vLLM/TGI/mlx-server）",
+    "core_design": "API description 'Multi-GPU sharding, model caching, OpenAI-compatible endpoints' + README:64 'two-resource YAML problem' + :10 'fail-closed policy routing ... ModelRouter'"
+   }
+  },
+  {
+   "repo": "affifuddin-hazam/ghost-infer",
+   "short": "ghost-infer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA 消费级 GPU（RTX 2060 SUPER 实测；Windows）"
+   ],
+   "origin": "self-authored（Rust 单二进制）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "为'一人一卡一模型'调优：GGUF 大于显存仍 2x llama.cpp 速度、8GB 卡跑 80B、64K 上下文 4x；OpenAI 兼容服务 + 带幽灵的 chat 页",
+   "evidence": {
+    "hardware": "README:11 'runs GGUF models on an NVIDIA card' + :30 'RTX 2060 SUPER ... 80B model on an 8 GB GPU' + topics windows",
+    "origin": "API fork=false + README:11 'One small Rust program'",
+    "models": "README:46-47 Qwen3 8B / Qwen3.6-35B-A3B",
+    "core_design": "README:33-34 'built for ... one person, one consumer GPU, one model at a time' + :30 '2 times llama.cpp's speed on a model bigger than the GPU'"
+   }
+  },
+  {
+   "repo": "modelscope/dash-infer",
+   "short": "DashInfer",
+   "kind": "engine",
+   "hardware": [
+    "CUDA GPU · x86 · ARMv9 CPU"
+   ],
+   "origin": "self-authored（ModelScope）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "C++ 原生引擎：v2.0 加 GPU 支持（prefix caching GPU/CPU 互换、guided decoding、GQA 注意力、无锁 reactor、VLM/MoE），v1.0 是 x86/ARMv9 CPU flash attention",
+   "evidence": {
+    "hardware": "API description 'various hardware architectures, including CUDA, x86 and ARMv9' + README:18/20",
+    "origin": "API org=modelscope fork=false + README:24 'Written in C++ runtime'",
+    "models": "README:18 'VLM model (Qwen-VL) and MoE Models'",
+    "core_design": "README:18 v2.0 特性列表 + :20 'CPU flash attention support'"
+   }
+  },
+  {
+   "repo": "pie-project/pie",
+   "short": "Pie",
+   "kind": "research",
+   "hardware": [
+    "CUDA · ROCm · Metal · Vulkan · XLA(TPU) · WebGPU"
+   ],
+   "origin": "self-authored（SOSP'25 论文系统）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "可编程 serving 系统：解码/采样/缓存/agent 循环写成 GPU kernel 的 epilogue 程序，跑在 PyTorch runtime 上，浏览器 Playground 也能跑",
+   "evidence": {
+    "hardware": "README:27 'running on CUDA, ROCm, Metal, Vulkan, XLA (TPUs), and WebGPU' + :44 'or run Pie in your browser'",
+    "origin": "README:18 'Paper (SOSP'25)' + fork=false",
+    "models": "README:40 pie model import Qwen/Qwen3.5-0.8B",
+    "core_design": "README:22 'epilogues to GPU kernels, so decoding, sampling, caching, and agent loops' + API description 'programmable system for high-performance model serving'"
+   }
+  },
+  {
+   "repo": "ahtx/kindi",
+   "short": "Kindi",
+   "kind": "engine",
+   "hardware": [
+    "低成本 GPU：NVIDIA Kepler→RTX 50/CMP 170HX · AMD Radeon RDNA · Intel Arc · Arm 板与 x86-64 CPU"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "Nemotron",
+    "Bonsai",
+    "Llama",
+    "Mistral",
+    "Gemma",
+    "Phi"
+   ],
+   "core_design": "低端卡专用引擎：三值 Ternary Bonsai、125B Qwen3.8-Flash-Next 单 8GB 卡（专家落 CPU + MTP）、OpenAI 服务带 prompt 缓存/工具调用/投机解码，贪心输出与 llama.cpp 逐 token 一致",
+   "evidence": {
+    "hardware": "README:15-16 'NVIDIA cards from the 1 GB Quadro K420 (Kepler) to the RTX 50 series and the CMP 170HX ... AMD Radeon 780M ... x86-64 CPUs' + :9 'Arc' + description 'Arm boards'",
+    "origin": "API fork=false",
+    "models": "API description 列 Qwen4/Qwen3.6/Qwen3.8/DeepSeek V4.1 Flash/Nemotron 3.5/Nanbeige/Llama/Mistral/Gemma/Phi + :14 Ornith",
+    "core_design": "README:12 'custom inference engine ... on low-cost GPUs ... Prism ML's ternary' + :18 'a 125B mixture-of-experts model for one 8 GB card' + :17 prompt cache/speculative"
+   }
+  },
+  {
+   "repo": "zellige-ai/basinkv",
+   "short": "BasinKV",
+   "kind": "storage",
+   "hardware": [
+    "GPU（CUDA/ROCm/Metal；24–80GB 卡）+ pinned 主机内存 / NVMe 卸载"
+   ],
+   "origin": "self-authored（Zellige；OasisKV 架构开源实现）",
+   "models": [
+    "Qwen",
+    "Llama"
+   ],
+   "core_design": "有界显存稀疏 KV serving：每个全注意力 head 固定工作集（默认 2048 token），完整 KV 存主机内存/NVMe，GPU 上 Quest 打分 + 逐层计算时 PCIe 预取，stock FlashAttention/FlashInfer kernel 与 CUDA graph 不改",
+   "evidence": {
+    "hardware": "README:26 '24 GB to 80 GB GPUs' + :5 'pinned host RAM or on NVMe ... over PCIe' + topics cuda/rocm/metal/apple-silicon",
+    "origin": "README:7 'Zellige's open-source implementation and extension of the OasisKV ... architecture'",
+    "models": "README:27 Qwen4-35B-A3B / :30 Qwen3-8B, Llama 3",
+    "core_design": "API description 'Bounded-VRAM sparse KV-cache serving for llama.cpp, SGLang, and vLLM V1' + README:5 机制句 + :3 'stock FlashAttention / FlashInfer decode kernels inside CUDA graphs'"
+   }
+  },
+  {
+   "repo": "jjang-ai/jangq",
+   "short": "jangq",
+   "kind": "toolkit",
+   "hardware": [
+    "Apple Silicon（MLX / Metal）"
+   ],
+   "origin": "self-authored（MLX Studio）",
+   "models": [
+    "DeepSeek",
+    "Kimi",
+    "MiniMax",
+    "Mistral"
+   ],
+   "core_design": "MLX 界的 GGUF：自适应混合精度量化 + JANG_Q runtime，模型在 GPU 显存里保持量化跑满 Metal 速度；JangPress mmap+madvise 让 128GB Mac 装 167GB Kimi-K2.6",
+   "evidence": {
+    "hardware": "README:36 'Mixed-Precision Quantization for Apple Silicon' + :39 'models stay quantized in GPU memory at full Metal speed' + topics apple-silicon/mlx",
+    "origin": "API fork=false + README:2 MLX Studio 出品",
+    "models": "README:59 DeepSeek-V4-Flash / :60 Kimi-K2.6 / :62 MiniMax / :64 Mistral Small 4 119B",
+    "core_design": "API description 'GGUF for MLX ... Adaptive Mixed-Precision Quantization + Runtime' + README:60 JangPress mmap 句"
+   }
+  },
+  {
+   "repo": "Eric-Terminal/ETOS-LLM-Studio",
+   "short": "ETOS",
+   "kind": "client",
+   "hardware": [
+    "iOS · Apple Watch（本机 GGUF 走 llama.cpp C ABI，Metal）"
+   ],
+   "origin": "self-authored（Swift 原生）",
+   "models": [
+    "?"
+   ],
+   "core_design": "iOS+Watch 原生 AI/Agent 客户端：本机 GGUF 离线跑 + OpenAI/Claude/Gemini 云端、本地 RAG 记忆、MCP 工具、Siri Shortcuts、双端同步、内置 Linux",
+   "evidence": {
+    "hardware": "README:4 'Platform-iOS | watchOS' + :39 '底层通过 llama.cpp C ABI 桥接' + :54 CPU/Metal 性能面板",
+    "origin": "API description 'native LLM client for iOS & Apple Watch ... Built with Swift' + fork=false",
+    "models": "未明文开源模型家族（GGUF 通用 + 云端 provider）",
+    "core_design": "API description 'local RAG, MCP tools, Siri Shortcuts, cross-device sync' + README:8 中文功能句"
+   }
+  },
+  {
+   "repo": "novitalabs/pegaflow",
+   "short": "PegaFlow",
+   "kind": "storage",
+   "hardware": [
+    "CUDA 12/13 GPU → 主机内存 / SSD / 跨节点 RDMA（H800 参考数据）"
+   ],
+   "origin": "self-authored（Novita AI）",
+   "models": [
+    "Qwen",
+    "Llama",
+    "GLM"
+   ],
+   "core_design": "高性能 KV cache 存储引擎：GPU 卸载到主机内存/SSD、RDMA 跨节点共享，对接 vLLM/SGLang，P/D 分离 NIXL MultiConnector",
+   "evidence": {
+    "hardware": "README:12 'Offload KV cache from GPU to host memory or SSD, and share it across nodes via RDMA' + :41-42 CUDA 12/13 wheels + :89 H800",
+    "origin": "API org=novitalabs fork=false",
+    "models": "README:56 Qwen3-0.6B / :89 Llama-3.1-8B / :101 GLM-5.2 FP8",
+    "core_design": "API description 'High-performance KV cache storage ... Works with vLLM and SGLang'"
+   }
+  },
+  {
+   "repo": "psmarter/mini-infer",
+   "short": "mini-infer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（CUDA 12.1，RTX 4090 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "从零实现的全功能引擎：paged KV、连续批处理、chunked prefill、prefix cache、投机解码、CUDA graph、张量并行、OpenAI HTTP，每个机制带量化 benchmark",
+   "evidence": {
+    "hardware": "README:11 CUDA-12.1 badge + :34 'Qwen2.5-7B，RTX 4090'",
+    "origin": "API fork=false",
+    "models": "README:5/75 Qwen2.5-7B",
+    "core_design": "README:3 'LLM inference engine built from scratch — paged KV cache, continuous batching, chunked prefill, prefix caching, speculative decoding, CUDA graph, tensor parallelism' + 各机制基准表"
+   }
+  },
+  {
+   "repo": "bpx03/QEngine",
+   "short": "QEngine",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA RTX 3000/4000/5000（Linux+Windows；多卡 P2P）"
+   ],
+   "origin": "self-authored（MIT，家用机开发）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "GLM",
+    "gpt-oss",
+    "Inkling"
+   ],
+   "core_design": "消费级 RTX 卡跑七个前沿大模型：自研 INT4/INT6/INT8/KF4 量化 + 主机内存卸载（DSV4.1-Flash 用 3×24GB+170GB RAM），OpenAI/Anthropic 双兼容服务，最高 1M 上下文",
+   "evidence": {
+    "hardware": "README:14 'for seven models on NVIDIA RTX 3000, 4000 and 5000 series cards' + :17 Windows/Linux 限制",
+    "origin": "API fork=false + README:8 'Built and tested on one home machine'",
+    "models": "API description 列 Qwen4/Qwen3.8×2/DeepSeek-V4.1-Flash/GLM-5.3-Flash/gpt-oss-120B/Inkling-2-Mini",
+    "core_design": "README:33 '3 × 24 GB plus about 170 GB of host RAM' + :31 自量化 checkpoint + description 'Up to 1M context'"
+   }
+  },
+  {
+   "repo": "turbo-tan/tqllm",
+   "short": "tqllm",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（RTX 30/40/50、GB10、V100）· Apple Silicon Metal（M5 Pro/DGX Spark 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Inkling",
+    "MiniMax",
+    "GLM"
+   ],
+   "core_design": "TurboQuant 权重的 C++ 引擎：精确投机解码（MTP drafting）、视觉、双 GPU，OpenAI 兼容服务",
+   "evidence": {
+    "hardware": "README:10 'One C++ program for NVIDIA (CUDA) and Apple Silicon (Metal)' + :59 'custom kernels for RTX 30 / 40 / 50, GB10, Tesla V100' + topics dgx-spark",
+    "origin": "API fork=false",
+    "models": "API description 'Qwen, Inkling-2-Mini, MiniMax and GLM'",
+    "core_design": "API description 'TurboQuant weights, exact speculative decoding' + README:17 MTP drafting + :22 vision and two GPUs"
+   }
+  },
+  {
+   "repo": "yasakani-dev/yasakani",
+   "short": "yasakani",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA RTX 单卡（RTX 5090 实测）+ 2卡 TP；Windows CUDA / Linux V100 / AMD ROCm HIP 源码构建 · Vulkan"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Inkling",
+    "Gemma"
+   ],
+   "core_design": "Windows/Linux 本地引擎：4-bit RotG4 KV、2 卡 TP=2、浏览器 GUI+OpenAI API、MoE 专家 host-RAM 卸载、面向 coding agent 的多轮 prefix-cache 复用（95%+）",
+   "evidence": {
+    "hardware": "README:7 'single NVIDIA RTX GPU (tested by the developer on the RTX 5090 only)' + API description 'Windows CUDA + Linux/V100/AMD ROCm HIP source builds'",
+    "origin": "API fork=false",
+    "models": "README:7 'Qwen3.8-27B and Qwen4-35B-A3B (plus experimentally Inkling-2 Mini and Gemma 4 31B)'",
+    "core_design": "API description '4-bit RotG4 KV, 2-GPU TP=2, browser GUI, OpenAI API' + README:13 '--host-expert-layers' host-RAM expert offload + :16 'prefix-cache reuse … ~20% → 95%+'"
+   }
+  },
+  {
+   "repo": "RamboRogers/mlx-gui",
+   "short": "MLX-GUI",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（MLX，官方 badge Required）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "gpt-oss",
+    "Whisper"
+   ],
+   "core_design": "Mac 单 app 推理服务器：OpenRouter 风格 v1 API + Ollama 式模型管理，自动排队/按需加载/多用户；已停维护推荐 omlx.ai",
+   "evidence": {
+    "hardware": "README:15 'Apple Silicon-Required' badge + :16 MLX-Compatible",
+    "origin": "API fork=false",
+    "models": "README:55 'harmony chat template support for models like oss-gpt' + mlx-whisper（:66）；README 未点名其它 LLM 家族",
+    "core_design": "README:28 'OpenRouter-style v1 API interface for MLX with Ollama-like model management, featuring auto-queuing, on-demand model loading, and multi-user serving' + :20 'We recommend omlx.ai as a better-maintained alternative'"
+   }
+  },
+  {
+   "repo": "ferrumox/fox",
+   "short": "Fox",
+   "kind": "engine",
+   "hardware": [
+    "运行时自动探测 CUDA/ROCm/Metal/Vulkan（单二进制跨硬件）；Linux x86_64 预编译"
+   ],
+   "origin": "self-authored（Rust 包 llama.cpp）",
+   "models": [
+    "Qwen",
+    "Llama"
+   ],
+   "core_design": "面向并发工作的本地服务器：OpenAI+Ollama 双 API 同端口；共享 prompt 的请求互相复用 KV cache 而非各自 prefill",
+   "evidence": {
+    "hardware": "README:180 'Fox detects CUDA, ROCm, Metal, and Vulkan at runtime — one binary runs on any hardware' + :31 'Prebuilt binaries are Linux x86_64'",
+    "origin": "API description 'Rust, wrapping llama.cpp' + fork=false",
+    "models": "README:35 'fox pull qwen3.6' + :54 'Llama-3.2-1B-Instruct-Q8_0'",
+    "core_design": "API description 'Drop-in replacement for Ollama … Requests that share a prompt reuse each other's KV cache instead of each prefilling it'"
+   }
+  },
+  {
+   "repo": "tobi/dgx-station-autoresearch",
+   "short": "dgx-rs",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA DGX Station GB300（sm_103a + Grace Neoverse-V2 + ATS NVLink-C2C）+ RTX PRO 2000 Blackwell sidecar"
+   ],
+   "origin": "self-authored（Rust + SM103 CUDA）",
+   "models": [
+    "DeepSeek",
+    "LiquidAI",
+    "Qwen"
+   ],
+   "core_design": "绑定单一固定机器的零配置特化引擎：5 秒启动（磁盘序 safetensors 打包 + cuBLASLt SM103 autotune + 空闲期预捕 CUDA graph）、零分配热路径、RTX sidecar 隔离进程",
+   "evidence": {
+    "hardware": "README:4 'single, fixed NVIDIA DGX Station GB300 + RTX PRO 2000 Blackwell machine' + :38 'Hardcoded to this exact GB300 (sm_103a)…'",
+    "origin": "API description 'Autoresearched Rust + SM103 CUDA LLM inference engine' + fork=false",
+    "models": "README:65 'targets deepseek-ai/DeepSeek-V4.1-Flash-1017' + :46 'LiquidAI/d1-3B' 与 'Qwen3-Embedding-8B' sidecars",
+    "core_design": "README:38 'Zero-config, single-machine specialization' + :39 '5-second boot (vs ~250s for vLLM)' + :40 'Zero-allocation hot path'"
+   }
+  },
+  {
+   "repo": "surya-koritala/Glyd",
+   "short": "Glyd",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（Linux x86_64/aarch64 + Windows x86_64 preview；笔记本 GPU 到多卡服务器）"
+   ],
+   "origin": "self-authored（Rust 自写 CUDA kernel）",
+   "models": [
+    "Granite",
+    "Gemma"
+   ],
+   "core_design": "带无损/自选有损 GPU 压缩的引擎：按机器自动把权重规划到 GPU/RAM/磁盘，OpenAI/Anthropic/Ollama 三兼容 API，单程序无 Python",
+   "evidence": {
+    "hardware": "README:35 'Linux (x86_64 or aarch64) with an NVIDIA GPU' + :41 'Windows x86_64 (preview)' + :10 'from a laptop GPU to multi-GPU servers'",
+    "origin": "API description 'from a laptop GPU to multi-GPU servers. One program, no Python' + fork=false",
+    "models": "README:50 'glyd fit granite4.2:3b' + :67 'exact on a quantization-aware checkpoint (Gemma 4 QAT)'",
+    "core_design": "README:29-31 'written in Rust with its own CUDA kernels. It compresses a model's weights, losslessly or at a lossy level you choose, plans the model to the GPUs, RAM and disk… OpenAI-, Anthropic- and Ollama-compatible APIs'"
+   }
+  },
+  {
+   "repo": "truespar/paddock",
+   "short": "Paddock",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（RTX PRO 6000/B200 Blackwell 实测）· Apple Silicon Metal（macOS 26+ 原生 app）"
+   ],
+   "origin": "self-authored（原生 Rust）",
+   "models": [
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "Rust 推理服务器：GGUF+safetensors+MLX 三格式，FP8/NVFP4/MXFP4/Q8/Q4 量化，OpenAI/Anthropic 双兼容 API + 内置 Studio",
+   "evidence": {
+    "hardware": "API description 'on NVIDIA and Apple Silicon' + README:15 'for NVIDIA GPUs and for Apple Silicon… CUDA and Metal' + :58 'tested RTX PRO 6000, B200'",
+    "origin": "API description 'Native Rust inference server' + fork=false",
+    "models": "README:101 '**Qwen** - 3.5 9B… 3.8 Flash Next, and 4 35B-A3B' + :59 'Qwen 3.8 27B, Qwen 3.6 27B, Gemma 4 31B'",
+    "core_design": "API description 'GGUF + safetensors + MLX, FP8/NVFP4/MXFP4/Q8/Q4, built-in Studio'"
+   }
+  },
+  {
+   "repo": "tuanlda78202/gpt-oss-amd",
+   "short": "gpt-oss-amd",
+   "kind": "engine",
+   "hardware": [
+    "AMD GPU（HIP；8× MI250 单节点实测）"
+   ],
+   "origin": "self-authored（受 llama2.c 启发）",
+   "models": [
+    "gpt-oss"
+   ],
+   "core_design": "纯 C++ 从零实现 GPT-OSS：不依赖 rocBLAS/hipBLAS/RCCL/MPI，自定义 HIP kernel + FlashAttention + matrix-core GEMM + MoE 负载均衡，20B >30k TPS、120B ≈10k TPS",
+   "evidence": {
+    "hardware": "README:3 'GPT-OSS from Scratch on AMD GPUs' + :25 'a single node with 8× AMD MI250 GPUs'",
+    "origin": "README:23 'Inspired by llama2.c… uses HIP' + fork=false",
+    "models": "README:19 'gpt-oss-20b and gpt-oss-120b'",
+    "core_design": "README:21 'pure C++ implementation… without relying on external libraries' + :23 'avoids dependencies such as rocBLAS, hipBLAS, RCCL, and MPI… FlashAttention, matrix-core-based GEMM, and load balancing for MoE routing'"
+   }
+  },
+  {
+   "repo": "powerserve-project/PowerServe",
+   "short": "PowerServe",
+   "kind": "engine",
+   "hardware": [
+    "移动端 Qualcomm NPU（QNN，aarch64；Android + HarmonyOS NEXT）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama",
+    "Qwen",
+    "DeepSeek",
+    "Smallthinker"
+   ],
+   "core_design": "端侧一键编译部署框架：NPU 投机推理（llama-3.2-1b draft，Smallthinker 手机 40 tok/s），gguf 转换基于 llama.cpp",
+   "evidence": {
+    "hardware": "README:65 'deploy on aarch64 with Qualcomm NPU using QNN' + :8 'Support Android and HarmonyOS NEXT'",
+    "origin": "API fork=false",
+    "models": "README:17-22 llama/qwen/deepseek-r1 表格 + topics smallthinker + :7 'Smallthinker on mobile devices'",
+    "core_design": "README:6-7 'NPU speculative inference support… 40 tokens/s running Smallthinker on mobile devices' + :18 'Yes(llama-3.2-1b)' draft 列 + :99 'based on llama.cpp'"
+   }
+  },
+  {
+   "repo": "GuyOnWifi/vllm-ladder",
+   "short": "vllm-ladder",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（RTX 3060 12GB bf16 实测，PyTorch/CUDA）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "逐步加优化的教学式引擎：KV cache→连续批处理→paged attention→CUDA graph→overlap 调度，每步一个 git tag，达 vLLM ~98% 吞吐",
+   "evidence": {
+    "hardware": "README:24 'Qwen3-0.6b in bf16 on an RTX 3060 12GB'",
+    "origin": "README:3 'built from scratch one optimization at a time' + fork=false",
+    "models": "README:3 'An LLM inference engine for Qwen3-0.6B'",
+    "core_design": "API description 'KV cache, continuous batching, paged attention, CUDA graphs, overlap scheduling. Reaches ~98% of vLLM's throughput'"
+   }
+  },
+  {
+   "repo": "peva3/SmarterRouter",
+   "short": "SmarterRouter",
+   "kind": "orchestrator",
+   "hardware": [
+    "自动探测 GPU（NVIDIA/AMD/Intel/Apple Silicon），VRAM 监控与自动卸载"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "本地 AI 网关：按 prompt 自动选模 + 语义缓存 + 模型 profiling + 自动 failover，OpenAI 兼容 drop-in，后端 Ollama/llama.cpp/OpenAI",
+   "evidence": {
+    "hardware": "README:67 'Identifies GPU hardware (NVIDIA, AMD, Intel, Apple Silicon)' + :149 'VRAM management - Auto-detects all GPUs'",
+    "origin": "API fork=false",
+    "models": "README 未明文具体模型家族（只说自动发现 Ollama 已有模型 :43 + 云端 provider openai/anthropic/google/cohere/mistral :110）",
+    "core_design": "API description 'intelligent LLM gateway and VRAM-aware router… semantic caching, model profiling, and automatic failover' + README:3 'profiles your models… routes each query to the best available model'"
+   }
+  },
+  {
+   "repo": "SJTU-DENG-Lab/Diffulex",
+   "short": "Diffulex",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（CUDA 12/13，依赖 vllm）"
+   ],
+   "origin": "self-authored（SJTU DENG Lab）",
+   "models": [
+    "LLaDA",
+    "Gemma"
+   ],
+   "core_design": "扩散 LLM 可插拔服务引擎：Block Buffer 静态 shape 保 CUDA graph replay、Multi-Block 并行、cache 管理/块调度/prefix 复用/MoE 执行",
+   "evidence": {
+    "hardware": "README:38 'Install Python, CUDA…' + :51 CUDA 12 / :58 'main branch requires CUDA 13'",
+    "origin": "API fork=false",
+    "models": "README:72 '(LLaDA2.1), D2F MultiBD, Fast-dLLM-v2 Dual Cache, and DiffusionGemma'",
+    "core_design": "README:16 'cache management, block scheduling, prefix reuse, MoE execution, CUDA graph' + :27 'Block Buffer runtime that preserves static shapes for CUDA Graph replay'"
+   }
+  },
+  {
+   "repo": "BenChaliah/NVFP4-on-4090-vLLM",
+   "short": "AdaLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Ada Lovelace（RTX 40 系，RTX 4090；NVFP4 权重 + FP8 KV）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "让无原生 FP4 的 Ada 卡跑 NVFP4 权重：整条 decode 路径 FP8 + 自写 decode kernel，峰值显存省 ~240%、吞吐仅损 ~20-25%",
+   "evidence": {
+    "hardware": "README:1 'enables NVFP4 on RTX-4000 series' + :4 'Ada Lovelace (e.g. RTX 4090) with FP8 KV cache and custom decode kernels'",
+    "origin": "API fork=false",
+    "models": "README:11 'Supports Qwen3 (dense + MoE) and Gemma3 text'",
+    "core_design": "README:4 'cutting peak VRAM usage by ~240%… with only ~20-25% throughput loss' + :5 'keeps the entire decode path in FP8, including Gemma3 sliding-window attention'"
+   }
+  },
+  {
+   "repo": "happyme531/open_rknpu2_lm_infer",
+   "short": "RKNPU-LM",
+   "kind": "engine",
+   "hardware": [
+    "Rockchip RK3588 NPU（RKNPU2，全开源算子库、不依赖厂商闭源 SDK）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "MiniCPM"
+   ],
+   "core_design": "全开源 RK3588 NPU 引擎：autotune+异构流水+零_COPY 比厂商 rknn-llm 快 >50%（prefill 3.25×/decode 3.70×）、W4/W8 混合量化+mmap 按需加载、MTP/DFlash/DSpark 投机解码、MoE 专家流式加载",
+   "evidence": {
+    "hardware": "README:5 'high-performance LLM inference engine for the RK3588 NPU' + :22 'open-source RKNPU2 operator library… without proprietary vendor libraries'",
+    "origin": "API fork=false",
+    "models": "README:20 'Qwen3-4B' + :21 'MiniCPM5-2B' + :31 Qwen3.5-4B",
+    "core_design": "README:20 'over 50% higher… 3.25× for prefill… 3.70× for decode' + :23 'Mixed W4/W8 quantization… loaded on demand through mmap' + :26 'Speculative decoding… MTP or a matching DFlash/DSpark draft' + :25 'experts resident or stream packed expert weights from disk'"
+   }
+  },
+  {
+   "repo": "poisonxa16/pxa",
+   "short": "PXQ",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Pascal/Volta（Tesla P100/V100/GV100 实测；GeForce/Quadro 亦可，CUDA 12.8 sm60-86）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "为被时代淘汰的老卡做推理：PXQ 编解码 + 逐卡自动调优 kernel、Memory boost 显存提速、PXA Control 浏览器控制台、PXQN 量化编码器",
+   "evidence": {
+    "hardware": "README:3 'built and measured on Tesla P100 and Tesla V100 cards' + :60 'cuda12.8-sm60_61_70_75_80_86_89' + :44 'works on GeForce and Quadro'",
+    "origin": "API fork=false",
+    "models": "README:6 'Qwen4 35B-A3B PXA quant'",
+    "core_design": "API description 'PXQ codec + kernels, auto-tuned per card' + README:44 'Memory boost… tests each card on its own' + :3 'browser control room (PXA Control), a quant encoder (PXQN)'"
+   }
+  },
+  {
+   "repo": "infinigence/Semi-PD",
+   "short": "Semi-PD",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA + AMD ROCm（setup_rocm.py / cu124 镜像）"
+   ],
+   "origin": "self-authored（附 arXiv 论文 2504.19867）",
+   "models": [
+    "?"
+   ],
+   "core_design": "prefill/decode 分离式 serving：PD 间共享 GPU 显存 + 细粒度算力隔离",
+   "evidence": {
+    "hardware": "README:36 'For NVIDIA GPUs' + :42 'For AMD GPUs… setup_rocm.py'",
+    "origin": "API fork=false + README:7 'cite our paper'",
+    "models": "README 未明文模型家族",
+    "core_design": "API description 'A prefill & decode disaggregated LLM serving framework with shared GPU memory and fine-grained compute isolation'"
+   }
+  },
+  {
+   "repo": "mikjee/warpdrv",
+   "short": "warpdrv",
+   "kind": "client",
+   "hardware": [
+    "任意 CUDA/ROCm/Vulkan 硬件（多卡多厂商；Apple Silicon 未测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "本地 llama-server 管理器 + Chat GUI：多后端注册/Recipe Engine 按需编译 llama.cpp、扫 GGUF 一键起服务、语音（Kokoro TTS+Whisper）",
+   "evidence": {
+    "hardware": "README:56 'Use any CUDA/ROCm/Vulkan hardware' + :161 'Untested on Apple Silicon'",
+    "origin": "API fork=false",
+    "models": "README 未明文模型家族（:183 'parses every GGUF in your folder'）",
+    "core_design": "README:123 'Register one or more llama-server builds… The Recipe Engine compiles fresh builds on demand' + :9 'LLAMA.cpp Server Manager + Chat + Tools' + :51 'Kokoro Text-To-Speech, Whisper Dictation'"
+   }
+  },
+  {
+   "repo": "ai-decentralized/Difflet",
+   "short": "Difflet",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（CUDA 12.8+）· AWS Trainium2/3（neuron 后端）· Cloud TPU（实验）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "FLUX",
+    "Qwen-Image",
+    "Wan",
+    "HunyuanVideo",
+    "LTX-2",
+    "MiniMax-H3"
+   ],
+   "core_design": "跨加速器的扩散 transformer 推理：一套 CLI/Python/OpenAI 兼容服务器，TP/SP/CP/CFG-parallel/DP 并行布局 + torch.compile",
+   "evidence": {
+    "hardware": "README:9 'on NVIDIA GPUs, AWS Trainium and (experimentally) Cloud TPU' + :34 'Trainium2 and Trainium3'",
+    "origin": "API fork=false",
+    "models": "README:9 'FLUX, Qwen-Image, Wan, HunyuanVideo, LTX-2 and MiniMax-H3'",
+    "core_design": "README:34 'TP, SP, CP, CFG-parallel and DP layouts' + :33 'data parallelism… --torch-compile'"
+   }
+  },
+  {
+   "repo": "Scorp1o117/plinth",
+   "short": "Plinth",
+   "kind": "client",
+   "hardware": [
+    "Windows x64 / Linux x86_64 桌面（GPU 探测 NVML + /sys/class/drm；RTX 4080 SUPER 实测）"
+   ],
+   "origin": "self-authored（Rust/Tauri）",
+   "models": [
+    "?"
+   ],
+   "core_design": "一键本地推理桌面 app：先读 GGUF/safetensors header 判断本机能否跑（不先下载）→ 自动选引擎（llama.cpp/Strata/PolyStrata/Basalt）→ 固定本地 OpenAI+Anthropic 兼容地址",
+   "evidence": {
+    "hardware": "README:16-18 Windows x64/Linux x86_64 + :47 'sampled through NVML' + :96 'RTX 4080 SUPER' 测试",
+    "origin": "API description + fork=false",
+    "models": "README 未明文限定家族（任意 HF GGUF/safetensors；仅 :131 以 Qwen3 举例 thinking 模板映射）",
+    "core_design": "README:29 'checks your hardware, judges whether a Hugging Face model will run on it (without downloading the whole model first)… starts an inference engine' + API description 'Plinth picks the engine (llama.cpp, Strata, PolyStrata, Basalt)'"
+   }
+  },
+  {
+   "repo": "Infini-AI-Lab/UMbreLLa",
+   "short": "UMbreLLa",
+   "kind": "engine",
+   "hardware": [
+    "消费级 NVIDIA GPU（RTX 4070Ti 实测；cuda_graph 可配）"
+   ],
+   "origin": "self-authored（Infini-AI Lab，附 arXiv 引用）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "面向单人 personal agent 部署：offloading + 投机解码 + 4-bit 量化组合，Llama3.1-70B AWQ 在 4070Ti 上达人类阅读速度、编码任务特化",
+   "evidence": {
+    "hardware": "README:8/17 'RTX 4070Ti' + :246 cuda_graph 配置项",
+    "origin": "API fork=false + README:356 arXiv 引用",
+    "models": "README:51-58 Llama3.1/3.3 70B/8B AWQ-INT4 表",
+    "core_design": "README:8 'combines offloading, speculative decoding and quantization, tailored to single-user LLM deployment… 70B-level… comparable to human reading speed on an RTX 4070Ti'"
+   }
+  },
+  {
+   "repo": "viitrix/vt-transformer",
+   "short": "VT-Transformer",
+   "kind": "toolkit",
+   "hardware": [
+    "?"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "1×1×1 路线：不为通用引擎适配，而用 AI 生成/验证/跑分/优化针对单一 目标模型×硬件×部署 的专用推理实现；vt-lang Python DSL + vt-harness 优化 harness",
+   "evidence": {
+    "hardware": "README 未明文硬件",
+    "origin": "API fork=false",
+    "models": "README 未明文模型家族（:7 '1 Model × 1 Hardware × 1 Deployment' 泛指单一目标）",
+    "core_design": "README:9 'uses AI to generate, verify, benchmark, and optimize a compact inference implementation tailored to a specific target' + :13-14 vt-lang/vt-harness"
+   }
+  },
+  {
+   "repo": "lumia431/photon_infer",
+   "short": "photon_infer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA 12+（A100 实测）+ CPU 后端统一接口"
+   ],
+   "origin": "self-authored（Modern C++）",
+   "models": [
+    "Llama",
+    "Qwen"
+   ],
+   "core_design": "vLLM 风格连续批处理 + paged attention + 融合 kernel（零拷贝采样/batched RoPE/融合 norm）+ Q8/INT8",
+   "evidence": {
+    "hardware": "README:10 CUDA-12.0+ badge + :37 'Tested on: NVIDIA A100' + :57 'Unified interface for CPU and CUDA backends'",
+    "origin": "API fork=false",
+    "models": "README:19 'Supports Llama-3.2 and Qwen3 models'",
+    "core_design": "API description 'vLLM-Style Continuous Batching' + README:50 'Zero-copy GPU sampling, batched RoPE, and fused normalization' + :37 Q8/INT8"
+   }
+  },
+  {
+   "repo": "robitec97/gemma3.c",
+   "short": "gemma3.c",
+   "kind": "engine",
+   "hardware": [
+    "CPU（NEON/AVX2+FMA 多线程）+ Apple Silicon Metal 手写后端"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "纯 C11 从零实现 Gemma 3 4B：无 Python/框架/依赖，BF16 SIMD kernel、Metal 权重就地使用不拷贝、CI 带 ASan/UBSan",
+   "evidence": {
+    "hardware": "README:6-7 'runs on the CPU (NEON / AVX2, multi-threaded) or on Apple Silicon GPUs through a hand-written Metal backend'",
+    "origin": "README:5 'from-scratch inference engine… written in pure C11' + fork=false",
+    "models": "README:5 'Google's Gemma 3 4B IT'",
+    "core_design": "README:17 'Pure C11, zero dependencies' + :25 'BF16 SIMD kernels (NEON, AVX2+FMA)' + :27 'Metal GPU backend that uses the weights in place'"
+   }
+  },
+  {
+   "repo": "shawnshekari/strixite",
+   "short": "strixite",
+   "kind": "engine",
+   "hardware": [
+    "AMD Strix Halo（gfx1151，Ryzen AI MAX+ 395 / Radeon 8060S iGPU 统一内存；Linux ROCm/HIP）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "HIP 手写 kernel 从零跑 Qwen3.8-Flash-Next：不用 llama.cpp/ggml/厂商库，iGPU 直接吃系统内存（gttsize 调参），OpenAI 兼容服务器，~50 tok/s 到 492k 上下文",
+   "evidence": {
+    "hardware": "README:75 'AMD Strix Halo (Ryzen AI MAX+ 395 / Radeon 8060S, gfx1151)… whole model on the iGPU, in unified memory' + :5 platform badge",
+    "origin": "API description 'written from scratch in HIP' + fork=false",
+    "models": "README:76 'Qwen3.8-Flash-Next - a 512-expert MoE with Gated DeltaNet'",
+    "core_design": "README:80 'No llama.cpp, no ggml, no vendor libraries underneath. Every kernel is hand-written' + :85 'OpenAI-compatible server' + API description '~50 tokens/s out to 492k context'"
+   }
+  },
+  {
+   "repo": "swellweb/reame",
+   "short": "Reame",
+   "kind": "engine",
+   "hardware": [
+    "CPU-only（免费档 ARM 云机实测；Apple Silicon 亦有对比）——无需 GPU"
+   ],
+   "origin": "self-authored（nucleo 自研引擎 + llama.cpp 通道）",
+   "models": [
+    "Bonsai",
+    "Qwen"
+   ],
+   "core_design": "CPU-first 三值模型（−1/0/+1）服务器：nucleo 把权重一次性转成 2.125-bit .nuc、128 权重块 int32 精确累加，Bonsai-8B 仅 2.2GB；普通 GGUF 走 llama.cpp；OpenAI API",
+   "evidence": {
+    "hardware": "README:9 'designed for ordinary CPUs' + :6 'free Oracle ARM box' + :129 Apple Silicon 对比",
+    "origin": "API fork=false + README:20 'nucleo, our custom engine built from scratch'",
+    "models": "README:11 'Bonsai-8B (PrismML's ternary flagship)' + :59 'reame run qwen2.5-1.5b'",
+    "core_design": "README:9 'ternary models — where weights are strictly −1, 0, or +1… 8-billion-parameter model in just 2.2 GB' + :30 'interleaved 2.125-bit format (.nuc)… accumulates an entire 128-weight block in exact int32'"
+   }
+  },
+  {
+   "repo": "musicurgy/delta-inference-engine",
+   "short": "DeltaEngine",
+   "kind": "engine",
+   "hardware": [
+    "消费级 PC：NVIDIA RTX 12GB+（RTX 20 系起，3090/4090 24GB 更佳）+ 64GB RAM + AVX2 x86-64，原生 Windows（非 WSL）"
+   ],
+   "origin": "self-authored（MIT）",
+   "models": [
+    "DeepSeek"
+   ],
+   "core_design": "单卡 + 大内存/SSD 卸载跑 552B：双击 bat 自动装、按 RAM 推荐模型文件，最高 1M 上下文，OpenAI+Anthropic 兼容 API",
+   "evidence": {
+    "hardware": "README:5 'one NVIDIA RTX card plus 64 GB of RAM or more, natively on Windows' + :57 'RTX card with 12 GB of VRAM or more (RTX 20 or newer)' + :63 'AVX2 is the fast path'",
+    "origin": "API fork=false",
+    "models": "README:3 'DeepSeek-V4.1-Flash on one NVIDIA GPU'",
+    "core_design": "README:5-7 'runs all 552 billion parameters… Double-click Start DeepSeek.bat… OpenAI- and Anthropic-compatible APIs… up to 1M tokens of context'"
+   }
+  },
+  {
+   "repo": "yunwei37/modelos",
+   "short": "ModelOS",
+   "kind": "platform",
+   "hardware": [
+    "x86 GPU 机裸金属 / KVM GPU 直通（CUDA 基准实测）"
+   ],
+   "origin": "self-authored（Rust OS kernel）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "裸金属推理操作系统：kernel 直接管理权重/KV cache/experts/GPU 程序，ring 0 自驱 GPU，HTTP/SSE 单核完成 tokenize+batching+launch；128 并发 Qwen3-0.6B 吞吐 2.4× llama.cpp",
+   "evidence": {
+    "hardware": "API description 'bare-metal… drives the GPU from ring 0' + README:17 'on bare metal or in a KVM guest with the GPU passed through' + :31 CUDA",
+    "origin": "API description 'a bare-metal operating system' + fork=false",
+    "models": "README:28 '128 concurrent Qwen3-0.6B' + :35 'Qwen3.8-27B streams'",
+    "core_design": "README:12-15 'what that kernel manages are models: their weights, KV caches, experts and GPU programs… tokenization, batching and GPU launch all on one core'"
+   }
+  },
+  {
+   "repo": "SergiioB/xe-serve",
+   "short": "xe-serve",
+   "kind": "engine",
+   "hardware": [
+    "Intel Arc Battlemage 独显（B570/B580/Pro B50/B60/B65/B65 Super/B70，Linux，Level-Zero）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "Gemma",
+    "Nemotron",
+    "Llama",
+    "Inkling"
+   ],
+   "core_design": "C++20 + Level-Zero 直连引擎：0-spill Xe2 AOT kernel pack、不用 oneAPI/SYCL/Python/PyTorch，EXL3/XeBit 权重直读 HF，VRAM→RAM→O_DIRECT NVMe 三档 MoE 流式，OpenAI/Anthropic/Responses 三 API",
+   "evidence": {
+    "hardware": "README:17 'hard-gated 0-spill Xe2 kernels for discrete Intel Arc Battlemage GPUs (B570, B580, Pro B50… B70) on Linux' + :20 'Zero Intel oneAPI, SYCL, Python, or PyTorch'",
+    "origin": "API fork=false",
+    "models": "README:22 'Qwen4… DeepSeek-V4.1-Flash… Qwen3.8/3.5… Gemma-4… NemotronH… Llama-3.1/3.3, and Inkling-2'",
+    "core_design": "README:21 'Dynamic 3-tier VRAM -> RAM -> O_DIRECT NVMe MoE streaming' + :22 'OpenAI Chat, Anthropic Messages, and OpenAI Responses'"
+   }
+  },
+  {
+   "repo": "htobty/ReadyLLM",
+   "short": "ReadyLLM",
+   "kind": "platform",
+   "hardware": [
+    "自动探测 GPU/VRAM/CPU/RAM；llama.cpp 按 CUDA/ROCm/Vulkan/CPU 选构建（AMD 可识别）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen-Image",
+    "FLUX",
+    "SDXL",
+    "SD 3.5"
+   ],
+   "core_design": "视觉界面部署/监控/调优：给 llama.cpp/vLLM/SGLang 自动调参（提速最高 50%）+ 模型商店三源下载 + WebSocket 实时监控 + 挂 ComfyUI 出图出片",
+   "evidence": {
+    "hardware": "README:79 'llama.cpp build is picked per GPU backend (CUDA / ROCm / Vulkan / CPU)' + :77 'probe the target's GPU / VRAM / CPU / RAM'",
+    "origin": "API fork=false",
+    "models": "README:84 明文 'Qwen-Image, FLUX.1 dev / schnell, SDXL, SD 3.5'（图像/视频侧；文本侧走引擎未点名家族）",
+    "core_design": "README:7 'Make your local LLM up to 50% faster — auto tuning, AI tuning & real-time monitoring' + :79 'One-click deployment… (llama.cpp, vLLM, SGLang)' + :92 ComfyUI"
+   }
+  },
+  {
+   "repo": "NEO-MLSys25/NEO",
+   "short": "NEO",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA GPU（辅助 GPU 算子库）+ 本地 host CPU 协同"
+   ],
+   "origin": "self-authored（MLSys'25 论文原型）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "把部分 attention 计算和 KV cache 卸载到 host CPU 换更大 batch：非对称 GPU-CPU 流水 + 负载感知调度，LLaMa-2-7B/LLaMa-3-8B 实测",
+   "evidence": {
+    "hardware": "README:5 'offloads part of attention compute and KV cache states from the GPU to the local host CPU' + :27 'auxiliary GPU operators library'",
+    "origin": "README:5 'Our MLSys'25 paper' + fork=false",
+    "models": "README:59 'Model: LLaMa-2-7B' + :69 'LLaMa-3-8B'",
+    "core_design": "README:5 'asymmetric GPU-CPU pipelining and load-aware scheduling to balance GPU and CPU loads'"
+   }
+  },
+  {
+   "repo": "gittensor-ai-lab/sparkinfer",
+   "short": "SparkInfer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Blackwell 全系（RTX 50 消费卡到 RTX PRO 6000；NVFP4）"
+   ],
+   "origin": "self-authored（C++/CUDA；接 Gittensor/SN74）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Blackwell 原生 kernel 的 MoE 解码运行时：无 Python 栈 2.5MB 二进制，解码比 llama.cpp +73-92%、prefill 至 3×，DFlash2/DSpark 投机 drafter，文/图/视频/工具输入",
+   "evidence": {
+    "hardware": "README:5 'Optimized for every Blackwell GPU' + :7 'from desk-side RTX to workstation PRO 6000' + topics rtx-5090",
+    "origin": "README:3 'Powered by SN74' + fork=false",
+    "models": "README:24 'Qwen3.8-27B-DFlash2 drafter' + :40 DSpark-NVFP4 drafter",
+    "core_design": "README:7 'No Python stack, a 2.5 MB binary, and Blackwell-native kernels that decode +73-92% faster than llama.cpp' + :62 'Inputs text, images and video, function tools'"
+   }
+  },
+  {
+   "repo": "OnlyTerp/turboquant",
+   "short": "turboquant",
+   "kind": "toolkit",
+   "hardware": [
+    "跨平台（PyTorch + MLX/Apple Silicon；对无 FP8 attention 的 Ada/旧 AMD 也适用）"
+   ],
+   "origin": "self-authored（Google TurboQuant 论文 2504.19874 的首个开源实现）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "MiniMax"
+   ],
+   "core_design": "近最优 KV cache 压缩：5× 压缩近零质量损失、K/V 非对称位宽（Qwen 类 K 需更多位）、块对角 WHT CUDA kernel（decode 10.1×），集成 vLLM/SGLang/llama.cpp/KVPress/LMCache/MLX",
+   "evidence": {
+    "hardware": "README:38 'Consumer GPUs without FP8 attention (Ada, AMD older, Apple Silicon)… TurboQuant works everywhere' + :69 'Tested on PyTorch, MLX'",
+    "origin": "API description 'First open-source implementation of Google TurboQuant'",
+    "models": "README:62 'Llama-3.3-70B, Qwen3-30B-A3B, MiniMax-M2.7'",
+    "core_design": "API description '5x compression with near-zero quality loss' + README:30 'Qwen-class models need more bits on K than V' + :76 'block-diagonal WHT CUDA kernel: 10.1× decode speedup'"
+   }
+  },
+  {
+   "repo": "loxilb-io/loxilb-inference-gateway",
+   "short": "LoxiLB",
+   "kind": "orchestrator",
+   "hardware": [
+    "网关本身无需 GPU（eBPF/XDP 转发，CI 用 CPU-vLLM 后端）"
+   ],
+   "origin": "fork（loxilb）",
+   "models": [
+    "?"
+   ],
+   "core_design": "推理感知的 L4/L7 负载均衡：懂 vLLM/SGLang/TensorRT-LLM/llama.cpp 实际 serving 方式的路由（KV/prefix 感知），k8s 部署 LLM fleet",
+   "evidence": {
+    "hardware": "README:124 'most need no GPU' + :197 'real CPU-vLLM backends'",
+    "origin": "API description 'forked from loxilb'",
+    "models": "README 未明文模型家族（只接引擎 :111 'vLLM · SGLang · TensorRT-LLM · llama.cpp'）",
+    "core_design": "README:10 'adds routing that understands how vLLM, SGLang, TensorRT-LLM and llama.cpp actually serve' + topics ebpf/xdp/kubernetes/kv-cache"
+   }
+  },
+  {
+   "repo": "damanhduc140902/gpt-oss",
+   "short": "gpt-oss-hip",
+   "kind": "engine",
+   "hardware": [
+    "AMD GPU（8× MI250 单节点，ROCm 6.2/HIP）"
+   ],
+   "origin": "self-authored（受 llama2.c 启发）",
+   "models": [
+    "gpt-oss"
+   ],
+   "core_design": "纯 C++17+HIP 从零：每个 kernel、集合通信连 tokenizer 都手写，不用 rocBLAS/RCCL/MPI；20B 84,451 tok/s、120B 40,271 tok/s",
+   "evidence": {
+    "hardware": "README:8 'GPU-8× AMD MI250' badge + :27 'single node of 8 AMD MI250 GPUs'",
+    "origin": "README:26 'written here from scratch'、llama2.c 启发 + fork=false",
+    "models": "README:19 'gpt-oss-20b and gpt-oss-120b'",
+    "core_design": "API description 'no rocBLAS, no RCCL, no MPI. Every kernel, collective and the tokenizer written from scratch. 84,451 tok/s on the 20B and 40,271 on the 120B'"
+   }
+  },
+  {
+   "repo": "flufy3d/TritFabric",
+   "short": "TritFabric",
+   "kind": "engine",
+   "hardware": [
+    "FPGA（$50 级加速卡 ~25W）+ 老 PC（i7-5820K/DDR4 实测）——无 GPU"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "FPGA 异构计算跑三值化 LLM：AitherZeal-35B（Qwen4-35B-A3B 三值 MoE）20+ tok/s @64K 上下文，自适应稀疏注意力，不需重训练且精度不掉",
+   "evidence": {
+    "hardware": "README:3 'A 35B LLM. No GPU. 20+ tok/s on a $50 FPGA and a 2014 PC' + :38 'Microsoft' FPGA 与 i7-5820K 配置",
+    "origin": "API fork=false",
+    "models": "README:38 '(Qwen4-35B-A3B ternary MoE)'",
+    "core_design": "API description 'FPGA-accelerated ternary LLM inference engine with heterogeneous computing, adaptive sparse attention, and ultra-long context support — without retraining' + README:55 'TritFabric adds no loss'"
+   }
+  },
+  {
+   "repo": "cglab-public/warpgrid",
+   "short": "warpgrid",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（sm_86/89/120a/121a，DGX Spark GB10）· AMD ROCm/HIP（gfx950 CDNA4 + gfx1151）· Apple Metal 4 ——统一内存工作站/本地加速器"
+   ],
+   "origin": "self-authored（100% 从零 C++20）",
+   "models": [
+    "DeepSeek",
+    "Qwen"
+   ],
+   "core_design": "为统一内存机器的物理特性设计：手调 warp 级 kernel 逼近带宽上限、3 层 VRAM+RAM+NVMe 混合 MoE、SSD 持久 prefix cache、跨节点 TP=2 RoCE RDMA、64-slot DFlash2 投机",
+   "evidence": {
+    "hardware": "README:25 'native NVIDIA CUDA (sm_86/sm_89/sm_120a/sm_121a), AMD ROCm/HIP (gfx950… gfx1151), and Apple Silicon Metal 4' + :21 'NVIDIA DGX Spark (GB10… 121 GiB unified RAM)'",
+    "origin": "README:25 '100% from-scratch standalone C++20/GPU inference engine' + fork=false",
+    "models": "README:38 'DeepSeek-V4.1-Flash (EXL3… ) on 2× NVIDIA DGX Spark (TP=2)' + :54 'Adaptive-Looped Qwen4-35B-A3B'",
+    "core_design": "README:10 '3-Tier VRAM+RAM+NVMe Hybrid MoE · Persistent SSD Prefix Cache · GPU-Driven Multi-Node TP=2 RoCE RDMA · 64-Slot Batched DFlash 2' + :25 'hand-tuned to push close to the hardware bandwidth ceiling'"
+   }
+  },
+  {
+   "repo": "gpillon/ignis",
+   "short": "Ignis",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA RTX 单卡（RTX 30 系起、12GB+；Ampere/Ada/Blackwell）"
+   ],
+   "origin": "self-authored（Rust core + C++/CUDA kernel）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "刻意特化的单家族引擎：为 coding agent 负载服务 Qwen3.8-27B（NVFP4/trellis 3bpw）与 125B Flash-Next MoE、Qwen-Image-2.1、CPU Qwen3-ASR，单二进制 OpenAI API+Playground",
+   "evidence": {
+    "hardware": "README:17 'cards-RTX 30 series on | 12 GB or more' + :12 'one RTX card'",
+    "origin": "API fork=false",
+    "models": "README:8 'deliberately specialized… one model family' + :18 'models-Qwen3.8-27B NVFP4 / Flash-Next 125B MoE | Qwen-Image-2.1' + API description 'Qwen3-ASR on the CPU'",
+    "core_design": "README:8 'built for the load an agent makes' + :12 'OpenAI-compatible HTTP API · Rust core · C++/CUDA kernel leaf · one RTX card'"
+   }
+  },
+  {
+   "repo": "jaedync/crucible-strix-halo",
+   "short": "Crucible",
+   "kind": "engine",
+   "hardware": [
+    "AMD Strix Halo（gfx1151，Ryzen AI Max+ 395 / Radeon 8060S，96/128GB 统一内存，ROCm 10.2，Linux）"
+   ],
+   "origin": "self-authored（C++20/HIP + Rust EXL3）",
+   "models": [
+    "Qwen",
+    "Inkling",
+    "GLM",
+    "DeepSeek"
+   ],
+   "core_design": "EXL3 深量化（1.68–5.05 bpw）跑 Qwen4/GLM-5.3/DeepSeek-V4.1：精确投机解码（MTP/DSpark）+ 内存/SSD 分层 KV cache（DeepSeek 用 189GiB NVMe Engram），OpenAI+Anthropic API",
+   "evidence": {
+    "hardware": "README:49 'AMD Ryzen AI Max+ 395 (Radeon 8060S, gfx1151)' + :51 'ROCm 10.2'",
+    "origin": "API fork=false",
+    "models": "API description 'Qwen4, Flash-Next, Inkling-2, GLM-5.3, and DeepSeek-V4.1' + README:12 表格",
+    "core_design": "README:4 'exact speculative decoding and a tiered memory/SSD KV cache' + :12 'EXL3 1.68 bpw… 128 GB UMA + 189 GiB NVMe Engram'"
+   }
+  },
+  {
+   "repo": "PocketOrca/PocketOrca-LLM",
+   "short": "PocketOrca",
+   "kind": "engine",
+   "hardware": [
+    "高通手机芯片：Hexagon NPU / Adreno GPU(OpenCL) / CPU 三引擎"
+   ],
+   "origin": "self-authored（基于 llama.cpp）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "手机端本地 LLM 服务器：MTP 投机解码、MoE 专家流式加载（12GB 手机跑 35B MoE，O_DIRECT）、OpenAI 端点 + MCP 29 工具 + 内置搜索/RAG/语音",
+   "evidence": {
+    "hardware": "README:7 'Hexagon NPU · Adreno GPU · CPU — three engines' + :28 'pick per device and model quantization'",
+    "origin": "README:22 'Built on llama.cpp' + fork=false",
+    "models": "README:37 'Qwen3-VL / Qwen2.5-VL… Qwen3-ASR' + :49 Qwen3.5-9B/Qwen2.5-7B 实测上限",
+    "core_design": "README:7 'MTP speculative decoding · MoE expert streaming up to 35B on a 12 GB phone' + :29 '~5-6 token/s on a Galaxy S25 via expert streaming from storage (O_DIRECT)' + :36 'MCP server (29 tools)'"
+   }
+  },
+  {
+   "repo": "tinyBigGAMES/VindexLLM",
+   "short": "VindexLLM",
+   "kind": "engine",
+   "hardware": [
+    "任意 Vulkan GPU（Windows；唯一依赖 vulkan-1.dll，GLSL 450→SPIR-V compute shader）"
+   ],
+   "origin": "self-authored（纯 Delphi）",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "纯 Delphi + Vulkan compute shader 把 GGUF 全 transformer 前向跑在 GPU：无 Python/CUDA/外部运行时，上层带聊天/RAG",
+   "evidence": {
+    "hardware": "README:13 'using Vulkan compute shaders… The only dependency is vulkan-1.dll' + :15 'GLSL 450 compute shaders compiled to SPIR-V'",
+    "origin": "API description 'pure Delphi' + fork=false",
+    "models": "README:34/132 'Gemma 3 4B GGUF' + :64 'embeddinggemma-300M'",
+    "core_design": "API description 'runs GGUF models entirely on the GPU… without relying on Python, CUDA, or other external runtimes'"
+   }
+  },
+  {
+   "repo": "gty111/gLLM",
+   "short": "gLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA 多卡分布式（CUDA graph/Triton kernel，TP/PP/EP）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "Kimi"
+   ],
+   "core_design": "最小代码库的分布式 serving：连续批处理/paged attention/chunked prefill/prefix cache/cuda graph/token throttling + 流水/专家/张量并行，覆盖 dense/MoE/多模态/混合注意力",
+   "evidence": {
+    "hardware": "README:39 'Cuda graph is supported' + :28 'fused Triton kernels' + topics tensor-parallelism/pipeline-parallelism",
+    "origin": "API fork=false",
+    "models": "README:26 'Qwen4… FP8 checkpoints and MTP' + :28 'DeepSeek V4' + :31 'Kimi K2.5, K2.6 and K2.7-Code'",
+    "core_design": "README:14 'continuous batching, paged attention, chunked prefill, prefix caching, cuda graph, token throttling, pipeline parallelism, expert parallelism and tensor parallelism… minimal code base'"
+   }
+  },
+  {
+   "repo": "antonellof/frink",
+   "short": "frink",
+   "kind": "engine",
+   "hardware": [
+    "CPU（量化 kernel）· Apple Metal · CUDA——单二进制"
+   ],
+   "origin": "self-authored（纯 Rust，不绑定 llama.cpp/ggml）",
+   "models": [
+    "?"
+   ],
+   "core_design": "纯 Rust GGUF 引擎：自写 loader/kernel，dense+MoE，llama-server 兼容 flags/采样器顺序，quantize/imatrix/gguf-split 工具，CI 里与 libllama 做 token/logits parity",
+   "evidence": {
+    "hardware": "README:5 'Dense and MoE, on CPU, Apple Metal, or CUDA' + :13 backends badge",
+    "origin": "README:32 'does not bind to llama.cpp or wrap ggml' + fork=false",
+    "models": "README 未明文模型家族（任意 GGUF checkpoint :31）",
+    "core_design": "API description 'OpenAI-compatible server. Benchmarked head-to-head against llama.cpp' + README:45 'frink parity checks tokens, logits and a greedy decode against libllama'"
+   }
+  },
+  {
+   "repo": "TheToughCrane/nano-kvllm",
+   "short": "nano-kvllm",
+   "kind": "storage",
+   "hardware": [
+    "NVIDIA GPU（tensor_parallel_size 多卡；vLLM 栈）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "KV cache 管理框架：周期性压缩调度控制高并发下每步 decode 的压缩事件，提高显存利用率与吞吐（实测 +10%）",
+   "evidence": {
+    "hardware": "README:87 'tensor_parallel_size=2 # Number of GPUs' + :70 'increasing GPU memory pressure'",
+    "origin": "API fork=false",
+    "models": "README 未明文模型家族",
+    "core_design": "API description 'high effective KV cache manage framework… improve memory utilization and inference speed' + README:46 'Periodic compression controls when compression events happen' + :57 'output throughput improved by 10%'"
+   }
+  },
+  {
+   "repo": "dangxingyu/megakernel-zoo",
+   "short": "megakernel-zoo",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA H100 / B200（CUDA 13.x）"
+   ],
+   "origin": "self-authored（引擎由 coding agent 编写）",
+   "models": [
+    "gpt-oss",
+    "Qwen"
+   ],
+   "core_design": "一 checkpoint × 一 GPU 一 megakernel：稳态 decode 全部装进单个常驻 CUDA kernel，19 个引擎覆盖 8 模型，附 OpenAI 服务器、评测基准与自建 kit",
+   "evidence": {
+    "hardware": "README:14-15 'CUDA-13.x' + 'GPU-H100 | B200' badges",
+    "origin": "API description 'written by coding agents' + fork=false",
+    "models": "README:58 'gpt-oss-20b (H100), Qwen3-32B and gpt-oss-120b (B200)' + :87 'Qwen3.8-27B… 1 × B200'",
+    "core_design": "README:24-26 'each built for exactly one checkpoint on one GPU… one persistent CUDA kernel for the steady-decode engines'"
+   }
+  },
+  {
+   "repo": "prayangshuuu/hummingbird",
+   "short": "hummingbird",
+   "kind": "engine",
+   "hardware": [
+    "消费级硬件：CPU 参考后端 + CUDA + Apple Metal 可开；SSD/RAM/VRAM 三级内存"
+   ],
+   "origin": "self-authored（受 Colibri 启发、架构另起炉灶）",
+   "models": [
+    "gpt-oss",
+    "GLM",
+    "DeepSeek",
+    "Qwen"
+   ],
+   "core_design": "零依赖 C17 运行时：把 SSD/RAM/VRAM 统一成智能内存层级跑超大 MoE，flexible adapter 接口适配任意模型架构（GPT-OSS adapter 已发）",
+   "evidence": {
+    "hardware": "README:85-87 HB_BACKEND_CPU/CUDA/METAL + :21 '25GB-RAM consumer machine via SSD streaming' 语境",
+    "origin": "README:21 'heavily inspired by Colibri… completely different architecture' + fork=false",
+    "models": "API description 'GPT-OSS 120B, GLM, DeepSeek, Qwen' + :135 'GPT-OSS adapter shipped'",
+    "core_design": "API description 'unifies SSD, RAM, and VRAM into a single intelligent memory hierarchy' + README:21 'generalized, modular inference framework… flexible adapter interface'"
+   }
+  },
+  {
+   "repo": "itstxl/arcangel",
+   "short": "Arcangel",
+   "kind": "engine",
+   "hardware": [
+    "Intel Xe2 GPU（Arc B570/B580、Pro B50/B60/B70、Lunar Lake Arc 130V/140V；SYCL）"
+   ],
+   "origin": "self-authored（Enpora 出品）",
+   "models": [
+    "Qwen",
+    "Inkling"
+   ],
+   "core_design": "Intel Arc 特化 SYCL 引擎：逐模型调 kernel（B580 上 Inkling ~135 tok/s，为 llama.cpp 4-7×）、专家卸载、投机解码、OpenAI 服务器、一条命令装好（native/Docker）",
+   "evidence": {
+    "hardware": "README:27-28 'Intel Xe2 GPUs: the Arc B570 and B580, the Arc Pro B50, B60 and B70, and the Arc 130V and 140V' + topics sycl",
+    "origin": "API fork=false",
+    "models": "README:27 'Qwen4-35B-A3B' + :46 'Inkling 2 Mini or Qwen4-35B-A3B'",
+    "core_design": "README:31-32 'Kernels tuned to each model… ~135 tok/s… 4-7x llama.cpp's generation speed' + :47 'installs the GPU runtime if needed… builds the engine for your card'"
+   }
+  },
+  {
+   "repo": "xcena-dev/maru",
+   "short": "Maru",
+   "kind": "storage",
+   "hardware": [
+    "CXL 共享内存 + RDMA 远端内存池 + 节点 DRAM（GPU 直映射）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "KV cache 存储引擎：vLLM 原生 connector（node backend：dram/local_cxl/remote-RDMA staging）+ 直映射 cxl backend 兼 LMCache/SGLang，零拷贝",
+   "evidence": {
+    "hardware": "README:5 'KV Cache Storage Engine on CXL and RDMA Memory Pools' + :18 'GPU ↔ worker staging ↔ RDMA ↔ memory-node DRAM or CXL'",
+    "origin": "API fork=false",
+    "models": "README 未明文模型家族",
+    "core_design": "README:12 'stores reusable KV cache in shared memory… native vLLM connector… The directly mapped cxl backend also supports LMCache and SGLang' + topics zero-copy"
+   }
+  },
+  {
+   "repo": "DA3M0/Cheetah",
+   "short": "Cheetah",
+   "kind": "engine",
+   "hardware": [
+    "CPU（AVX2 SIMD，mmap BF16）+ Vulkan 后端双通道"
+   ],
+   "origin": "self-authored（Rust+C）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "极简直达引擎：Ant 分级内存（per-tensor VRAM/RAM/Disk 真实页驻留）、int8 KV cache、LRU KV-prefix cache、不用 GGUF 而是 safetensors prepared 目录；面向 agent/边缘",
+   "evidence": {
+    "hardware": "README:3 'dual CPU/Vulkan backends' + :8 'AVX2 SIMD kernels' + :20 'native (CPU) | Vulkan executor'",
+    "origin": "API fork=false",
+    "models": "README:75 'Qwen/Qwen2.5-0.5B-Instruct' 示例 + :8 'Qwen2-0.5B' 实测",
+    "core_design": "README:7 'Ant tiered memory — real page-level VRAM/RAM/Disk control' + :8 'an int8 KV cache by default… an LRU KV-prefix cache' + :12 'no GGUF | Safetensors in, self-describing prepared directory out'"
+   }
+  },
+  {
+   "repo": "PcificLtd/perence",
+   "short": "Perence",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Blackwell（RTX PRO 6000/RTX 5090 实测；DGX Spark；B200/GB200 在路线图）· NVFP4"
+   ],
+   "origin": "self-authored（Pcific 内部孵化开源；纯 Rust + CUDA Driver API）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "裸金属 serving：serving 路径零 Python，直接 libcuda+cuBLASLt；吃满 Tensor Core/L2 persistence/Green Contexts/统一内存/host 存储，CUDA graph replay + NVFP4 流量压缩 + DFlash2 多 token 投机",
+   "evidence": {
+    "hardware": "README:11 'for NVIDIA Blackwell and next-generation hardware' + :76 '32 GiB NVIDIA RTX 5090' + :128 'B200 / GB200… Roadmap'",
+    "origin": "README:34 'originated as Pcific Inference… spun out and open-sourced' + fork=false",
+    "models": "README:44 'flagship target: Qwen4-35B-A3B-NVFP4… + Qwen3-VL vision'",
+    "core_design": "README:34 'zero Python on the serving path' + :133 'Pure Rust + CUDA Driver API… Talks directly to libcuda and cuBLASLt' + :40 'CUDA Graph replay, end-to-end NVFP4 traffic reduction, and multi-token speculative verification'"
+   }
+  },
+  {
+   "repo": "0xnyn/tinylm",
+   "short": "tinylm",
+   "kind": "engine",
+   "hardware": [
+    "浏览器内 WebGPU（自动探测，无 GPU 则 CPU 兜底）——客户端推理"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "DeepSeek",
+    "Llama",
+    "Nomic",
+    "Kokoro"
+   ],
+   "core_design": "浏览器 ML 推理库：generation/embedding/转写/TTS 全任务，OpenAI 兼容 API，模型从 HF 直载进浏览器",
+   "evidence": {
+    "hardware": "README:21 'Run zero-cost inference client side using WebGPU' + :24 'Automatic detection and use of WebGPU'",
+    "origin": "API fork=false",
+    "models": "README:4 'Run DeepSeek, Llama3.2, Nomic Embed and more' + API description 'KokoroTTS'",
+    "core_design": "API description 'Browser based ML Inference | OpenAI compliant' + :795 whisper/TTS/embedding 多任务示例"
+   }
+  },
+  {
+   "repo": "DRSY/EasyKV",
+   "short": "EasyKV",
+   "kind": "storage",
+   "hardware": [
+    "PyTorch 生态（未明文特定硬件）"
+   ],
+   "origin": "self-authored（附 arXiv 2402.06262）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Vicuna"
+   ],
+   "core_design": "KV cache 受限推理的 PyTorch 包：插 easykv_generate 即可用缓存策略/驱逐 + DynamicNTK 扩上下文，passkey/摘要/困惑度示例",
+   "evidence": {
+    "hardware": "README 未明文特定硬件（:86 model.device 通用 PyTorch）",
+    "origin": "API description 附 arXiv 链接 + fork=false",
+    "models": "README:36 'Support LLaMa, LLaMa2, and Mistral' + :28 'Vicuna-7B-16K'",
+    "core_design": "README:7 'Pytorch package dedicated for key-value cache constrained generative language model inference' + :87 'model.easykv_generate' + :26 'DynamicNTK'"
+   }
+  },
+  {
+   "repo": "Quazmoz/InferBridge",
+   "short": "InferBridge",
+   "kind": "client",
+   "hardware": [
+    "Intel Windows PC：CPU / GPU / NPU 三设备定向（OpenVINO）"
+   ],
+   "origin": "self-authored（OpenVINO GenAI 之上封装）",
+   "models": [
+    "TinyLlama"
+   ],
+   "core_design": "Windows-first OpenAI 兼容本地服务器：包 OpenVINO GenAI + 模型转换/生命周期恢复 + System Doctor 诊断 + 内置浏览器 UI/视觉对话/embeddings，无需 Docker",
+   "evidence": {
+    "hardware": "README:5 'Intel Windows PCs… CPU/GPU/NPU device targeting' + :7 'OpenVINO GenAI remains the inference runtime'",
+    "origin": "README:7 'does not replace OpenVINO, claim ownership of it' + fork=false",
+    "models": "README:87/349 明文示例仅 tinyllama-1.1b-chat-fp16（其余走 OpenVINO HF 模型未点名）",
+    "core_design": "README:5 'model lifecycle and recovery workflows… System Doctor diagnostics, hardware benchmarking, a built-in browser UI' + :5 'local vision chat, text embeddings'"
+   }
+  },
+  {
+   "repo": "shifulegend/project-zero",
+   "short": "zero-c",
+   "kind": "engine",
+   "hardware": [
+    "CPU-only（x86-64 SIMD/AVX-512，Xeon 实测；无 GPU）"
+   ],
+   "origin": "self-authored（C99 从零、零第三方库）",
+   "models": [
+    "BitNet",
+    "Falcon",
+    "Bonsai",
+    "DeepSeek",
+    "Qwen"
+   ],
+   "core_design": "单二进制 pz：三值模型（BitNet b1.58/Falcon3-1.58bit/Ternary-Bonsai）+ MoE + 普通 GGUF 全跑 CPU，OpenAI 服务；BitNet 2B 在 4-vCPU Xeon 25.2 tok/s",
+   "evidence": {
+    "hardware": "README:6 'An LLM inference engine for CPUs… One binary (pz), no GPU, no Python' + :13 '4-vCPU Xeon'",
+    "origin": "README:6 'written from scratch in C' + fork=false",
+    "models": "README:7-8 'BitNet b1.58, Falcon3-1.58bit, Ternary-Bonsai… DeepSeek-V2, Qwen3-MoE' + :13 SmolLM2",
+    "core_design": "README:8 'ordinary GGUF models, and serves them over an'（OpenAI 式服务）+ :6 'no third-party libraries'"
+   }
+  },
+  {
+   "repo": "zejia-lin/BulletServe",
+   "short": "BulletServe",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA GPU（CUDA ≤12.6 + MPS + libsmctrl；A100 实测）"
+   ],
+   "origin": "self-authored（ASPLOS'26 论文原型）",
+   "models": [
+    "Llama",
+    "Qwen"
+   ],
+   "core_design": "同设备 prefill/decode 细粒度时空共享 GPU：动态算力配给提利用率，缓解吞吐-延迟权衡；基于 SGLang，Llama3.1-70B / Qwen3-235B 在 8xA100 评测",
+   "evidence": {
+    "hardware": "README:33 'CUDA <= 12.6, required by libsmctrl' + :71 'Nvidia MPS for GPU spatial sharing' + :124 'Llama3.1-70B on 8xA100'",
+    "origin": "README:5 'accepted by ASPLOS 2026' + :6 arXiv 2504.19516 + fork=false + API topics 含 sglang",
+    "models": "README:115 'Llama3.1-70B and Qwen3-235B-A22B'",
+    "core_design": "README:9 'concurrent execution of prefill and decode phases on the same device through fine-grained spatial-temporal GPU sharing' + :21 'dynamic computational resource provisioning'"
+   }
+  },
+  {
+   "repo": "asher/gmlx",
+   "short": "gmlx",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（Metal/MLX）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "Apple Silicon 原生 GGUF 运行/服务/微调：K/IQ 量化 + LoRA + MTP 投机解码，OpenAI 与 Anthropic 双兼容 API + 语音助手；16GB Mac 跑 gemma-4-12b",
+   "evidence": {
+    "hardware": "API description 'K/IQ-quant GGUF models on Apple Silicon' + README:14 'natively on Apple Silicon' + topics metal/mlx",
+    "origin": "fork=false",
+    "models": "README:50 'qwen3.8-27b' + :61 'gmlx pull gemma-4-12b on a 16 GB Mac'",
+    "core_design": "API description + topics 'speculative-decoding/mtp/lora/anthropic-api/openai-api/voice-ai' + README:14 'Run, serve and fine-tune GGUF models'"
+   }
+  },
+  {
+   "repo": "basecompute/superfluid",
+   "short": "Superfluid",
+   "kind": "orchestrator",
+   "hardware": [
+    "Apple Silicon（Mac Studio M3 Ultra 集群）/ Linux arm64 NVIDIA GPU / Linux x86-64 AMD Strix Halo/Point GPU / Windows（llama.cpp）"
+   ],
+   "origin": "self-authored（BaseRT 为 basecompute 自家运行时）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "多机当一台服务器的开源 LLM 服务器：按模型 id 自动选 BaseRT/llama.cpp/MLX 运行时，OpenAI+Anthropic+Ollama 三兼容端点；12 台 Mac Studio M3 Ultra 聚合 >10k tok/s",
+   "evidence": {
+    "hardware": "README:20 'twelve Mac Studio M3 Ultras' + :46 'Apple silicon, Linux arm64 with NVIDIA GPU, Linux x86-64 with AMD Strix Halo/Strix Point GPU' + :39 Windows llama.cpp",
+    "origin": "fork=false；description 'open-source server…supports llama.cpp, MLX, and BaseRT'",
+    "models": "README:36 'basecompute/Qwen3.8-27B' + :43 'unsloth/Qwen3.8-27B-GGUF'（仅此家族明文）",
+    "core_design": "description 'serves a model from one machine, or from several machines that act as one server' + README:48 'The model id picks the runtime'"
+   }
+  },
+  {
+   "repo": "lvyufeng/PocketLLM",
+   "short": "PocketLLM",
+   "kind": "engine",
+   "hardware": [
+    "CPU x86-64（AVX2）",
+    "NVIDIA GPU（sm_75+，老卡如 RTX 2080 Ti 深度优化）",
+    "昇腾 Ascend 310B1（Orange Pi AIpro，CANN 后端）"
+   ],
+   "origin": "self-authored（C 核心自研，对标 llama.cpp 对齐）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "GLM",
+    "MiniMax"
+   ],
+   "core_design": "单个 C core 跨 CPU/NVIDIA/昇腾/边缘跑 GGUF：自带 BPE、q4_k/q2_k/iq2 量化，CPU 与 NVIDIA 路径 token-identical llama.cpp；为老硬件写自有 group-quant AVX2 + int8 激活 kernel",
+   "evidence": {
+    "hardware": "README:24-27 设备表 'CPU (AVX2)' / '1× NVIDIA (sm_75+)' / 'Orange Pi AIpro (Ascend 310B1) CANN backend' + API topics rtx-2080-ti/ascend",
+    "origin": "fork=false + README:16 'one engine'（C core 自研）",
+    "models": "README:16 'Qwen3, on four accelerator classes' + API topics deepseek/glm/minimax/qwen",
+    "core_design": "README:17 'reads a GGUF, tokenizes with the checkpoint's own BPE' + :24 'token-identical to llama.cpp' + :43 'packed AVX2 and int8 activation kernels are written for its own group'"
+   }
+  },
+  {
+   "repo": "Atlas-Inf/atlas",
+   "short": "AtlasInf",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA DGX Spark / GB10",
+    "AMD Strix Halo（gfx1151）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen",
+    "Inkling"
+   ],
+   "core_design": "纯 Rust 零依赖单二进制（~75 MB 预编译 kernel，无 Python/PyTorch）：NVIDIA 与 AMD 共享同一 kernel 代码库统一服务，Qwen4-35B-A3B FP8/NVFP4 + DFlash2/MTP 投机解码；MLPerf v6.1 收录",
+   "evidence": {
+    "hardware": "README:38 'run uniformly across NVIDIA (DGX Spark / GB10) and AMD (Strix Halo / gfx1151)' + description 'Supports GB10 and Strix Halo'",
+    "origin": "fork=false",
+    "models": "README:40 'Qwen/Qwen4-35B-A3B-FP8' + :42 'Qwen3.6, Qwen3.8 & Inkling 2 Mini'",
+    "core_design": "README:38 'single compact binary (~75 MB) with precompiled kernels, zero Python, and zero PyTorch' + :41 'shared kernel codebase…Published in MLPerf Inference v6.1'"
+   }
+  },
+  {
+   "repo": "modelship-ai/modelship",
+   "short": "Modelship",
+   "kind": "orchestrator",
+   "hardware": [
+    "NVIDIA GPU（按模型分配显存比例）",
+    "CPU-only（vLLM/llama.cpp 无 GPU）"
+   ],
+   "origin": "self-authored（基于 Ray Serve）",
+   "models": [
+    "?"
+   ],
+   "core_design": "Ray Serve 上的自托管 OpenAI 兼容多模态网关：Responses API + <think> 推理解析 + 通用 tool calling + Realtime 语音管线；vLLM/llama.cpp/stable-diffusion.cpp/Diffusers/sherpa-onnx/whisper.cpp 多后端共享 GPU",
+   "evidence": {
+    "hardware": "README:27 'Allocate GPU fractions per model…or run the same model CPU-only' + :33 'Multi-model, multi-GPU'",
+    "origin": "API description 'Powered by Ray Serve' + fork=false",
+    "models": "README 未明文模型家族（仅泛指 chat/embedding/STT/TTS/image 模型）",
+    "core_design": "API description 'many models sharing your GPUs, one gateway' + README:37 'universal tool/function calling across the vLLM and GGUF backends' + :43 'Client disconnect detection'"
+   }
+  },
+  {
+   "repo": "James-QiuHaoran/LLM-serving-with-proxy-models",
+   "short": "ProxyServe",
+   "kind": "research",
+   "hardware": [
+    "?"
+   ],
+   "origin": "self-authored（arXiv 2404.08509 论文原型）",
+   "models": [
+    "BERT",
+    "Llama"
+   ],
+   "core_design": "代理模型预测输出长度 → speculative shortest-job-first（SSJF）调度：微调 BERT-base 估 LLM 冗长度，不改内存/KV 管理，兼容 no/dynamic/continuous batching",
+   "evidence": {
+    "hardware": "README 未明文硬件",
+    "origin": "README:3 'the code for the paper…arXiv 2404.08509' + fork=false",
+    "models": "README:5 'fine-tuned BERT-base model' + API topics llama",
+    "core_design": "README:6 'speculative shortest-job-first (SSJF) scheduler…proxy-model-based sequence length predictor' + :7 'no need to change the memory or key-value cache management'"
+   }
+  },
+  {
+   "repo": "Nero7991/llm.vhdl",
+   "short": "llm.vhdl",
+   "kind": "engine",
+   "hardware": [
+    "FPGA Xilinx XCVU33P / 2×XCVU35P（SQRL FK33 / Jungle Cat，各 8 GiB HBM）"
+   ],
+   "origin": "self-authored（web UI 部分 derive llama.cpp UI，MIT）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "全 fabric VHDL LLM 推理：matvec 引擎、Gated DeltaNet、gated attention、norm、SwiGLU、采样器全为 RTL，INT4 权重放 HBM；输出对账 llama.cpp + bit-accurate C 模型",
+   "evidence": {
+    "hardware": "README:3-5 'Qwen3.5-9B on the SQRL FK33 (one xcvu33p, 8 GiB HBM)…SQRL Jungle Cat (two xcvu35p dies)'",
+    "origin": "fork=false + README:80 'web UI…derives from the llama.cpp web UI (MIT)'",
+    "models": "README:3-4 'Qwen3.5-9B…Qwen3.8-27B' + API description",
+    "core_design": "README:5-6 'the matvec engine, Gated DeltaNet, gated attention, norms, SwiGLU, sampler and token sequencer are all RTL' + :7 'checked against llama.cpp and a bit-accurate C model'"
+   }
+  },
+  {
+   "repo": "christopherkarani/EdgeRunner",
+   "short": "EdgeRunner",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（macOS 26+ / iOS 26+，Metal 3/4；M3 Max 实测）"
+   ],
+   "origin": "self-authored（纯 Swift/Metal，无 C++）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Mac/iPhone 本地推理库：直载 GGUF 与 safe tensors 免转换，融合 GPU kernel；Qwen3-0.6B 在 M3 Max ~230+ tok/s、TTFT 3.5 ms",
+   "evidence": {
+    "hardware": "README:7 'Apple Silicon…Swift/Metal' + :40 'Metal 3 & Metal 4' + :38 'Apple M3 Max' + :4 'macOS 26+ | iOS 26+'",
+    "origin": "API description 'pure swift, no cpp' + fork=false",
+    "models": "README:14/38/85 明文仅 Qwen3-0.6B（GGUF 示例）",
+    "core_design": "API description 'Load GGUF and safe tensors modes, no conversion' + README:9 'loads GGUF models, fuses GPU kernels'"
+   }
+  },
+  {
+   "repo": "adamczhang/Brilliance",
+   "short": "Brilliance",
+   "kind": "engine",
+   "hardware": [
+    "AMD Radeon AI PRO R9700（RDNA4 gfx1201）",
+    "RX 9070 / 9060XT（gfx1200 preview）",
+    "Windows 11 原生 + ROCm 10.2.0（无 WSL/Linux/Docker）"
+   ],
+   "origin": "self-authored（上游 Radiance 的 Windows 原生移植构建）",
+   "models": [
+    "Qwen",
+    "Inkling",
+    "Gemma",
+    "ERNIE"
+   ],
+   "core_design": "围绕 .rad 容器的 Windows 本地推理服务器：C++/HIP 引擎，OpenAI Chat/Responses + Anthropic Messages 三兼容；多卡 PP2xTP2/GPU-RAID0、KTQ 量化插件、ERNIE 5.5 四卡 32k 上下文",
+   "evidence": {
+    "hardware": "README:6 'AMD Radeon AI PRO R9700 cards (RDNA4, gfx1201)' + :134 'RX 9060 / gfx1200 preview' + API description 'Extended support for RX 9070 / 9060XT'",
+    "origin": "README:5 'native Windows 11 build of Radiance…codeberg' + fork=false",
+    "models": "README:52 'Qwen4 and Inkling' + :30 'Gemma 4 profiles' + :68 'ernie55-4card'",
+    "core_design": "API description 'build around the .rad container' + README:7 'serves OpenAI-style Chat Completions and Responses and Anthropic-style Messages' + :112 'PP2xTP2 and GPU-RAID0'"
+   }
+  },
+  {
+   "repo": "Llaminar/llaminar",
+   "short": "Llaminar",
+   "kind": "engine",
+   "hardware": [
+    "x86-64 CPU（AVX512-VNNI / AVX2）",
+    "NVIDIA（CUDA sm86，RTX 3090 首测）",
+    "AMD（ROCm gfx906 MI50 / gfx1100 RX 7900 XTX）",
+    "CPU+GPU 混合与集群"
+   ],
+   "origin": "self-authored（C++ 自研 kernel）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "直读 GGUF + auto planner 自动规划 CPU/NVIDIA/AMD 混合布局与集群分摊，可立即服务或存 plan；自带量化模型 kernel",
+   "evidence": {
+    "hardware": "README:3-4 'CPUs, NVIDIA GPUs, AMD GPUs, or a mix' + :29-31 设备表 AVX512-VNNI/sm86/gfx906/gfx1100",
+    "origin": "API description 'an LLM inferencing engine in C++' + fork=false",
+    "models": "README:41-46 'Qwen 2.5…Qwen 3.5/3.6…Qwen Flash Next'（仅此家族明文）",
+    "core_design": "README:7-8 'its auto planner chooses how to use your hardware' + :5 'share the work across a cluster' + :4 'includes its own kernels for quantised models'"
+   }
+  },
+  {
+   "repo": "helgklaizar/turboquant-mlx",
+   "short": "turboquant-mlx",
+   "kind": "toolkit",
+   "hardware": [
+    "Apple Silicon（MLX / Metal）"
+   ],
+   "origin": "self-authored（TurboQuant 失真率-最优 KV 压缩算法的 MLX 实现）",
+   "models": [
+    "Llama",
+    "Gemma",
+    "DeepSeek",
+    "Mistral"
+   ],
+   "core_design": "KV cache 1–3 bit 极限压缩：内存最高省 5x 精度近乎无损，两行代码接入官方 mlx_lm factory，兼容 EXO 分布式 Apple Silicon 网络",
+   "evidence": {
+    "hardware": "README:6 'LLMs on Apple Silicon' + :19 'Drop-in mlx-lm Replacement' + topics apple-silicon/metal/mlx",
+    "origin": "fork=false + README:8 'implementation of near-optimal distortion-rate KV cache compression algorithms'",
+    "models": "README:31 'any existing mlx_lm models (Llama 3, Gemma 2, etc.)' + :73 DeepSeek R1 + :74 Mistral NeMo",
+    "core_design": "README:6-8 'Extreme KV Cache Compression (1-3 bit)…up to 5x' + :19 'Hook directly into…mlx_lm factory with just two lines'"
+   }
+  },
+  {
+   "repo": "JINO-ROHIT/tachyon",
+   "short": "tachyon",
+   "kind": "engine",
+   "hardware": [
+    "消费级 GPU（PyTorch）"
+   ],
+   "origin": "self-authored（PyTorch 自研）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "消费硬件推理引擎：请求级 KV cache 开关 + continuous batching（decode 打满 GPU、完成即回收补新请求）+ prefill 小批防 OOM + 向量化批处理",
+   "evidence": {
+    "hardware": "API description 'consumer hardware' + README:6 'batched to max out gpu'",
+    "origin": "fork=false + topics pytorch",
+    "models": "README:18/28 'meta-llama/Llama-3.2-1B-Instruct'（仅此明文）",
+    "core_design": "README:5-7 'disable or enable kv cache on a request level…continous batching…prefill step is batched using a smaller batch size to avoid OOMs'"
+   }
+  },
+  {
+   "repo": "xigh/herbert-rs",
+   "short": "herbert-rs",
+   "kind": "engine",
+   "hardware": [
+    "x86 CPU（手写 AVX-512 汇编 kernel）",
+    "Metal（Apple GPU）",
+    "Vulkan compute shader"
+   ],
+   "origin": "self-authored（Rust 从零，无 GGML/llama.cpp；已停维护，后继为按目标拆分的 Herbert 新仓）",
+   "models": [
+    "Qwen",
+    "Mistral",
+    "Gemma"
+   ],
+   "core_design": "Rust 从零本地引擎：matmul/attention/量化全部手写，Q4/INT8/BF16；README 顶部注明后继 herbert-jit/vk/cuda/metal 各仓启动时生成 kernel",
+   "evidence": {
+    "hardware": "API description 'hand-written AVX-512 assembly kernels, Metal & Vulkan compute shaders'",
+    "origin": "README:17 'written from scratch in Rust…No GGML, no llama.cpp' + :4 'no longer maintained' + fork=false",
+    "models": "API description 'Supports Qwen3, Mistral3' + README:30-35 Qwen3 + topics gemma",
+    "core_design": "README:17 'every matrix multiply, attention kernel, and quantization routine is implemented directly' + :6-11 后继仓 'emits its own kernels at startup'"
+   }
+  },
+  {
+   "repo": "skydiscover-ai/jitengine",
+   "short": "jitengine",
+   "kind": "engine",
+   "hardware": [
+    "Apple silicon Mac（Metal/MLX；M2/M4 Pro 实测，可调 GPU wired memory 上限）"
+   ],
+   "origin": "self-authored（SkyDiscover 按模型+硬件现造引擎）",
+   "models": [
+    "Qwen",
+    "Flint"
+   ],
+   "core_design": "为特定模型与硬件即时生成的服务引擎：自有 3-bit 精确 GPU kernel、Flash-Next MoE 专家从 SSD 流式读取（~220 GB 余量）、Flint 252K 上下文；Flash-Next 32.9 tok/s 为 slotstream 2.72×",
+   "evidence": {
+    "hardware": "README:24 'Apple silicon Macs' + :68 'raise the GPU's wired memory limit' + topics apple-silicon/metal/mlx",
+    "origin": "API description 'engines that SkyDiscover builds on the fly' + fork=false",
+    "models": "API description 'Qwen3.6-35B-A3B, Qwen3.8-Flash-Next and Flint' + README:43 qwen3-1.7b",
+    "core_design": "README:82 'Its own exact 3-bit GPU kernels' + :66 'reads more experts from the SSD' + :31 '32.9 tok/s, 2.72 times slotstream'"
+   }
+  },
+  {
+   "repo": "dexwritescode/neurons",
+   "short": "neurons",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（Metal/MLX）"
+   ],
+   "origin": "self-authored（从零直用 Metal/MLX，不包 llama.cpp/Ollama）",
+   "models": [
+    "Llama",
+    "TinyLlama",
+    "Mistral",
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "从零推理引擎 + 自带聊天 GUI：MLX 4bit GGUF 家族表 Llama2/3、Mistral、Qwen2/3(+MoE)、Gemma1-3，为理解硬件层原理而写",
+   "evidence": {
+    "hardware": "README:8 'using Metal/MLX directly rather than wrapping llama.cpp or Ollama'",
+    "origin": "API description 'from-scratch LLM inference engine' + fork=false",
+    "models": "README:60-64 'Llama 2/3, TinyLlama / Mistral / Qwen2 / Qwen3 MoE / Gemma'",
+    "core_design": "API description 'engine and chat application' + README:8 'Built to understand…at the hardware level'"
+   }
+  },
+  {
+   "repo": "maheshvaikri-code/snapllm",
+   "short": "snapllm",
+   "kind": "engine",
+   "hardware": [
+    "CPU-only（20B Edge AI 实测）",
+    "CUDA 12.x GPU（按 VRAM 自动分层 CPU/GPU 混合）"
+   ],
+   "origin": "self-authored（基于 llama.cpp + stable-diffusion.cpp；附 preprint doi 10.32388/7MLDM5）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Mixtral",
+    "Qwen",
+    "Gemma",
+    "Phi",
+    "DeepSeek"
+   ],
+   "core_design": "Ollama 替代：多模型常驻亚毫秒切换，桌面 UI + CLI + API 三入口；LLM/VLM/Stable Diffusion 多模态，全部 GGUF 可跑",
+   "evidence": {
+    "hardware": "API description 'CPU-only 20B inference for Edge AI' + README:113 'CUDA: 12.x' + :85 'Automatic layer distribution based on available VRAM'",
+    "origin": "README:49 'built on llama.cpp and stable-diffusion.cpp' + :8 Preprint + fork=false",
+    "models": "README:94 'Llama 1/2/3, Mistral, Mixtral, Qwen, Gemma, Phi, DeepSeek'",
+    "core_design": "API description 'multi-model serving with sub-ms model switching' + README:50 'keep multiple models loaded' + :87 'LLM, Vision (VLM), and Stable Diffusion'"
+   }
+  },
+  {
+   "repo": "timtoole02/NanoCamelid",
+   "short": "NanoCamelid",
+   "kind": "engine",
+   "hardware": [
+    "Raspberry Pi 5 / ARM64 Linux（NEON SDOT kernel）"
+   ],
+   "origin": "self-authored（Rust 原生，GGUF loader/tokenizer 自写）",
+   "models": [
+    "Llama",
+    "Mixtral"
+   ],
+   "core_design": "Pi 级 Rust 引擎：直读 GGUF + NEON SDOT；多 Pi 张量/流水线并行 —— 1 台跑 1B–8B，3 台跑 Llama 3 70B Q4_0（0.7 tok/s）、Mixtral 8x7B",
+   "evidence": {
+    "hardware": "README:10 'Raspberry Pi 5 · ARM64' + :17 'NEON SDOT kernels' + description 'Raspberry Pi and ARM64'",
+    "origin": "API description 'Rust-native' + :17 'The GGUF loader, tokenizers, chat templates…are'（自写）+ fork=false",
+    "models": "README:5 'Llama 3 70B' + :35-38 Llama 3.2/Mixtral 8x7B 表",
+    "core_design": "README:5 'three Pis run Llama 3 70B' + :44 'tensor parallel…per-node' + :58-59 cluster_tp_node"
+   }
+  },
+  {
+   "repo": "sauravsingla/MemVanta",
+   "short": "MemVanta",
+   "kind": "engine",
+   "hardware": [
+    "CPU（Linux x86-64，低 RAM 边缘）"
+   ],
+   "origin": "self-authored（C++20 自研，与 pinned llama.cpp 做 A/B 基准，不基于其代码）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "memory-first 运行时：mmap 权重 + 分页 KV cache + Q4/Q8 kernel + 有界自适应预取；OpenLLaMA 7B Q4_0 峰值 RSS 3.80 GiB vs llama.cpp 7.24 GiB",
+   "evidence": {
+    "hardware": "README:6 'quantized GGUF models on CPU' + :39 'PyPI (Linux x86-64)' + topics cpu-inference/edge-ai",
+    "origin": "README:18 'does not claim to be faster than llama.cpp'（对照而非基于）+ fork=false",
+    "models": "README:8 'Llama-family GGUF models' + :25 OpenLLaMA 7B",
+    "core_design": "README:8 'mmap-backed model access, paged KV cache, Q4/Q8 kernels, and bounded adaptive prefetching' + :14 'how much resident memory can CPU LLM inference avoid'"
+   }
+  },
+  {
+   "repo": "kryptic-sh/infr",
+   "short": "infr",
+   "kind": "engine",
+   "hardware": [
+    "Vulkan GPU（AMD / NVIDIA / Intel）",
+    "Apple Metal（MSL）",
+    "CPU 参考实现"
+   ],
+   "origin": "self-authored（纯 Rust，无 CUDA、无 llama.cpp）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "Gemma"
+   ],
+   "core_design": "Vulkan-first 纯 Rust 引擎（ash + SPIR-V）：三后端统一，Llama/Qwen2/3、Gemma 3/4、Qwen3.5/3.6 混合 DeltaNet；长上下文与 llama.cpp 持平",
+   "evidence": {
+    "hardware": "README:5-6 'Vulkan-first, built to run on any mainstream GPU' + :14-15 'AMD / NVIDIA / Intel (Vulkan) and Apple (native Metal), plus a CPU reference'",
+    "origin": "API description 'Pure-Rust, Vulkan-first' + :9 'no CUDA and no llama.cpp underneath' + fork=false",
+    "models": "README:20-25 'Llama / Qwen2 / Qwen3…Gemma 3…Gemma 4…Qwen3.5 / Qwen3.6'",
+    "core_design": "README:8-9 'GPU work goes through Vulkan (ash, SPIR-V shaders) or Metal (MSL shaders)' + :24 'competitive with llama.cpp at long context'"
+   }
+  },
+  {
+   "repo": "tinjakr/mometal",
+   "short": "mometal",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon M1–M5（Metal GPU + Apple Neural Engine/ANE，CoreML）"
+   ],
+   "origin": "self-authored（C++20/Obj-C++ 零依赖）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "ANE 跑 prompt prefill、Metal 加载期生成 decode kernel、DFlash2 无损投机解码、分页 Radix KV 前缀缓存；ANE+GPU 异构重叠（IOSurface↔MTLBuffer），权重单副本；Qwen4-35B-A3B 4bit 在 M4 Max 235 tok/s",
+   "evidence": {
+    "hardware": "README:4-5 'macOS 15+ Apple Silicon (M1–M5)' 'C++20 / Metal / ANE' + :17 'Heterogeneous ANE + GPU execution'",
+    "origin": "fork=false + README:8 'zero-dependency'",
+    "models": "README:16/26/41 'Qwen4-35B-A3B…Qwen3.8-27B' + topics qwen",
+    "core_design": "README:10 'ANE prompt prefill…load-time-generated Metal GPU decode kernels…DFlash 2 speculative decoding…paged Radix KV prefix caching' + description 'share one copy of the weights'"
+   }
+  },
+  {
+   "repo": "AlphaChat-dotcom/alphallama",
+   "short": "alphallama",
+   "kind": "engine",
+   "hardware": [
+    "消费级 CUDA GPU（热点专家驻留）+ 系统 RAM/磁盘流式 + CPU 并行"
+   ],
+   "origin": "fork（llama.cpp）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "VRAM 数倍大的 MoE GGUF 交互速度服务：热专家留 GPU、其余从 RAM/磁盘流式或 CPU 并行；一条命令按 GPU 档位自动选最优配置，验证模型上 MTP 输出与普通解码逐 token 一致",
+   "evidence": {
+    "hardware": "README:8-9 'the hot experts stay on the GPU, the rest stream from system RAM and disk or run on the CPU' + topics cuda",
+    "origin": "API description 'A llama.cpp fork'",
+    "models": "README 未明文家族；API topics qwen",
+    "core_design": "API description 'big Mixture-of-Experts models that don't fit in VRAM, OpenAI-compatible server, GGUF' + README:13 'multi-token-prediction output is identical to plain decoding'"
+   }
+  },
+  {
+   "repo": "hpdss-group/KVServe",
+   "short": "KVServe",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA CUDA GPU（TileLang JIT + 自研 GPU kernel；nvcc）+ P/D worker 与内存/存储分层"
+   ],
+   "origin": "self-authored（HPDSS 组系统研究，附 vLLM/SGLang 集成 PR）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "服务感知的 KV cache 压缩库+运行时：可配变换/量化/无损编码组合，跨 P/D worker 与存储层搬运压缩（9x 压缩、PD 通信 8x 快、E2E 延迟降 7.5x）；与传输后端解耦，不改框架调度与缓存管理",
+   "evidence": {
+    "hardware": "README:13 'optimized GPU kernels' + :84 'TileLang requires a CUDA-enabled Linux environment' + :105 nvcc/GPU architecture",
+    "origin": "API description 'Service-aware KV-cache compression' + README:3-4 vLLM/SGLang integration PR + fork=false",
+    "models": "README:295 'Qwen2.5-7B-Instruct'（仅此明文）",
+    "core_design": "README:13 'reduces the cost of moving and storing KV caches across prefill/decode (P/D) workers and memory/storage tiers…independent of the transport backend' + :5-7 徽章 9x/8x/7.5x"
+   }
+  },
+  {
+   "repo": "ssvgopal/nano-vllm-rs",
+   "short": "nano-vllm-rs",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA GPU（CUDA graphs + 多 GPU 张量并行）"
+   ],
+   "origin": "self-authored（Rust 重写，受 nano-vllm 启发）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Rust 推理引擎：Model Runner 执行核 + decode 阶段 CUDA graph kernel 融合 + TP 多卡扩展；示例 qwen3-7b/70b",
+   "evidence": {
+    "hardware": "README:68 'CUDA Graphs - Kernel fusion for decode phase' + :68/41 'Tensor Parallel - Multi-GPU scaling'",
+    "origin": "API description 'inspiration from…nano-vllm' + fork=false",
+    "models": "README:62/224/292 'Qwen3 Model…qwen3-7b…qwen3-70b'",
+    "core_design": "README:59 'Model Runner - Execution engine with CUDA graphs' + :41 'distributed computation across devices'"
+   }
+  },
+  {
+   "repo": "thebasedcapital/ane-infer",
+   "short": "ANE-Infer",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon M1–M5：ANE + Metal GPU + CPU 三加速单元并行"
+   ],
+   "origin": "self-authored（Rust+Obj-C+Metal 从零；建立在 maderix/ANE 逆向 ANE 成果之上）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "逆向 ANE 私有 API 跑 Qwen3.5（Gated DeltaNet+GQA）原生推理：3.6 TFLOPS 融合 ANE mega-kernel，Metal decode 32 tok/s 追平 llama.cpp；专为 Qwen3.5 DeltaNet 混合架构而非通用框架",
+   "evidence": {
+    "hardware": "README:3 'hybrid ANE+GPU+CPU on Apple Silicon M1/M2/M3/M4/M5' + :18 'three Apple Silicon accelerators simultaneously'",
+    "origin": "README:7 'built from scratch in Rust + Obj-C + Metal' + :9 'Built on the shoulders of maderix/ANE' + fork=false",
+    "models": "README:7/18/30 'Qwen3.5…Qwen3.5-2B…Built specifically for Qwen3.5 DeltaNet hybrid architecture'",
+    "core_design": "README:3 'reverse-engineered private APIs' + :7 '3.6 TFLOPS fused ANE mega-kernels' + :28 'We match their decode speed, not their prefill'"
+   }
+  },
+  {
+   "repo": "omgitsbase/llmash",
+   "short": "llmash",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Turing+（GTX 16/RTX 20 起，CUDA 13 自研 runtime）",
+    "非 NVIDIA 卡回退 llama.cpp Vulkan/CPU（模型入系统 RAM）",
+    "Windows 10/11 + Linux x64"
+   ],
+   "origin": "self-authored（保留 Ollama 命令/API/模型库，替换运行时；非 CUDA 路径用上游 llama.cpp）",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "Ollama 兼容服务器：自研 CUDA kernel + MTP + 投机解码 + 自有 3-bit 构建，单流 decode 快 vLLM 40%、比 ollama 快 2-4x；一条命令 abliteration 去审查",
+   "evidence": {
+    "hardware": "README:54-56 'An NVIDIA card from Turing…gets llmash's CUDA 13 runtime; anything else gets upstream llama.cpp's Vulkan or CPU build' + badges Windows/Linux/CUDA-13",
+    "origin": "README:13 'It keeps Ollama's commands, API and model store. It replaces the' + API description 'custom CUDA kernels…its own 3-bit builds' + fork=false",
+    "models": "README 未明文家族；API topics gemma",
+    "core_design": "API description 'custom CUDA kernels, MTP, speculation and its own 3-bit builds. Uncensors models in one command' + :12 'Ollama-compatible server'"
+   }
+  },
+  {
+   "repo": "wannaphong/android-hostai",
+   "short": "HostAI",
+   "kind": "client",
+   "hardware": [
+    "ARM Android 手机/平板（LiteRT GPU 加速；视觉走 GPU、音频走 CPU）"
+   ],
+   "origin": "self-authored（Android app，基于 LiteRT-LM）",
+   "models": [
+    "Gemma",
+    "Phi",
+    "Qwen"
+   ],
+   "core_design": "手机上跑 LiteRT-LM .litertlm 模型的 OpenAI 兼容 API 服务器 app：chat/streaming + 图片/音频多模态输入，免手动编译 llama.cpp/NDK",
+   "evidence": {
+    "hardware": "README:18 'Optimized for ARM-based Android devices using LiteRT with GPU acceleration' + :163 'Vision processing uses GPU, audio processing uses CPU'",
+    "origin": "README:3 'uses LiteRT-LM to host an OpenAI-compatible API server' + fork=false",
+    "models": "README:123-125 'Gemma3-1B-IT…Phi-4-mini…Qwen2.5-1.5B'",
+    "core_design": "README:3 'run LLM models on your phone as a web service' + :135 'native multimodal inputs (images and audio) using LiteRT-LM 0.8.0'"
+   }
+  },
+  {
+   "repo": "Relaxed-System-Lab/HexGen",
+   "short": "HexGen",
+   "kind": "research",
+   "hardware": [
+    "异构去中心化 CUDA GPU 集群（CUDA 11.8）"
+   ],
+   "origin": "self-authored（ICML'24 论文原型，arXiv 2311.11514）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "异构环境 Llama-2 生成推理框架：流水线+张量混合并行 + Ocf 子系统自动协调请求分发；半预算下仍略胜同构 FlashAttention",
+   "evidence": {
+    "hardware": "README:39 'CUDA version 11.8' + :180 'efficiently utilize heterogeneous GPUs' + API description 'heterogeneous decentralized clusters'",
+    "origin": "README:3 '[ICML'24] Paper Link arXiv 2311.11514' + fork=false",
+    "models": "README:5 'facilitating Llama-2 inference' + topics llama2",
+    "core_design": "README:5-7 'hybrid model parallelism…automated mechanism for request dispatch…Ocf…dispatching requests' + :6 'pipeline parallelism as well as tensor parallelism'"
+   }
+  },
+  {
+   "repo": "G0ldd1/ruby-gfx906",
+   "short": "ruby-gfx906",
+   "kind": "engine",
+   "hardware": [
+    "AMD gfx906（Instinct MI50/MI60、Radeon VII/Pro VII，ROCm 7.14 HIP）"
+   ],
+   "origin": "self-authored（自研 GPU kernel，对照 llama.cpp）",
+   "models": [
+    "Qwen",
+    "Inkling"
+   ],
+   "core_design": "gfx906 老卡专用引擎：native-quant matvec、int8 prefill GEMM、融合算子全自写；Qwen4-35B-A3B 单 MI50 MTP 编辑 296 tok/s（4.4x llama.cpp），kernel 以 KLD 门限对账 llama.cpp 至 128K 上下文",
+   "evidence": {
+    "hardware": "README:8 'AMD gfx906 GPUs (MI50, MI60, Radeon VII)' + :19 'ROCm-7.14' + topics hip",
+    "origin": "README:28 'its own GPU kernels' + fork=false",
+    "models": "README:35-42 'Qwen4-35B-A3B' + API topics qwen/qwen4/inkling",
+    "core_design": "README:28 'native-quant matvecs, int8 prefill GEMMs, fused' + :32 'checked against llama.cpp…with a KLD gate…at 128K' + description 'OpenAI-compatible server in one Docker image'"
+   }
+  },
+  {
+   "repo": "Cyclenerd/android-llm-server",
+   "short": "Gemma-LiteRT",
+   "kind": "client",
+   "hardware": [
+    "Android 手机 GPU（Samsung Galaxy S22+ 实测；<15 W，LiteRT GPU 加速）"
+   ],
+   "origin": "self-authored（Android app，基于 Google LiteRT/LiteRT-LM）",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "把旧旗舰手机变成私有推理服务器：app 内下载 Gemma 4 E2B、手机 GPU 起 OpenAI 兼容 API（10–30s 初始化），OpenChat 等客户端直连",
+   "evidence": {
+    "hardware": "README:15 'Samsung Galaxy S22+…repurposing its powerful GPU' + :20 '<15W' + :53 'initialize the model on your GPU'",
+    "origin": "README:3 'Powered by Google's LiteRT' + fork=false",
+    "models": "README:3/52/66 'Gemma 4…Gemma 4 E2B…gemma-4'",
+    "core_design": "README:3 'OpenAI-compatible API access' + :3 'run…locally on your own Android hardware' + :53 'Start Server'"
+   }
+  },
+  {
+   "repo": "marzukia/qMLX",
+   "short": "qMLX",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（M3 Ultra 96GB+ 统一内存，MLX）"
+   ],
+   "origin": "fork（Rapid-MLX 的 qMLX，Qwen 特化）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Qwen3.5-122B-A10B 混合架构特化：75% DeltaNet 循环态不可回退 → 内存前缀缓存 0 命中被移除，磁盘做唯一 KV 复用层（SSD-backed KV cache）+ RYS 层复制；>100k 上下文无悬崖",
+   "evidence": {
+    "hardware": "README:53 'M3 Ultra, 96GB+ unified' + description 'Apple Silicon' + topics apple-silicon/mlx",
+    "origin": "README:13 'A Qwen-specialised fork of Rapid-MLX qMLX'",
+    "models": "README:27/53/88 'Qwen3.5-122B-A10B…qwen3.5-9b-4bit' + :45 'Qwen-first'",
+    "core_design": "README:27 'a standard in-memory prefix cache drops every entry…disk is the only reuse tier' + API description 'SSD-backed KV cache, and RYS layer duplication'"
+   }
+  },
+  {
+   "repo": "defai-digital/ax-engine",
+   "short": "ax-engine",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon arm64（MLX/Metal；M5+ 主目标、M3/M4 支持、M2 best-effort、M1 不支持；macOS 26.2+）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "MLX 本地推理 + SwiftUI 原生 macOS app + OpenAI 兼容服务器：AXQ MXFP4 MTP 模型包、多模型/embeddings/OCR/多模态、投机解码",
+   "evidence": {
+    "hardware": "README:33-35 'Apple Silicon and macOS 26.2…M5 and later are the primary target, M3 and M4 are supported…M1 is unsupported' + badges MLX/metal",
+    "origin": "fork=false",
+    "models": "README:44/90-91 'Qwen 3.5…qwen3.5-9b…qwen3.8-27b:axq'（仅此家族明文）",
+    "core_design": "API description 'MLX, a native macOS app, and an OpenAI-compatible server' + README:91 'AXQ MXFP4 MTP pack' + topics speculative-decoding/swiftui/ocr"
+   }
+  },
+  {
+   "repo": "sevywagner/OpenInference",
+   "short": "OpenInference",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（CUDA C++，Tensor Core + cuBLAS）"
+   ],
+   "origin": "self-authored（从零 CUDA C++，全程直播开发）",
+   "models": [
+    "?"
+   ],
+   "core_design": "GPU-first 底层引擎（WIP v0.0.1）：GGUF parser、cuBLAS matmul、warp shuffle 融合 RMSNorm、Tensor Core attention；kernel 用 GoogleTest 对 CPU 参考数值校验",
+   "evidence": {
+    "hardware": "README:5 'GPU-first…built from the ground up in CUDA C++' + :18 'cuBLAS' + :5 'Tensor Core attention'",
+    "origin": "API description 'CUDA C++ Open Source LLM inference engine' + fork=false",
+    "models": "README 未明文模型家族（GGUF parser 仅为基础设施）",
+    "core_design": "README:21 'Custom fused RMS normalization kernel using warp shuffles' + :22 'comparing attention and RMSNorm kernels against CPU references'"
+   }
+  },
+  {
+   "repo": "m0dulo/InferSpore",
+   "short": "InferSpore",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（cuBLAS + cub）"
+   ],
+   "origin": "self-authored（'fully independent' 自研）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "完全独立的 LLM 推理引擎，基于 cuBLAS 与 cub 构建（README 极简，仅此口径）",
+   "evidence": {
+    "hardware": "README:2 'built leveraging cuBLAS and cub' + topics cuda",
+    "origin": "README:2 'A fully independent…inference engine' + fork=false",
+    "models": "README 未明文；API topics llama2",
+    "core_design": "README:2（全文 2 行，无更多设计明文）"
+   }
+  },
+  {
+   "repo": "aivrar/multi-turboquant",
+   "short": "MultiTurboQuant",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA CUDA（SM86/SM89 认证）",
+    "AMD ROCm",
+    "Apple Metal",
+    "CPU（纯 torch 路径）"
+   ],
+   "origin": "self-authored（附 Godzilla llama.cpp 后端扩展）",
+   "models": [
+    "?"
+   ],
+   "core_design": "统一 KV cache 压缩工具箱：12 个 Python 原生方法 + 19 预设一个 API，Cl(3,0) 代数 rotor/iso/planar 系列、容量解析模拟、多 GPU 规划，直接生成 llama.cpp/vLLM 启动命令",
+   "evidence": {
+    "hardware": "README:14-16 徽章 NVIDIA-CUDA/AMD-ROCm/Apple-Metal + description 'SM86/SM89 qualification'",
+    "origin": "fork=false + README:76 'Godzilla llama.cpp backend'",
+    "models": "README 未明文模型家族（llama.cpp/vLLM 是推理后端非模型）",
+    "core_design": "README:4-5 'Unified KV cache compression toolkit…12 Python-native methods…19 presets. One API' + :82 'Cl(3,0) Clifford-algebra rotor sandwich' + description 'multi-GPU planning'"
+   }
+  },
+  {
+   "repo": "2954-ly/shale",
+   "short": "Shale",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Turing sm_75 老卡（改装机 RTX 2080 Ti 22GB @616 GB/s；无 cp.async/BF16/FP8）+ Haswell Xeon DDR3 平台，512K UVA 混合环"
+   ],
+   "origin": "fork（PolyStrata + Strata 双上游下游 fork，MIT 历史保留）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "寄存器/SASS 级调教 Turing 老卡：Gumbel-Softmax IQ2/IQ3 codebook 只压 256 路由专家、10496 专家 100% 驻留、128K VRAM 热环 + 512K UVA 环 + MTP + 131k 双语 draft 词表；2080Ti 上 5941 tok/s prefill / 534 tok/s decode",
+   "evidence": {
+    "hardware": "README:3 'engineered at the register & SASS level for NVIDIA Turing (sm_75)' + :13 完整硬件清单",
+    "origin": "README:5 'a downstream fork of PolyStrata…and Strata'",
+    "models": "README:11/14 'Qwen4-35B-A3B'",
+    "core_design": "README:28 'Gumbel-Softmax optimized codebooks (IQ3/IQ2) compress only the redundant 256-way routed MoE experts' + :14 '128K pure VRAM hot ring…512K UVA hybrid ring' + :47 bilingual draft vocab"
+   }
+  },
+  {
+   "repo": "GatekeeperZA/RKLLM-API-Server",
+   "short": "RKLLM",
+   "kind": "platform",
+   "hardware": [
+    "Rockchip NPU：RK3588 / RK3576（Orange Pi 5 Plus 等 ARM 单板，librkllmrt.so）"
+   ],
+   "origin": "self-authored（ctypes 桥接瑞芯微 RKLLM 运行时）",
+   "models": [
+    "Qwen",
+    "Gemma",
+    "Phi",
+    "DeepSeek"
+   ],
+   "core_design": "OpenAI 兼容 API 服务器作 Open WebUI 后端：ctypes 直绑 librkllmrt.so 无子进程、空闲 5min 自动卸载释放 NPU、超 110% 上下文硬拒 400、按家族调采样 + <think> 解析剥离",
+   "evidence": {
+    "hardware": "README:5 'Rockchip NPU (RK3588/RK3576)' + :7 'Orange Pi 5 Plus…librkllmrt.so C runtime'",
+    "origin": "fork=false + README:7 'bridges the gap between the librkllmrt.so C runtime and any OpenAI-compatible frontend'",
+    "models": "README:67 'per-family tuned sampling parameters (Qwen3, Gemma, Phi, DeepSeek)'",
+    "core_design": "README:64 'Direct NPU access via ctypes binding' + :81 'Idle auto-unload' + :69 'Context overflow hard-rejection' + :104 '<think> tag parsing'"
+   }
+  },
+  {
+   "repo": "MerkyorLynn/lynn-engine",
+   "short": "LynnEngine",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Blackwell（RTX PRO 6000 96GB sm_120、DGX Spark sm_121；FP4-MMA 硅）"
+   ],
+   "origin": "self-authored（自研 NVFP4 引擎线，2026-06-07 已收口 sunset，附复盘与 benchmark 附录）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "W4A8/NVFP4 自写 CUDA/Triton kernel + MoE + 投机解码的自研线；profile 结论：单流杠杆在格式、并发在服务系统 → 引擎线收口，转 llama.cpp 单流 + 蒸馏编排（DSV4-Pro 思维蒸进 Qwen3.6-35B-A3B）",
+   "evidence": {
+    "hardware": "API description 'Lynn-native LLM inference engine for NVIDIA Blackwell' + README:53 'RTX PRO 6000 96GB…CUDA capability [12,0]' + :56 'Spark sm_121'",
+    "origin": "README:3-5 '引擎线收口(Sunset)…不是打不过生态,是测明白了力该往哪使' + fork=false",
+    "models": "README:12-13 'Qwen3.6-35B-A3B…Qwen3.6-35B-A3B-DSV4Pro-Thinking-Distill'（DeepSeek-V4-Pro 为蒸馏源）",
+    "core_design": "README:5 '自研 NVFP4 引擎线 profile…单流的杠杆在格式、并发的杠杆在服务系统' + :53 'FP4-MMA 0.0206ms/416 TFLOPS…约 2.11×'"
+   }
+  },
+  {
+   "repo": "GoBrrr-ai/mjolnir",
+   "short": "Mjolnir",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA 边缘 GPU：Jetson Orin/Thor、DGX Spark、Blackwell（arm64 Docker）"
+   ],
+   "origin": "self-authored（vLLM 之上配专属 kernel 与调优镜像）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "边缘 vLLM 加速四件套：每平台一个专属 decode kernel + 6-bit e2m3 KV cache（比 fp8 省 25% 字节近 fp8 精度）+ 预载全部 kernel 的调优 vLLM 镜像 + serve/benchmark/文档 CLI",
+   "evidence": {
+    "hardware": "API description 'edge GPUs' + topics jetson/jetson-orin/jetson-thor/dgx-spark/blackwell + Docker arm64 badge",
+    "origin": "fork=false + README:20 'a tuned vLLM image that carries every kernel'",
+    "models": "API description + topics qwen（README 段内无其它家族明文）",
+    "core_design": "README:40 'a 6-bit e2m3 KV cache for vLLM — 25% fewer bytes than fp8' + :48 'every generated token re-reads the whole KV cache'"
+   }
+  },
+  {
+   "repo": "Lincoln-cn/JAiRouter",
+   "short": "JAiRouter",
+   "kind": "orchestrator",
+   "hardware": [
+    "硬件无关（Java 17 + Spring Boot WebFlux JVM 网关，'no GPU to provision'）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "?"
+   ],
+   "core_design": "面向 Java/Spring 团队的自托管 LLM 网关：一个 OpenAI 兼容端点接 Ollama/vLLM/GPUStack/Xinference/LocalAI + OpenAI/Anthropic/Gemini 云；RBAC、限流、熔断、审计、可视化控制台，LangChain/LlamaIndex 改 base_url 即用",
+   "evidence": {
+    "hardware": "README:195 'no GPU to provision' + :53 'Java 17 + Spring Boot 4.1.2 (WebFlux / reactive)'",
+    "origin": "fork=false",
+    "models": "README 未明文模型家族（网关模型无关，OpenAI/Claude/Gemini 是后端）",
+    "core_design": "API description 'one OpenAI-compatible endpoint in front of Ollama, vLLM, GPUStack…with RBAC, rate limiting, circuit breaking, audit and a visual console' + README:92 'LangChain and LlamaIndex code keeps working'"
+   }
+  },
+  {
+   "repo": "gavin-d26/CoreLLM",
+   "short": "CoreLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（compute capability 8.0+，CUDA 12.6+；A100 80GB 实测；多 GPU 张量并行 NCCL+ZMQ）"
+   ],
+   "origin": "self-authored（从零，自含 Triton kernel）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "最小可读的现代引擎全栈：自写 Triton paged attention、prefill+decode 混批 continuous batching、Radix 前缀缓存、graph replay 与调度/H2D 传输重叠零空闲热路径；峰值吞吐超 vLLM",
+   "evidence": {
+    "hardware": "README:17 'NVIDIA GPU (compute capability 8.0+)…CUDA 12.6+' + :101 'NVIDIA A100 80GB PCIe'",
+    "origin": "README:2 'written from scratch with self contained Triton kernels' + fork=false",
+    "models": "README:2 'Currently supports the Llama3.1 architecture' + :43 Llama-3.1-8B",
+    "core_design": "README:7 'one unified forward over a mixed batch of prefill and decode tokens' + :9 'Zero-idle-bubble serving hot path' + :10 'controller/worker process model (NCCL…ZMQ)'"
+   }
+  },
+  {
+   "repo": "otheru-ai/ember",
+   "short": "Ember",
+   "kind": "engine",
+   "hardware": [
+    "AMD Strix Halo（gfx1151，x86_64 Linux 原生；GPU+CPU，可选 XDNA2 NPU 镜像；不支持虚拟化/其它 GPU）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "DeepSeek"
+   ],
+   "core_design": "DeepSeek-V4-Flash 专用 C 推理服务器：OpenAI Chat API，V4-Flash-Vision(-Exp) 默认模型带 vision tower + DSpark drafter 投机解码，统一内存",
+   "evidence": {
+    "hardware": "README:36 'Native x86_64 Linux on AMD Strix Halo (gfx1151)' + :14 'CPU, GPU, unified memory, and optional XDNA2 NPU path' + :44-45 不支持项",
+    "origin": "fork=false + README:18 'Ember is a C inference server'",
+    "models": "README:8/22/59 'DeepSeek-V4-Flash…DeepSeek-V4-Flash-Vision-Exp'",
+    "core_design": "README:18 'provides OpenAI Chat' + :59 'vision tower and DSpark drafter' + :22 'default model is DeepSeek-V4-Flash-Vision-Exp'"
+   }
+  },
+  {
+   "repo": "maeddesg/vulkanforge",
+   "short": "VulkanForge",
+   "kind": "engine",
+   "hardware": [
+    "AMD RDNA4（gfx1201；Vulkan/Mesa 26.1+，原生 FP8 WMMA）"
+   ],
+   "origin": "self-authored（基于 oldnordic/ROCmForge 的 loader 等改造为 Rust+Vulkan）",
+   "models": [
+    "Gemma",
+    "Qwen",
+    "Llama",
+    "Mistral",
+    "DeepSeek"
+   ],
+   "core_design": "RDNA4 纯 Rust + Vulkan compute 引擎：~14 MB 静态二进制零运行时依赖；消费级 AMD 上首个 Vulkan 原生 FP8 WMMA；coopmat flash-attention 覆盖 dense head_dim=128，Gemma-4 原生 tool-calling",
+   "evidence": {
+    "hardware": "README:3-7 'AMD RDNA4…Pure Rust + Vulkan compute…First engine doing native FP8 WMMA…via Mesa 26.1+' + topics gfx1201",
+    "origin": "README:12-13 'oldnordic/ROCmForge…Without his original ROCmForge implementation — the model loader' + fork=false",
+    "models": "README:81 'Gemma-4…Qwen/Hermes' + :85-86 'Qwen3 / Llama-3.1 / Mistral-v0.3 / DeepSeek-R1'",
+    "core_design": "README:4-5 '~14 MB static binary; no runtime dependencies beyond the system Vulkan loader' + :84 'coopmat flash-attention…dense head_dim=128'"
+   }
+  },
+  {
+   "repo": "zyhector/token-rush",
+   "short": "TokenRush",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA RTX 5090 单卡（Blackwell，CUDA 13 / torch cu130；batch size 1 单流）"
+   ],
+   "origin": "self-authored（一模型一卡：~6000 行 PyTorch/Triton + 一个 CUDA kernel）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "Qwen3.8-27B 单流特化：整 decode step（64 层+lm_head+采样）一个 CUDA graph 省 9ms launch、48 层 GDN 各一个融合 kernel、DFlash2 投机（7 draft token 验证近似免费）；229–379 tok/s 超 llama.cpp/SGLang/vLLM/ExLlamaV3",
+   "evidence": {
+    "hardware": "README:40 'An RTX 5090 with a CUDA 13 driver' + description 'one RTX 5090…batch size 1' + topics rtx-5090",
+    "origin": "README:65 'written for this one model and card' + fork=false",
+    "models": "README:7 'Qwen3.8-27B' + topics qwen",
+    "core_design": "README:71-72 'whole decode step in one CUDA graph…Gated DeltaNet layers each as one fused kernel' + :80 'CUDA graph removed 9 ms of kernel-launch time…verifying seven draft tokens'"
+   }
+  },
+  {
+   "repo": "CerebralCoding/refract",
+   "short": "refract",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（macOS 26.0+ arm64，Metal 4；M5 Neural Accelerator NAX / MTLGPUFamilyApple10）"
+   ],
+   "origin": "self-authored（实验性研究引擎；PHOTON 为 ACL 2026 clean-room 实现；与 Fujitsu/Qwen/Apple 无关联声明）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "纯 Zig + Metal 4 原生引擎：HINT8-PC Walsh–Hadamard 旋转 int8 权重走 M5 NAX W8A8、INT8 KV；Qwen4-35B-A3B MoE 原生架构 + 20 GiB CPU-mmap Engram（0 B VRAM）+ 内嵌 Vision tower + DFlash-2/SuffixDecoding 级联投机 + PHOTON 分层稀疏召回",
+   "evidence": {
+    "hardware": "README:8 'Zig + Metal 4…Apple Silicon (macOS 26.0+ arm64)' + :10 'Apple M5…Neural Accelerator (NAX)'",
+    "origin": "README:20 'Independent research implementation' + fork=false + :13 'Clean-room implementation of the ACL 2026 PHOTON'",
+    "models": "README:11-12 'Qwen4-35B-A3B…Qwen3.8-27B / Qwen3.5'",
+    "core_design": "README:10 'Walsh–Hadamard rotated per-channel int8…native int8×int8→int32' + :11 '20 GiB CPU-mmap Engram N-gram tables (0 B GPU VRAM)' + :12 'DFlash-2…SuffixDecoding cascade drafter'"
+   }
+  },
+  {
+   "repo": "harshitkhandelwal208/hk",
+   "short": "hk",
+   "kind": "engine",
+   "hardware": [
+    "CPU",
+    "NVIDIA CUDA（Zig 手写 kernel，免 CUDA toolkit；RTX 3050 笔记本实测）",
+    "Vulkan",
+    "（ROCm/Metal 在计划）"
+   ],
+   "origin": "self-authored（Zig 从零运行时 + 自有 .hk 模型格式）",
+   "models": [
+    "Qwen",
+    "SmolLM"
+   ],
+   "core_design": "零拷贝 mmap 加载 + planner 自动选设备/部分 GPU 卸载；.hk 容器带文件内版本史、Net2Net 加宽扩表免重训、2:4 稀疏权重、自学习闭环；CUDA prefill 350→7577 tok/s，CPU 长 prompt 比 llama.cpp 快 2.4x 省 5-9x 内存",
+   "evidence": {
+    "hardware": "README:7 'CPU / CUDA / Vulkan engines' + :23 'laptop RTX 3050' + :25 'hardware backends (ROCm, Metal)' 计划",
+    "origin": "README:7 'from-scratch LLM runtime and model format in Zig' + fork=false",
+    "models": "README:23/35 'Qwen3-0.6B' + :42 'SmolLM2-135M-Instruct-GGUF'",
+    "core_design": "README:7 'zero-copy mmap…2:4 sparsity, Net2Net model growth, in-file version history and self-learning loops' + :40 'planner that picks the device'"
+   }
+  },
+  {
+   "repo": "patilyashvardhan2002-byte/lazy-moe",
+   "short": "lazy-moe",
+   "kind": "engine",
+   "hardware": [
+    "CPU-only（8 GB RAM 跑 120B 级；Win/Mac/Linux，无 GPU）"
+   ],
+   "origin": "self-authored（'Built from scratch'；安装步骤用 llama.cpp 官方 CPU 二进制做对照/工具）",
+   "models": [
+    "Mistral"
+   ],
+   "core_design": "无 GPU 引擎：惰性专家加载 + TurboQuant KV 压缩等三技术首次组合，让装不下的模型在 8GB RAM 上跑（示例 Mistral-7B Q4_K_M）",
+   "evidence": {
+    "hardware": "README:3 'Run 120B-class LLMs on 8GB RAM — no GPU required' + :42 win-cpu-x64",
+    "origin": "API description 'Built from scratch, fully local, zero cloud' + fork=false",
+    "models": "README:57-58 'Mistral-7B-Instruct-v0.2-GGUF'（仅此明文示例）",
+    "core_design": "API description 'lazy expert loading + TurboQuant KV compression' + README:5 'Three techniques combined for the first time'"
+   }
+  },
+  {
+   "repo": "Lexmata/llama-gguf",
+   "short": "llama-gguf",
+   "kind": "engine",
+   "hardware": [
+    "CPU（SIMD：AVX2 / AVX-512 / NEON）"
+   ],
+   "origin": "self-authored（llama.cpp 的 Rust 重实现）",
+   "models": [
+    "?"
+   ],
+   "core_design": "高性能 Rust 版 llama.cpp：全 GGUF + ONNX 支持，加载任何 llama.cpp 兼容 GGUF，SIMD 优化 CPU 推理",
+   "evidence": {
+    "hardware": "README:15 'Fast CPU Inference - SIMD-optimized (AVX2, AVX-512, NEON)'",
+    "origin": "README:3 'A high-performance Rust implementation of llama.cpp' + fork=false",
+    "models": "README 未明文模型家族（仅'任何 llama.cpp 兼容 GGUF'）",
+    "core_design": "README:3 'full GGUF and ONNX support' + :10 'Load any GGUF model file compatible with llama.cpp'"
+   }
+  },
+  {
+   "repo": "matteo-grella/fucina",
+   "short": "fucina",
+   "kind": "engine",
+   "hardware": [
+    "CPU-first（Zig 编译期按宿主 CPU 全特性 SIMD/CBLAS）",
+    "Metal / CUDA GPU 卸载为 opt-in 加速",
+    "Apple Silicon"
+   ],
+   "origin": "self-authored（纯 Zig 0.16 张量/autograd 运行时）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "GLM",
+    "Gemma"
+   ],
+   "core_design": "CPU-first eager 张量/autograd 库兼推理引擎：编译期检查的命名轴、token-ID/logit 对账 oracle 对 llama.cpp、自带训练器（Qwen3 train.zig + LoRA）、语音/视觉/TTS 模型",
+   "evidence": {
+    "hardware": "API description 'CPU-first' + README:13 'GPU offload (Metal or CUDA) as opt-in accelerators' + :160 '-Dtarget…host CPU with its full feature set'",
+    "origin": "README:7 'written in pure Zig 0.16' + fork=false",
+    "models": "README:19 'LLM chat and serving (Qwen3, DeepSeek, GLM, Gemma, ...)' + topics qwen/gemma/inkling",
+    "core_design": "README:7-8 'tensor/autograd library…Axes have names checked at compile time' + :181 'logit-parity oracles' + :40 'src/models/qwen3/train.zig'"
+   }
+  },
+  {
+   "repo": "seuros/MDMA",
+   "short": "MDMA",
+   "kind": "engine",
+   "hardware": [
+    "CPU（含 FreeBSD）",
+    "ROCm",
+    "Vulkan（AMD APU/前 RDNA3 走 RADV）",
+    "Level Zero（Intel iGPU）",
+    "CUDA（仅 driver API 免 toolkit）",
+    "Metal",
+    "Coral Edge TPU"
+   ],
+   "origin": "self-authored（GGUF loader/tokenizer/kernel 全手写）",
+   "models": [
+    "Llama",
+    "InternLM",
+    "Gemma",
+    "Qwen",
+    "Bonsai"
+   ],
+   "core_design": "面向自有异构机群的推理引擎：一个 Backend trait 七实现 + Coral TPU 程序由 mdma 生成；exact memory admission、mTLS gRPC 私有联邦互服务；贪心 token 对账 pinned llama.cpp",
+   "evidence": {
+    "hardware": "README:31-33 'One Backend trait, seven implementations: CPU (FreeBSD included), ROCm, Vulkan…Level Zero for Intel iGPUs, CUDA through the driver API alone, Metal, and the Coral Edge TPU'",
+    "origin": "README:7-8 'GGUF loader, tokenizers…hand-written compute' + fork=false",
+    "models": "README:119-121 'llama, internlm2…gemma4…qwen2, qwen3…Bonsai 1.7B'",
+    "core_design": "API description 'Model Dispatch and Memory Allocator…exact memory admission, mTLS gRPC and private federation' + README:35 'TPU programs are generated by mdma'"
+   }
+  },
+  {
+   "repo": "torinriley/alpaca",
+   "short": "alpaca-swift",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon Metal（M5/A19 Apple10 GPU 全速，其余约 1/3-1/2；iOS 仅模拟器）"
+   ],
+   "origin": "self-authored（从零 Swift + 自写 Metal kernel）",
+   "models": [
+    "SmolLM"
+   ],
+   "core_design": "纯 Swift 推理引擎：运行时不依赖 llama.cpp/MLX/CoreML/ONNX/Python；0.2.0-pre 支持 Llama-style decoder + F16/Q8_0/Q4_0，SmolLM2-135M 上 prefill 比 llama.cpp 快 1.3-1.7x，对 PyTorch 验证",
+   "evidence": {
+    "hardware": "README:8 'Apple Silicon' + :22 'requires an Apple10-family GPU (M5/A19)…iOS Simulator only'",
+    "origin": "README:10 'from-scratch Swift inference engine…no llama.cpp, MLX, Core ML, ONNX, or Python at runtime' + fork=false",
+    "models": "README:20/65 验证实例仅 SmolLM2-135M-Instruct（架构族为 Llama-style decoder）",
+    "core_design": "README:20 'One architecture family (Llama-style decoder, byte-level BPE) and three weight formats (F16, Q8_0, Q4_0)' + :10 'custom Metal kernels'"
+   }
+  },
+  {
+   "repo": "CubicLM/CubicLM",
+   "short": "CubicLM",
+   "kind": "client",
+   "hardware": [
+    "Android 手机 GPU（Vulkan/OpenCL，arm64-v8a）",
+    "Windows 10/11 PC（llama-server sidecar）",
+    "云端 API"
+   ],
+   "origin": "self-authored（Flutter 单一代码库；运行时用 llama.cpp 与 LiteRT-LM）",
+   "models": [
+    "?"
+   ],
+   "core_design": "跨平台本地+云 AI 工作台 app：手机 GPU 跑 16B MoE（llama.cpp/LiteRT-LM）、内嵌 OpenAI 兼容服务器、端侧图像生成、本地记忆、23+ 云 API、MCP/Skills",
+   "evidence": {
+    "hardware": "README:22 'GPU-accelerated llama.cpp…LiteRT-LM…Android' + :114 'Vulkan / OpenCL on Android' + :197 Windows sidecar",
+    "origin": "README:104 'single Flutter codebase…native Android app, a Windows desktop app' + fork=false",
+    "models": "README 未明文本地模型家族（GPT-5.2 为云 provider）",
+    "core_design": "API description 'unified cross-platform AI workspace…on-device image generation, 23+ cloud APIs, local memory, and an embedded OpenAI-compatible server'"
+   }
+  },
+  {
+   "repo": "microsoft/glinthawk",
+   "short": "GlintHawk",
+   "kind": "engine",
+   "hardware": [
+    "CPU",
+    "NVIDIA CUDA（CUDA Toolkit 构建 + Dockerfile.cuda）"
+   ],
+   "origin": "self-authored（微软实验项目）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "C++ 写的 Llama2 家族推理引擎；tools 目录含原始 Llama2 权重转换脚本，兼容 karpathy tinyllamas",
+   "evidence": {
+    "hardware": "README:15-16 'For building the CUDA version…CUDA Toolkit' + :35 Dockerfile.cuda",
+    "origin": "fork=false（微软官方仓）",
+    "models": "README:3 'inference engine for the Llama2 model family' + :40 tinyllamas + :42 converting the original Llama2",
+    "core_design": "README:3 'written in C++'（README 简短，其余明文无）"
+   }
+  },
+  {
+   "repo": "mxxm-t/llmx",
+   "short": "llmx",
+   "kind": "engine",
+   "hardware": [
+    "CPU",
+    "Vulkan（AMD+NVIDIA）",
+    "ROCm（Linux；Windows HIP 实验）",
+    "CUDA（开发中）"
+   ],
+   "origin": "self-authored（零依赖 C++ 单程序，从零）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "自有机器上的 LLM 运行时：读 GGUF 与 dense Qwen3/3.5 safetensors（AWQ/GPTQ/compressed-tensors/FP8），装不下时按层/张量切多 GPU，终端聊天 + OpenAI 多用户服务器",
+   "evidence": {
+    "hardware": "README:7 'on the CPU, on AMD and NVIDIA GPUs through Vulkan, and on AMD GPUs through ROCm…CUDA are in development'",
+    "origin": "API description 'Dependency-free C++…written from scratch' + fork=false",
+    "models": "README:3/8/48 'Qwen4-35B-A3B…Qwen3 and Qwen 3.5…Qwen3 0.6B to 32B'（仅此家族明文）",
+    "core_design": "README:8 'it splits one model over several GPUs when it does not fit on one' + API description 'OpenAI-compatible multi-user server'"
+   }
+  },
+  {
+   "repo": "Pushkinist/rMLX",
+   "short": "rMLX",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（MLX 运行时；M5 需自建带 Neural Accelerator kernel 的 MLX）"
+   ],
+   "origin": "self-authored（Rust 原生 MLX 后端，调用 MLX 库）",
+   "models": [
+    "Gemma",
+    "Qwen"
+   ],
+   "core_design": "单二进制 Rust MLX 推理服务器：OpenAI/Anthropic 兼容，文本+视觉+音频输入、Whisper、/v1/audio/speech（Qwen3-TTS）、embeddings；号称 MLX 服务器里最宽的权重×KV 量化矩阵；无 Python、无 GGUF",
+   "evidence": {
+    "hardware": "README:3 'Rust-native, single-binary MLX inference backend for Apple Silicon' + :11-13 M5 Neural Accelerator 注记",
+    "origin": "fork=false + README:3（MLX 为库依赖非 fork）",
+    "models": "README:27-28 'Gemma 4…Gemma 3 and Qwen3-VL-MoE' + :33 Qwen3-TTS + :36 Qwen/Gemma call formats；API topics gemma",
+    "core_design": "API description 'single-binary MLX inference server…OpenAI/Anthropic-compatible…widest weight×KV quantization matrix…No Python, no GGUF'"
+   }
+  },
+  {
+   "repo": "Aagam-Bothara/rigtune",
+   "short": "rigtune",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA GPU（A100/H200/A40 实测档案）"
+   ],
+   "origin": "self-authored（包在 vLLM/SGLang serve 命令前的自动调优层）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "把 rigtune 放在 vllm serve 前：在你的 GPU、你的 prompt 上实测引擎/量化/投机解码组合，serve 最快的那个；选择按机器×模型×workload 缓存可 export；GPU 过载时溢出到任意 OpenAI 兼容云 API",
+   "evidence": {
+    "hardware": "README:5 'on your GPU' + :30-32 A100/H200/A40 基准表 + API topics gpu",
+    "origin": "README:5 'Put rigtune in front of your vllm serve command' + :12 'I built a tool that just measures' + fork=false",
+    "models": "README:9/30-32 仅 Qwen3.5-9B / Qwen3.5-35B-A3B 明文",
+    "core_design": "API description 'Auto-selects the best LLM serving engine, quantization, and speculative decoding…behind one OpenAI API' + README:50-54 overflow"
+   }
+  },
+  {
+   "repo": "lemonade-sdk/ryzenai-server",
+   "short": "RyzenAI-Server",
+   "kind": "engine",
+   "hardware": [
+    "AMD Ryzen AI 300/400 系列 NPU（NPU / Hybrid NPU+iGPU / CPU 三执行模式）"
+   ],
+   "origin": "self-authored（基于 ONNX Runtime GenAI）",
+   "models": [
+    "Phi"
+   ],
+   "core_design": "跑在 AMD Ryzen AI NPU 上的 OpenAI 兼容 LLM 服务器：ONNX Runtime GenAI 驱动，多执行模式（NPU/Hybrid/CPU）",
+   "evidence": {
+    "hardware": "README:3 'AMD Ryzen AI NPUs using ONNX Runtime GenAI' + :7 'Ryzen AI 300-series…NPU acceleration' + :12 'NPU, Hybrid (NPU+iGPU), CPU' + :32 '300- or 400-series'",
+    "origin": "fork=false（README 未称 fork）",
+    "models": "README:225/283 phi-3-mini-4k-instruct-onnx（仅此明文）",
+    "core_design": "README:3 'OpenAI API-compatible server…using ONNX Runtime GenAI'"
+   }
+  },
+  {
+   "repo": "TheApathy/flux-engine",
+   "short": "flux-engine",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Blackwell：GB10（sm_121a，DGX Spark 128GB UMA）",
+    "SM120（RTX 50 / RTX PRO 5000&6000）",
+    "SM103（Phase-A）",
+    "Apple Silicon Metal 4",
+    "Slang（Vulkan SPIR-V / WebGPU WGSL）"
+   ],
+   "origin": "self-authored（基于 MonumentalSystems/atlas + Avarok-Cybersecurity/atlas，经 TheApathy/apathy-atlas）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "自包含 Rust + 自研 Blackwell CUDA/PTX 引擎：NVFP4/FP8/QTIP 量化、MTP+DFlash2 投机解码、D4S4 PLE 压缩、1M 上下文、host-RAM KV 溢出层；OpenAI+Anthropic+Ollama 发现 API；推理二进制零 Python",
+   "evidence": {
+    "hardware": "README:31 'GB10 (sm_121a, 128 GB UMA)…SM120…SM103…Apple Silicon Metal 4…Slang (Vulkan SPIR-V & WebGPU WGSL)' + API topics dgx-spark/nvfp4",
+    "origin": "README:29 'built on MonumentalSystems/atlas…via TheApathy/apathy-atlas' + fork=false（非 fork，是依赖链）",
+    "models": "README:22/32 仅 Qwen4-35B-A3B / Qwen3.8-Flash-Next 明文",
+    "core_design": "README:8 'Self-contained Rust + custom Blackwell CUDA/PTX' + :32 'zero Python runtime…continuous batching…Gumbel-Max speculative verification (MTP/DFlash2)…1M context（description）'"
+   }
+  },
+  {
+   "repo": "penta2himajin/qwisp",
+   "short": "qwisp",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon Mac（macOS 14+；raw Metal 解码 + MLX 数值基底）"
+   ],
+   "origin": "self-authored（单模型特化引擎）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "只服务 Qwen3.6-35B-A3B (MoE) 的单模型引擎：解码核心 Seedless 在 MLX op-graph 外用 raw Metal command buffer（persistent buffer、int32 readback）快过 MLX 自身解码路径；Swift/Tell 运行时 + OpenAI 兼容服务器 + CLI",
+   "evidence": {
+    "hardware": "README:3 'on Apple Silicon' + :6-8 'raw Metal command buffers outside the MLX op-graph' + :18 'macOS 14+'",
+    "origin": "fork=false + README:6 'single-model-specialised engine'",
+    "models": "README:3/20 仅 Qwen3.6-35B-A3B（MTPLX ckpt）明文 + API topics qwen",
+    "core_design": "README:12 'Runtime = Tell, engine = Seedless' + :3 'OpenAI-compatible HTTP API' + API description 'optionally-lossless'"
+   }
+  },
+  {
+   "repo": "izmttk/ullm",
+   "short": "μLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（CUDA Graph decode；tp/pp 走 nccl）"
+   ],
+   "origin": "self-authored（受 nano-vllm 启发）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "轻量 vLLM 式引擎：radix-tree KV/prefix cache、TP+PP、CUDA Graph、async scheduling、OpenAI API",
+   "evidence": {
+    "hardware": "README:26 'CUDA Graph 支持' + :48 nccl/torch 注记 + :65 --tp-size/--pp-size",
+    "origin": "API description 'inspired by nano-vllm' + fork=false + API topics nano-vllm",
+    "models": "README:65/106/136 仅 Qwen3-0.6B 明文",
+    "core_design": "API description 'radix-tree based prefix cache, tp & pp, cuda graph, openai api, async scheduling' + README:8"
+   }
+  },
+  {
+   "repo": "aiha-lab/tangram",
+   "short": "Tangram",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA CUDA（基于 vLLM：paged attention / continuous batching / chunked prefill / CUDA graph 兼容）"
+   ],
+   "origin": "self-authored（built on vLLM；compression scorer 改编自 NVIDIA/kvpress）",
+   "models": [
+    "Qwen",
+    "Llama",
+    "Gemma",
+    "GPT-OSS"
+   ],
+   "core_design": "研究原型（kim2026tangram 论文配套）：非均匀 KV cache 压缩做多轮对话高吞吐 serving，无缝嵌进 vLLM",
+   "evidence": {
+    "hardware": "README:56 'CUDA graph mode' 兼容 + 基于 vLLM（CUDA 栈）",
+    "origin": "API description 'built on vLLM' + README:257 'adapted from NVIDIA/kvpress' + fork=false",
+    "models": "README:126-129 Qwen3-4B / Llama-3.1-8B / Gemma-3-12B / GPT-OSS-20B 评测表",
+    "core_design": "API description 'non-uniform KV cache compression' + README:7 论文标题 + :243 @misc kim2026"
+   }
+  },
+  {
+   "repo": "thefullctx/bare-engine",
+   "short": "BARE",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA DGX Spark（GB10，原生 sm_121a CUDA kernel，仅此平台）"
+   ],
+   "origin": "self-authored（单 Rust 二进制，无 Python/PyTorch/Docker）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "只为 DGX Spark 写的轻量引擎：NVFP4/MXFP8/FP8/BF16 精度路、逐 token 校验的无损投机解码（DFlash2 drafter）、LoRA、OpenAI+Anthropic API，17 秒加载 Qwen4-35B-A3B",
+   "evidence": {
+    "hardware": "README:12 'built only for NVIDIA DGX Spark (GB10)' + :13 'native sm_121a CUDA kernels'",
+    "origin": "fork=false + README:13 'One Rust binary…no Python, PyTorch or Docker'",
+    "models": "README:24/32/44/109 仅 Qwen4-35B-A3B / Qwen3-30B-A3B 明文 + API topics moe/nvfp4",
+    "core_design": "API description 'lossless speculative decoding, OpenAI + Anthropic APIs' + README:103 精度表 + :32 'checked token by token'"
+   }
+  },
+  {
+   "repo": "AUXStar/RWKV-Server",
+   "short": "RWKV-Server",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（CUDA Stream 异步；2 的幂动态扩缩容显存）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "RWKV"
+   ],
+   "core_design": "RWKV7 线性注意力批量推理服务器：用户无感自入队、动态攒批脉冲式生成、2^n 动态扩缩容、SQLite+CPU cache 任务管理、OpenAI 兼容、低显存跑大模型",
+   "evidence": {
+    "hardware": "README:72 RTX 5070 Ti 示例 + :158 'CUDA Stream 异步零阻塞' + API description 'CUDA优化'",
+    "origin": "fork=false（README 未称 fork）",
+    "models": "README:3 'RWKV 线性注意力' + API description 'RWKV7' + API topics linear-attention",
+    "core_design": "README:3-4 '批量推理服务器——用户无感自入队' + :157 '2的幂次动态缩容' + :176 '动态攒批 + 脉冲式生成'"
+   }
+  },
+  {
+   "repo": "intel/inference-toolkit",
+   "short": "Intel Inference Toolkit",
+   "kind": "platform",
+   "hardware": [
+    "Intel Xeon CPU（NUMA-aware 核绑定/内存 sizing）",
+    "Intel Arc GPU",
+    "Kubernetes 集群（KServe pod）"
+   ],
+   "origin": "self-authored（Intel 官方；serving 引擎用 vLLM 与 OpenVINO Model Server）",
+   "models": [
+    "Qwen",
+    "Llama",
+    "Mistral",
+    "Gemma"
+   ],
+   "core_design": "企业级 K8s LLM serving：models.yaml 或 --hfid 一条命令完成配置解析、CPU 适配检查、权重下载、起 serving pod、注册进统一 AI gateway；含路由与安全",
+   "evidence": {
+    "hardware": "README:7 'Platform: Intel Xeon and Intel Arc GPU' + :12 'Xeon CPUs or Arc GPUs with one command' + :123 NUMA pinning",
+    "origin": "fork=false（intel 官方仓）+ API description 'powered by vLLM and OpenVINO Model Server behind a unified AI gateway'",
+    "models": "README:72 Qwen3-0.6B 示例 + :78 'Gated models (Llama, Mistral, Gemma)'",
+    "core_design": "README:18-20 'one command…resolves the configuration…registers the model with the gateway' + :8 KServe badge"
+   }
+  },
+  {
+   "repo": "microsoft/Zipage",
+   "short": "Zipage",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA 12.8"
+   ],
+   "origin": "self-authored（微软）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "高并发离线 LLM 推理引擎：PagedAttention + KV cache 驱逐/压缩",
+   "evidence": {
+    "hardware": "README:41 '# CUDA 12.8' + :78 gpu_memory_utilization",
+    "origin": "fork=false（microsoft 官方仓）",
+    "models": "README:65/75 仅 Qwen/Qwen3-8B 明文",
+    "core_design": "API description + README:8 'based on PagedAttention and KV cache compression'"
+   }
+  },
+  {
+   "repo": "vidaliya/crucible-llm-server",
+   "short": "CrucibleLLM",
+   "kind": "client",
+   "hardware": [
+    "iPad / iPhone（Metal GPU 加速，llama.cpp xcframework）"
+   ],
+   "origin": "self-authored（基于 llama.cpp xcframework）",
+   "models": [
+    "Gemma",
+    "Qwen"
+   ],
+   "core_design": "iOS 版 Ollama：app 内下载/粘贴 HF GGUF 模型本地跑，serve /v1/chat/completions，数据不出设备",
+   "evidence": {
+    "hardware": "README:3 'on iPad and iPhone' + :7 'Metal GPU acceleration via llama.cpp'",
+    "origin": "README:59 'llama.cpp via xcframework' + fork=false",
+    "models": "README:11 'ships with Gemma 3 4B and Qwen 3.5 4B'",
+    "core_design": "API description 'iOS Ollama — local LLM server for iPad with OpenAI-compatible API' + README:8"
+   }
+  },
+  {
+   "repo": "itsthecsguy/loopy",
+   "short": "loopy",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（RTX 5090 实测）",
+    "Apple Silicon Metal（M1 Max / M4 Pro 实测）"
+   ],
+   "origin": "self-authored（Rust+CUDA+Metal 自写；基准对照 llama.cpp 非 fork）",
+   "models": [
+    "Qwen",
+    "Gemma",
+    "Inkling"
+   ],
+   "core_design": "自托管引擎：GGUF 零拷贝 mmap 权重、MTP/DSpark 投机解码、continuous batching、OpenAI+Anthropic HTTP API、内嵌 Web UI；RTX 5090 上 Qwen4 decode 2.5x llama.cpp",
+   "evidence": {
+    "hardware": "README:8 'Rust, CUDA, and Apple Silicon Metal' + :16-18 RTX 5090/M4 Pro 基准表",
+    "origin": "fork=false + API description 'Self-hosted LLM inference engine in Rust, CUDA, and Metal'",
+    "models": "README:16-22 Qwen4-35B-A3B / Inkling 2 Mini / Gemma 4 基准行明文",
+    "core_design": "README:8 'zero-copy mmap weight loading, speculative decoding, continuous batching…embedded Web UI'"
+   }
+  },
+  {
+   "repo": "Sys-KU/LMServe",
+   "short": "LMServe",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA CUDA（GPU + host DRAM + SSD 三级 KV）"
+   ],
+   "origin": "self-authored（学术用途框架）",
+   "models": [
+    "Llama",
+    "Qwen"
+   ],
+   "core_design": "轻量 serving 框架：PagedAttention KV block 管理、跨请求 prefix KV 共享、GPU/DRAM/SSD 多级 KV cache 防重算、请求重排缓解队头阻塞",
+   "evidence": {
+    "hardware": "README:7 'across GPU, host DRAM, and SSD' + :16 'CUDA'",
+    "origin": "README:3 'for academic purposes' + fork=false",
+    "models": "README:26-27 'Llama: 2,3,3.1,3.2 / Qwen: 2,2.5'",
+    "core_design": "README:5-8 特性四条明文"
+   }
+  },
+  {
+   "repo": "sauravpanda/flarellm",
+   "short": "Flare LLM",
+   "kind": "engine",
+   "hardware": [
+    "浏览器 WebGPU（WASM）",
+    "原生 Rust（ARM NEON SIMD 路径）"
+   ],
+   "origin": "self-authored（纯 Rust WASM-first，非 fork）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "Mistral",
+    "Phi",
+    "Gemma",
+    "SmolLM"
+   ],
+   "core_design": "WASM-first 浏览器推理引擎：GGUF 原生、WebGPU 加速、零服务器成本（推理集群=用户设备）；支持 Llama/Qwen2/Mistral/Phi-3/Gemma2 架构",
+   "evidence": {
+    "hardware": "README:8 'WASM-first…WebGPU acceleration, built in pure Rust' + :60 'ARM NEON SIMD'",
+    "origin": "fork=false + API description 'pure Rust'",
+    "models": "README:68 'Llama, Qwen2, Mistral, Phi-3, Gemma 2 architectures' + :20 SmolLM2 + :21 Llama 3.2 + :69 Qwen3",
+    "core_design": "API description 'run LLMs in the browser with zero server costs' + README:41 'Your inference cluster is every user device'"
+   }
+  },
+  {
+   "repo": "yuuichieguchi/Phollama",
+   "short": "Phollama",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（标准构建 Metal + Accelerate；M1 Pro 实测）",
+    "Windows / Linux / Docker 另有说明"
+   ],
+   "origin": "self-authored（llama.cpp backend + 自家 PHOTON backend）",
+   "models": [
+    "?"
+   ],
+   "core_design": "单二进制 C++20 本地服务器：内嵌 Web UI + OpenAI/Anthropic API；llama.cpp backend 读 GGUF/HF SafeTensors 目录/Ollama manifest，PHOTON backend 跑 RecGen/HierGen（.phuf/.photon）；NVFP4 无损、重启后 KV resume",
+   "evidence": {
+    "hardware": "README:7 'On Apple Silicon, the standard build uses Metal and Accelerate' + :16 M1 Pro 实测 + :20 平台链接",
+    "origin": "fork=false + README:7 双 backend 自述",
+    "models": "README 未明文具体家族——GGUF/SafeTensors/Ollama 为通用格式，仅 PHOTON backend 的 RecGen/HierGen 明文",
+    "core_design": "API description 'Single-binary C++20…embedded Web UI and OpenAI/Anthropic APIs' + README:7/13"
+   }
+  },
+  {
+   "repo": "Coekjan/CrossPool",
+   "short": "CrossPool",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA CUDA（CUDA Toolkit 13.2 + CUDA Graphs + MPS，Linux x86-64）"
+   ],
+   "origin": "self-authored（SGLang 多模型 co-location 系统）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "多 LLM 共享 GPU 显存池：把 KV cache（用户驱动需求）与 FFN 权重（模型驱动需求）解耦池化——FfnAgent 持权重分片、Executor Lane 捕获 CUDA Graph、attention 走 MPS",
+   "evidence": {
+    "hardware": "README:59-66 'Linux on x86-64…CUDA Toolkit 13.2…CUDA Graphs…nvidia-cuda-mps-control'",
+    "origin": "fork=false + README:3 'serving system for co-locating multiple SGLang models'（集成非 fork）",
+    "models": "README:78 'two-device Qwen3-0.6B quick start'（仅此明文）",
+    "core_design": "API description 'Efficient GPU Memory Pooling…via KV Cache and Weight Disaggregation' + README:38 FfnAgents/CUDA Lane"
+   }
+  },
+  {
+   "repo": "AllenJWZhu/LlamaInfer",
+   "short": "LlamaInfer",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（CUDA Toolkit 11.4+；消费级 GPU，RTX 3060 Laptop 实测）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "消费级 GPU 向 CUDA 推理框架：自研 Tensor n 维数组 + 自写 CUDA kernel（RMSNorm/Softmax/SwiGLU），支持 LLaMA/LLaMA2（3.2 进行中）",
+   "evidence": {
+    "hardware": "README:24 'CUDA-accelerated…NVIDIA GPUs' + :45 RTX 3060 Laptop + :51 'CUDA Toolkit 11.4+'",
+    "origin": "fork=false（README 未称 fork）",
+    "models": "README:25 'LLaMA and LLaMA2 model architectures' + :5 'LlaMA 3.2…in progress'",
+    "core_design": "README:28 'Custom CUDA kernels（RMSNorm, Softmax, SwiGLU）' + :37 自研 Tensor"
+   }
+  },
+  {
+   "repo": "mfranzon/pi-infer",
+   "short": "pi-infer",
+   "kind": "engine",
+   "hardware": [
+    "Raspberry Pi 5 集群（4× 4GB，Cortex-A76 AArch64，q4 NEON kernel，千兆以太网互联）"
+   ],
+   "origin": "self-authored（从零 C++20 无依赖；distributed-llama fork 仅作 logits 参照）",
+   "models": [
+    "LFM3",
+    "Qwen"
+   ],
+   "core_design": "树莓派 5 集群推理引擎：自有 .pim 权重格式（bf16/f16/q4），模型跨四台 Pi 切分，OpenAI 兼容服务器；不兼容任何其他引擎/文件格式",
+   "evidence": {
+    "hardware": "README:3-4 'four Raspberry Pi 5 (4 GB)…Only AArch64 (Cortex-A76)' + API description 'q4 NEON kernels'",
+    "origin": "README:3 'written from scratch' + :13 pi-engine fork 只是 reference + fork=false",
+    "models": "API description 'LFM3, Qwen3, Qwen4' + README:13 LFM3-1.7B + :62 Qwen3-4B",
+    "core_design": "README:5 'no compatibility with any other engine or file format' + :31 pim-convert + API description 'OpenAI-compatible server'"
+   }
+  },
+  {
+   "repo": "ToddThomson/Mila",
+   "short": "Mila",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA",
+    "Apple Metal（topics apple-metal；CPU 与 CUDA tensor 是不同类型）"
+   ],
+   "origin": "self-authored（从零显式组件，无 autograd/runtime dispatch）",
+   "models": [
+    "Qwen",
+    "Gemma",
+    "Llama",
+    "GPT-2"
+   ],
+   "core_design": "C++23 库形态的推理+训练引擎：每个前向/梯度/kernel 显式可读；离线校准拟合的量化表（Qwen 3.8 27B 混合 2/3-bit 平均 2.82 bit）；精选模型集逐个手工达到 parity",
+   "evidence": {
+    "hardware": "README:9 'Just C++23, CUDA' + :60 'CPU tensor and CUDA tensor are different types' + API topics apple-metal/cuda",
+    "origin": "README:5 'raised from the metal' + :40 与 llama.cpp/vLLM 对照非 fork + fork=false",
+    "models": "README:84/94/106 Qwen 3.8 27B / Gemma 4 12B + API topics gemma4-12b/llama3-2/gpt-2",
+    "core_design": "API description 'built from explicit neural-network components' + README:8 'No autograd engine'"
+   }
+  },
+  {
+   "repo": "RedHillsMediaFL/caix",
+   "short": "caix",
+   "kind": "engine",
+   "hardware": [
+    "Apple silicon M1+（Core AI .aimodel bundle：Neural Engine + GPU；统一内存限模型大小）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Gemma",
+    "Qwen"
+   ],
+   "core_design": "Apple Core AI 原生推理服务器（beta）：OpenAI/Anthropic API + dashboard + 流式工具/skills/MCP 聊天 + MTP 投机解码；多模态 Gemma 4 可发图；catalog 一键装转换好的 Qwen 包",
+   "evidence": {
+    "hardware": "README:8 'Apple silicon · Core AI' + :18 'Neural Engine + GPU' + :65 M1+ 要求",
+    "origin": "fork=false（README 未称 fork）",
+    "models": "README:29 'multimodal Gemma 4 bundles' + :177 Qwen3/Qwen2.5 catalog",
+    "core_design": "API description 'OpenAI/Anthropic API, dashboard, streaming chat with tools/skills/MCP, MTP speculative decoding'"
+   }
+  },
+  {
+   "repo": "metaspartan/RAD",
+   "short": "RAD",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon Metal 3/4/4.1 + ANE（M5 Max/M4 Pro 实测）",
+    "AMD ROCm/HIP（gfx1201 R9700 实测）",
+    "NVIDIA CUDA（DGX Spark sm_121a 实测）",
+    "CPU（AVX2 / ARMv8.2 NEON DotProd）+ NVMe SSD 分层流式（2GB VRAM 也能跑 35B MoE）"
+   ],
+   "origin": "self-authored（Rust，零外部推理框架依赖）",
+   "models": [
+    "Qwen",
+    "LFM3",
+    "FLUX"
+   ],
+   "core_design": "Rust 原生多模态引擎：LLM/VLM/图像/视频/3D/音频(TTS&音乐) + LoRA 微调 + benchmark；1M 上下文 NIAH 通过；EXL3/Blackwell mxf4nvf4/DFlash2 投机；SSD→RAM→VRAM LRU 三级流式",
+   "evidence": {
+    "hardware": "README:3 'Metal 3/4/4.1 + ANE, ROCm/HIP, and CUDA' + :9-13 各硬件实测行",
+    "origin": "README:3 'zero external inference framework dependencies' + fork=false",
+    "models": "README:9-12 Qwen4-35B-A3B / LFM3 + :15 FLUX.3 Klein 5.6B 明文",
+    "core_design": "README:3 'multimodal LLM, VLM, image, video, 3D, audio…LoRA fine-tuning' + :13 '--ssd-stream' tiered"
+   }
+  },
+  {
+   "repo": "Intelligent-Microsystems-Lab/SplitZip",
+   "short": "SplitZip",
+   "kind": "research",
+   "hardware": [
+    "NVIDIA GPU（Triton encode/decode kernel；BF16 与 FP8 E4M3/E5M2 KV）"
+   ],
+   "origin": "self-authored（NeurIPS 2026 论文 arXiv 2605.01708 配套）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "disaggregated serving 里 KV cache 传输的 GPU 无损压缩：Triton kernel 不挡 latency-critical GPU 路径；FP8 codec 2/3/4-bit 指数码；对接 Mooncake/SGLang prefill-decode 分离",
+   "evidence": {
+    "hardware": "README:64-65 'GPU encode and decode kernels implemented in Triton…FP8 kernels' + API topics gpu/triton",
+    "origin": "fork=false + README:6 arXiv 2605.01708 + API topics neurips-2026",
+    "models": "README:66/184/194 仅 Qwen3-32B（WikiText-2 协议）明文",
+    "core_design": "API description 'Ultra Fast Lossless KV Compression for Disaggregated LLM Serving' + README:44 + topics mooncake/prefill-decode-disaggregation"
+   }
+  },
+  {
+   "repo": "intutic/turing",
+   "short": "Turing Engine",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（KV cache 低比特驻留 GPU）"
+   ],
+   "origin": "self-authored（KV/量化研究向服务器）",
+   "models": [
+    "Qwen",
+    "DeepSeek"
+   ],
+   "core_design": "研究用推理服务器：int8/fp8/int4 KV cache 但启动时找出低比特会打坏的层保持全精度；4-bit GPTQ、EAGLE-3 投机解码；16 种模型类型 HuggingFace parity 测试；OpenAI+Anthropic+Ollama API 同端口",
+   "evidence": {
+    "hardware": "API topics cuda + README:3 'fits more tokens on a GPU'",
+    "origin": "fork=false（README 与 vLLM 对照非 fork）",
+    "models": "README:4 Qwen2.5-1.5B 明文 + API topics deepseek/gguf",
+    "core_design": "README:3-8 'finds the layers a low-bit cache would break, keeps them in full precision' + API description 'EAGLE-3…parity tests on 16 model types'"
+   }
+  },
+  {
+   "repo": "avifenesh/memra",
+   "short": "memra",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA Blackwell：RTX PRO 6000 / RTX 50 系（RTX 5090 Laptop 实测）/ DGX Spark"
+   ],
+   "origin": "self-authored（Rust + CUDA 手写 kernel）",
+   "models": [
+    "Qwen",
+    "DeepSeek",
+    "GLM"
+   ],
+   "core_design": "Blackwell 单二进制引擎 memra-server：手写 NVFP4/混合精度 kernel、请求到 GPU 之间无 Python、MTP draft head 可选裁剪（masked draft）、按模型×GPU 的正确性门、OpenAI+Anthropic API",
+   "evidence": {
+    "hardware": "README:7-8 'for NVIDIA Blackwell: RTX PRO 6000, RTX 50-series and DGX Spark' + :30 5090 Laptop 实测",
+    "origin": "fork=false + README:9 'hand-written NVFP4…kernels'",
+    "models": "README:25/30 Qwen3.8-27B 明文；DeepSeek/GLM 仅 API topics deepseek/glm（README 未明文）",
+    "core_design": "API description 'correctness gates scoped to each model and GPU' + README:25-28 masked draft heads"
+   }
+  },
+  {
+   "repo": "JohnScheuer/mini-llm-inference-engine",
+   "short": "mini-cuda",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（RTX 2070 Turing SM7.5 roofline 验证）",
+    "CPU AVX2 INT8 后端"
+   ],
+   "origin": "self-authored（从零 C++17 + CUDA）",
+   "models": [
+    "TinyLlama"
+   ],
+   "core_design": "教学/研究向 Transformer 运行时：INT8 W8A8 打满 Tensor Core（87% ceiling）、FP16 kernel 优化、动态 micro-batching、确定性 serving；TinyLlama 1.1B 6.1k tok/s",
+   "evidence": {
+    "hardware": "README:23 'NVIDIA RTX 2070 (Turing, SM 7.5)' + :24 'CPU Backend: AVX2 INT8' + :11 consumer-grade",
+    "origin": "README:3 'from-scratch' + fork=false",
+    "models": "README:16/158 仅 TinyLlama 1.1B 明文",
+    "core_design": "README:3-8 'INT8 and FP16 kernel optimization / Tensor Core saturation / Dynamic micro-batching' + API description 'roofline-validated'"
+   }
+  },
+  {
+   "repo": "WorldFlowAI/semblend",
+   "short": "SemBlend",
+   "kind": "toolkit",
+   "hardware": [
+    "CPU-only core（numpy + rapidfuzz）",
+    "可选 ONNX Runtime GPU（embedder 加速）；vLLM/SGLang/TRT-LLM 集成路径"
+   ],
+   "origin": "self-authored（挂在 vLLM / SGLang 前的 KV 复用层）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "语义 KV cache 复用：minilm embedder 语义匹配相似请求，命中即复用 KV，省 prefill；带 GPU validation harness 与 LMCache 兼容路径",
+   "evidence": {
+    "hardware": "README:56-58 'CPU-only core…semblend[onnx-gpu]' + :147 trtllm harness",
+    "origin": "fork=false + API description 'for LLM inference engines (vLLM, SGLang)'",
+    "models": "README:71/97/146 仅 Qwen2.5-7B/1.5B 明文",
+    "core_design": "API description 'Semantic KV cache reuse' + README:210 LMCache-compatible"
+   }
+  },
+  {
+   "repo": "wmik/picolm-server",
+   "short": "PicoLM Server",
+   "kind": "engine",
+   "hardware": [
+    "CPU（GGUF 本地推理；Docker 镜像）"
+   ],
+   "origin": "self-authored（把 RightNow-AI/picolm 引擎包成 HTTP 服务）",
+   "models": [
+    "TinyLlama",
+    "Phi",
+    "Qwen"
+   ],
+   "core_design": "PicoLM 引擎的 OpenAI 兼容 REST 服务器：YAML 配置模型、OpenAI 客户端库无缝切本地、Docker 部署",
+   "evidence": {
+    "hardware": "README:23 GGUF 模型文件 + :281 Docker",
+    "origin": "README:7 'exposes PicoLM functionality over HTTP' + fork=false",
+    "models": "README:341-343 明列 TinyLlama / Phi-2 / Qwen",
+    "core_design": "API description 'OpenAI-compatible HTTP API server for PicoLM'"
+   }
+  },
+  {
+   "repo": "hyeons-lab/cera",
+   "short": "Cera",
+   "kind": "engine",
+   "hardware": [
+    "笔记本 CPU",
+    "Apple GPU",
+    "Vulkan/DX12 跨平台 GPU",
+    "手机（UniFFI）",
+    "浏览器（WebAssembly）",
+    "Qualcomm Hexagon NPU（0.7.0 原生 backend）"
+   ],
+   "origin": "self-authored（单一零依赖 Rust core）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Qwen",
+    "Ornith"
+   ],
+   "core_design": "Rust 原生引擎：GGUF 直读、运行时选 CPU/GPU、GBNF 结构化输出、纯 Rust KWS/Silero VAD/Whisper ASR 音频管线；chat template 格式感知（LFM2/LFM3/Hermes/Qwen JSON）",
+   "evidence": {
+    "hardware": "README:3-5 'CPU, an Apple GPU, Vulkan/DX12…phone…browser' + :8 'Qualcomm Hexagon NPU backend'",
+    "origin": "fork=false + README:5 'single dependency-free core'",
+    "models": "README:43-45 支持表：LLaMA 2/3、Mistral 7B、Qwen2/2.5/3、Qwen 3.5 / Ornith 1.0",
+    "core_design": "README:21-22 KWS/VAD/Whisper + 'Constrain generation to a GBNF grammar' + :15 多端 binding"
+   }
+  },
+  {
+   "repo": "DenseAI/DenseCore",
+   "short": "DenseCore",
+   "kind": "engine",
+   "hardware": [
+    "纯 CPU（无 GPU；x86 Intel Xeon 与 Arm64，16 vCPU 实测）"
+   ],
+   "origin": "self-authored（原生 C++ runtime + Go API server；对照 llama.cpp 非 fork）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "CPU-only GGUF MoE 服务器：Qwen3.6-35B-A3B 首 token 比 llama.cpp 快至多 39%；OpenAI API、Docker、Prometheus 指标",
+   "evidence": {
+    "hardware": "README:3-6 'plain CPUs…No GPU' + :21 Intel Xeon x86 + API topics arm64/cpu-inference",
+    "origin": "fork=false + README:5 'native C++ runtime, Go API server'",
+    "models": "README:14/34 Qwen3.6-35B-A3B / Qwen3.5-0.8B 明文 + API topics qwen",
+    "core_design": "API description 'CPU inference server for GGUF MoE models…OpenAI API · Docker · Prometheus'"
+   }
+  },
+  {
+   "repo": "tudor-22/PrismMLX",
+   "short": "PrismMLX",
+   "kind": "engine",
+   "hardware": [
+    "Apple Silicon（MLX；Apple A18 Pro 实测）"
+   ],
+   "origin": "self-authored（MLX 高精度调优引擎）",
+   "models": [
+    "Qwen",
+    "LFM3"
+   ],
+   "core_design": "高吞吐 MLX 引擎：exact 投机解码（Qwen3.5 原生 MTP drafter）、HF checkpoint 直载、4-bit 量化模型、融合 Qwen MLP 投影 + hidden-only 量化 readout、本地 OpenAI 兼容 API",
+   "evidence": {
+    "hardware": "README:13 'Precision-tuned for Apple silicon' + :124 'On Apple A18 Pro'",
+    "origin": "fork=false + API description 'MLX inference engine'（MLX 为库）",
+    "models": "README:124-128 Qwen3.5-0.8B 明文；LFM3/LFM3-Omni 仅 API topics（README 未明文）",
+    "core_design": "API description 'exact speculative decoding, Hugging Face model loading, quantized models, and a local OpenAI-compatible API'"
+   }
+  },
+  {
+   "repo": "LLMSystems/LLM-Router-Server",
+   "short": "LLM-Router",
+   "kind": "orchestrator",
+   "hardware": [
+    "NVIDIA CUDA（每实例独立进程 + 指定 CUDA device / 显存配额）"
+   ],
+   "origin": "self-authored",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "多模型部署路由服务：YAML 统一管理编排多个本地 LLM + Embedding（m3e-base/bge-m3）+ Rerank 服务；实例独立进程独立端口、动态并发/显存配置、流式低延迟优化",
+   "evidence": {
+    "hardware": "README:39 'using different ports and CUDA devices' + :40 GPU 显存动态配置",
+    "origin": "fork=false（README 未称 fork）",
+    "models": "README:145/300 Qwen3-0.6B / Qwen2.5-14B 明文（Embedding 模型非 LLM 家族）",
+    "core_design": "API description 'uniformly manage and orchestrate multiple local LLM, Embedding, Re-ranking…services'"
+   }
+  },
+  {
+   "repo": "ManyGlue0/InklingEngine",
+   "short": "InklingEngine",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（RTX 3090 24GB 实测，Win/Linux；1M 需 CPU offload）"
+   ],
+   "origin": "self-authored（Rust host + 手写 CUDA，从零；llama.cpp 仅作 logits/KL 参照）",
+   "models": [
+    "Inkling"
+   ],
+   "core_design": "只做 Inkling 2 Mini 的单模型特化引擎：looped 48-pass 调度、depth attention、短卷积、每个专家格式专属融合 kernel；直跑 Unsloth/AtomicChat GGUF，1M 上下文，LoRA（GGUF 格式），OpenAI API 带推理/工具/图像输入",
+   "evidence": {
+    "hardware": "README:3 'on NVIDIA GPUs' + :16 RTX 3090 Windows 11 实测",
+    "origin": "README:3 'from-scratch' + :156 llama.cpp 为 reference implementation + fork=false",
+    "models": "README:3 仅 Inkling 2 Mini + API topics inkling",
+    "core_design": "README:7-8 'built for this one model…fused, specialized kernels' + :5 '1M tokens of context'"
+   }
+  },
+  {
+   "repo": "ExQ-AI/ExQServe",
+   "short": "ExQServe",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（ExLlamaV3 backend：CUDA device 选择、TP、MoE CPU offload、量化 KV）"
+   ],
+   "origin": "self-authored（serving/API 层；推理后端是 ExLlamaV3）",
+   "models": [
+    "Qwen",
+    "Gemma",
+    "DeepSeek",
+    "GLM",
+    "Step",
+    "Muse"
+   ],
+   "core_design": "面向 Agent 的 ExLlamaV3/EXL3 服务器：OpenAI+Anthropic 双 API、strict function tools、LLGuidance 约束解码、fail-closed tool call 校验、失败恢复语义、Claude Code 兼容档、MTP/n-gram/外部 draft",
+   "evidence": {
+    "hardware": "README:29 'CUDA device selection, and tensor parallelism' + ExLlamaV3 = CUDA 栈",
+    "origin": "README:7 'ExQServe is the serving/API layer; ExLlamaV3 provides the inference backend' + fork=false",
+    "models": "README:23 'Qwen3.5…Gemma 4, Muse Glimmer, DeepSeek V4, GLM-5…Step 3.5, Step 3.7' 明文",
+    "core_design": "README:5/17/22/27 Agent 协议 + 恢复语义明文 + API topics ai-agent"
+   }
+  },
+  {
+   "repo": "huggingface/text-generation-inference",
+   "short": "TGI",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA GPU（多 GPU Tensor Parallelism；容器按 Nvidia 发布）"
+   ],
+   "origin": "self-authored（Hugging Face 官方；维护模式）",
+   "models": [
+    "Llama",
+    "Falcon",
+    "StarCoder",
+    "BLOOM",
+    "GPT-NeoX"
+   ],
+   "core_design": "部署/服务开源 LLM 的服务器：TP、GPT-Q/AWQ/fp8 等量化、Guidance/JSON 约束输出、自定义 prompt 模板；已转入 maintenance mode，官方推荐 vLLM/SGLang",
+   "evidence": {
+    "hardware": "README:48 'Tensor Parallelism for multiple GPUs' + :72 Nvidia 容器",
+    "origin": "fork=false（huggingface 官方）+ README:2 maintenance mode 声明",
+    "models": "README:44 'Llama, Falcon, StarCoder, BLOOM, GPT-NeoX' 明文 + API topics bloom/falcon/gpt/starcoder",
+    "core_design": "README:44 'toolkit for deploying and serving' + :55 GPT-Q + :66 Guidance/JSON"
+   }
+  },
+  {
+   "repo": "mlc-ai/mlc-llm",
+   "short": "MLC LLM",
+   "kind": "engine",
+   "hardware": [
+    "AMD GPU（Vulkan, ROCm）",
+    "NVIDIA GPU（Vulkan, CUDA）",
+    "Apple GPU",
+    "Intel GPU（支持表列）"
+   ],
+   "origin": "self-authored（TVM ML 编译路线）",
+   "models": [
+    "?"
+   ],
+   "core_design": "ML 编译驱动的通用 LLM 部署引擎：一份模型编译到多后端 GPU（Vulkan/ROCm/CUDA 等），关联项目 WebLLM 走浏览器",
+   "evidence": {
+    "hardware": "README:25-35 支持表 AMD/NVIDIA/Apple/Intel GPU 列 + topics tvm",
+    "origin": "fork=false + API description 'Universal LLM Deployment Engine with ML Compilation'",
+    "models": "README 抓取部分未明文具体模型家族（官网 supported models 页在 README 外）",
+    "core_design": "API description + README:8 Related Repo WebLLM"
+   }
+  },
+  {
+   "repo": "nomic-ai/gpt4all",
+   "short": "GPT4All",
+   "kind": "client",
+   "hardware": [
+    "CPU 即可（'No API calls or GPUs required'）",
+    "Linux x86-64（无 ARM）",
+    "macOS 12.6+（Apple Silicon 最佳）",
+    "Nomic Vulkan GPU（Q4_0/Q4_1 GGUF）"
+   ],
+   "origin": "self-authored（llama.cpp 之上的桌面 app + Python 客户端；非 fork）",
+   "models": [
+    "DeepSeek",
+    "Llama",
+    "Mistral"
+   ],
+   "core_design": "任意设备本地跑 LLM 的桌面应用 + Python 库：下载即用的模型库、DeepSeek R1 蒸馏支持、自研 Nomic Vulkan GPU 后端",
+   "evidence": {
+    "hardware": "README:15 'No API calls or GPUs required' + :60/:63 平台限制 + :108 'Nomic Vulkan'",
+    "origin": "README:79 'around llama.cpp implementations' + :81 Nomic contributes to llama.cpp（用而非 fork）+ fork=false",
+    "models": "README:4 DeepSeek R1 Distillations + :89 Meta-Llama-3-8B + :107 Mistral 7b 明文",
+    "core_design": "API description 'Run Local LLMs on Any Device' + :4/:108"
+   }
+  },
+  {
+   "repo": "mozilla-ai/llamafile",
+   "short": "llamafile",
+   "kind": "engine",
+   "hardware": [
+    "CPU 为主（'most operating systems and CPU architectures'，免安装单文件）",
+    "GPU 可选（预构建版按硬件选）",
+    "Windows 仅能跑 <4GB 可执行（更大用外部 GGUF）"
+   ],
+   "origin": "self-authored（基于 llama.cpp：README 徽章 'Based on llama.cpp' 指向 ggml-org commit）",
+   "models": [
+    "?"
+   ],
+   "core_design": "把一个 LLM 塞进单个可执行文件跨平台分发运行：llama.cpp + Cosmopolitan 式单文件，GGUF 外置权重也可",
+   "evidence": {
+    "hardware": "README:22 'most operating systems and CPU architectures, with no installation' + :61/:67 GPU 与 Windows 4GB 注记",
+    "origin": "README:8 徽章 'Based on llama.cpp'（上游引用非 fork，API fork=false）",
+    "models": "README 抓取部分未明文具体家族（GGUF 外置权重）",
+    "core_design": "API description 'Distribute and run LLMs with a single file' + API topics single-file-executable"
+   }
+  },
+  {
+   "repo": "mudler/LocalAI",
+   "short": "LocalAI",
+   "kind": "platform",
+   "hardware": [
+    "CPU only 即可",
+    "NVIDIA / AMD / Intel / Apple Silicon / Vulkan / NVIDIA Jetson",
+    "笔记本 / 服务器 / 容器 / Kubernetes + libp2p 分布式多机分摊"
+   ],
+   "origin": "self-authored（可组合核心；backend 挂 llama.cpp / vLLM / MLX / whisper.cpp）",
+   "models": [
+    "Gemma",
+    "Phi",
+    "Llama"
+   ],
+   "core_design": "开源 AI 引擎平台：OpenAI+Anthropic 格式 API，聊天/图像/语音/视频/rerank/检测全模态，模型 gallery、MCP 客户端+服务端、团队共享、agents 写跑代码",
+   "evidence": {
+    "hardware": "README:24 'NVIDIA, AMD, Intel, Apple Silicon, Vulkan, NVIDIA Jetson or CPU only' + :19 K8s/分布式",
+    "origin": "README:26 图注 'Backends such as llama.cpp, vLLM, MLX and whisper.cpp plug in' + fork=false",
+    "models": "README:49 gemma-4-e2b + :102 phi-2 明文；Llama 仅 API topics llama（README 未明文）",
+    "core_design": "README:19/26 'API speaks the OpenAI and Anthropic formats…distributed mode spreads models over several machines'"
+   }
+  },
+  {
+   "repo": "oobabooga/textgen",
+   "short": "TextGen",
+   "kind": "client",
+   "hardware": [
+    "CUDA / Vulkan / ROCm / CPU-only 便携构建（Linux/Windows/macOS，依赖全打包）"
+   ],
+   "origin": "self-authored（backend 挂 llama.cpp / ik_llama.cpp / Transformers / ExLlamaV3 / TensorRT-LLM）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "本地 LLM 桌面 app（text-generation-webui 作者新作）：文本/视觉/工具调用/网页搜索、UI+OpenAI/Anthropic 兼容 API、不重启切 backend、TTS/语音/翻译扩展生态",
+   "evidence": {
+    "hardware": "README:15 'Portable builds…CUDA, Vulkan, ROCm, and CPU-only'",
+    "origin": "README:31 backend 列表（挂载非 fork）+ fork=false",
+    "models": "README:64 示例目录 Qwen_Qwen3-8B 明文（GGUF 通用加载）",
+    "core_design": "API description 'desktop app for local LLMs…OpenAI/Anthropic-compatible API. 100% private' + README:31 热切 backend"
+   }
+  },
+  {
+   "repo": "OpenNMT/CTranslate2",
+   "short": "CTranslate2",
+   "kind": "engine",
+   "hardware": [
+    "CPU x86-64 + AArch64/ARM64（MKL/oneDNN/OpenBLAS/Ruy/Apple Accelerate；AVX/AVX2 运行时自动 dispatch）",
+    "NVIDIA CUDA GPU"
+   ],
+   "origin": "self-authored（OpenNMT 团队自研 runtime）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Gemma",
+    "Qwen",
+    "Phi",
+    "Falcon",
+    "BLOOM",
+    "T5",
+    "Whisper"
+   ],
+   "core_design": "Transformer 高效推理库：权重量化、层融合、去 padding、batch 重排、并行异步多 GPU/多核；encoder-decoder/decoder-only/encoder-only 三类支持",
+   "evidence": {
+    "hardware": "README:31 'x86-64 and AArch64…MKL, oneDNN, OpenBLAS, Ruy, Accelerate' + :32 AVX/AVX2 自动选择 + topics cuda/neon",
+    "origin": "fork=false（OpenNMT 官方）+ README:6 'custom runtime'",
+    "models": "README:11-13 支持模型清单（Llama/Mistral/Gemma 1-4/Qwen2/3/Phi-3/4/T5/Whisper…）明文",
+    "core_design": "README:7/29 'weights quantization, layers fusion, batch reordering…in-place operations'"
+   }
+  },
+  {
+   "repo": "deepspeedai/DeepSpeed-MII",
+   "short": "DeepSpeed-MII",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（compute 8.0+ Ampere、CUDA 11.6+；V100/A6000 CI；多 GPU tensor-slicing）"
+   ],
+   "origin": "self-authored（微软 DeepSpeed/DeepSpeed-FastGen 体系）",
+   "models": [
+    "Llama",
+    "Mixtral",
+    "Phi"
+   ],
+   "core_design": "DeepSpeed 驱动的低延迟高吞吐 serving：blocked KV cache、continuous batching、Dynamic SplitFuse、张量并行、DeepSpeed-Kernels 预编译 kernel 轮子；v0.2 对 vLLM 2.5x 吞吐",
+   "evidence": {
+    "hardware": "README:68 'Multi-GPU Inference with Tensor-Slicing' + :123 'compute capabilities 8.0+（Ampere+）, CUDA 11.6+'",
+    "origin": "fork=false（deepspeedai 官方）+ API description 'powered by DeepSpeed'",
+    "models": "README:36 'Llama-2-70B, Mixtral (MoE) 8x7B, and Phi-2' 明文",
+    "core_design": "README:36 'blocked KV-caching, continuous batching, Dynamic SplitFuse…2.5 times higher…than vLLM'"
+   }
+  },
+  {
+   "repo": "janhq/jan",
+   "short": "Jan",
+   "kind": "client",
+   "hardware": [
+    "引擎变体：cpu / vulkan / metal / cuda12 / cuda13 / hip(rocm)",
+    "Linux (x86 + Arm64) / Windows / macOS Apple Silicon"
+   ],
+   "origin": "self-authored（Tauri 桌面 app；推理引擎用 llama.cpp，tauri-plugin-llamacpp）",
+   "models": [
+    "Llama",
+    "Gemma",
+    "Qwen",
+    "GPT-oss"
+   ],
+   "core_design": "100% 离线开源 ChatGPT 替代桌面 app：HF 下载本地模型、云端 API 接入（OpenAI/Anthropic/Mistral/Groq/MiniMax）、自建 llama.cpp 引擎按变体编译",
+   "evidence": {
+    "hardware": "README:147 'JAN_ENGINE_VARIANT (cpu, vulkan, metal, cuda12, cuda13, hip/rocm)' + :82 Linux Arm64 + :109 Metal",
+    "origin": "README:202 llama.cpp 依赖（插件挂载非 fork）+ fork=false + topics tauri/llamacpp",
+    "models": "README:92 'Llama, Gemma, Qwen, GPT-oss etc.' 明文",
+    "core_design": "API description 'open source alternative to ChatGPT that runs 100% offline' + README:92-93"
+   }
+  },
+  {
+   "repo": "flashinfer-ai/flashinfer",
+   "short": "FlashInfer",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA GPU 多架构（SM10.0+ BF16 GEMM、Blackwell NVFP4/MXFP4 FP4 GEMM；FA2/3、cuDNN、CUTLASS、TensorRT-LLM 多 backend）"
+   ],
+   "origin": "self-authored（kernel 库/kernel 生成器）",
+   "models": [
+    "DeepSeek",
+    "Llama",
+    "Gemma"
+   ],
+   "core_design": "LLM serving GPU kernel 库：attention/GEMM/MoE 统一 API、DeepSeek MLA、多路由（DeepSeek-V3/Llama-4 top-k）、LLaMA RoPE、Gemma fused norm、CUDAGraph + torch.compile 兼容、JIT",
+   "evidence": {
+    "hardware": "README:18 'state-of-the-art performance across diverse GPU architectures…FlashAttention-2/3, cuDNN, CUTLASS, TensorRT-LLM' + :39-41 SM10.0+/Blackwell",
+    "origin": "fork=false + README:18 'library and kernel generator'",
+    "models": "README:33 'DeepSeek's Multi-Latent Attention' + :46 'DeepSeek-V3, Llama-4' + :59-60 LLaMA RoPE/Gemma norm 明文",
+    "core_design": "API description 'Kernel Library for LLM Serving' + README:26 CUDAGraph/torch.compile"
+   }
+  },
+  {
+   "repo": "deepseek-ai/DeepGEMM",
+   "short": "DeepGEMM",
+   "kind": "toolkit",
+   "hardware": [
+    "NVIDIA SM90 / SM100 tensor core（CUDA Toolkit 12.9+；另有 DeepGEMM-Ascend 昇腾分支）"
+   ],
+   "origin": "self-authored（借 CUTLASS/CuTe 概念但不依赖其模板；另有 DeepGEMM-Ascend 子项目）",
+   "models": [
+    "?"
+   ],
+   "core_design": "干净高效的 GPU BLAS kernel 库：FP8/FP4/BF16 GEMM、Mega MoE 融合通信重叠、lightning indexer 的 MQA scoring、HyperConnection；DeepJIT 运行时编译免安装编译；核心 kernel 函数极少、教学友好",
+   "evidence": {
+    "hardware": "README:33 'NVIDIA SM90 or SM100 architecture GPU' + :36 CUDA 12.9+ + :14 DeepGEMM-Ascend",
+    "origin": "README:5 'leverages some concepts from CUTLASS/CuTe, but avoids heavy reliance' + fork=false",
+    "models": "kernel 库不绑模型家族，README 未明文支持列表",
+    "core_design": "README:3 'GEMMs (FP8, FP4, BF16), fused MoE…(Mega MoE), MQA scoring…DeepJIT'"
+   }
+  },
+  {
+   "repo": "pytorch/executorch",
+   "short": "ExecuTorch",
+   "kind": "engine",
+   "hardware": [
+    "手机/笔记本 CPU",
+    "Linux CUDA 构建",
+    "嵌入式：Cortex-M CPU kernel、Ethos-U 与 NXP NPU、Cadence DSP、ESP32 MCU、Zephyr/Arduino/RP2040 Pico"
+   ],
+   "origin": "self-authored（PyTorch 官方端侧栈）",
+   "models": [
+    "Gemma"
+   ],
+   "core_design": "PyTorch 原生端侧推理：从手机到单片机； portable CPU kernel 保底 + CPU/GPU/NPU/DSP 后端；多模态 runner（文本/图像/音频，移动 VLM）",
+   "evidence": {
+    "hardware": "README:42 嵌入式清单 + :58 'CPU, GPU, NPU, or DSP backends' + :86 Linux CUDA 构建",
+    "origin": "fork=false（pytorch 官方）",
+    "models": "README:40 'Gemma 4' 示例明文（抓取部分仅此家族）",
+    "core_design": "README:4 'PyTorch-native AI inference from phones and laptops to microcontrollers' + :40 multimodal runner"
+   }
+  },
+  {
+   "repo": "lyogavin/airllm",
+   "short": "AirLLM",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA 小显存单卡（4GB 起；RTX 4090/3090/3060 Ti/6000 Ada 实测）",
+    "CPU 推理（v2.10.1 起）",
+    "host 内存 file-map 大表（64GB 机器即可）"
+   ],
+   "origin": "self-authored（建于 transformers 生态之上）",
+   "models": [
+    "Llama",
+    "Kimi",
+    "Qwen",
+    "DeepSeek"
+   ],
+   "core_design": "极低显存跑巨型模型：逐层流式加载权重，不量化/蒸馏/剪枝——70B@4GB、Kimi K3 2.8T@3.72GB（per-expert 流式只载路由到的专家）、Qwen3.8-Flash-Next@6GB；还支持小 VRAM 训练（adapter 上 GPU、冻结权重逐层流）",
+   "evidence": {
+    "hardware": "README:9 'single 4GB GPU card' + :32 RTX 3060 Ti + :44 'CPU inference'",
+    "origin": "fork=false + README:34 依赖 in-tree transformers（用非 fork）",
+    "models": "README:9/32-48 Kimi K3 / Qwen3.8 / DeepSeek-V3 / Llama3 明文",
+    "core_design": "README:9 'without quantization, distillation, or pruning' + :38 'Per-expert streaming loads only the experts a token actually routes to'"
+   }
+  },
+  {
+   "repo": "jllllll/exllamav2",
+   "short": "ExLlamaV2 (precompiled fork)",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA 消费级 GPU（Torch C++ extension kernel）"
+   ],
+   "origin": "fork（turboderp-org/exllamav2；改动已合并回主线并出 wheel）",
+   "models": [
+    "Llama"
+   ],
+   "core_design": "ExLlamaV2 的 precompile fork：最小改动让 CUDA kernel 可预编译（EXLLAMA_NOCOMPILE 仍可切 JIT）；主线特性：EXL2 混合量化，2.55 bpw 让 Llama2 70B 进 24GB 单卡",
+   "evidence": {
+    "hardware": "README:10 'modern consumer GPUs' + :75 'Torch C++ extension…CUDA functions'",
+    "origin": "API fork=true、parent=turboderp-org/exllamav2 + README:1 'This fork of exllamav2' + :5 已合并回主线",
+    "models": "README:96 'Llama2 70B…2.55 bits per weight' 明文",
+    "core_design": "README:1-2 'pre-compiling the CUDA kernels…EXLLAMA_NOCOMPILE' + :96 量化位宽"
+   }
+  },
+  {
+   "repo": "TabbyML/tabby",
+   "short": "Tabby",
+   "kind": "platform",
+   "hardware": [
+    "消费级 GPU（--device cuda，Docker --gpus）",
+    "Apple M1/M2 Metal",
+    "支持 llamafile 部署"
+   ],
+   "origin": "self-authored（Rust 自托管服务器；模型经 llama.cpp/llamafile 跑）",
+   "models": [
+    "StarCoder",
+    "Qwen",
+    "Gemma",
+    "Llama"
+   ],
+   "core_design": "自托管 AI coding assistant：IDE 代码补全 + chat + Answer Engine，官方模型 registry（StarCoder-1B 补全 + Qwen2-1.5B chat 组合示例）",
+   "evidence": {
+    "hardware": "README:21 'consumer-grade GPUs' + :68 M1/M2 Metal + :89 --device cuda",
+    "origin": "fork=false + README:47 llamafile 集成（用非 fork）",
+    "models": "README:89 StarCoder-1B/Qwen2-1.5B + :59 CodeGemma/CodeQwen + :70 CodeLlama 7B 明文",
+    "core_design": "API description 'Self-hosted AI coding assistant' + topics codegen/ide"
+   }
+  },
+  {
+   "repo": "InternLM/lmdeploy",
+   "short": "LMDeploy",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（TurboMind：V100 起 MXFP4、H800 实测、CUDA graph）",
+    "华为昇腾 Ascend（PyTorchEngine graph 模式）"
+   ],
+   "origin": "self-authored（InternLM 官方；集成 FlashMLA/DeepGEMM/DeepEP/Mooncake 等外部技术）",
+   "models": [
+    "Llama",
+    "Qwen",
+    "DeepSeek",
+    "InternLM",
+    "InternVL",
+    "GPT-OSS"
+   ],
+   "core_design": "压缩+部署+serving 工具箱：TurboMind C++ 引擎与 PyTorchEngine 双引擎、INT4/INT8/MXFP4 量化、DeepSeek PD 分离部署（DLSlime/Mooncake）、VLM 与 function call 支持",
+   "evidence": {
+    "hardware": "README:35 'MXFP4 on NVIDIA GPUs starting from V100…H800' + :47-48 'ascend platform…Huawei Ascend'",
+    "origin": "fork=false（InternLM 官方）+ :38 'integrating deepseek-ai techniques'",
+    "models": "README:27 Qwen3.5 + :39 DeepSeek V3/R1 + :49 Llama3 + :52 InternVL2 + topics llama/internlm；gpt-oss 见 :35",
+    "core_design": "API description 'toolkit for compressing, deploying, and serving' + :37 PD Disaggregation"
+   }
+  },
+  {
+   "repo": "LostRuins/koboldcpp",
+   "short": "KoboldCpp",
+   "kind": "engine",
+   "hardware": [
+    "CPU 或 GPU（全/部分卸载）",
+    "Windows/Linux/macOS 单可执行免安装",
+    "Colab / Docker / Android Termux / 树莓派（自编译）"
+   ],
+   "origin": "fork（ggml-org/llama.cpp；README:5 'built on llama.cpp'，API fork=true）",
+   "models": [
+    "Llama",
+    "Mistral",
+    "Gemma",
+    "Qwen"
+   ],
+   "core_design": "单文件零安装的 GGUF 全家桶：KoboldAI Lite WebUI、chat/故事/角色扮演模式、本地 API；兼容模型的图像(SD1.5/SDXL/SD3/Flux/Qwen Image…)、视频(WAN 2.2/LTX2.3)、Whisper 识别、Qwen3TTS/Kokoro 合成、内置 agent",
+   "evidence": {
+    "hardware": "README:29 'Runs on CPU or GPU, with full or partial offloading…Colab, Docker…Android via Termux and Raspberry PI'",
+    "origin": "API fork=true、parent=ggml-org/llama.cpp + README:5 'built on llama.cpp'",
+    "models": "README:22-23 Gemma4 E2B/E4B、Qwen3TTS 明文 + API topics gemma/llama/mistral（LLM 本体 GGUF 通用）",
+    "core_design": "README:3/7 'One File. Zero Install…bundled KoboldAI Lite WebUI' + :20-23 多模态清单"
+   }
+  },
+  {
+   "repo": "GeeeekExplorer/nano-vllm",
+   "short": "nano-vllm",
+   "kind": "engine",
+   "hardware": [
+    "NVIDIA CUDA（CUDA graph、TP、torch.compile）"
+   ],
+   "origin": "self-authored（迷你版 vLLM 重实现）",
+   "models": [
+    "Qwen"
+   ],
+   "core_design": "轻量教学向 vLLM 实现：prefix caching、张量并行、Torch 编译、CUDA graph；以 Qwen3-0.6B 与 vLLM 对照吞吐",
+   "evidence": {
+    "hardware": "README:17 'Prefix caching, Tensor Parallelism, Torch compilation, CUDA graph'",
+    "origin": "fork=false + 仓名/README 定位为 nano vLLM（重实现非 fork）",
+    "models": "README:29/52 仅 Qwen3-0.6B 明文",
+    "core_design": "README:17 Optimization Suite + :58 与 vLLM 对照基准表"
    }
   }
  ]
