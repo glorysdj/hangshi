@@ -1,5 +1,35 @@
 [
   {
+    "key": "mistral-5-flash-preview-422b-a24b",
+    "label": "Mistral 5 Flash Preview (422B-A24B)",
+    "family": "mistral",
+    "path": "models/mistral/mistral-5-flash-preview-422b-a24b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-flash-preview-422b-a24b.webp",
+    "config": "https://hf-mirror.com/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/params.json",
+    "date": "2026-12-17",
+    "dateSource": "gallery",
+    "stats": {
+      "downloads30d": 1840,
+      "likes": 585,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "mistral-5-nano-preview-95b-a7b",
+    "label": "Mistral 5 Nano Preview (95B-A7B)",
+    "family": "mistral",
+    "path": "models/mistral/mistral-5-nano-preview-95b-a7b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-nano-preview-95b-a7b.webp",
+    "config": "https://hf-mirror.com/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/params.json",
+    "date": "2026-12-17",
+    "dateSource": "gallery",
+    "stats": {
+      "downloads30d": 6081,
+      "likes": 1553,
+      "src": "hf"
+    }
+  },
+  {
     "key": "deepseek-v4-1-flash-1214",
     "label": "DeepSeek-V4.1-Flash-1214 (552B)",
     "family": "deepseek",
@@ -9,8 +39,8 @@
     "date": "2026-12-14",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 66827,
-      "likes": 3708,
+      "downloads30d": 90338,
+      "likes": 3906,
       "src": "hf"
     }
   },
@@ -34,8 +64,8 @@
     "date": "2026-12-03",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 378565,
-      "likes": 10521,
+      "downloads30d": 403520,
+      "likes": 10636,
       "src": "hf"
     }
   },
@@ -49,7 +79,7 @@
     "date": "2026-12-02",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 8625,
+      "downloads30d": 8711,
       "likes": 270,
       "src": "hf"
     }
@@ -64,8 +94,8 @@
     "date": "2026-12-01",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 67266,
-      "likes": 3355,
+      "downloads30d": 69969,
+      "likes": 3335,
       "src": "hf"
     }
   },
@@ -79,8 +109,8 @@
     "date": "2026-12-01",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 9041,
-      "likes": 98,
+      "downloads30d": 9320,
+      "likes": 99,
       "src": "hf"
     }
   },
@@ -94,8 +124,8 @@
     "date": "2026-12-01",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 6395,
-      "likes": 1077,
+      "downloads30d": 6461,
+      "likes": 1075,
       "src": "hf"
     }
   },
@@ -109,7 +139,7 @@
     "date": "2026-11-30",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 46364,
+      "downloads30d": 47176,
       "likes": 93,
       "src": "hf"
     }
@@ -124,7 +154,7 @@
     "date": "2026-11-26",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3894,
+      "downloads30d": 3992,
       "likes": 211,
       "src": "hf"
     }
@@ -149,8 +179,8 @@
     "date": "2026-11-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 533226,
-      "likes": 4608,
+      "downloads30d": 545754,
+      "likes": 4618,
       "src": "hf"
     }
   },
@@ -164,7 +194,7 @@
     "date": "2026-11-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 14291,
+      "downloads30d": 14875,
       "likes": 202,
       "src": "hf"
     }
@@ -179,7 +209,7 @@
     "date": "2026-11-19",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 70185,
+      "downloads30d": 70255,
       "likes": 165,
       "src": "hf"
     }
@@ -194,7 +224,7 @@
     "date": "2026-11-17",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3318,
+      "downloads30d": 2913,
       "likes": 50,
       "src": "hf"
     }
@@ -219,7 +249,7 @@
     "date": "2026-11-16",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 33065,
+      "downloads30d": 32023,
       "likes": 620,
       "src": "hf"
     }
@@ -234,8 +264,8 @@
     "date": "2026-11-12",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 229178,
-      "likes": 759,
+      "downloads30d": 225130,
+      "likes": 758,
       "src": "hf"
     }
   },
@@ -249,8 +279,8 @@
     "date": "2026-11-06",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 14790,
-      "likes": 646,
+      "downloads30d": 13445,
+      "likes": 643,
       "src": "hf"
     }
   },
@@ -264,8 +294,8 @@
     "date": "2026-11-05",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 6016,
-      "likes": 319,
+      "downloads30d": 5860,
+      "likes": 317,
       "src": "hf"
     }
   },
@@ -279,8 +309,8 @@
     "date": "2026-11-04",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 174181,
-      "likes": 2372,
+      "downloads30d": 177173,
+      "likes": 2403,
       "src": "hf"
     }
   },
@@ -294,8 +324,8 @@
     "date": "2026-11-02",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 4470,
-      "likes": 142,
+      "downloads30d": 4344,
+      "likes": 143,
       "src": "hf"
     }
   },
@@ -309,8 +339,8 @@
     "date": "2026-10-29",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 538673,
-      "likes": 1692,
+      "downloads30d": 639223,
+      "likes": 1693,
       "src": "hf"
     }
   },
@@ -324,8 +354,8 @@
     "date": "2026-10-27",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 155874,
-      "likes": 1484,
+      "downloads30d": 152032,
+      "likes": 1486,
       "src": "hf"
     }
   },
@@ -339,8 +369,8 @@
     "date": "2026-10-24",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 12714,
-      "likes": 1036,
+      "downloads30d": 12562,
+      "likes": 1037,
       "src": "hf"
     }
   },
@@ -354,7 +384,7 @@
     "date": "2026-10-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2395,
+      "downloads30d": 2370,
       "likes": 7,
       "src": "hf"
     }
@@ -369,8 +399,8 @@
     "date": "2026-10-19",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 139471,
-      "likes": 596,
+      "downloads30d": 139642,
+      "likes": 594,
       "src": "hf"
     }
   },
@@ -384,7 +414,7 @@
     "date": "2026-10-18",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 24970,
+      "downloads30d": 23561,
       "likes": 1260,
       "src": "hf"
     }
@@ -399,8 +429,8 @@
     "date": "2026-10-17",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 478738,
-      "likes": 6078,
+      "downloads30d": 469583,
+      "likes": 6088,
       "src": "hf"
     }
   },
@@ -414,8 +444,8 @@
     "date": "2026-10-16",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 12363,
-      "likes": 298,
+      "downloads30d": 12270,
+      "likes": 297,
       "src": "hf"
     }
   },
@@ -429,7 +459,7 @@
     "date": "2026-10-16",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 13845,
+      "downloads30d": 13790,
       "likes": 350,
       "src": "hf"
     }
@@ -444,8 +474,8 @@
     "date": "2026-10-15",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 9031,
-      "likes": 773,
+      "downloads30d": 9001,
+      "likes": 775,
       "src": "hf"
     }
   },
@@ -459,7 +489,7 @@
     "date": "2026-10-15",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 82269,
+      "downloads30d": 77775,
       "likes": 341,
       "src": "hf"
     }
@@ -474,7 +504,7 @@
     "date": "2026-10-13",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 6568,
+      "downloads30d": 6418,
       "likes": 195,
       "src": "hf"
     }
@@ -490,7 +520,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 12584,
-      "likes": 982,
+      "likes": 980,
       "src": "hf"
     }
   },
@@ -504,8 +534,8 @@
     "date": "2026-09-27",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 19266,
-      "likes": 223,
+      "downloads30d": 14613,
+      "likes": 217,
       "src": "hf"
     }
   },
@@ -519,8 +549,8 @@
     "date": "2026-09-23",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 357283,
-      "likes": 11913,
+      "downloads30d": 352532,
+      "likes": 11908,
       "src": "hf"
     }
   },
@@ -534,8 +564,8 @@
     "date": "2026-09-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2108,
-      "likes": 413,
+      "downloads30d": 2110,
+      "likes": 412,
       "src": "hf"
     }
   },
@@ -549,7 +579,7 @@
     "date": "2026-09-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 47689,
+      "downloads30d": 46954,
       "likes": 600,
       "src": "hf"
     }
@@ -564,7 +594,7 @@
     "date": "2026-09-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 40107,
+      "downloads30d": 37994,
       "likes": 826,
       "src": "hf"
     }
@@ -579,7 +609,7 @@
     "date": "2026-09-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 114,
+      "downloads30d": 117,
       "likes": 17,
       "src": "hf"
     }
@@ -594,7 +624,7 @@
     "date": "2026-08-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 7894,
+      "downloads30d": 7589,
       "likes": 553,
       "src": "hf"
     }
@@ -609,8 +639,8 @@
     "date": "2026-08-26",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3885452,
-      "likes": 3335,
+      "downloads30d": 3665375,
+      "likes": 3333,
       "src": "hf"
     }
   },
@@ -624,7 +654,7 @@
     "date": "2026-08-26",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 324341,
+      "downloads30d": 295126,
       "likes": 7526,
       "src": "hf"
     }
@@ -639,8 +669,8 @@
     "date": "2026-08-23",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 341867,
-      "likes": 985,
+      "downloads30d": 330069,
+      "likes": 984,
       "src": "hf"
     }
   },
@@ -654,8 +684,8 @@
     "date": "2026-08-14",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3476499,
-      "likes": 21632,
+      "downloads30d": 3506486,
+      "likes": 21622,
       "src": "hf"
     }
   },
@@ -669,8 +699,8 @@
     "date": "2026-08-11",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 669387,
-      "likes": 499,
+      "downloads30d": 663166,
+      "likes": 482,
       "src": "hf"
     }
   },
@@ -684,8 +714,8 @@
     "date": "2026-08-10",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 161490,
-      "likes": 2169,
+      "downloads30d": 159485,
+      "likes": 2178,
       "src": "hf"
     }
   },
@@ -699,7 +729,7 @@
     "date": "2026-08-04",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 7829,
+      "downloads30d": 7706,
       "likes": 419,
       "src": "hf"
     }
@@ -714,8 +744,8 @@
     "date": "2026-07-27",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 357283,
-      "likes": 11913,
+      "downloads30d": 352532,
+      "likes": 11908,
       "src": "hf"
     }
   },
@@ -744,7 +774,7 @@
     "date": "2026-07-22",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 42885,
+      "downloads30d": 42896,
       "likes": 745,
       "src": "hf"
     }
@@ -759,7 +789,7 @@
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 590,
+      "downloads30d": 534,
       "likes": 352,
       "src": "hf"
     }
@@ -774,8 +804,8 @@
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 19212,
-      "likes": 1054,
+      "downloads30d": 18569,
+      "likes": 1055,
       "src": "hf"
     }
   },
@@ -789,7 +819,7 @@
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 328,
+      "downloads30d": 327,
       "likes": 215,
       "src": "hf"
     }
@@ -804,8 +834,8 @@
     "date": "2026-07-21",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 10413,
-      "likes": 862,
+      "downloads30d": 10093,
+      "likes": 858,
       "src": "hf"
     }
   },
@@ -819,7 +849,7 @@
     "date": "2026-07-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 93,
+      "downloads30d": 91,
       "likes": 74,
       "src": "hf"
     }
@@ -834,7 +864,7 @@
     "date": "2026-07-15",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 130105,
+      "downloads30d": 130062,
       "likes": 1894,
       "src": "hf"
     }
@@ -850,7 +880,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 41,
-      "likes": 115,
+      "likes": 114,
       "src": "hf"
     }
   },
@@ -864,8 +894,8 @@
     "date": "2026-07-02",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 13318,
-      "likes": 276,
+      "downloads30d": 12752,
+      "likes": 277,
       "src": "hf"
     }
   },
@@ -879,8 +909,8 @@
     "date": "2026-06-17",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1301779,
-      "likes": 5108,
+      "downloads30d": 1310317,
+      "likes": 5109,
       "src": "hf"
     }
   },
@@ -894,8 +924,8 @@
     "date": "2026-06-15",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2473,
-      "likes": 852,
+      "downloads30d": 2550,
+      "likes": 851,
       "src": "hf"
     }
   },
@@ -909,7 +939,7 @@
     "date": "2026-06-13",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 401320,
+      "downloads30d": 400839,
       "likes": 1333,
       "src": "hf"
     }
@@ -924,7 +954,7 @@
     "date": "2026-06-12",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 78644,
+      "downloads30d": 76003,
       "likes": 1419,
       "src": "hf"
     }
@@ -939,8 +969,8 @@
     "date": "2026-06-05",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 8223,
-      "likes": 596,
+      "downloads30d": 8229,
+      "likes": 598,
       "src": "hf"
     }
   },
@@ -954,7 +984,7 @@
     "date": "2026-06-04",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 150860,
+      "downloads30d": 141112,
       "likes": 420,
       "src": "hf"
     }
@@ -969,8 +999,8 @@
     "date": "2026-06-03",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1413566,
-      "likes": 1813,
+      "downloads30d": 1417837,
+      "likes": 1817,
       "src": "hf"
     }
   },
@@ -984,8 +1014,8 @@
     "date": "2026-06-01",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3534,
-      "likes": 337,
+      "downloads30d": 3469,
+      "likes": 336,
       "src": "hf"
     }
   },
@@ -1015,7 +1045,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 48425,
-      "likes": 454,
+      "likes": 452,
       "src": "hf"
     }
   },
@@ -1029,7 +1059,7 @@
     "date": "2026-05-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 27805,
+      "downloads30d": 28347,
       "likes": 813,
       "src": "hf"
     }
@@ -1044,7 +1074,7 @@
     "date": "2026-05-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1629,
+      "downloads30d": 1630,
       "likes": 252,
       "src": "hf"
     }
@@ -1059,8 +1089,8 @@
     "date": "2026-05-06",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 5292,
-      "likes": 600,
+      "downloads30d": 5423,
+      "likes": 599,
       "src": "hf"
     }
   },
@@ -1089,7 +1119,7 @@
     "date": "2026-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 14901,
+      "downloads30d": 14533,
       "likes": 320,
       "src": "hf"
     }
@@ -1104,8 +1134,8 @@
     "date": "2026-04-24",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 576042,
-      "likes": 2363,
+      "downloads30d": 564313,
+      "likes": 2364,
       "src": "hf"
     }
   },
@@ -1119,8 +1149,8 @@
     "date": "2026-04-24",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 165823,
-      "likes": 5664,
+      "downloads30d": 161683,
+      "likes": 5663,
       "src": "hf"
     }
   },
@@ -1134,7 +1164,7 @@
     "date": "2026-04-23",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2759,
+      "downloads30d": 2688,
       "likes": 220,
       "src": "hf"
     }
@@ -1164,8 +1194,8 @@
     "date": "2026-04-22",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1395466,
-      "likes": 2349,
+      "downloads30d": 1341589,
+      "likes": 2348,
       "src": "hf"
     }
   },
@@ -1179,7 +1209,7 @@
     "date": "2026-04-22",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 12167,
+      "downloads30d": 11727,
       "likes": 434,
       "src": "hf"
     }
@@ -1194,8 +1224,8 @@
     "date": "2026-04-22",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 15175,
-      "likes": 769,
+      "downloads30d": 15259,
+      "likes": 770,
       "src": "hf"
     }
   },
@@ -1209,7 +1239,7 @@
     "date": "2026-04-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 127873,
+      "downloads30d": 127022,
       "likes": 1631,
       "src": "hf"
     }
@@ -1224,8 +1254,8 @@
     "date": "2026-04-15",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3311427,
-      "likes": 3253,
+      "downloads30d": 3283145,
+      "likes": 3258,
       "src": "hf"
     }
   },
@@ -1255,7 +1285,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 3041453,
-      "likes": 1935,
+      "likes": 1938,
       "src": "hf"
     }
   },
@@ -1270,7 +1300,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 5013511,
-      "likes": 4507,
+      "likes": 4506,
       "src": "hf"
     }
   },
@@ -1285,7 +1315,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 2478822,
-      "likes": 1212,
+      "likes": 1215,
       "src": "hf"
     }
   },
@@ -1300,7 +1330,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 3322778,
-      "likes": 2122,
+      "likes": 2125,
       "src": "hf"
     }
   },
@@ -1315,7 +1345,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 103076,
-      "likes": 1250,
+      "likes": 1251,
       "src": "hf"
     }
   },
@@ -1330,7 +1360,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 45674,
-      "likes": 496,
+      "likes": 495,
       "src": "hf"
     }
   },
@@ -1360,7 +1390,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 742015,
-      "likes": 432,
+      "likes": 431,
       "src": "hf"
     }
   },
@@ -1375,7 +1405,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 3968,
-      "likes": 334,
+      "likes": 335,
       "src": "hf"
     }
   },
@@ -1390,7 +1420,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 4401,
-      "likes": 241,
+      "likes": 242,
       "src": "hf"
     }
   },
@@ -1480,7 +1510,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 8949,
-      "likes": 1063,
+      "likes": 1061,
       "src": "hf"
     }
   },
@@ -1540,7 +1570,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 244915,
-      "likes": 2581,
+      "likes": 2580,
       "src": "hf"
     }
   },
@@ -1554,8 +1584,8 @@
     "date": "2026-09-10",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 434248,
-      "likes": 5111,
+      "downloads30d": 426694,
+      "likes": 5135,
       "src": "hf"
     }
   },
@@ -1569,8 +1599,8 @@
     "date": "2026-11-23",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 27801,
-      "likes": 445,
+      "downloads30d": 28190,
+      "likes": 434,
       "src": "hf"
     }
   },
@@ -1584,8 +1614,8 @@
     "date": "2026-12-07",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 6267,
-      "likes": 341,
+      "downloads30d": 6640,
+      "likes": 338,
       "src": "hf"
     }
   },
@@ -1599,7 +1629,7 @@
     "date": "2026-11-23",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 9392,
+      "downloads30d": 9582,
       "likes": 310,
       "src": "hf"
     }
@@ -1614,8 +1644,8 @@
     "date": "2026-11-19",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 6263,
-      "likes": 229,
+      "downloads30d": 6342,
+      "likes": 228,
       "src": "hf"
     }
   },
@@ -1629,8 +1659,8 @@
     "date": "2026-11-19",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 8991,
-      "likes": 142,
+      "downloads30d": 9102,
+      "likes": 141,
       "src": "hf"
     }
   },
@@ -1704,8 +1734,8 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 11417757,
-      "likes": 1875,
+      "downloads30d": 11229590,
+      "likes": 1878,
       "src": "hf"
     }
   },
@@ -1719,8 +1749,8 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 1813040,
-      "likes": 636,
+      "downloads30d": 1825254,
+      "likes": 637,
       "src": "hf"
     }
   },
@@ -1734,8 +1764,8 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3270582,
-      "likes": 781,
+      "downloads30d": 3189663,
+      "likes": 782,
       "src": "hf"
     }
   },
@@ -1749,7 +1779,7 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 5361453,
+      "downloads30d": 5206068,
       "likes": 1580,
       "src": "hf"
     }
@@ -1764,8 +1794,8 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 12203235,
-      "likes": 581,
+      "downloads30d": 12146084,
+      "likes": 582,
       "src": "hf"
     }
   },
@@ -1779,7 +1809,7 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3987744,
+      "downloads30d": 3965462,
       "likes": 770,
       "src": "hf"
     }
@@ -1794,8 +1824,8 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1019899,
-      "likes": 980,
+      "downloads30d": 1004519,
+      "likes": 982,
       "src": "hf"
     }
   },
@@ -1809,7 +1839,7 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 176654,
+      "downloads30d": 168268,
       "likes": 1122,
       "src": "hf"
     }
@@ -1855,7 +1885,7 @@
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
       "downloads30d": 1771266,
-      "likes": 894,
+      "likes": 897,
       "src": "hf"
     }
   },
@@ -1870,7 +1900,7 @@
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
       "downloads30d": 2117142,
-      "likes": 530,
+      "likes": 532,
       "src": "hf"
     }
   },
@@ -1885,7 +1915,7 @@
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
       "downloads30d": 3492499,
-      "likes": 1367,
+      "likes": 1374,
       "src": "hf"
     }
   },
@@ -1900,7 +1930,7 @@
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
       "downloads30d": 3814413,
-      "likes": 2532,
+      "likes": 2539,
       "src": "hf"
     }
   },
@@ -1915,7 +1945,7 @@
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
       "downloads30d": 1403483,
-      "likes": 1096,
+      "likes": 1097,
       "src": "hf"
     }
   },
@@ -1989,7 +2019,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 4839,
+      "downloads30d": 4661,
       "likes": 146,
       "src": "hf"
     }
@@ -2004,8 +2034,8 @@
     "date": "2025-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 155170,
-      "likes": 2374,
+      "downloads30d": 154352,
+      "likes": 2373,
       "src": "hf"
     }
   },
@@ -2019,7 +2049,7 @@
     "date": "2025-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 12091,
+      "downloads30d": 12049,
       "likes": 306,
       "src": "hf"
     }
@@ -2035,7 +2065,7 @@
     "dateSource": "manual-public",
     "stats": {
       "downloads30d": 48856,
-      "likes": 1722,
+      "likes": 1721,
       "src": "hf"
     }
   },
@@ -2064,7 +2094,7 @@
     "date": "2025-01",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 20929,
+      "downloads30d": 20281,
       "likes": 212,
       "src": "hf"
     }
@@ -2079,7 +2109,7 @@
     "date": "2025-01",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 3266,
+      "downloads30d": 3360,
       "likes": 654,
       "src": "hf"
     }
@@ -2124,7 +2154,7 @@
     "date": "2024-12-26",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1092120,
+      "downloads30d": 1091904,
       "likes": 4093,
       "src": "hf"
     }
@@ -2139,7 +2169,7 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 4565,
+      "downloads30d": 4643,
       "likes": 1709,
       "src": "hf"
     }
@@ -2154,8 +2184,8 @@
     "date": "2025-01-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2199070,
-      "likes": 13730,
+      "downloads30d": 2213718,
+      "likes": 13731,
       "src": "hf"
     }
   },
@@ -2169,7 +2199,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 6234,
+      "downloads30d": 6188,
       "likes": 337,
       "src": "hf"
     }
@@ -2200,7 +2230,7 @@
     "dateSource": "manual-public",
     "stats": {
       "downloads30d": 106304,
-      "likes": 1005,
+      "likes": 1004,
       "src": "hf"
     }
   },
@@ -2214,7 +2244,7 @@
     "date": "2025-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 27077,
+      "downloads30d": 26643,
       "likes": 282,
       "src": "hf"
     }
@@ -2229,7 +2259,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 36836,
+      "downloadsTotal": 37018,
       "stars": 75,
       "src": "modelscope"
     }
@@ -2244,7 +2274,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 10217,
+      "downloadsTotal": 10219,
       "stars": 15,
       "src": "modelscope"
     }
@@ -2274,8 +2304,8 @@
     "date": "2024-04-18",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 91926,
-      "stars": 77,
+      "downloadsTotal": 91950,
+      "stars": 78,
       "src": "modelscope"
     }
   },
@@ -2289,7 +2319,7 @@
     "date": "2024-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 11194,
+      "downloadsTotal": 11195,
       "stars": 29,
       "src": "modelscope"
     }
@@ -2304,7 +2334,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 591627,
+      "downloadsTotal": 592097,
       "stars": 173,
       "src": "modelscope"
     }
@@ -2319,7 +2349,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 101514,
+      "downloadsTotal": 101537,
       "stars": 23,
       "src": "modelscope"
     }
@@ -2349,7 +2379,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 132489,
+      "downloadsTotal": 132586,
       "stars": 54,
       "src": "modelscope"
     }
@@ -2364,7 +2394,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 74877,
+      "downloadsTotal": 74955,
       "stars": 54,
       "src": "modelscope"
     }
@@ -2379,7 +2409,7 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 175119,
+      "downloadsTotal": 175135,
       "stars": 47,
       "src": "modelscope"
     }
@@ -2394,7 +2424,7 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 54172,
+      "downloadsTotal": 54187,
       "stars": 14,
       "src": "modelscope"
     }
@@ -2409,7 +2439,7 @@
     "date": "2025-04-05",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 16980,
+      "downloadsTotal": 16981,
       "stars": 8,
       "src": "modelscope"
     }
@@ -2425,7 +2455,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 5375563,
-      "likes": 5345,
+      "likes": 5350,
       "src": "hf"
     }
   },
@@ -2440,7 +2470,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 1722961,
-      "likes": 5518,
+      "likes": 5524,
       "src": "hf"
     }
   },
@@ -2454,7 +2484,7 @@
     "date": "2023-06",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 199871,
+      "downloads30d": 196216,
       "likes": 4155,
       "src": "hf"
     }
@@ -2469,7 +2499,7 @@
     "date": "2023-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 851829,
+      "downloads30d": 844520,
       "likes": 3207,
       "src": "hf"
     }
@@ -2484,7 +2514,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 1472148,
+      "downloads30d": 1469328,
       "likes": 2888,
       "src": "hf"
     }
@@ -2499,7 +2529,7 @@
     "date": "2023-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 27520,
+      "downloads30d": 27301,
       "likes": 1845,
       "src": "hf"
     }
@@ -2514,7 +2544,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 281291,
+      "downloads30d": 279806,
       "likes": 4706,
       "src": "hf"
     }
@@ -2529,7 +2559,7 @@
     "date": "2024-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 6085,
+      "downloads30d": 5995,
       "likes": 239,
       "src": "hf"
     }
@@ -2544,7 +2574,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 16790,
+      "downloads30d": 16506,
       "likes": 354,
       "src": "hf"
     }
@@ -2559,7 +2589,7 @@
     "date": "2024-10",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 220565,
+      "downloads30d": 228157,
       "likes": 589,
       "src": "hf"
     }
@@ -2574,7 +2604,7 @@
     "date": "2025-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 2932,
+      "downloads30d": 2966,
       "likes": 868,
       "src": "hf"
     }
@@ -2589,7 +2619,7 @@
     "date": "2025-06",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 84693,
+      "downloads30d": 83792,
       "likes": 631,
       "src": "hf"
     }
@@ -2619,8 +2649,8 @@
     "date": "2026-06",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 154031,
-      "likes": 1365,
+      "downloads30d": 170809,
+      "likes": 1364,
       "src": "hf"
     }
   },
@@ -2634,7 +2664,7 @@
     "date": "2024-04-09",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 1785,
+      "downloads30d": 1692,
       "likes": 48,
       "src": "hf"
     }
@@ -2649,7 +2679,7 @@
     "date": "2024-04-07",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 787,
+      "downloads30d": 782,
       "likes": 47,
       "src": "hf"
     }
@@ -2664,7 +2694,7 @@
     "date": "2024-06-03",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 697,
+      "downloads30d": 692,
       "likes": 11,
       "src": "hf"
     }
@@ -2679,7 +2709,7 @@
     "date": "2024-09-03",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 6997,
+      "downloads30d": 7018,
       "likes": 358,
       "src": "hf"
     }
@@ -2694,7 +2724,7 @@
     "date": "2025-06-05",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 13266,
+      "downloads30d": 14770,
       "likes": 79,
       "src": "hf"
     }
@@ -2709,7 +2739,7 @@
     "date": "2025-06-05",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 7266,
+      "downloads30d": 7193,
       "likes": 204,
       "src": "hf"
     }
@@ -2740,7 +2770,7 @@
     "dateSource": "hf-created",
     "stats": {
       "downloads30d": 4183,
-      "likes": 519,
+      "likes": 518,
       "src": "hf"
     }
   },
@@ -2754,8 +2784,8 @@
     "date": "2026-05-21",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 257129,
-      "likes": 1000,
+      "downloads30d": 253463,
+      "likes": 997,
       "src": "hf"
     }
   },
@@ -2769,8 +2799,8 @@
     "date": "2026-09-06",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 1204260,
-      "likes": 1413,
+      "downloads30d": 1230588,
+      "likes": 1405,
       "src": "hf"
     }
   },
@@ -2784,8 +2814,8 @@
     "date": "2026-11-18",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 77309,
-      "likes": 1444,
+      "downloads30d": 84916,
+      "likes": 1436,
       "src": "hf"
     }
   },
@@ -2799,7 +2829,7 @@
     "date": "2026-12-02",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 8126,
+      "downloads30d": 8385,
       "likes": 449,
       "src": "hf"
     }
@@ -2814,8 +2844,8 @@
     "date": "2026-11-20",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 6395,
-      "likes": 1077,
+      "downloads30d": 6461,
+      "likes": 1075,
       "src": "hf"
     }
   },
@@ -2829,8 +2859,8 @@
     "date": "2026-12-04",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 8045,
-      "likes": 649,
+      "downloads30d": 8256,
+      "likes": 647,
       "src": "hf"
     }
   },
@@ -2844,8 +2874,8 @@
     "date": "2026-10-09",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 6909,
-      "likes": 61,
+      "downloads30d": 6774,
+      "likes": 60,
       "src": "hf"
     }
   },
@@ -2859,8 +2889,8 @@
     "date": "2026-12-02",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 10569,
-      "likes": 235,
+      "downloads30d": 11027,
+      "likes": 236,
       "src": "hf"
     }
   },
@@ -2874,8 +2904,8 @@
     "date": "2026-11-24",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 16132,
-      "likes": 105,
+      "downloads30d": 17158,
+      "likes": 106,
       "src": "hf"
     }
   },
@@ -2889,8 +2919,8 @@
     "date": "2026-11-29",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 3714,
-      "likes": 363,
+      "downloads30d": 3779,
+      "likes": 364,
       "src": "hf"
     }
   }
