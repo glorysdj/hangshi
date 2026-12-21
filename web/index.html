@@ -239,6 +239,19 @@
   .genline b { color:var(--text); font-variant-numeric:tabular-nums; }
   .genline .late { color:var(--accent); }
   .genline .sep { opacity:.45; padding:0 4px; }
+  /* 一键更新：每个 tab 一个"更新本模块"按钮 + 进度条（glorysdj 2026-12-21 需求） */
+  .rf-line { display:flex; align-items:center; margin:0 4px 10px; }
+  .mod-rf { font-family:var(--serif); font-size:12.5px; font-weight:700; letter-spacing:.03em;
+    color:var(--text-secondary); background:var(--surface-1); border:1px solid var(--axis);
+    border-radius:6px; padding:4px 12px; cursor:pointer; min-width:120px; text-align:center; }
+  .mod-rf:hover { border-color:var(--accent); color:var(--accent); }
+  .mod-rf:disabled { opacity:.6; cursor:wait; }
+  .rf-prog { display:inline-block; width:170px; height:6px; background:var(--grid);
+    border-radius:3px; overflow:hidden; margin-left:10px; }
+  .rf-prog i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  #refresh-toast { display:none; position:fixed; right:18px; bottom:18px; z-index:99; cursor:pointer;
+    background:var(--surface-1); border:1px solid var(--accent); border-radius:11px; padding:9px 14px;
+    font-size:13px; color:var(--text-primary); box-shadow:0 6px 22px rgba(0,0,0,.22); }
   /* ---- 框架分析 tab（Tab 4）---- */
   #fa-cards { display:flex; flex-direction:column; gap:18px; }
   .fa-card { background:var(--surface-1); border:1px solid var(--ring); border-radius:10px;
@@ -301,6 +314,7 @@
 </div>
 <section id="tab-charts">
 <div class="genline" id="genline"></div>
+<div class="rf-line"><button class="mod-rf" id="rf-charts" title="重拉 models/perf/aa/meta 并重绘四谱与表格">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
   <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线描边）</span>
@@ -345,6 +359,7 @@
 </section>
 <section id="tab-frames" hidden>
   <div class="genline" id="genline-frames"></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-frames" title="重拉 frames.json + frames_meta.json 并重绘框架谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">推理框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥10k ⭐ 每 20k 一档，2k–10k ⭐ 每 1k 一档，&lt;2k ⭐ 每 500 一档（&lt;1k 只画 Intel/Arc 相关或近30天涨星≥100 的）· 开源推理框架 star 增长</h2>
   <div class="legend" id="fr-legend"></div>
   <div class="fr-addrow">
@@ -366,6 +381,7 @@
 </section>
 <section id="tab-agents" hidden>
   <div class="genline" id="genline-agents"></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-agents" title="重拉 agents.json + agent_meta.json 并重绘 Agent 谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">Agent 框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥100k ⭐ 每 50k 一档，20k–100k ⭐ 每 10k 一档，&lt;20k ⭐ 每 2k 一档 · 形状 = 用法类别（点形状条整类开关）· 开源 agent 框架 / harness star 增长</h2>
   <div class="legend" id="ag-shapebar"></div>
   <div class="legend" id="ag-legend"></div>
@@ -388,6 +404,7 @@
 </section>
 <section id="tab-analysis" hidden>
   <div class="genline" id="genline-ana"></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-ana" title="重拉 frame_analysis.json 并重绘分析卡片">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">框架分析 · 对指定框架逐个分析：roadmap / RFC 讨论 / release 时间 / release feature / 热门技术讨论 · 数据只信明文，未明文标 ?</h2>
   <div id="fa-cards"></div>
 </section>
@@ -478,20 +495,22 @@ function xpos(v, x0, seg, ticks=TICKS){
 // grab() 顺带留 last-modified：CI 没写时间戳的文件（perf.json）靠它报新鲜度
 async function grab(u){
   try{
-    const r = await fetch(u);
+    // no-store：浏览器 HTTP 缓存（Pages 默认 max-age=600）不再造成"刷新了但看不到新模型"
+    const r = await fetch(u,{cache:'no-store'});
     return { data: r.ok ? await r.json() : null, lm: r.headers.get('last-modified') };
   }catch(e){ return { data:null, lm:null }; }
 }
+// 模块级可变数据："更新本模块"按钮原地重拉重绘，不重载页面
+let rows=[], BRANDS={}, PERF={}, AA={};
 Promise.all([
   grab('data/models.json'),
-  fetch('logos/brands.json').then(r=>r.json()).catch(()=>({})),
+  fetch('logos/brands.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({})),
   grab('data/perf.json'),
   grab('data/meta.json'),
   grab('data/aa.json'),
-]).then(async ([M,BRANDS,P,META,A])=>{
-  const rows = M.data || [], PERF = P.data || {};
+]).then(async ([M,Bd,P,METAj,A])=>{
+  rows = M.data || []; PERF = P.data || {}; BRANDS = Bd || {};
   // AA 智能指数（tooling/fetch_aa.py 抓 artificialanalysis.ai，按 catalog key 关联）
-  const AA = {};
   (A.data && A.data.rows || []).forEach(a=>{ AA[a.key] = a; });
   // 类别切换（glorysdj 2026-12-16："除了text-gen以外的都是omni-gen，放在一起"）
   // 数据仍按模态分目录存（image-gen/video-gen/3d-gen/image-edit/stt/tts/video-upscale），页面合并成 omni 一类画
@@ -550,8 +569,8 @@ Promise.all([
     ? `最后更新 <b>${bj(d)}</b>（北京）${by?` · ${by}`:''}` +
       ((Date.now()-d)/36e5 > 30 ? ` <span class="late">（${((Date.now()-d)/864e5).toFixed(0)} 天没刷）</span>` : '')
     : '最后更新 <b>?</b>';
-  const dM = stamp(META.data, M.lm);
-  document.getElementById('genline').innerHTML = fresh(dM, META.data && META.data.by);
+  const dM = stamp(METAj.data, M.lm);
+  document.getElementById('genline').innerHTML = fresh(dM, METAj.data && METAj.data.by);
   // 模型图 = 手写 JS 条目，新鲜度取 index.html 自己的 Last-Modified（CI 从不改这个文件）
   const head = async u => { try{ return (await fetch(u,{method:'HEAD',cache:'no-store'})).headers.get('last-modified'); }catch(e){ return null; } };
   const dF = stamp(null, await head('index.html'));
@@ -565,6 +584,8 @@ Promise.all([
   const AGj = await grab('data/agents.json');
   document.getElementById('genline-agents').innerHTML =
       fresh(stamp(AGj.data, AGj.lm), (AGj.data && AGj.data.by) || 'GitHub Action');
+  // 数据指纹：回到标签页时 HEAD 比对 last-modified，变了就提示一键刷新
+  window.__hsLM = { models:M.lm, meta:METAj.lm };
 
   // families with no brand color: stable hue hashed from the slug
   const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
@@ -1188,6 +1209,24 @@ Promise.all([
   setMode(location.hash==='#pop' ? 'pop' : 'date');
   // 容器宽度变了 → 重算 seg 重画整图（防抖 200ms；render 内部先 setSeg）
   let rzT; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>render(mode),200); });
+
+  // "更新本模块"：只重拉谱系图的数据并重绘四谱 + 表格 + 时间戳，不动其它 tab，也不重载页面。
+  // 所有 fetch 均 cache:'no-store'，拿到的必是 GitHub Pages 上最新版。
+  window.__refreshCharts = async (onStep)=>{
+    const step = async (lab,frac,fn)=>{ onStep&&onStep(lab,frac); return fn(); };
+    const M  = await step('models.json…',.15, ()=>grab('data/models.json'));
+    const P  = await step('perf.json…',.35, ()=>grab('data/perf.json'));
+    const A  = await step('aa.json…',.55, ()=>grab('data/aa.json'));
+    const MJ = await step('meta.json…',.7, ()=>grab('data/meta.json'));
+    const Bd = await step('brands.json…',.85, ()=>fetch('logos/brands.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({})));
+    rows = M.data || []; PERF = P.data || {}; BRANDS = Bd || {};
+    AA = {}; (A.data && A.data.rows || []).forEach(a=>{ AA[a.key] = a; });
+    document.getElementById('genline').innerHTML = fresh(stamp(MJ.data, M.lm), MJ.data && MJ.data.by);
+    if(window.__hsLM){ window.__hsLM.models = M.lm; window.__hsLM.meta = MJ.lm; }
+    applyCat();
+    render(mode);
+    onStep&&onStep('已更新 ✓',1);
+  };
 });
 
 const FAM={ant:'Ant (Ling)',kimi:'Kimi/Moonshot',glm:'GLM',tencent:'Tencent',openai:'OpenAI',llama:'Llama',liquid:'Liquid AI',misc:'其它',community:'社区',meituan:'LongCat',stepfun:'StepFun',jetbrains:'JetBrains'};
@@ -2575,7 +2614,15 @@ if(location.hash==='#analysis') setTab('analysis');
    通过（CVD ΔE≥23）；系列多到 14 后两两 CVD 分离无法保证 ≥8，沿用谱系图同款兜底：
    线尾直接标注 + 图例点击过滤 + 表格视图。
    当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
-(async function(){
+window.__initFrames = async function(onStep){
+// 刷新 = 整块重跑：先换新空 svg（旧 hover 监听随旧节点一并废弃），再清空表/洞察容器
+['chart-frames-big','chart-frames-mid','chart-frames-small'].forEach(id=>{
+  const o = document.getElementById(id); if(!o) return;
+  const n = document.createElementNS('http://www.w3.org/2000/svg','svg'); n.id = id;
+  o.parentNode.replaceChild(n, o); });
+['ftable','finsight'].forEach(id=>{ const e = document.getElementById(id); if(e) e.innerHTML=''; });
+const step = (msg,frac)=>{ if(onStep) onStep(msg,frac); };
+step('frames.json…',.1);
 const COL = ['#3f7fc1','#e08214','#6f5fc4','#d94f4f','#3f9d5c','#c9a227','#2fa39a',
              '#c2579b','#8a6d3b','#b8452e','#5b6ee1','#4fae7f','#7a8f2f','#9a4fd0',
              '#35b0c9','#8a8f98','#e0a040','#0a6ea8','#a3305c',
@@ -2588,8 +2635,8 @@ const full = v => v.toLocaleString('en-US');
 const lab = v => v>=1000 ? (v/1000)+'k' : v;
 const leg = document.getElementById('fr-legend');
 let meta;
-try { meta = await fetch('data/frames.json').then(r=>r.json()); }
-catch(e){ leg.textContent = 'frames.json 未生成：先运行 tooling/gen_frames_data.py'; return; }
+try { meta = await fetch('data/frames.json',{cache:'no-store'}).then(r=>r.json()); }
+catch(e){ leg.textContent = 'frames.json 未生成：先运行 tooling/gen_frames_data.py'; throw e; }
 const repos = meta.repos;
 const vis = repos.map(()=>true);
 // 颜色按固定名单映射（缺库/手动增删不串色）；手动系列从名单尾往后取色
@@ -3043,7 +3090,8 @@ const cMid = makeChart('chart-frames-mid', 2000, 10000, 1000);
 const cSmall = makeChart('chart-frames-small', 0, 2000, 500, smallKeep);
 function drawAll(){ cBig.yscale(); cMid.yscale(); cSmall.yscale(); cBig.draw(); cMid.draw(); cSmall.draw(); }
 // 容器宽度变了 → 重算 seg 重画（防抖 200ms）。tab 隐藏时探针退回页面几何推导，切回来宽度也已对
-let rzT2; addEventListener('resize',()=>{ clearTimeout(rzT2); rzT2=setTimeout(()=>{ setSeg(); drawAll(); },200); });
+let rzT2; const rzH = ()=>{ clearTimeout(rzT2); rzT2=setTimeout(()=>{ setSeg(); drawAll(); },200); };
+if(window.__rzFoff) window.__rzFoff(); addEventListener('resize',rzH); window.__rzFoff = ()=>removeEventListener('resize',rzH);
 
 // ---- hover 联动：表格行 / chip / 线尾标签 → 三张图只突出这条曲线 ----
 function setHl(i){
@@ -3087,8 +3135,9 @@ function hide(){ tip.style.display='none'; cBig.hide(); cMid.hide(); cSmall.hide
 const KIND = {engine:'推理引擎', client:'本地客户端', orchestrator:'编排调度',
               research:'研究原型', toolkit:'kernel 库', platform:'推理平台', storage:'存储底座'};
 let FMETA = {}, FMETA_GEN = '';
+step('frames_meta.json…',.45);
 try {
-  const fm = await fetch('data/frames_meta.json').then(r=>r.json());
+  const fm = await fetch('data/frames_meta.json',{cache:'no-store'}).then(r=>r.json());
   FMETA_GEN = fm.generated || '';
   fm.meta.forEach(m=>{ FMETA[m.repo.toLowerCase()] = m; });
 } catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
@@ -3383,12 +3432,15 @@ async function addRepo(path, quiet){
 }
 addBtn.onclick = ()=>{ const p = normRepo(inp.value);
   if(!p) say('格式：owner/repo 或 GitHub 仓库 URL','err'); else addRepo(p); };
-inp.addEventListener('keydown', e=>{ if(e.key==='Enter') addBtn.click(); });
+inp.onkeydown = e=>{ if(e.key==='Enter') addBtn.click(); };
 saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) addRepo(p, true); });
 const qAdd = new URLSearchParams(location.search).get('add');
 if(qAdd){ const p = normRepo(qAdd); if(p) addRepo(p); }
+step('重绘…',.92);
 drawAll();
-})();
+if(onStep) onStep('已更新 ✓',1);
+};
+window.__initFrames();
 </script>
 <script>
 /* ============ Tab · Agent 框架图：GitHub stars × 时间（data/agents.json）============
@@ -3397,7 +3449,15 @@ drawAll();
    右侧纵坐标 + 线尾直接标注 + 图例过滤 + 表格四栏元数据。档位按 agent 生态的量级重定：
    ≥100k ⭐ 每 50k / 20k–100k 每 10k / <20k 每 2k；99 仓全量上图（无 <1k 门槛那种过滤）。
    当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
-(async function(){
+window.__initAgents = async function(onStep){
+// 刷新 = 整块重跑：先换新空 svg（旧 hover 监听随旧节点一并废弃），再清空图例/形状条/表/洞察容器
+['chart-agents-big','chart-agents-mid','chart-agents-small'].forEach(id=>{
+  const o = document.getElementById(id); if(!o) return;
+  const n = document.createElementNS('http://www.w3.org/2000/svg','svg'); n.id = id;
+  o.parentNode.replaceChild(n, o); });
+['atable','ainsight','ag-shapebar'].forEach(id=>{ const e = document.getElementById(id); if(e) e.innerHTML=''; });
+const step = (msg,frac)=>{ if(onStep) onStep(msg,frac); };
+step('agents.json…',.1);
 const COL = ['#3f7fc1','#e08214','#6f5fc4','#d94f4f','#3f9d5c','#c9a227','#2fa39a',
              '#c2579b','#8a6d3b','#b8452e','#5b6ee1','#4fae7f','#7a8f2f','#9a4fd0',
              '#35b0c9','#8a8f98','#e0a040','#0a6ea8','#a3305c',
@@ -3410,8 +3470,8 @@ const full = v => v.toLocaleString('en-US');
 const lab = v => v>=1000 ? (v/1000)+'k' : v;
 const leg = document.getElementById('ag-legend');
 let meta;
-try { meta = await fetch('data/agents.json').then(r=>r.json()); }
-catch(e){ leg.textContent = 'agents.json 未生成：先运行 tooling/gen_agent_data.py'; return; }
+try { meta = await fetch('data/agents.json',{cache:'no-store'}).then(r=>r.json()); }
+catch(e){ leg.textContent = 'agents.json 未生成：先运行 tooling/gen_agent_data.py'; throw e; }
 const repos = meta.repos;
 const vis = repos.map(()=>true);
 // 用法八类（2026-12-17 glorysdj 定口径）：kind 只存在 agent_meta.json；形状 = 类别图标，图例/表格/线尾统一
@@ -3425,8 +3485,9 @@ var AMETA = {}, AMETA_GEN = '';
 const kindOf = r => { const m = AMETA[r.repo.toLowerCase()]; return m ? m.kind : null; };
 const shown = i => vis[i] && !kindOff.has(kindOf(repos[i]));   // kindOf 一律收 repo 对象
 // agent_meta.json 提前取回：形状条计数与 chip 形状都在图例构造时要 kind
+step('agent_meta.json…',.45);
 try {
-  const fm = await fetch('data/agent_meta.json').then(r=>r.json());
+  const fm = await fetch('data/agent_meta.json',{cache:'no-store'}).then(r=>r.json());
   AMETA_GEN = fm.generated || '';
   fm.meta.forEach(m=>{ AMETA[m.repo.toLowerCase()] = m; });
 } catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
@@ -3639,7 +3700,8 @@ const cBig = makeChart('chart-agents-big', 100000, Infinity, 50000);
 const cMid = makeChart('chart-agents-mid', 20000, 100000, 10000);
 const cSmall = makeChart('chart-agents-small', 0, 20000, 2000);
 function drawAll(){ cBig.yscale(); cMid.yscale(); cSmall.yscale(); cBig.draw(); cMid.draw(); cSmall.draw(); }
-let rzT3; addEventListener('resize',()=>{ clearTimeout(rzT3); rzT3=setTimeout(()=>{ setSeg(); drawAll(); },200); });
+let rzT3; const rzH = ()=>{ clearTimeout(rzT3); rzT3=setTimeout(()=>{ setSeg(); drawAll(); },200); };
+if(window.__rzAoff) window.__rzAoff(); addEventListener('resize',rzH); window.__rzAoff = ()=>removeEventListener('resize',rzH);
 
 // ---- hover 联动：表格行 / chip / 线尾标签 → 三张图只突出这条曲线 ----
 function setHl(i){
@@ -3983,10 +4045,13 @@ async function addRepo(path, quiet){
 }
 addBtn.onclick = ()=>{ const p = normRepo(inp.value);
   if(!p) say('格式：owner/repo 或 GitHub 仓库 URL','err'); else addRepo(p); };
-inp.addEventListener('keydown', e=>{ if(e.key==='Enter') addBtn.click(); });
+inp.onkeydown = e=>{ if(e.key==='Enter') addBtn.click(); };
 saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) addRepo(p, true); });
+step('重绘…',.92);
 drawAll();
-})();
+if(onStep) onStep('已更新 ✓',1);
+};
+window.__initAgents();
 </script>
 <script>
 /* ============ Tab 4 · 框架分析（data/frame_analysis.json）============
@@ -3994,13 +4059,15 @@ drawAll();
    release feature / 热门技术讨论。releases、rfc、hot 由 tooling/gen_frame_analysis.py
    自动抓 GitHub API；roadmap 与 features 人工整理，只认仓库明文。
    未生成 / 未整理的块一律标 ?（.fq），不猜。框架逐个添加。*/
-(async function(){
+window.__initAna = async function(onStep){
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const q = s => `<span class="fq">${esc(s)}</span>`;
 const box = document.getElementById('fa-cards');
+box.innerHTML = '';   // 刷新 = 整块重跑：卡片先清掉再重建，防重复追加
 let D;
-try { D = await fetch('data/frame_analysis.json').then(r=>r.json()); }
-catch(e){ box.innerHTML = '<div class="fa-hint">frame_analysis.json 未生成：先运行 <code>tooling/gen_frame_analysis.py &lt;owner/repo&gt;</code></div>'; return; }
+if(onStep) onStep('frame_analysis.json…',.2);
+try { D = await fetch('data/frame_analysis.json',{cache:'no-store'}).then(r=>r.json()); }
+catch(e){ box.innerHTML = '<div class="fa-hint">frame_analysis.json 未生成：先运行 <code>tooling/gen_frame_analysis.py &lt;owner/repo&gt;</code></div>'; throw e; }
 
 // 新鲜度行（同其它 tab：最后更新（北京）+ 更新者，超 30h 标 late）
 const g = D.generated ? new Date(D.generated) : null;
@@ -4010,6 +4077,7 @@ document.getElementById('genline-ana').innerHTML = g
     + ((Date.now()-g)/36e5>30?` <span class="late">（${((Date.now()-g)/864e5).toFixed(0)} 天没刷）</span>`:'')
   : '最后更新 <b>?</b>';
 
+if(onStep) onStep('渲染卡片…',.6);
 if(!D.frameworks || !D.frameworks.length){
   box.innerHTML = '<div class="fa-hint">尚未指定框架。指定 <code>owner/repo</code> 后运行 '
     + '<code>python3 -I tooling/gen_frame_analysis.py &lt;owner/repo&gt;</code> 即自动填入 '
@@ -4115,6 +4183,59 @@ for(const fw of D.frameworks){
     + '</div>';
   box.appendChild(card);
 }
+if(onStep) onStep('已更新 ✓',1);
+};
+window.__initAna();
+</script>
+<div id="refresh-toast">🆕 有新数据上线 —— 点击更新</div>
+<script>
+// 分 tab 一键更新（glorysdj 2026-12-21）：四个 tab 各带「更新本模块」按钮，点击只重拉该模块
+// JSON 并整块重绘（所有 fetch 均 cache:'no-store'，绕过浏览器 HTTP 缓存），进度走按钮文案 + 进度条。
+// 切回本标签页时 HEAD 比对 models/meta 的 last-modified，发现新部署弹右下角提示条，点它 = 依次更新全部模块。
+// 修的是"页面开着 → CI/手动刷新上线 → 切 tab 不重拉数据 → 新模型看不到"这一层。
+(function(){
+  const MODS = [
+    ['charts','rf-charts', ()=>window.__refreshCharts],
+    ['frames','rf-frames', ()=>window.__initFrames],
+    ['agents','rf-agents', ()=>window.__initAgents],
+    ['ana','rf-ana',       ()=>window.__initAna  ],
+  ];
+  const busy = {};
+  async function doRefresh(key){
+    const m = MODS.find(x=>x[0]===key); if(!m || busy[key]) return;
+    const btn = document.getElementById(m[1]);
+    const bar = btn && btn.parentNode.querySelector('.rf-prog i');
+    const fn = m[2]();
+    if(typeof fn !== 'function'){ location.reload(); return; }   // 模块函数缺失兜底
+    busy[key] = true; btn.disabled = true;
+    const set = (msg,frac)=>{ btn.textContent = msg; if(bar) bar.style.width = Math.round((frac||0)*100)+'%'; };
+    let ok = false;
+    try{ await fn((msg,frac)=>set(msg,frac)); ok = true; }catch(e){ ok = false; }
+    if(ok) set('✓ 已更新',1); else set('✗ 更新失败，点此重试',0);
+    busy[key] = false; btn.disabled = false;
+    setTimeout(()=>{ btn.textContent = '🔄 更新本模块'; if(bar) bar.style.width = '0'; }, ok?1600:3000);
+  }
+  MODS.forEach(m=>{ const b = document.getElementById(m[1]); if(b) b.onclick = ()=>doRefresh(m[0]); });
+
+  const toast = document.getElementById('refresh-toast');
+  const urls=['data/models.json','data/meta.json'], keys=['models','meta'];
+  let notified=false;
+  async function check(){
+    if(notified||document.visibilityState!=='visible'||!window.__hsLM) return;
+    try{
+      const rs=await Promise.all(urls.map(u=>fetch(u,{method:'HEAD',cache:'no-store'})));
+      if(rs.some((r,i)=>{ const lm=r.headers.get('last-modified'), old=window.__hsLM[keys[i]];
+                           return lm&&old&&lm!==old; })){
+        notified=true; toast.style.display='block';
+      }
+    }catch(e){}
+  }
+  toast.onclick = async ()=>{
+    toast.style.display='none';
+    if(!window.__refreshCharts||!window.__initFrames||!window.__initAgents||!window.__initAna){ location.reload(); return; }
+    for(const m of MODS) await doRefresh(m[0]);
+  };
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') setTimeout(check,800); });
 })();
 </script>
 </body>
