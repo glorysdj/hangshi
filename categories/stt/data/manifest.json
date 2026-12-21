@@ -1,0 +1,212 @@
+[
+ {
+  "key": "whisper-large-v3",
+  "label": "Whisper large-v3 (1.54B)",
+  "family": "whisper",
+  "path": "models/whisper/whisper-large-v3",
+  "figure": null,
+  "config": "https://hf-mirror.com/openai/whisper-large-v3/resolve/main/config.json",
+  "date": "2023-11-07",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 3171462,
+   "likes": 6562,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen3-asr-1.7b",
+  "label": "Qwen3-ASR (2.35B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen3-asr-1.7b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen3-ASR-1.7B/resolve/main/config.json",
+  "date": "2026-01-28",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2123772,
+   "likes": 1275,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen3-asr-0.6b",
+  "label": "Qwen3-ASR Small (0.94B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen3-asr-0.6b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen3-ASR-0.6B/resolve/main/config.json",
+  "date": "2026-01-28",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 245854,
+   "likes": 407,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "parakeet-tdt-0.6b-v3",
+  "label": "Parakeet-TDT-0.6b-v3 (0.63B)",
+  "family": "nvidia",
+  "path": "models/nvidia/parakeet-tdt-0.6b-v3",
+  "figure": null,
+  "config": "https://hf-mirror.com/nvidia/parakeet-tdt-0.6b-v3/resolve/main/config.json",
+  "date": "2025-08-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 547110,
+   "likes": 1343,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "glm-asr-nano-2512",
+  "label": "GLM-ASR-Nano (2.26B)",
+  "family": "glm",
+  "path": "models/glm/glm-asr-nano-2512",
+  "figure": null,
+  "config": "https://hf-mirror.com/zai-org/GLM-ASR-Nano-2512/resolve/main/config.json",
+  "date": "2025-12-09",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 21457,
+   "likes": 389,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "vibevoice-asr",
+  "label": "VibeVoice-ASR (8.67B)",
+  "family": "microsoft",
+  "path": "models/microsoft/vibevoice-asr",
+  "figure": null,
+  "config": "https://hf-mirror.com/microsoft/VibeVoice-ASR/resolve/main/config.json",
+  "date": "2026-01-21",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 710479,
+   "likes": 1331,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "canary-1b-v2",
+  "label": "Canary-1b-v2 (0.98B)",
+  "family": "nvidia",
+  "path": "models/nvidia/canary-1b-v2",
+  "figure": null,
+  "config": "https://hf-mirror.com/nvidia/canary-1b-v2/resolve/main/config.json",
+  "date": "2025-08-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 243399,
+   "likes": 445,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "nemotron-asr-streaming-0.6b",
+  "label": "Nemotron-3.5-ASR-Streaming (0.64B)",
+  "family": "nvidia",
+  "path": "models/nvidia/nemotron-asr-streaming-0.6b",
+  "figure": null,
+  "config": "https://hf-mirror.com/nvidia/nemotron-3.5-asr-streaming-0.6b/resolve/main/config.json",
+  "date": "2026-05-15",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 451846,
+   "likes": 1298,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "voxtral-mini-4b-realtime",
+  "label": "Voxtral-Mini-4B-Realtime (4.43B)",
+  "family": "mistral",
+  "path": "models/mistral/voxtral-mini-4b-realtime",
+  "figure": null,
+  "config": "https://hf-mirror.com/mistralai/Voxtral-Mini-4B-Realtime-2602/resolve/main/config.json",
+  "date": "2026-01-21",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1330936,
+   "likes": 1044,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cohere-transcribe-arabic",
+  "label": "Cohere Transcribe Arabic (2.07B)",
+  "family": "cohere",
+  "path": "models/cohere/cohere-transcribe-arabic",
+  "figure": null,
+  "config": "https://hf-mirror.com/CohereLabs/cohere-transcribe-arabic-07-2026/resolve/main/config.json",
+  "date": "2026-06-18",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 113385,
+   "likes": 290,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "mms-1b-all",
+  "label": "MMS-1b-all (0.96B)",
+  "family": "meta",
+  "path": "models/meta/mms-1b-all",
+  "figure": null,
+  "config": null,
+  "date": "2023-05-27",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 310479,
+   "likes": 217,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "whisper-large-v3-turbo",
+  "label": "Whisper large-v3-turbo (0.81B)",
+  "family": "whisper",
+  "path": "models/whisper/whisper-large-v3-turbo",
+  "figure": null,
+  "config": "https://hf-mirror.com/openai/whisper-large-v3-turbo/resolve/main/config.json",
+  "date": "2024-10-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 4422702,
+   "likes": 3542,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "crisperwhisper2-large",
+  "label": "CrisperWhisper 2.0 (1.54B)",
+  "family": "crisper",
+  "path": "models/crisper/crisperwhisper2-large",
+  "figure": null,
+  "config": "https://hf-mirror.com/nyralabs/CrisperWhisper2.0_large/resolve/main/config.json",
+  "date": "2026-07-15",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 27375,
+   "likes": 134,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "fun-asr-mlt-nano-2512",
+  "label": "Fun-ASR-MLT-Nano (0.8B)",
+  "family": "funaudio",
+  "path": "models/funaudio/fun-asr-mlt-nano-2512",
+  "figure": null,
+  "config": null,
+  "date": "2025-12-15",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 10639,
+   "likes": 73,
+   "src": "hf"
+  }
+ }
+]

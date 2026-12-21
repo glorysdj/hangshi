@@ -1,4 +1,35 @@
 {
+ "qwen2.5-omni-7b": {
+  "general": {
+   "mu": 7.23,
+   "lo": 5.36,
+   "hi": 9.09,
+   "games": 30
+  },
+  "reasoning": {
+   "mu": 4.03,
+   "lo": 1.75,
+   "hi": 6.31,
+   "games": 19
+  },
+  "math": {
+   "mu": 10.19,
+   "lo": 6.65,
+   "hi": 13.72,
+   "games": 7
+  },
+  "code": {
+   "mu": 12.36,
+   "lo": 4.69,
+   "hi": 20.02,
+   "games": 1
+  },
+  "bench": {
+   "gpqa": 0.308,
+   "mmlu-pro": 0.47
+  },
+  "llm": "Qwen2.5-Omni-7B"
+ },
  "deepseek-v4-1-flash-1214": {
   "general": {
    "mu": 44.02,

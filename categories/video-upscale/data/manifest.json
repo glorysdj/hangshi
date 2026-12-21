@@ -1,0 +1,35 @@
+[
+  {
+    "key": "seedvr2-3b",
+    "label": "SeedVR2 (3B)",
+    "family": "bytedance",
+    "path": "models/bytedance/seedvr2-3b",
+    "figure": null,
+    "config": null,
+    "date": "2025-06-10",
+    "dateSource": "hf",
+    "stats": {"downloads30d": 45571, "likes": 153, "src": "hf"}
+  },
+  {
+    "key": "seedvr2-7b",
+    "label": "SeedVR2 (7B)",
+    "family": "bytedance",
+    "path": "models/bytedance/seedvr2-7b",
+    "figure": null,
+    "config": null,
+    "date": "2025-06-11",
+    "dateSource": "hf",
+    "stats": {"downloads30d": 51627, "likes": 183, "src": "hf"}
+  },
+  {
+    "key": "seedvr-7b",
+    "label": "SeedVR (7B)",
+    "family": "bytedance",
+    "path": "models/bytedance/seedvr-7b",
+    "figure": null,
+    "config": null,
+    "date": "2025-06-11",
+    "dateSource": "hf",
+    "stats": {"downloads30d": 367, "likes": 14, "src": "hf"}
+  }
+]

@@ -1,0 +1,77 @@
+[
+ {
+  "key": "trellis",
+  "label": "TRELLIS (1.6B)",
+  "family": "microsoft",
+  "path": "models/microsoft/trellis",
+  "figure": null,
+  "config": "https://hf-mirror.com/microsoft/TRELLIS-image-large/resolve/main/ckpts/ss_flow_img_dit_L_16l8_fp16.json",
+  "date": "2024-12-02",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2248842,
+   "likes": 720,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "trellis-2",
+  "label": "TRELLIS.2 (4B)",
+  "family": "microsoft",
+  "path": "models/microsoft/trellis-2",
+  "figure": null,
+  "config": "https://hf-mirror.com/microsoft/TRELLIS.2-4B/resolve/main/ckpts/ss_flow_img_dit_1_3B_64_bf16.json",
+  "date": "2025-12-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2638729,
+   "likes": 1642,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuan3d-2",
+  "label": "Hunyuan3D-2 (1.1B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuan3d-2",
+  "figure": null,
+  "config": null,
+  "date": "2025-01-20",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 486607,
+   "likes": 1886,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuan3d-2mini",
+  "label": "Hunyuan3D-2mini (0.6B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuan3d-2mini",
+  "figure": null,
+  "config": null,
+  "date": "2025-03-12",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 76644,
+   "likes": 164,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "stable-fast-3d",
+  "label": "SF3D (1B)",
+  "family": "stability",
+  "path": "models/stability/stable-fast-3d",
+  "figure": null,
+  "config": null,
+  "date": "2024-07-17",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1816698,
+   "likes": 1818,
+   "src": "hf"
+  }
+ }
+]

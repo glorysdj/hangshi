@@ -70,6 +70,8 @@
   svg text { font-family: inherit; }
   .tick { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .fam  { fill: var(--text-primary); font-size:12px; }
+  .catlab { fill: var(--text-primary); font-size:12px; font-weight:700; letter-spacing:.06em; }
+  .caten  { fill: var(--text-secondary); font-size:10px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
   .hllab { fill: var(--text-primary); font-size:11px; font-weight:400; }
   .modelab { fill: var(--text-secondary); font-size:9.5px; }
@@ -81,6 +83,7 @@
   .frchip.off { opacity:.35; }
   .frchip.user { border-style:dashed; }
   .frchip .mark { margin-right:0; }
+  .frchip .ags { font-size:14px; line-height:1; }
   .fr-addrow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0 6px; }
   .fr-addrow input { font:inherit; font-size:13px; padding:6px 10px; min-width:320px;
                      border:1px solid var(--axis); border-radius:6px; background:var(--surface-1);
@@ -92,17 +95,32 @@
   .frmsg.ok { color:#2c7a4f; }
   .frmsg.err { color:#b8452e; }
   /* 框架表格（五栏元数据来自各仓 README 明文，?=未明文） */
-  #ftable { overflow-x:auto; }
-  #ftable table { table-layout:fixed; }
-  #ftable th:nth-child(1) { width:12%; } #ftable th:nth-child(2) { width:6%; }
-  #ftable th:nth-child(3) { width:7%; } #ftable th:nth-child(4) { width:6%; }
-  #ftable th:nth-child(5) { width:13%; } #ftable th:nth-child(6) { width:11%; }
-  #ftable th:nth-child(7) { width:11%; } #ftable th:nth-child(8) { width:34%; }
-  #ftable td { vertical-align:top; line-height:1.45; word-break:break-word; }
+  #ftable, #atable { overflow-x:auto; }
+  #ftable table, #atable table { table-layout:fixed; }
+  #ftable th:nth-child(1), #atable th:nth-child(1) { width:12%; } #ftable th:nth-child(2), #atable th:nth-child(2) { width:6%; }
+  #ftable th:nth-child(3), #atable th:nth-child(3) { width:7%; } #ftable th:nth-child(4), #atable th:nth-child(4) { width:6%; }
+  #ftable th:nth-child(5), #atable th:nth-child(5) { width:13%; } #ftable th:nth-child(6), #atable th:nth-child(6) { width:11%; }
+  #ftable th:nth-child(7), #atable th:nth-child(7) { width:11%; } #ftable th:nth-child(8), #atable th:nth-child(8) { width:34%; }
+  #ftable td, #atable td { vertical-align:top; line-height:1.45; word-break:break-word; }
   .frkind { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px;
             border:1px solid var(--ring); color:var(--text-secondary); white-space:nowrap; }
   .fq { color:var(--text-secondary); opacity:.62; }   /* ? = README 未明文，不猜 */
   .frnote { margin-top:6px; font-size:11.5px; color:var(--text-secondary); }
+  /* insights section（Tab 3）：趋势卡片 + 值得关注表 */
+  .ins-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:10px; margin:10px 0 4px; }
+  .ins-card { background:var(--surface-1); border:1px solid var(--ring); border-radius:10px; padding:10px 13px; }
+  .ins-card h4 { margin:0 0 5px; font-size:13px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .ins-n { font-size:11.5px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
+  .ins-card p { margin:0 0 7px; font-size:12.5px; line-height:1.5; color:var(--text-secondary); }
+  .ins-ex { display:flex; flex-wrap:wrap; gap:5px; }
+  .ins-ex a { font-size:11.5px; border:1px solid var(--ring); border-radius:99px; padding:1px 8px; text-decoration:none; color:var(--text-primary); }
+  #finsight table, #ainsight table { table-layout:fixed; }
+  #finsight th:nth-child(1), #ainsight th:nth-child(1) { width:16%; } #finsight th:nth-child(2), #ainsight th:nth-child(2) { width:9%; }
+  #finsight th:nth-child(3), #ainsight th:nth-child(3) { width:10%; } #finsight th:nth-child(4), #ainsight th:nth-child(4) { width:10%; }
+  #finsight th:nth-child(5), #ainsight th:nth-child(5) { width:55%; }
+  #finsight td, #ainsight td { vertical-align:top; line-height:1.45; word-break:break-word; }
+  #finsight tr.hl td, #ainsight tr.hl td { background:rgba(63,127,193,.14); }
+  #finsight tbody tr, #finsight tr, #ainsight tbody tr, #ainsight tr { cursor:pointer; }
   /* hover 联动：表格行 / 图例 chip / 线尾标签 → 三张图里只留这一条曲线突出，其余压暗 */
   svg.hl-on [data-s] { opacity:.13; }
   svg.hl-on [data-s].hl { opacity:1; }
@@ -110,9 +128,9 @@
   svg.hl-on text[data-s].hl { font-weight:700; }
   svg.hl-on { cursor:default; }
   .frchip.hl { border-color:var(--accent); box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
-  #ftable tr.hl td { background:rgba(63,127,193,.14); }
-  #ftable tbody tr, #ftable tr { cursor:pointer; }
-  #tip, #ftip { position:fixed; display:none; z-index:10; pointer-events:none;
+  #ftable tr.hl td, #atable tr.hl td { background:rgba(63,127,193,.14); }
+  #ftable tbody tr, #ftable tr, #atable tbody tr, #atable tr { cursor:pointer; }
+  #tip, #ftip, #atip { position:fixed; display:none; z-index:10; pointer-events:none;
          background:var(--surface-1); border:1px solid var(--ring); border-top:2px solid var(--accent);
          border-radius:0 0 8px 8px; padding:10px 12px; font-size:13px; max-width:300px;
          box-shadow:0 4px 16px rgba(0,0,0,.18); }
@@ -279,22 +297,26 @@
   <span class="tagline">开源模型架构谱系 · 模型图 / text-generation</span></h1>
 <div class="sub" id="meta"></div>
 <div class="tabs">
-  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">框架图</button><button id="tb-analysis">框架分析</button>
+  <button id="tb-charts" class="on">谱系图</button><button id="tb-forward">模型图</button><button id="tb-frames">推理框架图</button><button id="tb-agents">Agent 框架图</button><button id="tb-analysis">框架分析</button>
 </div>
 <section id="tab-charts">
 <div class="genline" id="genline"></div>
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
-  <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线圈）</span>
+  <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线描边）</span>
+  <span id="shape-legend" style="display:none">形状（点选显隐） · </span>
   <span>颜色 = 家族品牌色（取自官方 logo）</span>
   <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
+  <span class="modes" id="catbtns">
+    <button id="c-text" class="on">文本生成</button><button id="c-omni">Omni 生成</button>
+  </span>
   <span class="modes">
     <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
   </span>
 </div>
 <h2 class="cap t-time">时间谱 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致）</h2>
 <div id="chartwrap2"><svg id="chart-time"></svg></div>
-<h2 class="cap t-size">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 家族品牌色（四图一致）</h2>
+<h2 class="cap t-size" id="cap-size">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 家族品牌色（四图一致）</h2>
 <div id="chartwrap"><svg id="chart"></svg></div>
 <h2 class="cap t-score" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗）</h2>
 <div id="chartwrap3"><svg id="chart-score"></svg></div>
@@ -323,7 +345,7 @@
 </section>
 <section id="tab-frames" hidden>
   <div class="genline" id="genline-frames"></div>
-  <h2 class="cap">框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥10k ⭐ 每 20k 一档，2k–10k ⭐ 每 1k 一档，&lt;2k ⭐ 每 500 一档（&lt;1k 只画 Intel/Arc 相关或近30天涨星≥100 的）· 开源推理框架 star 增长</h2>
+  <h2 class="cap">推理框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥10k ⭐ 每 20k 一档，2k–10k ⭐ 每 1k 一档，&lt;2k ⭐ 每 500 一档（&lt;1k 只画 Intel/Arc 相关或近30天涨星≥100 的）· 开源推理框架 star 增长</h2>
   <div class="legend" id="fr-legend"></div>
   <div class="fr-addrow">
     <input id="fr-inp" placeholder="加入框架：owner/repo 或 GitHub 仓库 URL" spellcheck="false">
@@ -339,7 +361,30 @@
     <svg id="chart-frames-small"></svg>
   </div>
   <div id="ftip"></div>
-  <details open><summary>框架表格 · 当前 ⭐ · 硬件平台 · 来源 · 支持模型 · 核心设计</summary><div id="ftable"></div></details>
+  <details open><summary>推理框架表格 · 当前 ⭐ · 硬件平台 · 来源 · 支持模型 · 核心设计</summary><div id="ftable"></div></details>
+  <details open><summary>Insights · 当前流行思路（294 仓明文命中统计）· 值得关注的框架（近 30 天涨星）</summary><div id="finsight"></div></details>
+</section>
+<section id="tab-agents" hidden>
+  <div class="genline" id="genline-agents"></div>
+  <h2 class="cap">Agent 框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥100k ⭐ 每 50k 一档，20k–100k ⭐ 每 10k 一档，&lt;20k ⭐ 每 2k 一档 · 形状 = 用法类别（点形状条整类开关）· 开源 agent 框架 / harness star 增长</h2>
+  <div class="legend" id="ag-shapebar"></div>
+  <div class="legend" id="ag-legend"></div>
+  <div class="fr-addrow">
+    <input id="ag-inp" placeholder="加入 Agent 框架：owner/repo 或 GitHub 仓库 URL" spellcheck="false">
+    <button id="ag-addbtn">验证并上图</button>
+    <span id="ag-msg" class="frmsg"></span>
+  </div>
+  <div class="framewrap">
+    <h3 class="frsub pin">≥100k ⭐ · 每 50k 一档</h3>
+    <svg id="chart-agents-big"></svg>
+    <h3 class="frsub pin">20k–100k ⭐ · 每 10k 一档</h3>
+    <svg id="chart-agents-mid"></svg>
+    <h3 class="frsub pin">&lt;20k ⭐ · 每 2k 一档</h3>
+    <svg id="chart-agents-small"></svg>
+  </div>
+  <div id="atip"></div>
+  <details open><summary>Agent 框架表格 · 当前 ⭐ · 语言 · 来源 · 兼容模型 · 核心设计</summary><div id="atable"></div></details>
+  <details open><summary>Insights · 当前流行思路（99 仓明文命中统计）· 值得关注的 Agent 框架（近 30 天涨星）</summary><div id="ainsight"></div></details>
 </section>
 <section id="tab-analysis" hidden>
   <div class="genline" id="genline-ana"></div>
@@ -363,9 +408,45 @@ function hangshiAvail(){
   return vw - 2*p - 18;                            // 18 = wrap 边框 2 + padding 16
 }
 const TICKS = [0,1,7,14,32,100,300,500,1000,2000,3000];
+// omni（图像/视频/3D/编辑）都在 0.6B–80B，0→3T 刻度全挤在左缘；换同 10 档的分段刻度（glorysdj 2026-12-16）
+const TICKS_IMG = [0,1,2,4,6,9,14,22,35,55,90];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const el = (t,a={}) => { const n=document.createElementNS(SVGNS,t);
   for(const k in a) n.setAttribute(k,a[k]); return n; };
+
+// omni 类别形状（glorysdj 2026-12-16："image-gen 和 video-gen 以及其他的类别用不同形状的点来表示模型"）
+// 圆=图像生成 · 方=视频生成 · 三角=3D 生成 · 菱形=图像编辑 · 五边形=语音识别 · 六边形=语音合成 · 六角星=视频超分 · 四角星=全模态
+// text-gen 一律保持圆
+const SHAPE = {'image-gen':'circle','video-gen':'square','3d-gen':'triangle','image-edit':'diamond',
+  'stt':'pentagon','tts':'hexagon','video-upscale':'star','omni':'fourstar'};
+const polyPath = (cx,cy,pts) => 'M'+pts.map(q=>q.map(v=>+v.toFixed(2)).join(' ')).join('L')+'Z';
+function shapePath(sh,cx,cy,R){   // 面积等效缩放：与半径 R 的圆同面积
+  if(sh==='square'){const s=R*0.886; return `M${cx-s} ${cy-s}H${cx+s}V${cy+s}H${cx-s}Z`;}
+  if(sh==='diamond'){const d=R*1.253; return `M${cx} ${cy-d}L${cx+d} ${cy}L${cx} ${cy+d}L${cx-d} ${cy}Z`;}
+  if(sh==='pentagon'||sh==='hexagon'){   // 正多边形外接圆半径：五边 1.148R / 六边 1.100R → 面积 = πR²
+    const n = sh==='pentagon' ? 5 : 6, R2 = R*(n===5?1.148:1.100);
+    return polyPath(cx,cy,Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;
+      return [cx+R2*Math.cos(a), cy+R2*Math.sin(a)];}));
+  }
+  if(sh==='star'){                       // 六角星：外径 1.380R、内径 0.55×外径 → 面积 = πR²
+    const Ro=R*1.380, Ri=Ro*0.55;
+    return polyPath(cx,cy,Array.from({length:12},(_,i)=>{const a=-Math.PI/2+i*Math.PI/6, rr=i%2?Ri:Ro;
+      return [cx+rr*Math.cos(a), cy+rr*Math.sin(a)];}));
+  }
+  if(sh==='fourstar'){                   // 四角星（全模态 omni）：外径 1.666R、内径 0.4×外径 → 面积 2.828·Ro·Ri = πR²
+    const Ro=R*1.666, Ri=Ro*0.4;
+    return polyPath(cx,cy,Array.from({length:8},(_,i)=>{const a=-Math.PI/2+i*Math.PI/4, rr=i%2?Ri:Ro;
+      return [cx+rr*Math.cos(a), cy+rr*Math.sin(a)];}));
+  }
+  const R2=R*1.554;               // 等边三角形外接圆半径，面积 = πR²
+  const p=[[cx,cy-R2],[cx+.866*R2,cy+.5*R2],[cx-.866*R2,cy+.5*R2]];
+  return 'M'+p.map(q=>q.join(' ')).join('L')+'Z';
+}
+function marker(r,x,y,rad,attrs){
+  const sh = r.category==='text-gen' ? 'circle' : (SHAPE[r.category]||'circle');
+  if(sh==='circle') return el('circle',Object.assign({cx:x,cy:y,r:rad},attrs));
+  return el('path',Object.assign({d:shapePath(sh,x,y,rad),'stroke-linejoin':'round'},attrs));
+}
 
 // label painter: only parameter tokens ("230B", "1T", "A10B") are bold;
 // names, dashes and tokens like "8x22B" stay plain; no backgrounds anywhere
@@ -388,10 +469,10 @@ function addLabel(svg, name, x, y, anchor, hl, chip){
   } else svg.appendChild(t);
 }
 
-function xpos(v, x0, seg){
-  for(let i=0;i<TICKS.length-1;i++)
-    if(v<=TICKS[i+1]) return x0+seg*i + seg*(v-TICKS[i])/(TICKS[i+1]-TICKS[i]);
-  return x0+seg*(TICKS.length-1);
+function xpos(v, x0, seg, ticks=TICKS){
+  for(let i=0;i<ticks.length-1;i++)
+    if(v<=ticks[i+1]) return x0+seg*i + seg*(v-ticks[i])/(ticks[i+1]-ticks[i]);
+  return x0+seg*(ticks.length-1);
 }
 
 // grab() 顺带留 last-modified：CI 没写时间戳的文件（perf.json）靠它报新鲜度
@@ -412,11 +493,49 @@ Promise.all([
   // AA 智能指数（tooling/fetch_aa.py 抓 artificialanalysis.ai，按 catalog key 关联）
   const AA = {};
   (A.data && A.data.rows || []).forEach(a=>{ AA[a.key] = a; });
-  const placed = rows.filter(r=>r.category==='text-gen' && r.totalB!=null);
-  const skipped = rows.filter(r=>r.category==='text-gen' && r.totalB==null);
-  document.getElementById('meta').textContent =
-    `${placed.length} 个模型 / ${new Set(placed.map(r=>r.family)).size} 个家族` +
-    (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
+  // 类别切换（glorysdj 2026-12-16："除了text-gen以外的都是omni-gen，放在一起"）
+  // 数据仍按模态分目录存（image-gen/video-gen/3d-gen/image-edit/stt/tts/video-upscale），页面合并成 omni 一类画
+  let cat = 'text-gen';
+  const inCat = r => cat==='text-gen' ? r.category==='text-gen' : r.category!=='text-gen';
+  // omni task 图例可点选显隐（glorysdj 2026-12-16："不同的task图示在图上显示出来，可以点中来选择是否在图上显示"）
+  const TASKCN = {'image-gen':'图像生成','video-gen':'视频生成','3d-gen':'3D 生成','image-edit':'图像编辑',
+    'stt':'语音识别','tts':'语音合成','video-upscale':'视频超分','omni':'全模态'};
+  // task 中文名后保留英文名（glorysdj 2026-12-16；措辞跟 glorysdj 类别清单走）
+  const TASKEN = {'image-gen':'image-generation','video-gen':'video-generation','3d-gen':'3D-generation',
+    'image-edit':'image-edit','stt':'STT (ASR)','tts':'TTS','video-upscale':'video-upscaling','omni':'omni'};
+  const SHAPEG = {'image-gen':'○','video-gen':'▢','3d-gen':'△','image-edit':'◇','stt':'⬠','tts':'⬡','video-upscale':'✶','omni':'✦'};
+  const hiddenTasks = new Set();
+  let placed = [], skipped = [];
+  function applyCat(){
+    placed = rows.filter(r=>inCat(r) && r.totalB!=null && !hiddenTasks.has(r.category));
+    skipped = rows.filter(r=>inCat(r) && r.totalB==null);
+    document.getElementById('meta').textContent =
+      `${placed.length} 个模型 / ${new Set(placed.map(r=>r.family)).size} 个家族` +
+      (skipped.length? ` · ${skipped.length} 个无尺寸数据未上图` : '');
+    document.getElementById('shape-legend').style.display = cat==='omni' ? '' : 'none';
+    // omni 没有 Elo / AA 评测口径：性能谱 + AA 性能谱整段隐藏（glorysdj 2026-12-16："omni-gen里的性能谱线都去除"）
+    for(const id of ['cap-score','chartwrap3','cap-aa','chartwrap4'])
+      document.getElementById(id).style.display = cat==='omni' ? 'none' : '';
+  }
+  applyCat();
+  // task 图例：每个模态一个可点 chip，点亮 = 在图上显示，点暗（划线）= 隐藏
+  function buildShapeLegend(){
+    const box = document.getElementById('shape-legend');
+    box.innerHTML = '';
+    box.appendChild(document.createTextNode('形状（点选显隐） · '));
+    for(const [c,cn] of Object.entries(TASKCN)){
+      const b = document.createElement('button');
+      b.dataset.task = c;
+      b.textContent = (SHAPEG[c]||'○')+' '+cn+' '+TASKEN[c];
+      b.style.cssText = 'cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid var(--grid);border-radius:9px;padding:0 7px;margin:0 2px';
+      const paint = () => { const off = hiddenTasks.has(c);
+        b.style.opacity = off ? '.35' : '1'; b.style.textDecoration = off ? 'line-through' : 'none'; };
+      b.onclick = () => { hiddenTasks.has(c) ? hiddenTasks.delete(c) : hiddenTasks.add(c);
+        paint(); applyCat(); render(mode); };
+      paint(); box.appendChild(b);
+    }
+  }
+  buildShapeLegend();
 
   // 数据新鲜度：优先读 CI 写的 data/meta.json，没有就退回 HTTP Last-Modified
   const stamp = (j, lm) => {
@@ -437,11 +556,15 @@ Promise.all([
   const head = async u => { try{ return (await fetch(u,{method:'HEAD',cache:'no-store'})).headers.get('last-modified'); }catch(e){ return null; } };
   const dF = stamp(null, await head('index.html'));
   document.getElementById('genline-fwd').innerHTML = fresh(dF, 'Ice Bear');
-  // 框架图：frames.json 自带 generated + by（gen_frames_data.py 写）
+  // 推理框架图：frames.json 自带 generated + by（gen_frames_data.py 写）
   const FR = await grab('data/frames.json');
   const dFr = stamp(FR.data, FR.lm);
   document.getElementById('genline-frames').innerHTML =
       fresh(dFr, (FR.data && FR.data.by) || 'GitHub Action');
+  // Agent 框架图：agents.json 自带 generated + by（gen_agent_data.py 写）
+  const AGj = await grab('data/agents.json');
+  document.getElementById('genline-agents').innerHTML =
+      fresh(stamp(AGj.data, AGj.lm), (AGj.data && AGj.data.by) || 'GitHub Action');
 
   // families with no brand color: stable hue hashed from the slug
   const PALETTE = ['#d94f4f','#e08214','#c9a227','#3f9d5c','#2fa39a','#3f7fc1',
@@ -462,10 +585,16 @@ Promise.all([
   const famLatest = {};
   placed.forEach(r=>{ if(!famLatest[r.family] || (r.date||'') > famLatest[r.family]) famLatest[r.family]=r.date||''; });
   // curated families pinned on top; the rest below; both groups newest-first
-  const TOP = new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
+  const TOP_TXT = new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
     'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
     'openai','llama','thinkingmachines','minicpm']);
-  const inTop = r => TOP.has(r.family);
+  // omni 家族总数不多：全部家族钉独立行、不设 Other 共享带、label 不加 "Family/" 前缀
+  // （glorysdj 2026-12-16："因为family不是特别多，就不要other了，都显示为具体的family"）
+  const pinAll = cat!=='text-gen';
+  const TOP = TOP_TXT;
+  const famTop = f => pinAll || TOP.has(f);
+  const CATCN = cat==='omni' ? 'Omni 生成' : '';
+  const inTop = r => famTop(r.family);
   const NOW6M = new Date(Date.now()-183*864e5).toISOString().slice(0,10);
   // chip codes: 0 none, 1 yellow (pinned-family highlight), 2 green ("Flash" models released within 6 months)
   const chipOf = r => /flash/i.test(r.label) && (r.date||'')>=NOW6M ? 2
@@ -474,10 +603,27 @@ Promise.all([
   // "Other" band 8 rows tall, labels prefixed "Family/"
   const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
     .sort((a,b)=>(famLatest[b]||'').localeCompare(famLatest[a]||'') || a.localeCompare(b));
-  const fams = placed.some(r=>!inTop(r)) ? topFams.concat(['other']) : topFams;
+  // omni 纵坐标两级（glorysdj 2026-12-16："纵坐标先按任务类别（从下往上分别是STT(ASR)，TTS，omni，
+  // music-generation，image-generation，image-edit，video-generation，video-upscaling，3D-generation,
+  // motion, world）分，再按family分"）：自上而下取反；空类别不出带；类别内 family 最新在前。
+  // 同一 family 跨类别（qwen/minimax/bytedance…）各出各的带 → 带键用 "类别::家族" 复合键。
+  const CAT_UP = ['world','motion','3d-gen','video-upscale','video-gen','image-edit',
+    'image-gen','music-gen','omni','tts','stt'];            // 自上而下（glorysdj 清单的倒序）
+  const catsPresent = CAT_UP.filter(c => placed.some(r=>r.category===c));
+  const bandKey = r => pinAll ? r.category+'::'+r.family : (famTop(r.family) ? r.family : 'other');
+  const keyFam = k => { const i = k.indexOf('::'); return i < 0 ? k : k.slice(i + 2); };  // 非复合键原样返回
+  const keyCat = k => k.includes('::') ? k.slice(0,k.indexOf('::')) : null;
+  const fams = pinAll
+    ? catsPresent.flatMap(c => topFams.filter(f=>placed.some(r=>r.category===c&&r.family===f)).map(f=>c+'::'+f))
+    : (placed.some(r=>!inTop(r)) ? topFams.concat(['other']) : topFams);
   const RH = f => f==='other' ? 8*ROW : ROW;
-  const bandTop = i => T + fams.slice(0,i).reduce((s,f)=>s+RH(f), 0);
-  const bandIdx = f => fams.indexOf(TOP.has(f) ? f : 'other');
+  // omni 每个类别带首行前插一条 task 标题行（glorysdj 2026-12-16："纵坐标能显示具体是什么task的区域吗？"）
+  const HDR = pinAll ? 26 : 0;                     // 两行：中文粗体 + 英文名小字
+  const catStart = i => pinAll && (i===0 || keyCat(fams[i-1])!==keyCat(fams[i]));
+  const cellH = i => RH(fams[i]) + (catStart(i) ? HDR : 0);
+  const bandTop = i => T + fams.slice(0,i).reduce((s,_,j)=>s+cellH(j), 0);   // 单元顶（含 task 标题行）
+  const rowTop = i => bandTop(i) + (catStart(i) ? HDR : 0);                  // 家族行自身顶
+  const bandIdx = r => fams.indexOf(bandKey(r));
   const FAMNM = {};
   placed.forEach(r=>{ FAMNM[r.family]=r.familyName; });
   const prefOf = r => (r.familyName && r.familyName!=='Misc' && r.familyName!=='Other')
@@ -501,7 +647,7 @@ Promise.all([
     seg = segT*0.7;                      // 尺寸谱 10 档 span = seg×10 = spanT，与时间轴对齐
   }
   setSeg();   // 每次 render 按当前容器宽度重算 seg（resize / 切模式都经过 render）
-  const yrow = i => bandTop(i) + RH(fams[i])/2;
+  const yrow = i => rowTop(i) + RH(fams[i])/2;
   const xTimeAt = (r, Lb) => { const d=r.date||'2023-01';
     const y=+d.slice(0,4), mo=+(d.slice(5,7)||1), day=+(d.slice(8,10)||15);
     const frac = Math.max(0, mo-1 + (day-15)/30);
@@ -536,22 +682,25 @@ Promise.all([
     tip.style.left=x+'px'; tip.style.top=y+'px';
   };
   for(const axis of ['size','time']) drawAxis(mode, axis);
-  drawScore();
-  drawAA();
+  if(cat==='text-gen'){ drawScore(); drawAA(); }   // omni 隐藏性能谱/AA 谱（glorysdj 2026-12-16），不画省开销
 
   function drawAxis(mode, axis){
-  const span = axis==='size' ? seg*(TICKS.length-1) : spanT;
-  const W = L+span+R, H = T + fams.reduce((s,f)=>s+RH(f),0) + BOT;
+  const TK = cat==='text-gen' ? TICKS : TICKS_IMG;   // 都是 11 刻度 10 档 → seg 公式不变、与时间轴等宽
+  const span = axis==='size' ? seg*(TK.length-1) : spanT;
+  const W = L+span+R, H = T + fams.reduce((s,_,i)=>s+cellH(i),0) + BOT;
   const svg = document.getElementById(axis==='size'?'chart':'chart-time');
   svg.innerHTML='';
   svg.setAttribute('width',W); svg.setAttribute('height',H);
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const xOf = axis==='size'
-    ? r => xpos(Math.min(r.totalB,3000), L, seg)
+    ? r => xpos(Math.min(r.totalB, TK[TK.length-1]), L, seg, TK)
     : r => xTimeAt(r, L);
+  if(axis==='size') document.getElementById('cap-size').textContent =
+    cat==='text-gen' ? '尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 家族品牌色（四图一致）'
+                     : `尺寸谱 · 横轴 = 总参数（0B→90B 分段刻度 · ${CATCN}模型）· 色系 = 家族品牌色（四图一致）`;
   // gridlines + ticks
   const ticks = axis==='size'
-    ? TICKS.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
+    ? TK.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
     : Array.from({length:3},(_,i)=>({x:L+segT*i, lab:String(23+i)}))   // 23/24/25; '26' omitted (overlaps 26Q1)
         .concat(Array.from({length:4},(_,i)=>({x:L+3*segT+i*segQ, lab:'26Q'+(i+1)})))
         .concat([{x:L+spanT, lab:'27'}]);
@@ -563,16 +712,28 @@ Promise.all([
     const tt=el('text',{x, y:T-18, 'text-anchor':'middle', class:'tick'});
     tt.textContent=lab; svg.appendChild(tt);
   });
-  // family rows
+  // family rows（omni 两级纵坐标：类别交替底色 + 类别间分隔线 + 行名带形状 glyph；text-gen 维持逐行交替）
   fams.forEach((f,i)=>{
     const y=yrow(i), h=RH(f);
-    if(i%2===0) svg.appendChild(el('rect',{x:L-6,y:bandTop(i)+1,width:W-L-R+12,height:h-2,fill:'var(--grid)',opacity:.35}));
-    const b=BRANDS[f];
+    const shade = pinAll ? catsPresent.indexOf(keyCat(f))%2===0 : i%2===0;
+    if(shade) svg.appendChild(el('rect',{x:L-6,y:bandTop(i)+1,width:W-L-R+12,height:h-2+(catStart(i)?HDR:0),fill:'var(--grid)',opacity:.35}));
+    if(catStart(i)){   // task 标题行：中文 + 英文名 + 该类别模型数（x 列与家族名/计数对齐）
+      const c0=keyCat(f);
+      const ht=el('text',{x:L-14,y:bandTop(i)+11,'text-anchor':'end',class:'catlab'});
+      ht.textContent=(SHAPEG[c0]||'')+' '+(TASKCN[c0]||c0); svg.appendChild(ht);
+      const he=el('text',{x:L-14,y:bandTop(i)+23,'text-anchor':'end',class:'caten'});
+      he.textContent=TASKEN[c0]||c0; svg.appendChild(he);
+      const hc=el('text',{x:10,y:bandTop(i)+HDR/2+4,class:'famc'});
+      hc.textContent=placed.filter(r=>r.category===c0).length; svg.appendChild(hc);
+    }
+    if(pinAll && i>0 && keyCat(fams[i-1])!==keyCat(f))
+      svg.appendChild(el('line',{x1:L-46,y1:bandTop(i),x2:L+span,y2:bandTop(i),stroke:'var(--axis)','stroke-opacity':.5}));
+    const fam = keyFam(f), b = BRANDS[fam];
     if(b&&b.logo) svg.appendChild(el('image',{href:'logos/'+b.logo,x:L-32,y:y-8,width:16,height:16}));
     const ft=el('text',{x:b&&b.logo?L-40:L-14,y:y+4,'text-anchor':'end',class:'fam'});
-    ft.textContent=FAMNM[f]||famName(f); svg.appendChild(ft);
+    ft.textContent=(pinAll ? (SHAPEG[keyCat(f)]||'')+' ' : '') + (FAMNM[fam]||famName(fam)); svg.appendChild(ft);
     const c=el('text',{x:10,y:y+4,class:'famc'});
-    c.textContent=placed.filter(r=> f==='other' ? !inTop(r) : r.family===f).length; svg.appendChild(c);
+    c.textContent=placed.filter(r=> f==='other' ? !inTop(r) : pinAll ? bandKey(r)===f : r.family===f).length; svg.appendChild(c);
   });
   // baseline (right edge)
   svg.appendChild(el('line',{x1:L+span,y1:T-10,x2:L+span,y2:H-BOT+6,stroke:'var(--axis)'}));
@@ -616,12 +777,12 @@ Promise.all([
   // jitter within family rows: pick the lane whose previous mark is farthest
   // away, taking each mark's actual radius into account (time axis varies)
   const szfOf = r => axis==='time'
-    ? Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)))
-    : 1;
+    ? Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,TK[TK.length-1]))/Math.sqrt(TK[TK.length-1]/10)))
+    : 1;   // 分母随类别尺寸轴走: 文本 3000/10=300, 图像视频 90/10=9
   const byFam={};
-  placed.forEach(r=>{ (byFam[r.family]??=[]).push(r); });
+  placed.forEach(r=>{ (byFam[bandKey(r)]??=[]).push(r); });   // omni：复合键，同家族跨类别各自分组
   const laneAssign = (list, band)=>{
-    const yi = bandIdx(list[0].family);
+    const yi = bandIdx(list[0]);
     const nL = band ? 14 : 3;
     const xs = new Map(list.map(r=>[r, xOf(r)]));
     list.sort((a,b)=>xs.get(a)-xs.get(b));
@@ -636,12 +797,12 @@ Promise.all([
       }
       lastX[lv]=x; lastF[lv]=f;
       r.level=lv; r.dx=x;
-      r.dy = band ? bandTop(yi)+12+lv*24 : yrow(yi) + (lv-1)*11;
+      r.dy = band ? rowTop(yi)+12+lv*24 : yrow(yi) + (lv-1)*11;
     });
   };
   // pinned families: lanes within their own row; the Other band picks lanes
   // globally across all its models so marks from different families stagger
-  Object.entries(byFam).forEach(([fam,list])=>{ if(TOP.has(fam)) laneAssign(list, false); });
+  Object.entries(byFam).forEach(([fam,list])=>{ if(famTop(keyFam(fam))) laneAssign(list, false); });
   const bandModels = placed.filter(r=>!inTop(r));
   if(bandModels.length) laneAssign(bandModels, true);
 
@@ -655,7 +816,7 @@ Promise.all([
     // on the time axis, mark AREA is proportional to total params (sqrt scaling)
     const szf = szfOf(r);
     // one shape for all models (MoE is told apart by the -AxxB in its name)
-    const m=el('circle',{cx:r.dx,cy:r.dy,r:(r.hl ? 7.5 : 6)*szf,fill,stroke:'var(--surface-1)','stroke-width':2});
+    const m=marker(r,r.dx,r.dy,(r.hl ? 7.5 : 6)*szf,{fill,stroke:'var(--surface-1)','stroke-width':2});
     // config 缺失：保住家族色（整圈降透明度会让同家族颜色看起来不一致），改虚线描边标记
     if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
       m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
@@ -675,9 +836,9 @@ Promise.all([
   // 全局两遍贪心：先放全部 hl（新→旧），再放全部普通标签（新→旧）。
   // 旧版外层按家族分组，hl 优先只在家族内生效——后处理家族的 hl 会压过先处理家族的普通标签
   // （2026Q4 右缘挤在一起时实测重叠 2 对）。glorysdj 2026-12-12 "全员标注零重叠"修复。
-  const items = placed.map(r=>({r, name: fullName(r), fi: bandIdx(r.family)}));
+  const items = placed.map(r=>({r, name: fullName(r), fi: bandIdx(r)}));
   const marksCache = {};
-  const marksOf = fi => marksCache[fi] ??= placed.filter(m0=>bandIdx(m0.family)===fi)
+  const marksOf = fi => marksCache[fi] ??= placed.filter(m0=>bandIdx(m0)===fi)
                          .map(m0=>({x:m0.dx, y:m0.dy, mr:m0.mr||7.5, self:m0}));
   const byDate = (a,b)=>(b.r.date||'').localeCompare(a.date||'');
   [items.filter(o=>o.r.hl).sort(byDate), items.filter(o=>!o.r.hl).sort(byDate)]
@@ -705,7 +866,7 @@ Promise.all([
             if(c.anchor==='start' && c.x + w > rightEdge + 14) return false;
             if(c.anchor==='end'   && c.x - w < L - 60) return false;
             const [x0,y0,x1,y1] = rectOf(c);
-            if(y0 < bandTop(fi) - 4 || y1 > bandTop(fi) + RH(fams[fi]) + 6) return false;
+            if(y0 < rowTop(fi) - 4 || y1 > rowTop(fi) + RH(fams[fi]) + 6) return false;
             return !placedRects.some(q=>q[2]>x0-4 && q[0]<x1+4 && q[3]>y0-2 && q[1]<y1+2);
           };
           const marksClear = c => {
@@ -744,7 +905,7 @@ Promise.all([
                 const c={x:cx, y:dy+oy+3.5, anchor};
                 const [bx0,by0,bx1,by1] = rectOf(c);
                 if(bx0 < L-60 || bx1 > rightEdge+14) continue;
-                if(by0 < bandTop(fi)-4 || by1 > bandTop(fi)+RH(fams[fi])+6) continue;
+                if(by0 < rowTop(fi)-4 || by1 > rowTop(fi)+RH(fams[fi])+6) continue;
                 if(placedRects.some(q=>q[2]>bx0-4 && q[0]<bx1+4 && q[3]>by0-2 && q[1]<by1+2)) continue;
                 best = c; break;
               }
@@ -752,14 +913,15 @@ Promise.all([
             }
             if(!best){
               // 带内塞不下（窄容器保底 1600 时会发生）：允许纵向逃出家族带，仍彼此避让
-              scan: for(const oy of [0,-13,13,-26,26,-39,39,-52,52,-65,65,-78,78,-91,91,-104,104,-117,117,-130,130])
-                for(const sx of [10,28,50,75,100,130])
+              // （2026-12-16 修：原先避让条件误写成 q[1]>by1+2，等于几乎不避让；并加宽搜索场）
+              scan: for(const oy of [0,-13,13,-26,26,-39,39,-52,52,-65,65,-78,78,-91,91,-104,104,-117,117,-130,130,-143,143,-156,156])
+                for(const sx of [10,28,50,75,100,130,170,210,260,320])
                   for(const [ox,anchor] of [[sx,'start'],[-sx,'end']]){
                     const c={x:dx+ox, y:dy+oy+3.5, anchor};
                     const [bx0,by0,bx1,by1]=rectOf(c);
                     if(bx0 < L-60 || bx1 > rightEdge+14) continue;
                     if(by0 < T+2 || by1 > H-BOT+10) continue;
-                    if(placedRects.some(q=>q[2]>bx0-4 && q[0]<bx1+4 && q[3]>by0-2 && q[1]>by1+2)) continue;
+                    if(placedRects.some(q=>q[2]>bx0-4 && q[0]<bx1+4 && q[3]>by0-2 && q[1]<by1+2)) continue;
                     best = c; break scan;
                   }
             }
@@ -843,13 +1005,21 @@ Promise.all([
     const svg=document.getElementById('chart-score');
     svg.innerHTML='';
     const scored = placed.filter(r=>elo(r));
-    document.getElementById('cap-score').textContent =
-      `性能谱 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
-      `图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致） · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
     const L2=170, R=30, T=20, B=44, HH=420;   // L2=170: 与时间谱 x 起点对齐，四图同宽
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    if(!scored.length){
+      // 只有 text-gen 会走到这（omni 模式两段整体隐藏、不画）：同宽同高占位，图对齐不破
+      document.getElementById('cap-score').textContent = '性能谱 · llm-stats Elo 数据缺失（perf.json 为空）';
+      const t=el('text',{x:L2+spanT/2,y:T+HH/2,'text-anchor':'middle',class:'fam'});
+      t.textContent = '暂无 Elo 数据';
+      svg.appendChild(t);
+      return;
+    }
+    document.getElementById('cap-score').textContent =
+      `性能谱 · 纵轴 = llm-stats 推理 Elo（reasoning 类别，缺失用 general，mu ± 95% CI）· 横轴 = 发布时间 · ` +
+      `图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致） · 已收录 ${scored.length}/${placed.length}（其余暂无分数）`;
     const mus=scored.map(r=>elo(r).mu);
     const yMin=Math.floor(Math.min(...mus)-3), yMax=Math.ceil(Math.max(...mus)+3);
     const yOf=s=> T + (yMax-s)/(yMax-yMin)*HH;
@@ -867,7 +1037,8 @@ Promise.all([
       const t=el('text',{x,y:T+HH+22,'text-anchor':'middle',class:'tick'});
       t.textContent=lab; svg.appendChild(t);
     });
-    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)));
+    const TMAX = cat==='text-gen' ? 3000 : 90;   // 分母随类别尺寸轴走，小模型圆不至于缩成点
+    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,TMAX))/Math.sqrt(TMAX/10)));
     const spots=[];
     [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || elo(b).mu-elo(a).mu)
       .forEach(r=>{
@@ -890,7 +1061,7 @@ Promise.all([
     [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
       const fill=fillFor(r.family,'score');
       const f=szf(r);
-      const m=el('circle',{cx:r.sx,cy:r.sy,r:(r.hl?7.5:6)*f,fill,
+      const m=marker(r,r.sx,r.sy,(r.hl?7.5:6)*f,{fill,
         stroke:'var(--surface-1)','stroke-width':2});
       if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
         m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
@@ -914,15 +1085,23 @@ Promise.all([
     svg.innerHTML='';
     const scored = placed.filter(r=>AA[r.key] && AA[r.key].idx!=null);
     const dA = stamp(A.data, A.lm);
-    document.getElementById('cap-aa').textContent =
-      `AA 性能谱 · 纵轴 = Artificial Analysis 智能指数（默认 effort，细灰线 = 最低 effort）· 横轴 = 发布时间 · ` +
-      `图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致） · 已收录 ${scored.length}/${placed.length}（其余 AA 未评测）` +
-      (A.data ? ` · AA 数据 ${dA?bj(dA):'?'}（${A.data.by||''}）` : '');
-    if(!scored.length) return;   // aa.json 缺失/为空：留标题，不画空图
     const L2=170, R=30, T=20, B=44, HH=420;   // L2=170: 与时间谱 x 起点对齐，四图同宽
     const W=L2+spanT+R, H=T+HH+B;
     svg.setAttribute('width',W); svg.setAttribute('height',H);
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    if(!scored.length){   // aa.json 缺失/为空（omni 模式两段整体隐藏、不画）：留标题 + 同宽同高占位
+      document.getElementById('cap-aa').textContent =
+        'AA 性能谱 · Artificial Analysis 数据缺失（aa.json 为空）' +
+        (A.data ? `（AA 数据 ${dA?bj(dA):'?'} · ${A.data.by||''}）` : '');
+      const t=el('text',{x:L2+spanT/2,y:T+HH/2,'text-anchor':'middle',class:'fam'});
+      t.textContent = '暂无 AA 智能指数';
+      svg.appendChild(t);
+      return;
+    }
+    document.getElementById('cap-aa').textContent =
+      `AA 性能谱 · 纵轴 = Artificial Analysis 智能指数（默认 effort，细灰线 = 最低 effort）· 横轴 = 发布时间 · ` +
+      `图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致） · 已收录 ${scored.length}/${placed.length}（其余 AA 未评测）` +
+      (A.data ? ` · AA 数据 ${dA?bj(dA):'?'}（${A.data.by||''}）` : '');
     const mus=scored.map(r=>AA[r.key].idx);
     const yMin=Math.floor(Math.min(...mus)-3), yMax=Math.ceil(Math.max(...mus)+3);
     const yOf=s=> T + (yMax-s)/(yMax-yMin)*HH;
@@ -941,7 +1120,8 @@ Promise.all([
       const t=el('text',{x,y:T+HH+22,'text-anchor':'middle',class:'tick'});
       t.textContent=lab; svg.appendChild(t);
     });
-    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,3000))/Math.sqrt(300)));
+    const TMAX = cat==='text-gen' ? 3000 : 90;   // 分母随类别尺寸轴走，小模型圆不至于缩成点
+    const szf=r=>Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,TMAX))/Math.sqrt(TMAX/10)));
     const spots=[];
     [...scored].sort((a,b)=>xTimeAt(a,L2)-xTimeAt(b,L2) || AA[b.key].idx-AA[a.key].idx)
       .forEach(r=>{
@@ -965,7 +1145,7 @@ Promise.all([
     [...scored].sort((a,b)=>(a.hl?1:0)-(b.hl?1:0)).forEach(r=>{
       const fill=fillFor(r.family,'aa');
       const f=szf(r);
-      const m=el('circle',{cx:r.ax,cy:r.ay,r:(r.hl?7.5:6)*f,fill,
+      const m=marker(r,r.ax,r.ay,(r.hl?7.5:6)*f,{fill,
         stroke:'var(--surface-1)','stroke-width':2});
       if(!r.hasConfig){ m.setAttribute('stroke','var(--text-secondary)');
         m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
@@ -993,6 +1173,18 @@ Promise.all([
     render(m);
   }
   bD.onclick=()=>setMode('date'); bP.onclick=()=>setMode('pop');
+  // 类别切换：text-gen 与 omni-gen 两键（glorysdj 2026-12-16："除了text-gen以外的都是omni-gen，放在一起"）——换行集后四图整体重画
+  const CATBTNS={'c-text':'text-gen','c-omni':'omni'};
+  function setCat(c){
+    if(cat===c) return;
+    cat = c;
+    for(const [id,v] of Object.entries(CATBTNS))
+      document.getElementById(id).classList.toggle('on', v===c);
+    applyCat();
+    render(mode);
+  }
+  for(const [id,v] of Object.entries(CATBTNS))
+    document.getElementById(id).onclick=()=>setCat(v);
   setMode(location.hash==='#pop' ? 'pop' : 'date');
   // 容器宽度变了 → 重算 seg 重画整图（防抖 200ms；render 内部先 setSeg）
   let rzT; addEventListener('resize',()=>{ clearTimeout(rzT); rzT=setTimeout(()=>render(mode),200); });
@@ -2341,15 +2533,17 @@ side(); ctl(); flow(); upd();
 // ---- tab switching ----
 const tc=document.getElementById('tab-charts'), tf=document.getElementById('tab-forward');
 const tfr=document.getElementById('tab-frames');
+const tga=document.getElementById('tab-agents');
 const tfa=document.getElementById('tab-analysis');
 const b1=document.getElementById('tb-charts'), b2=document.getElementById('tb-forward');
-const b3=document.getElementById('tb-frames'), b4=document.getElementById('tb-analysis');
+const b3=document.getElementById('tb-frames'), b5=document.getElementById('tb-agents'), b4=document.getElementById('tb-analysis');
 const setTab=w=>{tc.hidden=w!=='charts'; tf.hidden=w!=='forward'; tfr.hidden=w!=='frames';
-  tfa.hidden=w!=='analysis';
+  tga.hidden=w!=='agents'; tfa.hidden=w!=='analysis';
   b1.classList.toggle('on',w==='charts'); b2.classList.toggle('on',w==='forward');
-  b3.classList.toggle('on',w==='frames'); b4.classList.toggle('on',w==='analysis');};
+  b3.classList.toggle('on',w==='frames'); b5.classList.toggle('on',w==='agents');
+  b4.classList.toggle('on',w==='analysis');};
 b1.onclick=()=>setTab('charts'); b2.onclick=()=>setTab('forward');
-b3.onclick=()=>setTab('frames'); b4.onclick=()=>setTab('analysis');
+b3.onclick=()=>setTab('frames'); b5.onclick=()=>setTab('agents'); b4.onclick=()=>setTab('analysis');
 const lb=document.createElement('div'); lb.id='fw-lb'; lb.innerHTML='<img alt="放大图">';
 document.body.appendChild(lb);
 const lbImg=lb.querySelector('img');
@@ -2371,11 +2565,12 @@ document.getElementById('fw-side').addEventListener('click',e=>{
 });
 if(location.hash==='#forward') setTab('forward');
 if(location.hash==='#frames') setTab('frames');
+if(location.hash==='#agents') setTab('agents');
 if(location.hash==='#analysis') setTab('analysis');
 })();
 </script>
 <script>
-/* ============ Tab 3 · 框架图：GitHub stars × 时间（data/frames.json）============
+/* ============ Tab 3 · 推理框架图：GitHub stars × 时间（data/frames.json）============
    固定色系 14 槽，固定顺序不轮换。前三色（蓝/橙/紫）经 dataviz 校验器明暗双模式
    通过（CVD ΔE≥23）；系列多到 14 后两两 CVD 分离无法保证 ≥8，沿用谱系图同款兜底：
    线尾直接标注 + 图例点击过滤 + 表格视图。
@@ -2650,7 +2845,7 @@ repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 
 // ---- geometry: x 轴照谱系图坐标 —— 2026 以前按年分段，2026 按季度分段 ----
 // 宽度自适应（glorysdj 2026-12-12）：segT = (容器宽 − L − R)/7，与 Tab1 同一公式，
 // 与谱系图永远同宽：动态公式 + 同一保底总宽 1720（两边 L+R 不同也同宽），不再有"固定常数要两处同步"的坑（已知坑 6 已消）。
-// 框架图保留右侧纵坐标（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）；窗口比 1720 窄走 .framewrap 横向滚动。
+// 推理框架图保留右侧纵坐标（glorysdj 2026-12-12："框架图保留此修改，谱系图放弃"）；窗口比 1720 窄走 .framewrap 横向滚动。
 const L=50, R=270, T=18, BOT=34;
 // R=270 = 右侧纵坐标刻度列（~40）+「名字 + 当前 stars」列；曲线都在"今天"收尾，右侧留足
 // yr0 下限钉 2023：与 Tab1 谱系图同窗（那里写死 2023），保证年段恒 7、seg=(max(1720,avail)−L−R)/7、六图同宽。
@@ -2853,7 +3048,7 @@ let rzT2; addEventListener('resize',()=>{ clearTimeout(rzT2); rzT2=setTimeout(()
 // ---- hover 联动：表格行 / chip / 线尾标签 → 三张图只突出这条曲线 ----
 function setHl(i){
   cBig.setHl(i); cMid.setHl(i); cSmall.setHl(i);
-  document.querySelectorAll('.frchip').forEach(b=>b.classList.toggle('hl', i!==null && b.dataset.i===String(i)));
+  document.querySelectorAll('#tab-frames .frchip').forEach(b=>b.classList.toggle('hl', i!==null && b.dataset.i===String(i)));
   document.querySelectorAll('#ftable tr[data-i]').forEach(tr=>tr.classList.toggle('hl', i!==null && tr.dataset.i===String(i)));
 }
 onLabelHover = setHl;
@@ -2935,6 +3130,88 @@ function renderTable(){
 // 就地排序会让它们错位（曾出现 hover Basalt 高亮 Kern、点掉 Basalt 却隐掉别的曲线）。
 // 表格要按 ⭐ 降序，用 renderTable 里的 repos.slice().sort()。
 renderTable();
+
+// ---- insights：流行思路 + 值得关注（glorysdj 2026-12-15 要求加）----
+// 诚实口径：卡片结论不凭记忆——每条正则打在 frames_meta.json 的明文栏上（blob = hardware+core_design / hw = 只看 hardware），
+// 命中数页内实时算（随每日 CI 刷新不腐）；例证仓必须同样命中该正则，不命中自动不显示。
+// 值得关注榜 = frames.json 全仓按 g30()（近30天涨星，与小图门槛 FAST30 同一函数）降序 top10，排除手动系列；
+// 理由列直接引 meta 核心设计栏第一句，不另编。
+const INS_FAMS = {nvidia:/cuda|nvidia|geforce|tesla|jetson|h100|h200|a100|blackwell|rtx/i,
+  amd:/rocm|vulkan|gfx|amd|radeon|instinct/i, intel:/arc|xeon|openvino|sycl|intel|oneapi|gaudi/i,
+  apple:/\bmlx\b|metal|\bane\b|apple|mps|coreml|\bnax\b/i, cpu:/\bcpu\b/i, npu:/\bnpu\b/i,
+  mobile:/android|ios|端侧|手机/i};
+const INS_TRENDS = [
+ {t:'FP4/FP8 低精度 × Blackwell / DGX Spark', pat:/nvfp4|mxfp4|\bfp8\b|fp4|blackwell|sm_?121a|sm_?120|dgx spark|b200|rtx 50|5090/i,
+  d:'RTX 50 系 / Blackwell / sm_121a / DGX Spark 被写进硬件栏当第一目标，NVFP4/MXFP4/FP8 直接烧进 kernel：单张 5090 跑 27B 单流、Spark 跑 54B 全栈这类单机配置在明文里常见。',
+  ex:['flux-engine','BARE','AtlasInf','TokenRush','Squid5090','Tela','RAD']},
+ {t:'Apple Silicon 原生（MLX / Metal / ANE / NAX）', pat:/\bmlx\b|metal|\bane\b|apple|mps|coreml|\bnax\b/i, src:'hw',
+  d:'从「能移植」变成「原生」：M 系 / Metal 4 / ANE / M5 Neural Accelerator（NAX）在硬件栏点名，一批引擎只为 Mac 构建。',
+  ex:['rMLX','MTPLX','oMLX','Rapid-MLX','Cera','PrismMLX','refract','ANE-Infer']},
+ {t:'投机解码标配化（MTP / EAGLE / DFlash / draft）', pat:/speculat|\bmtp\b|eagle|dflash|medusa|draft/i, src:'cd',
+  d:'加速手段收敛到同一族：模型自带 MTP 头、EAGLE-3、DFlash2、draft 链——新引擎的核心设计栏里几乎是标配。',
+  ex:['loopy','flux-engine','BARE','Turing Engine','MTPLX','PrismMLX','TokenRush']},
+ {t:'KV cache：分层 / 压缩 / 复用 / PD 分离', pat:/kv|prefix cache|radix|paged|disaggregation|cache 复用|semantic/i, src:'cd',
+  d:'显存优化的主战场：GPU-DRAM-SSD 分层、量化压缩、prefix/radix 复用、语义复用、PD 分离之间搬 KV。',
+  ex:['LMServe','EasyKV','SemBlend','CrossPool','SplitZip','FlashStates','TokenSpeed']},
+ {t:'小机器跑大模型：流式装载 / SSD / 主机内存', pat:/ssd|offload|流式加载|file-map|swap|低显存|极低显存|小显存|无 gpu|ram 上跑/i,
+  d:'低显存甚至无 GPU 的机器跑大模型：权重逐层流式加载、file-map 到主机内存、MoE 只流式载路由到的专家。',
+  ex:['AirLLM','InferSSD','DwarfStar','Magnitude','TurboFieldfare','lazy-moe','RAD']},
+ {fam:true, t:'一引擎跨多平台（硬件栏点名 ≥3 类）',
+  d:'CUDA 之外，ROCm/Vulkan、Intel（Arc/OpenVINO/SYCL）、Apple、CPU、NPU 被同一引擎在硬件栏逐个点名——异构覆盖是新引擎的默认卖点。',
+  ex:['llama.cpp','Colibri','TensorSharp','VulkanForge','Ember','llmx','Janas']},
+ {t:'OpenAI + Anthropic 双 API 成标配', pat:/openai|anthropic/i,
+  d:'服务端引擎同时提供两家 API 已写进核心设计明文；agent / MCP / 工具调用友好的设计也越来越多。',
+  ex:['flux-engine','memra','caix','ExQServe','llama.cpp','LocalAI','TextGen']},
+ {t:'小众但锋利：单模型 / 单负载特化', pat:/特化|specializ|单模型|专为|专攻/i,
+  d:'数量少但针对性强：为某一个模型或单流负载手写整条 decode kernel，用特化打通用引擎的通用性。',
+  ex:['InklingEngine','qwisp','TokenRush','ANE-Infer','Halogen-Flash','TurboFieldfare']},
+];
+function renderInsights(){
+  const box = document.getElementById('finsight'); if(!box) return;
+  const metas = Object.values(FMETA);
+  const hwf  = m => (Array.isArray(m.hardware)?m.hardware:[m.hardware]).join(' ');
+  const blob = m => hwf(m)+' || '+String(m.core_design||'');
+  const nfam = m => Object.values(INS_FAMS).reduce((n,re)=>n+(re.test(hwf(m))?1:0),0);
+  const urlOf = name => { const r = repos.find(x=>x.short.toLowerCase()===String(name).toLowerCase()); return r? r.url : null; };
+  let html = '<div class="ins-grid">';
+  for(const T of INS_TRENDS){
+    const hit = m => T.fam ? nfam(m)>=3
+                 : T.src==='hw' ? T.pat.test(hwf(m))
+                 : T.src==='cd' ? T.pat.test(String(m.core_design||''))
+                 : T.pat.test(blob(m));
+    const n = metas.filter(hit).length;
+    const ex = (T.ex||[]).filter(e=>{ const m = metas.find(x=>x.short.toLowerCase()===String(e).toLowerCase()); return m && hit(m); });
+    html += `<div class="ins-card"><h4>${esc(T.t)}<span class="ins-n">${n} / ${metas.length} 仓命中</span></h4>`+
+      `<p>${esc(T.d)}</p><div class="ins-ex">`+
+      ex.map(e=>{ const u = urlOf(e); return `<a${u?` href="${u}" target="_blank"`:''}>${esc(e)}</a>`; }).join('')+
+      `</div></div>`;
+  }
+  html += '</div>';
+  const top = repos.filter(r=>!r.user).slice().sort((a,b)=>g30(b)-g30(a)).slice(0,10);
+  html += '<h3 class="frsub">值得关注的框架 · 近 30 天涨星 top10</h3>'+
+    '<table><tr><th>框架</th><th>类别</th><th>当前 ⭐</th><th>近30天 +⭐</th><th>核心设计（meta 明文第一句）</th></tr>'+
+    top.map(r=>{
+      const m = FMETA[r.repo.toLowerCase()];
+      const kind = m&&KIND[m.kind]? `<span class="frkind">${KIND[m.kind]}</span>` : '<span class="fq">?</span>';
+      let cd = m? String(m.core_design||'') : '';
+      cd = cd.split(/[；。]/)[0]; if(cd.length>72) cd = cd.slice(0,72)+'…';
+      const g = g30(r);
+      return `<tr data-i="${repos.indexOf(r)}"><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span><a href="${r.url}" target="_blank">${esc(r.short)}</a></td>`+
+        `<td>${kind}</td><td class="num">${full(r.stars)}</td><td class="num">+${full(g)}</td><td>${cd? esc(cd) : '<span class="fq">?（未明文）</span>'}</td></tr>`;
+    }).join('')+'</table>';
+  const note = document.createElement('div');
+  note.className = 'frnote';
+  note.innerHTML = '趋势卡片 = 正则命中 294 仓 <code>frames_meta.json</code> 明文栏（hardware / core_design）的仓数，页内实时算，随每日刷新变动 · '+
+    '例证 = 同样命中该正则的仓（未命中自动不显示） · 榜单 = <code>frames.json</code> history 按近 30 天涨星排序（与小图门槛同款 g30） · hover 行高亮对应曲线';
+  box.innerHTML = html;
+  box.appendChild(note);
+  const t2 = box.querySelector('table');
+  if(t2){
+    t2.addEventListener('mouseover', ev=>{ const tr = ev.target && ev.target.closest && ev.target.closest('tr[data-i]'); if(tr) setHl(+tr.dataset.i); });
+    t2.addEventListener('mouseleave', ()=>setHl(null));
+  }
+}
+renderInsights();
 
 // ---- star-history SVG → 历史曲线（tooling/gen_frames_data.py 同款逻辑的 JS 移植）----
 const MON = {January:1,February:2,March:3,April:4,May:5,June:6,July:7,
@@ -3110,6 +3387,604 @@ inp.addEventListener('keydown', e=>{ if(e.key==='Enter') addBtn.click(); });
 saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) addRepo(p, true); });
 const qAdd = new URLSearchParams(location.search).get('add');
 if(qAdd){ const p = normRepo(qAdd); if(p) addRepo(p); }
+drawAll();
+})();
+</script>
+<script>
+/* ============ Tab · Agent 框架图：GitHub stars × 时间（data/agents.json）============
+   2026-12-17 新建（glorysdj："接下来新建一个Agent框架图，将github上的agent 框架信息也整理出来"）。
+   机制与推理框架图 tab 同款克隆：固定色系 14+ 槽固定顺序、x 轴共用谱系图坐标、
+   右侧纵坐标 + 线尾直接标注 + 图例过滤 + 表格四栏元数据。档位按 agent 生态的量级重定：
+   ≥100k ⭐ 每 50k / 20k–100k 每 10k / <20k 每 2k；99 仓全量上图（无 <1k 门槛那种过滤）。
+   当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
+(async function(){
+const COL = ['#3f7fc1','#e08214','#6f5fc4','#d94f4f','#3f9d5c','#c9a227','#2fa39a',
+             '#c2579b','#8a6d3b','#b8452e','#5b6ee1','#4fae7f','#7a8f2f','#9a4fd0',
+             '#35b0c9','#8a8f98','#e0a040','#0a6ea8','#a3305c',
+             '#31936f','#c2410c','#e06b6b'];
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t,a={}) => { const n=document.createElementNS(NS,t);
+  for(const k in a) n.setAttribute(k,a[k]); return n; };
+const D = s => Date.parse(s+'T00:00:00Z');
+const full = v => v.toLocaleString('en-US');
+const lab = v => v>=1000 ? (v/1000)+'k' : v;
+const leg = document.getElementById('ag-legend');
+let meta;
+try { meta = await fetch('data/agents.json').then(r=>r.json()); }
+catch(e){ leg.textContent = 'agents.json 未生成：先运行 tooling/gen_agent_data.py'; return; }
+const repos = meta.repos;
+const vis = repos.map(()=>true);
+// 用法八类（2026-12-17 glorysdj 定口径）：kind 只存在 agent_meta.json；形状 = 类别图标，图例/表格/线尾统一
+const KIND = {orchestrate:'编排框架', lowcode:'低代码/平台', coding:'Coding Agent',
+              browser:'Browser Use', computer:'Computer Use', robot:'Robot Use',
+              memory:'记忆层', research:'研究代理'};
+const ASHAPE = {orchestrate:'○', lowcode:'▢', coding:'▲', browser:'◆', computer:'⬠', robot:'✶', memory:'⬡', research:'✦'};
+const kindOff = new Set();          // 形状条上被整类关掉的类别
+// AMETA 稍后异步加载（图先画）；提前声明，早期 yscale 调用踩空表 = 无类别、恒显示
+var AMETA = {}, AMETA_GEN = '';
+const kindOf = r => { const m = AMETA[r.repo.toLowerCase()]; return m ? m.kind : null; };
+const shown = i => vis[i] && !kindOff.has(kindOf(repos[i]));   // kindOf 一律收 repo 对象
+// agent_meta.json 提前取回：形状条计数与 chip 形状都在图例构造时要 kind
+try {
+  const fm = await fetch('data/agent_meta.json').then(r=>r.json());
+  AMETA_GEN = fm.generated || '';
+  fm.meta.forEach(m=>{ AMETA[m.repo.toLowerCase()] = m; });
+} catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
+// 颜色按固定名单映射（缺库/手动增删不串色）；手动系列从名单尾往后取色。
+// ORDER = gen_agent_data.py REPOS 同款顺序、一律小写（2026-12-17 首波 90 仓 + 二波补 5 + 三波补 Skydive 线 4，共 99；追加不重排）。
+const ORDER = ["langchain-ai/langchain","langchain-ai/langgraph","langchain-ai/langgraphjs",
+  "langchain-ai/deepagents","microsoft/autogen","ag2ai/ag2","microsoft/semantic-kernel",
+  "crewaiinc/crewai","foundationagents/metagpt","openbmb/chatdev","openbmb/xagent",
+  "camel-ai/camel","huggingface/smolagents","agentscope-ai/agentscope","openai/swarm",
+  "openai/openai-agents-python","pydantic/pydantic-ai","agno-agi/agno","letta-ai/letta",
+  "microsoft/taskweaver","microsoft/promptflow","julep-ai/julep","firebase/genkit",
+  "vercel/ai","mastra-ai/mastra","voltagent/voltagent","google/adk-python","google/adk-js",
+  "google/adk-java","google/ax","strands-agents/sdk-python","elizaos/eliza",
+  "scisharp/botsharp","agentuniverse-ai/agentuniverse","trpc-group/trpc-agent-go",
+  "agentera/agently","wanxingai/lightagent","agentjido/jido","thousandbirdsinc/chidori",
+  "yomorun/yomo","go-kratos/blades","clacky-ai/openclacky","evalstate/fast-agent",
+  "demondamon/agenticx","shenseanchen/waku-agent","tencentcloudadp/youtu-agent",
+  "google-antigravity/antigravity-sdk-python","kagent-dev/kagent",
+  "langgenius/dify","langflow-ai/langflow","flowiseai/flowise","n8n-io/n8n",
+  "kortix-ai/suna","copilotkit/copilotkit","composiohq/composio",
+  "openclaw/openclaw","sst/opencode","deepseek-ai/deepseek-harness","nousresearch/hermes-agent",
+  "google-gemini/gemini-cli","all-hands-ai/openhands","swe-agent/swe-agent","aider-ai/aider",
+  "cline/cline","aaif-goose/goose","ruvnet/ruflo","herdrdev/herdr","kilo-org/kilocode",
+  "codewhale-hq/codewhale","tinyhumansai/openhuman","openinterpreter/openinterpreter",
+  "antonosika/gpt-engineer","yoheinakajima/babyagi","significant-gravitas/autogpt",
+  "reworkd/agentgpt","hkuds/nanobot","zhayujie/cowagent","agentscope-ai/qwenpaw",
+  "browser-use/browser-use","browserbase/stagehand","skyvern-ai/skyvern","jackwener/opencli",
+  "core-mate/opengui","mem0ai/mem0","getzep/graphiti","topoteretes/cognee",
+  "hindsightai/hindsight","assafelovic/gpt-researcher","bytedance/deer-flow","miromindai/miroflow",
+  "bytedance/ui-tars","bytedance/ui-tars-desktop","x-plug/mobileagent","huggingface/lerobot","physical-intelligence/openpi",
+  "walidboulanouar/freefall","anil-matcha/open-skydive","saadkamal/opensky","lymvista/deskdive"];
+let manualCi = ORDER.length;
+repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
+
+// ---- geometry: x 轴照谱系图坐标 —— 2026 以前按年分段，2026 按季度分段（与推理框架图同公式同保底宽）----
+const L=50, R=270, T=18, BOT=34;
+// yr0 下限钉 2023：与 Tab1/Tab3 同窗保证段数恒 7、三图同宽；2022 年建库的（LangChain 2022-10）左段由 clipPath 裁掉
+const yr0 = Math.max(2023, Math.min(2025, new Date(Math.min(...repos.map(r=>D(r.created)))).getUTCFullYear()));
+let segT, segQ, spanX;
+function setSeg(){
+  segT = segQ = (Math.max(1720, hangshiAvail()) - L - R)/7;
+  spanX = (2026-yr0)*segT + 4*segQ;
+}
+setSeg();
+const x = t => {
+  const yy = new Date(t).getUTCFullYear();
+  if(yy < 2026){ const a=D(yy+'-01-01'), b=D((yy+1)+'-01-01');
+    return L + (yy-yr0)*segT + (t-a)/(b-a)*segT; }
+  const a=D('2026-01-01'), b=D('2027-01-01');
+  return L + (2026-yr0)*segT + Math.max(0,Math.min(1,(t-a)/(b-a)))*4*segQ;
+};
+const tOf = px => {
+  const s = px - L, yearly = (2026-yr0)*segT;
+  if(s < yearly){ const yy = yr0 + Math.floor(s/segT);
+    const a=D(yy+'-01-01'), b=D((yy+1)+'-01-01');
+    return a + (s-(yy-yr0)*segT)/segT*(b-a); }
+  const a=D('2026-01-01'), b=D('2027-01-01');
+  return a + Math.min(1,(s-yearly)/(4*segQ))*(b-a);
+};
+// ---- 拆三张图：≥100k ⭐ 每 50k 一档 / 20k–100k ⭐ 每 10k 一档 / <20k ⭐ 每 2k 一档（agent 生态量级比推理框架大一档，档位重定）----
+const HB=58;
+function xGrid(svg, plotH){
+  for(let yy=yr0; yy<=2025; yy++){
+    const gx = x(D(yy+'-01-01'));
+    svg.appendChild(el('line',{x1:gx,y1:T-6,x2:gx,y2:T+plotH+6,stroke:'var(--grid)'}));
+    const tx = el('text',{x:gx, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+    tx.textContent = String(yy%100); svg.appendChild(tx);
+  }
+  for(let q=0; q<4; q++){
+    const gx = x(D('2026-'+String(q*3+1).padStart(2,'0')+'-01'));
+    svg.appendChild(el('line',{x1:gx,y1:T-6,x2:gx,y2:T+plotH+6,stroke:'var(--grid)'}));
+    const tx = el('text',{x:gx, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+    tx.textContent = '26Q'+(q+1); svg.appendChild(tx);
+  }
+  const gx27 = x(D('2027-01-01'));
+  svg.appendChild(el('line',{x1:gx27,y1:T-6,x2:gx27,y2:T+plotH+6,stroke:'var(--grid)'}));
+  const t27 = el('text',{x:gx27, y:T+plotH+20, 'text-anchor':'middle', class:'tick'});
+  t27.textContent = '27'; svg.appendChild(t27);
+}
+let onLabelHover = null;
+function makeChart(svgId, lo, hi, step){
+  const svg = document.getElementById(svgId);
+  const inG = r => r.stars >= lo && r.stars < hi;
+  const members = () => repos.map((r,i)=>({r,i})).filter(o=>inG(o.r));
+  let top=0, plotH=0, W=0, H=0, stepH=HB;
+  function yscale(){
+    const ms = members();
+    const maxS = ms.length ? Math.max(...ms.map(o=>o.r.stars)) : step;
+    top = 0; while(top <= maxS) top += step;
+    // 线尾标签避让 17px/条：系列多时自动拉高一档高度，保证标签零重叠
+    const nVis = ms.filter(o=>shown(o.i)).length;
+    stepH = Math.max(HB, (nVis*18+12)/(top/step));
+    plotH = top/step*stepH;
+    W = L+spanX+R; H = T+plotH+BOT;
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  }
+  const y = v => { v = Math.max(0, Math.min(v, top));
+    return T + plotH - v/step*stepH; };
+  const cross = el('line',{y1:T,y2:T,stroke:'var(--text-secondary)','stroke-width':1,
+    'stroke-dasharray':'3 3', visibility:'hidden'});
+  let dots = [];
+  function draw(){
+    svg.innerHTML='';
+    cross.setAttribute('y2', T+plotH);
+    xGrid(svg, plotH);
+    for(let v=0; v<=top; v+=step){
+      const gy=y(v);
+      svg.appendChild(el('line',{x1:L,y1:gy,x2:L+spanX,y2:gy,stroke:'var(--grid)'}));
+      const ty = el('text',{x:L-8, y:gy+4, 'text-anchor':'end', class:'tick'});
+      ty.textContent = v? lab(v) : '0'; svg.appendChild(ty);
+      const tyr = el('text',{x:L+spanX+8, y:gy+4, 'text-anchor':'start', class:'tick'});   // 右侧纵坐标镜像
+      tyr.textContent = v? lab(v) : '0'; svg.appendChild(tyr);
+    }
+    svg.appendChild(el('line',{x1:L,y1:T+plotH,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));
+    svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:T+plotH,stroke:'var(--axis)'}));
+    svg.appendChild(el('line',{x1:L+spanX,y1:T,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));   // 右轴
+    dots = [];
+    // 绘图区裁剪：2023 前创建的仓曲线左段不越过 y 轴画到刻度列上
+    const defs = el('defs');
+    const cp = el('clipPath',{id:svgId+'-clip'});
+    cp.appendChild(el('rect',{x:L, y:T, width:spanX, height:plotH}));
+    defs.appendChild(cp); svg.appendChild(defs);
+    members().forEach(({r,i})=>{
+      if(!shown(i)) return;
+      const c = COL[r.ci%COL.length];
+      const d = r.history.map((p,j)=>(j?'L':'M')+x(D(p[0])).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+      const attrs = {d, fill:'none', stroke:c, 'stroke-width':2,
+        'stroke-linejoin':'round','stroke-linecap':'round',
+        'clip-path':`url(#${svgId}-clip)`};
+      if(r.user) attrs['stroke-dasharray'] = '7 4';
+      attrs['data-s'] = i;
+      svg.appendChild(el('path',attrs));
+      const last = r.history[r.history.length-1];
+      svg.appendChild(el('circle',{cx:x(D(last[0])), cy:y(last[1]), r:3.5, fill:c,
+        stroke:'var(--surface-1)','stroke-width':2,'data-s':i}));
+      const dt = el('circle',{r:3.5, fill:c, stroke:'var(--surface-1)','stroke-width':2,
+        visibility:'hidden','data-s':i});
+      dots.push({i, el:dt}); svg.appendChild(dt);
+    });
+    // 线尾直接标注：贴着各自端点，间距 18px 不挤（17px 框高会贴碰）；被挪位的用同色引导线连回线端点
+    const ends = members().filter(o=>shown(o.i))
+      .map(o=>({r:o.r,i:o.i,c:COL[o.r.ci%COL.length],y:y(o.r.stars)}))
+      .sort((a,b)=>a.y-b.y);
+    for(let i=1;i<ends.length;i++)
+      if(ends[i].y < ends[i-1].y+18) ends[i].y = ends[i-1].y+18;
+    const bot = T+plotH+7;
+    for(let i=ends.length-1;i>=0;i--){
+      if(i===ends.length-1){ if(ends[i].y > bot) ends[i].y = bot; }
+      else if(ends[i].y > ends[i+1].y-18) ends[i].y = ends[i+1].y-18;
+      if(ends[i].y < T+4) ends[i].y = T+4;
+    }
+    for(let i=1;i<ends.length;i++)   // 顶端钳位可能压缩下方间距：再自下而上补一次（stepH 自适应保证放得下）
+      if(ends[i].y < ends[i-1].y+18) ends[i].y = ends[i-1].y+18;
+    ends.forEach(e=>{
+      const ye = y(e.r.stars);
+      const xe = x(D(e.r.history[e.r.history.length-1][0]));
+      const xl = L+spanX+56;
+      if(Math.abs(e.y - ye) > 4)
+        svg.appendChild(el('line',{x1:xe+3, y1:ye, x2:xl-4, y2:e.y, stroke:e.c,
+          'stroke-width':1.2, opacity:.8,'data-s':e.i}));
+      const t1 = el('text',{x:xl, y:e.y+4, class:'flab', 'font-size':'11.5px','data-s':e.i});
+      t1.textContent = (ASHAPE[kindOf(e.r)]||'') + e.r.short;
+      const tv = el('tspan',{class:'flab2', dx:4});
+      tv.textContent = full(e.r.stars);
+      t1.appendChild(tv); svg.appendChild(t1);
+    });
+    svg.appendChild(cross);
+    applyHl();
+  }
+  let hl = null;
+  function applyHl(){
+    svg.classList.toggle('hl-on', hl!==null);
+    svg.querySelectorAll('[data-s]').forEach(n=>
+      n.classList.toggle('hl', hl!==null && n.getAttribute('data-s')===String(hl)));
+  }
+  svg.addEventListener('mousemove', ev=>{
+    const bb = svg.getBoundingClientRect();
+    const px = (ev.clientX-bb.left)*(W/bb.width);
+    if(px<L || px>L+spanX){ hide(); return; }
+    const t = tOf(px);
+    const day = new Date(t).toISOString().slice(0,10);
+    cross.setAttribute('x1',px); cross.setAttribute('x2',px);
+    cross.setAttribute('visibility','visible');
+    dots.forEach(d=>{
+      d.el.setAttribute('cx',px); d.el.setAttribute('cy',y(starsAt(repos[d.i].history,t)));
+      d.el.setAttribute('visibility','visible');
+    });
+    const rows = members().map(o=>({r:o.r,s:starsAt(o.r.history,t)}))
+      .filter(o=>shown(o.i)).sort((a,b)=>b.s-a.s);
+    tip.innerHTML = '<b>'+day+'</b>' + rows.map(o=>
+      `<div class="row"><span class="mark dot" style="width:10px;height:10px;background:${COL[o.r.ci%COL.length]}"></span>${ASHAPE[kindOf(o.r)]||''} ${o.r.short} ≈ ${full(Math.round(o.s/10)*10)} ⭐</div>`).join('');
+    tip.style.display='block';
+    tip.style.left = Math.min(ev.clientX+14, innerWidth-260)+'px';
+    tip.style.top = Math.min(ev.clientY+14, innerHeight-320)+'px';
+  });
+  svg.addEventListener('mouseleave', hide);
+  yscale();
+  svg.addEventListener('mouseover', ev=>{
+    if(!onLabelHover) return;
+    const s = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s');
+    onLabelHover((s===null || s===undefined) ? null : +s);
+  });
+  return { yscale, draw,
+    setHl(v){ hl = v; applyHl(); },
+    hide(){ cross.setAttribute('visibility','hidden');
+      dots.forEach(d=>d.el.setAttribute('visibility','hidden')); } };
+}
+const cBig = makeChart('chart-agents-big', 100000, Infinity, 50000);
+const cMid = makeChart('chart-agents-mid', 20000, 100000, 10000);
+const cSmall = makeChart('chart-agents-small', 0, 20000, 2000);
+function drawAll(){ cBig.yscale(); cMid.yscale(); cSmall.yscale(); cBig.draw(); cMid.draw(); cSmall.draw(); }
+let rzT3; addEventListener('resize',()=>{ clearTimeout(rzT3); rzT3=setTimeout(()=>{ setSeg(); drawAll(); },200); });
+
+// ---- hover 联动：表格行 / chip / 线尾标签 → 三张图只突出这条曲线 ----
+function setHl(i){
+  cBig.setHl(i); cMid.setHl(i); cSmall.setHl(i);
+  document.querySelectorAll('#tab-agents .frchip').forEach(b=>b.classList.toggle('hl', i!==null && b.dataset.i===String(i)));
+  document.querySelectorAll('#atable tr[data-i]').forEach(tr=>tr.classList.toggle('hl', i!==null && tr.dataset.i===String(i)));
+}
+onLabelHover = setHl;
+
+// ---- legend chips: 点击过滤（99 仓全量上图，chip 全给；形状 = 用法类别）----
+const note = document.createElement('span');
+note.textContent = '点图例过滤 · 当前值 = GitHub API 精确 · 历史 = Wayback 快照 + star-history 重建（中间点 ≈）· 手动添加存本浏览器 · 刷新于 '+meta.generated.slice(0,10);
+leg.innerHTML=''; leg.appendChild(note);
+function makeChip(i){
+  const r = repos[i];
+  const b = document.createElement('button');
+  b.className = 'frchip'+(r.user?' user':'');
+  const kk = kindOf(r);
+  b.innerHTML = `<span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span>${kk?`<span class="ags">${ASHAPE[kk]}</span>`:''}${r.short} ${full(r.stars)}`;
+  b.dataset.i = i;
+  b.onclick = ()=>{ vis[i] = !vis[i]; b.classList.toggle('off', !shown(i)); hide(); drawAll(); };
+  b.onmouseenter = ()=>setHl(i);
+  b.onmouseleave = ()=>setHl(null);
+  leg.insertBefore(b, note);
+}
+repos.forEach((r,i)=>makeChip(i));
+
+// ---- hover: crosshair + tooltip（显示中的系列按 stars 降序）----
+const tip = document.getElementById('atip');
+function starsAt(h, t){
+  if(t <= D(h[0][0])) return h[0][1];
+  if(t >= D(h[h.length-1][0])) return h[h.length-1][1];
+  let lo=0, hi=h.length-1;
+  while(hi-lo>1){ const m=(lo+hi)>>1; (D(h[m][0])<=t)?lo=m:hi=m; }
+  const t0=D(h[lo][0]), t1=D(h[hi][0]);
+  return h[lo][1] + (t-t0)/(t1-t0)*(h[hi][1]-h[lo][1]);
+}
+function hide(){ tip.style.display='none'; cBig.hide(); cMid.hide(); cSmall.hide(); }
+const g30 = r => r.stars - starsAt(r.history, D(r.history[r.history.length-1][0]) - 30*864e5);
+
+// ---- 形状条：8 个用法类别 = 图例按钮（仓数降序），点一类 = 三张图整类显隐（表格不受影响）----
+const shbar = document.getElementById('ag-shapebar');
+const shnote = document.createElement('span');
+shnote.textContent = '形状 = 用法类别 · 点类别 = 三张图整类开关 · 数字 = 该类仓数 ·';
+shbar.appendChild(shnote);
+Object.keys(KIND).sort((a,b)=>repos.filter(r=>kindOf(r)===b).length-repos.filter(r=>kindOf(r)===a).length).forEach(k=>{
+  const n = repos.filter(r=>kindOf(r)===k).length;
+  const b = document.createElement('button');
+  b.className = 'frchip';
+  b.innerHTML = `<span class="ags">${ASHAPE[k]}</span>${KIND[k]} ${n}`;
+  b.onclick = ()=>{ kindOff.has(k) ? kindOff.delete(k) : kindOff.add(k);
+    b.classList.toggle('off', kindOff.has(k));
+    document.querySelectorAll('#ag-legend .frchip[data-i]').forEach(cb=>cb.classList.toggle('off', !shown(+cb.dataset.i)));
+    hide(); drawAll(); };
+  shbar.appendChild(b);
+});
+
+// ---- 表格视图：当前 ⭐ + 四栏元数据（data/agent_meta.json，手工采集自各仓 README 明文）----
+/* meta 已在图例前取回 */
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cell = v => {
+  const parts = (Array.isArray(v) ? v : [v]).map(x=>String(x));
+  if(parts.length===1 && (parts[0]==='?'||parts[0]==='')) return '<span class="fq">?</span>';
+  return parts.map(p=> p==='?' ? '<span class="fq">?（未明文）</span>' : esc(p))
+              .join('<span class="fq"> · </span>');
+};
+function renderTable(){
+  const box = document.getElementById('atable'); box.innerHTML='';
+  const t = document.createElement('table');
+  t.innerHTML = '<tr><th>Agent 框架</th><th>类别</th><th>创建</th><th>当前 ⭐</th>'+
+    '<th>语言</th><th>来源</th><th>兼容模型</th><th>核心设计</th></tr>' +
+    repos.slice().sort((a,b)=>b.stars-a.stars).map(r=>{
+      const m = AMETA[r.repo.toLowerCase()];
+      const kind = m && KIND[m.kind] ? `<span class="frkind">${KIND[m.kind]}</span>` : '<span class="fq">?</span>';
+      const kk = kindOf(r);
+      return `<tr data-i="${repos.indexOf(r)}"><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span>${kk?`<span class="ags">${ASHAPE[kk]}</span>`:''}<a href="${r.url}" target="_blank">${esc(r.short)}</a>${r.user?'（手动）':''}</td>`+
+        `<td>${kind}</td><td class="num">${r.created}</td><td class="num">${full(r.stars)}</td>`+
+        `<td>${cell(m?m.language:'?')}</td><td>${cell(m?m.origin:'?')}</td>`+
+        `<td>${cell(m?m.models:'?')}</td><td>${cell(m?m.core_design:'?')}</td></tr>`;
+    }).join('');
+  box.appendChild(t);
+  t.addEventListener('mouseover', ev=>{
+    const tr = ev.target && ev.target.closest && ev.target.closest('tr[data-i]');
+    if(tr) setHl(+tr.dataset.i);
+  });
+  t.addEventListener('mouseleave', ()=>setHl(null));
+  const note = document.createElement('div');
+  note.className = 'frnote';
+  note.innerHTML = '四栏只取各仓 README 明文，<span class="fq">?</span> = 未明文 · 原文引证见 <code>web/data/agent_meta.json</code> 的 evidence（抓取于 '+
+    (AMETA_GEN? AMETA_GEN.slice(0,10) : '未生成')+'）· 按当前 ⭐ 降序 · hover 行或 chip 高亮对应曲线';
+  box.appendChild(note);
+}
+renderTable();
+
+// ---- insights：流行思路 + 值得关注（与推理框架图同款口径）----
+// 诚实口径：卡片结论不凭记忆——每条正则打在 agent_meta.json 的明文栏上（blob = models+core_design / md = 只看 models / cd = 只看 core_design），
+// 命中数页内实时算（随每日 CI 刷新不腐）；例证仓必须同样命中该正则，不命中自动不显示。
+// 值得关注榜 = agents.json 全仓按 g30()（近30天涨星）降序 top10，排除手动系列；理由列直接引 meta 核心设计栏第一句。
+const INS_TRENDS = [
+ {t:'MCP / 工具调用生态', pat:/\bmcp\b|tool call|tool use|function call|工具调用/i,
+  d:'MCP 与 function/tool calling 写进核心设计与兼容栏：接现成工具服务器、把任意 API 变成 agent 动作，已是新框架的默认入口。',
+  ex:['LangChain','Composio','Agno','Google ADK','OpenHands','CrewAI']},
+ {t:'多智能体协作（角色 / 团队 / 群聊）', pat:/multi-agent|多智能体|agent team|crew|role|群聊|swarm|dev team|software company/i,
+  d:'一个 agent 不够就组一队：软件公司流水线、群聊辩论、角色分工在多个框架的明文里点名，编排层把"协作协议"当一等公民。',
+  ex:['MetaGPT','ChatDev','CAMEL','CrewAI','AutoGen','AG2']},
+ {t:'记忆与状态持久化', pat:/memory|persist|checkpoint|长期记忆|记忆层|state 管理|context 管理/i,
+  d:'跨会话不失忆：向量/图谱记忆、事件溯源状态、checkpoint 恢复写进核心设计；专门的记忆层框架成类。',
+  ex:['Letta','Mem0','LangGraph','Graphiti','Hindsight','Cognee']},
+ {t:'终端 / 编码代理 harness', pat:/terminal|编码|coding agent|\bide\b|\bcli\b|swe|software engineering/i,
+  d:'最大的一族：直接住进终端/编辑器的编码代理——终端 UI、git 权限、上下文管理、自动修 CI 是明文关键词。',
+  ex:['OpenClaw','OpenCode','Cline','Aider','Goose','OpenHands','Gemini CLI']},
+ {t:'浏览器 / computer use 操作', pat:/browser|gui|computer use|网页|web ui|desktop/i,
+  d:'让 agent 用手而不是只有嘴：浏览器自动化 / 屏幕操作被点名，DOM+视觉双通道、失败重试写进核心设计。',
+  ex:['Browser Use','Stagehand','Skyvern','OpenGUI','UI-TARS','UI-TARS Desktop','Mobile-Agent']},
+ {t:'语音+屏幕代理（Skydive 平替潮）', pat:/语音|voice/i,
+  d:'OpenAI Skydive 发布后带火一批语音+屏幕开源平替：planner 每行命令即执行、safety gate 前置、本地 Whisper/Ollama 可全离线、再用 MCP 把屏幕能力接给编码代理；官方 SDK 的 voice 模式也在明文里点名。',
+  ex:['freefall','open-skydive','OpenSky','DeskDive']},
+ {t:'多供应商模型兼容（含本地模型）', pat:/openai|anthropic|claude|gemini|ollama|local model|任意模型|any llm|litellm|provider/i, src:'md',
+  d:'兼容栏普遍点名多家供应商与本地模型（Ollama/vLLM 类）：换模型一行配置，不锁供应商。',
+  ex:['LangChain','PydanticAI','Vercel AI SDK','Agno','Semantic Kernel','ElizaOS']},
+ {t:'低代码 / 可视化搭建', pat:/visual|拖拽|low-code|no-code|workflow ui|节点式|drag/i,
+  d:'不写代码也搭 agent：拖拽画布 / 节点工作流写进明文，编排框架与低代码平台在中间会师。',
+  ex:['Dify','Langflow','Flowise','n8n']},
+ {t:'图 / 状态机式编排（graph · dag）', pat:/\bgraph\b|state machine|\bdag\b|工作流编排|节点编排|checkpointing/i,
+  d:'从链到图：显式状态机、DAG、可回溯 checkpoint 成为编排骨架——可观察、可恢复、可重放比"自由发挥"更被强调。',
+  ex:['LangGraph','LangGraph.js','Mastra','Google ADK','DeepAgents']},
+];
+function renderInsights(){
+  const box = document.getElementById('ainsight'); if(!box) return;
+  const metas = Object.values(AMETA);
+  const mdof = m => (Array.isArray(m.models)?m.models:[m.models]).join(' ');
+  const blob = m => mdof(m)+' || '+String(m.core_design||'');
+  const urlOf = name => { const r = repos.find(x=>x.short.toLowerCase()===String(name).toLowerCase()); return r? r.url : null; };
+  let html = '<div class="ins-grid">';
+  for(const T of INS_TRENDS){
+    const hit = m => T.src==='md' ? T.pat.test(mdof(m))
+                 : T.src==='cd' ? T.pat.test(String(m.core_design||''))
+                 : T.pat.test(blob(m));
+    const n = metas.filter(hit).length;
+    const ex = (T.ex||[]).filter(e=>{ const m = metas.find(x=>x.short.toLowerCase()===String(e).toLowerCase()); return m && hit(m); });
+    html += `<div class="ins-card"><h4>${esc(T.t)}<span class="ins-n">${n} / ${metas.length} 仓命中</span></h4>`+
+      `<p>${esc(T.d)}</p><div class="ins-ex">`+
+      ex.map(e=>{ const u = urlOf(e); return `<a${u?` href="${u}" target="_blank"`:''}>${esc(e)}</a>`; }).join('')+
+      `</div></div>`;
+  }
+  html += '</div>';
+  const top = repos.filter(r=>!r.user).slice().sort((a,b)=>g30(b)-g30(a)).slice(0,10);
+  html += '<h3 class="frsub">值得关注的 Agent 框架 · 近 30 天涨星 top10</h3>'+
+    '<table><tr><th>Agent 框架</th><th>类别</th><th>当前 ⭐</th><th>近30天 +⭐</th><th>核心设计（meta 明文第一句）</th></tr>'+
+    top.map(r=>{
+      const m = AMETA[r.repo.toLowerCase()];
+      const kind = m&&KIND[m.kind]? `<span class="frkind">${KIND[m.kind]}</span>` : '<span class="fq">?</span>';
+      let cd = m? String(m.core_design||'') : '';
+      cd = cd.split(/[；。]/)[0]; if(cd.length>72) cd = cd.slice(0,72)+'…';
+      const g = g30(r);
+      const kk = kindOf(r);
+      return `<tr data-i="${repos.indexOf(r)}"><td><span class="mark dot" style="width:10px;height:10px;background:${COL[r.ci%COL.length]}"></span>${kk?`<span class="ags">${ASHAPE[kk]}</span>`:''}<a href="${r.url}" target="_blank">${esc(r.short)}</a></td>`+
+        `<td>${kind}</td><td class="num">${full(r.stars)}</td><td class="num">+${full(g)}</td><td>${cd? esc(cd) : '<span class="fq">?（未明文）</span>'}</td></tr>`;
+    }).join('')+'</table>';
+  const note = document.createElement('div');
+  note.className = 'frnote';
+  note.innerHTML = '趋势卡片 = 正则命中 99 仓 <code>agent_meta.json</code> 明文栏（models / core_design）的仓数，页内实时算，随每日刷新变动 · '+
+    '例证 = 同样命中该正则的仓（未命中自动不显示） · 榜单 = <code>agents.json</code> history 按近 30 天涨星排序 · hover 行高亮对应曲线';
+  box.innerHTML = html;
+  box.appendChild(note);
+  const t2 = box.querySelector('table');
+  if(t2){
+    t2.addEventListener('mouseover', ev=>{ const tr = ev.target && ev.target.closest && ev.target.closest('tr[data-i]'); if(tr) setHl(+tr.dataset.i); });
+    t2.addEventListener('mouseleave', ()=>setHl(null));
+  }
+}
+renderInsights();
+
+// ---- star-history SVG → 历史曲线（tooling/gen_agent_data.py 同款逻辑的 JS 移植；与推理框架图同一份算法）----
+const MON = {January:1,February:2,March:3,April:4,May:5,June:6,July:7,
+             August:8,September:9,October:10,November:11,December:12};
+const DAY = 86400000;
+function parseStarSvg(svg, created, today, exact){
+  const mk = s => Date.parse(s+'T00:00:00Z');
+  const first = mk(created), end = mk(today), endY = new Date(end).getUTCFullYear();
+  let xticks=[], yticks=[];
+  const TRE = /<text[^>]*transform="translate\(([-\d.]+) ([-\d.]+)\)"[^>]*>([^<]*)<\/text>/g;
+  let m2;
+  while((m2 = TRE.exec(svg))){
+    const x=+m2[1], yy=+m2[2], lb=(m2[3]||'').trim();
+    if(yy>400 && (/^20\d\d$/.test(lb) || lb in MON)) xticks.push([x,lb]);
+    else if(x<=0){
+      const v = !lb ? 0 : lb.endsWith('K') ? Math.round(parseFloat(lb)*1000) : parseInt(lb,10);
+      if(!isNaN(v)) yticks.push([yy,v]);
+    }
+  }
+  if(yticks.length<2) return null;
+  yticks.sort((a,b)=>a[0]-b[0]);
+  const zt = yticks.filter(t2=>t2[1]===0); if(!zt.length) return null;
+  const zero = zt[zt.length-1];
+  const top = yticks.reduce((a,b)=>b[1]>a[1]?b:a); if(top[0]===zero[0]) return null;
+  const stars_of = yy => (zero[0]-yy)*top[1]/(zero[0]-top[0]);
+  const iso = (y,mo) => y+'-'+String(mo).padStart(2,'0')+'-01';
+  let px1,t1,px2,t2;
+  if(xticks.length>=2){
+    let best=null;
+    for(let yr=endY; yr>=new Date(first).getUTCFullYear(); yr--){
+      const pts=[]; let cy=yr, pmo=13, ok=true;
+      for(const [,lb] of xticks){
+        let mo;
+        if(/^20\d\d$/.test(lb)){ cy=+lb; mo=1; }
+        else { mo=MON[lb]; if(pts.length && mo<=pmo) cy++; }
+        if(cy>endY){ ok=false; break; }
+        pts.push(mk(iso(cy,mo))); pmo=mo;
+      }
+      if(!ok || pts.length!==xticks.length) continue;
+      if(pts[0]>=first && pts[pts.length-1]<=end+45*DAY){ best=pts; break; }
+    }
+    if(!best) return null;
+    px1=xticks[0][0]; t1=best[0];
+    px2=xticks[xticks.length-1][0]; t2=best[best.length-1];
+  } else if(xticks.length===1){
+    const [px,lb] = xticks[0];
+    let cands;
+    if(/^20\d\d$/.test(lb)) cands=[mk(lb+'-01-01')];
+    else { cands=[];
+      for(let yr=endY; yr>=new Date(first).getUTCFullYear(); yr--) cands.push(mk(iso(yr,MON[lb]))); }
+    const okc = cands.filter(d=>d>=first&&d<=end);
+    const pick = okc.length ? okc[okc.length-1] : cands.filter(d=>d<=end).pop();
+    if(!pick) return null;
+    px1=px; t1=pick; px2=700; t2=end;
+  } else { px1=0; t1=first; px2=700; t2=end; }
+  if(t2===t1 || px2===px1) return null;
+  const ppd = (px2-px1)/((t2-t1)/DAY);
+  const px_of = d => px1 + ((d-t1)/DAY)*ppd;
+  const ds = [...svg.matchAll(/<path[^>]*\bd="([^"]+)"/g)].map(x=>x[1]);
+  if(!ds.length) return null;
+  const d = ds.reduce((a,b)=>b.length>a.length?b:a);
+  const pts=[]; let cx=0,cy=0,subx=0,suby=0,pcx=0,pcy=0,pcmd='';
+  const steps=12;
+  const cubic=(ax,ay,x1,y1,x2,y2,x,y)=>{ for(let k=1;k<=steps;k++){ const t=k/steps;
+    pts.push([(1-t)**3*ax+3*(1-t)**2*t*x1+3*(1-t)*t*t*x2+t**3*x,
+              (1-t)**3*ay+3*(1-t)**2*t*y1+3*(1-t)*t*t*y2+t**3*y]); } cx=x;cy=y; };
+  const quad=(ax,ay,x1,y1,x,y)=>{ for(let k=1;k<=steps;k++){ const t=k/steps;
+    pts.push([(1-t)**2*ax+2*(1-t)*t*x1+t*t*x, (1-t)**2*ay+2*(1-t)*t*y1+t*t*y]); } cx=x;cy=y; };
+  for(const cm of d.matchAll(/([MmLlHhVvCcSsQqTtAaZz])([^MmLlHhVvCcSsQqTtAaZz]*)/g)){
+    let u = cm[1].toUpperCase();
+    let vals = (cm[2].match(/[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g)||[]).map(Number);
+    while(vals.length){
+      const rel = u!==cm[1]; const oxx = rel?cx:0, oyy = rel?cy:0;
+      const pair = n => vals.slice(0,n).map((v,j)=>v+(j%2?oyy:oxx));
+      if(u==='M'){ cx=oxx+vals[0]; cy=oyy+vals[1]; subx=cx; suby=cy;
+        pts.push([cx,cy]); vals=vals.slice(2); u='L'; continue; }
+      if(u==='L'){ cx=oxx+vals[0]; cy=oyy+vals[1]; pts.push([cx,cy]); vals=vals.slice(2); continue; }
+      if(u==='H'){ cx=oxx+vals[0]; pts.push([cx,cy]); vals=vals.slice(1); continue; }
+      if(u==='V'){ cy=oyy+vals[0]; pts.push([cx,cy]); vals=vals.slice(1); continue; }
+      if(u==='C' && vals.length>=6){ const [x1,y1,x2,y2,x,y]=pair(6);
+        cubic(cx,cy,x1,y1,x2,y2,x,y); pcx=x2; pcy=y2; vals=vals.slice(6); continue; }
+      if(u==='S' && vals.length>=4){ let x1,y1;
+        if(pcmd==='C'||pcmd==='S'){ x1=2*cx-pcx; y1=2*cy-pcy; } else { x1=cx; y1=cy; }
+        const [x2,y2,x,y]=pair(4); cubic(cx,cy,x1,y1,x2,y2,x,y); pcx=x2; pcy=y2; vals=vals.slice(4); continue; }
+      if(u==='Q' && vals.length>=4){ const [x1,y1,x,y]=pair(4);
+        quad(cx,cy,x1,y1,x,y); pcx=x1; pcy=y1; vals=vals.slice(4); continue; }
+      if(u==='T' && vals.length>=2){ let x1,y1;
+        if(pcmd==='Q'||pcmd==='T'){ x1=2*cx-pcx; y1=2*cy-pcy; } else { x1=cx; y1=cy; }
+        const [x,y]=pair(2); quad(cx,cy,x1,y1,x,y); pcx=x1; pcy=y1; vals=vals.slice(2); continue; }
+      if(u==='A' && vals.length>=7){ const x=oxx+vals[5], y=oyy+vals[6];
+        pts.push([x,y]); cx=x; cy=y; vals=vals.slice(7); continue; }
+      if(u==='Z'){ cx=subx; cy=suby; pts.push([cx,cy]); break; }
+      if('CLSQTA'.includes(u)) break;
+      return null;
+    }
+    pcmd = u;
+  }
+  if(pts.length<3) return null;
+  const bk = new Map();
+  for(const [x,y] of pts){ const b=Math.round(x*2)/2;
+    if(!bk.has(b)) bk.set(b,[]); bk.get(b).push(y); }
+  const cxs=[...bk.keys()].sort((a,b)=>a-b);
+  const cys=cxs.map(x=>{ const a=bk.get(x); return a.reduce((p,q)=>p+q,0)/a.length; });
+  const y_at = px => {
+    if(px<cxs[0]||px>cxs[cxs.length-1]) return null;
+    let lo=0, hi=cxs.length-1;
+    while(hi-lo>1){ const mid=(lo+hi)>>1; if(cxs[mid]<=px) lo=mid; else hi=mid; }
+    const tt=(px-cxs[lo])/((cxs[hi]-cxs[lo])||1);
+    return cys[lo]+tt*(cys[hi]-cys[lo]);
+  };
+  const hist=[[created,0]]; let run=0;
+  for(let d0=first+2*DAY; d0<end; d0+=2*DAY){
+    const yy = y_at(px_of(d0)); if(yy==null) continue;
+    const s = Math.max(0, Math.min(stars_of(yy), exact));
+    run = Math.max(run, s);
+    hist.push([new Date(d0).toISOString().slice(0,10), Math.round(run/100)*100]);
+  }
+  if(hist[hist.length-1][0]===today) hist.pop();
+  hist.push([today, exact]);
+  return hist;
+}
+
+// ---- 手动加入 Agent 框架：验证通过即上图（存 localStorage，刷新自动重抓）----
+const inp = document.getElementById('ag-inp');
+const addBtn = document.getElementById('ag-addbtn');
+const msg = document.getElementById('ag-msg');
+const say = (txt,kind)=>{ msg.textContent = txt; msg.className = 'frmsg '+(kind||''); };
+function normRepo(s){
+  s = (s||'').trim().replace(/\.git$/,'');
+  const m = s.match(/github\.com\/([^\/\s]+)\/([^\/\s#?]+)/i);
+  if(m) s = m[1]+'/'+m[2];
+  return /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(s) ? s : null;
+}
+const UKEY = 'hangshi.agentsUser';
+const saved = (()=>{ try{ return JSON.parse(localStorage.getItem(UKEY))||[] }catch(e){ return [] } })();
+function saveUser(){
+  try{ const u = repos.filter(r=>r.user).map(r=>r.repo);
+    localStorage.setItem(UKEY, JSON.stringify([...new Set([...saved,...u])])); }catch(e){}
+}
+async function addRepo(path, quiet){
+  if(repos.some(r=>r.repo.toLowerCase()===path.toLowerCase())){
+    if(!quiet) say('已在图上：'+path,'err'); return false; }
+  if(!quiet) say('验证 '+path+' …');
+  let gh;
+  try{
+    const r = await fetch('https://api.github.com/repos/'+path);
+    if(!r.ok) throw new Error(r.status===404 ? '仓库不存在'
+      : r.status===403 ? 'GitHub API 限额（60/小时/IP），稍后再试' : 'GitHub API '+r.status);
+    gh = await r.json();
+  }catch(e){ if(!quiet) say('✗ '+e.message,'err'); return false; }
+  let hist=null;
+  try{
+    const r2 = await fetch('https://api.star-history.com/svg?repos='+gh.full_name);
+    if(r2.ok){
+      const p = parseStarSvg(await r2.text(), gh.created_at.slice(0,10),
+                             meta.generated.slice(0,10), gh.stargazers_count);
+      if(p && p.length>=3) hist = p;
+    }
+  }catch(e){}
+  if(!hist) hist = [[gh.created_at.slice(0,10),0],[meta.generated.slice(0,10),gh.stargazers_count]];
+  repos.push({repo:gh.full_name, short:gh.name, url:gh.html_url,
+              stars:gh.stargazers_count, created:gh.created_at.slice(0,10),
+              history:hist, user:true, ci:manualCi++});
+  vis.push(true);
+  makeChip(repos.length-1); renderTable(); drawAll(); saveUser();
+  if(!quiet) say('✓ '+gh.full_name+' ⭐ '+full(gh.stargazers_count)+' · 已上图'
+    +(hist.length>2?'':'（star-history 无曲线，仅画两点）'),'ok');
+  return true;
+}
+addBtn.onclick = ()=>{ const p = normRepo(inp.value);
+  if(!p) say('格式：owner/repo 或 GitHub 仓库 URL','err'); else addRepo(p); };
+inp.addEventListener('keydown', e=>{ if(e.key==='Enter') addBtn.click(); });
+saved.forEach(p=>{ if(!repos.some(r=>r.repo.toLowerCase()===p.toLowerCase())) addRepo(p, true); });
 drawAll();
 })();
 </script>
