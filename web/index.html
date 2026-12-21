@@ -303,6 +303,12 @@
                color:var(--text-secondary); margin:0 0 8px; }
   .rm-legend i { display:inline-block; width:14px; height:10px; border-radius:2px; }
 </style>
+<script>
+// ⚡「拉取新数据」后台中转（Cloudflare Worker）。部署步骤见 tooling/refresh-worker/README.md。
+// 两项留空时，「⚡ 拉取新数据」按钮只显示「后台未配置」，页面其余功能不受影响。
+window.__RF_BACKEND = window.__RF_BACKEND || '';   // 例：'https://hangshi-refresh.<子域>.workers.dev'
+window.__RF_KEY = window.__RF_KEY || '';           // 与 Worker Secret SHARED_KEY 一致（前端明文，只防乱枪扫描）
+</script>
 </head>
 <body class="viz-root">
 <h1><img class="sitelogo" src="logo.png" alt="行什">
@@ -314,7 +320,7 @@
 </div>
 <section id="tab-charts">
 <div class="genline" id="genline"></div>
-<div class="rf-line"><button class="mod-rf" id="rf-charts" title="重拉 models/perf/aa/meta 并重绘四谱与表格">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
+<div class="rf-line"><button class="mod-rf" id="rf-charts" title="重拉 models/perf/aa/meta 并重绘四谱与表格">🔄 更新本模块</button><span class="rf-prog"><i></i></span><button class="mod-rf" id="fl-charts" title="触发后台 workflow 重新生成数据（约 5–15 分钟），新数据上线后只自动刷新本模块">⚡ 拉取新数据</button><span class="rf-prog"><i></i></span></div>
 <div class="legend">
   <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
   <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线描边）</span>
@@ -359,7 +365,7 @@
 </section>
 <section id="tab-frames" hidden>
   <div class="genline" id="genline-frames"></div>
-  <div class="rf-line"><button class="mod-rf" id="rf-frames" title="重拉 frames.json + frames_meta.json 并重绘框架谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-frames" title="重拉 frames.json + frames_meta.json 并重绘框架谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span><button class="mod-rf" id="fl-frames" title="触发后台 workflow 重新生成数据（约 5–15 分钟），新数据上线后只自动刷新本模块">⚡ 拉取新数据</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">推理框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥10k ⭐ 每 20k 一档，2k–10k ⭐ 每 1k 一档，&lt;2k ⭐ 每 500 一档（&lt;1k 只画 Intel/Arc 相关或近30天涨星≥100 的）· 开源推理框架 star 增长</h2>
   <div class="legend" id="fr-legend"></div>
   <div class="fr-addrow">
@@ -381,7 +387,7 @@
 </section>
 <section id="tab-agents" hidden>
   <div class="genline" id="genline-agents"></div>
-  <div class="rf-line"><button class="mod-rf" id="rf-agents" title="重拉 agents.json + agent_meta.json 并重绘 Agent 谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-agents" title="重拉 agents.json + agent_meta.json 并重绘 Agent 谱">🔄 更新本模块</button><span class="rf-prog"><i></i></span><button class="mod-rf" id="fl-agents" title="触发后台 workflow 重新生成数据（约 5–15 分钟），新数据上线后只自动刷新本模块">⚡ 拉取新数据</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">Agent 框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥100k ⭐ 每 50k 一档，20k–100k ⭐ 每 10k 一档，&lt;20k ⭐ 每 2k 一档 · 形状 = 用法类别（点形状条整类开关）· 开源 agent 框架 / harness star 增长</h2>
   <div class="legend" id="ag-shapebar"></div>
   <div class="legend" id="ag-legend"></div>
@@ -404,7 +410,7 @@
 </section>
 <section id="tab-analysis" hidden>
   <div class="genline" id="genline-ana"></div>
-  <div class="rf-line"><button class="mod-rf" id="rf-ana" title="重拉 frame_analysis.json 并重绘分析卡片">🔄 更新本模块</button><span class="rf-prog"><i></i></span></div>
+  <div class="rf-line"><button class="mod-rf" id="rf-ana" title="重拉 frame_analysis.json 并重绘分析卡片">🔄 更新本模块</button><span class="rf-prog"><i></i></span><button class="mod-rf" id="fl-ana" title="触发后台 workflow 重新生成数据（约 5–15 分钟），新数据上线后只自动刷新本模块">⚡ 拉取新数据</button><span class="rf-prog"><i></i></span></div>
   <h2 class="cap">框架分析 · 对指定框架逐个分析：roadmap / RFC 讨论 / release 时间 / release feature / 热门技术讨论 · 数据只信明文，未明文标 ?</h2>
   <div id="fa-cards"></div>
 </section>
@@ -4201,10 +4207,11 @@ window.__initAna();
     ['ana','rf-ana',       ()=>window.__initAna  ],
   ];
   const busy = {};
+  const barOf = b => { const s = b && b.nextElementSibling; return s && s.matches('.rf-prog') ? s.querySelector('i') : null; };
   async function doRefresh(key){
     const m = MODS.find(x=>x[0]===key); if(!m || busy[key]) return;
     const btn = document.getElementById(m[1]);
-    const bar = btn && btn.parentNode.querySelector('.rf-prog i');
+    const bar = barOf(btn);
     const fn = m[2]();
     if(typeof fn !== 'function'){ location.reload(); return; }   // 模块函数缺失兜底
     busy[key] = true; btn.disabled = true;
@@ -4216,6 +4223,70 @@ window.__initAna();
     setTimeout(()=>{ btn.textContent = '🔄 更新本模块'; if(bar) bar.style.width = '0'; }, ok?1600:3000);
   }
   MODS.forEach(m=>{ const b = document.getElementById(m[1]); if(b) b.onclick = ()=>doRefresh(m[0]); });
+
+  // ---- ⚡ 拉取新数据：经 Cloudflare Worker 触发 update-models workflow → 轮询 → 只刷新本按钮所在模块。
+  // Worker 部署后在页面头部填 window.__RF_BACKEND / window.__RF_KEY（步骤见 tooling/refresh-worker/README.md）；
+  // 未配置时按钮只提示「后台未配置」，页面其余功能不受影响。
+  const RF_BACKEND = (window.__RF_BACKEND||'').replace(/\/+$/,'');
+  const RF_KEY = window.__RF_KEY||'';
+  const flOn = {};
+  const sleep = ms => new Promise(r=>setTimeout(r,ms));
+  async function lmOf(u){ try{ const r=await fetch(u,{method:'HEAD',cache:'no-store'});
+    return r.headers.get('last-modified'); }catch(e){ return null; } }
+  async function fetchNew(key){
+    const m = MODS.find(x=>x[0]===key); if(!m) return;
+    const btn = document.getElementById('fl-'+key);
+    const bar = barOf(btn);
+    const set = (msg,frac)=>{ btn.textContent=msg; if(bar) bar.style.width=Math.round((frac||0)*100)+'%'; };
+    if(flOn[key]) return;
+    if(!RF_BACKEND || !RF_KEY){ set('✗ 后台未配置',0);
+      setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; },2500); return; }
+    flOn[key]=true; btn.disabled=true;
+    try{
+      const old = await lmOf('data/models.json');
+      const pre = await fetch(RF_BACKEND+'/status').then(r=>r.json()).catch(()=>({}));
+      set('触发后台生成…',.05);
+      let d={};
+      try{ d = await fetch(RF_BACKEND+'/dispatch',{method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({key:RF_KEY})}).then(r=>r.json()); }catch(e){}
+      if(!d.ok){ set('✗ 触发失败，点此重试',0); return; }
+      const t0=Date.now(), LIMIT=20*60e3;
+      set(d.already?'后台正在生成，等待…':'✓ 已排队，生成中…',.08);
+      // 认出「我们这一轮」run：dispatch 不返回 run_id，用触发前快照的 run_id 差值判定
+      let mine = (pre.run_id && (pre.status==='in_progress'||pre.status==='queued')) ? pre.run_id : null;
+      while(Date.now()-t0<LIMIT){
+        await sleep(20e3);
+        const mins=(Date.now()-t0)/6e4;
+        const st=await fetch(RF_BACKEND+'/status').then(r=>r.json()).catch(()=>({}));
+        if(!mine && st.run_id && st.run_id!==pre.run_id) mine=st.run_id;
+        if(mine && st.run_id===mine && st.status==='completed'){
+          // Actions 结束后 Pages 部署约 30–90s：再 HEAD 轮询 models.json 4×30s
+          for(let k=0;k<4;k++){
+            await sleep(30e3);
+            const lm=await lmOf('data/models.json');
+            if(lm && old && lm!==old){
+              set('✓ 新数据上线，刷新本模块…',.95);
+              await doRefresh(key);
+              set('⚡ 完成 ✓',1);
+              setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; if(bar) bar.style.width='0'; },2500);
+              return;
+            }
+            set('部署收尾中…',.9);
+          }
+          if(st.conclusion==='success'){ set('✓ 已是最新（本次生成无数据变化）',1);
+            setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; if(bar) bar.style.width='0'; },4000); }
+          else set('✗ 后台运行失败，见 Actions',0);
+          return;
+        }
+        set(`生成中（已 ${mins.toFixed(1)} 分钟）…`, Math.min(.88,.08+mins/15*.8));
+      }
+      set('✗ 等了 20 分钟没等到，稍后再试或看 Actions',0);
+    } finally { flOn[key]=false; btn.disabled=false; }
+  }
+  ['charts','frames','agents','ana'].forEach(k=>{
+    const b=document.getElementById('fl-'+k); if(b) b.onclick=()=>fetchNew(k);
+  });
 
   const toast = document.getElementById('refresh-toast');
   const urls=['data/models.json','data/meta.json'], keys=['models','meta'];
