@@ -1,0 +1,167 @@
+[
+ {
+  "key": "flux1-kontext-dev",
+  "label": "FLUX.1-Kontext-dev (12B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux1-kontext-dev",
+  "figure": null,
+  "config": null,
+  "date": "2025-05-28",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 118563,
+   "likes": 2990,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen-image-edit-2511",
+  "label": "Qwen-Image-Edit-2511 (20B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen-image-edit-2511",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen-Image-Edit-2511/resolve/main/transformer/config.json",
+  "date": "2025-12-17",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 225181,
+   "likes": 1605,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen-image-edit-2509",
+  "label": "Qwen-Image-Edit-2509 (20B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen-image-edit-2509",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen-Image-Edit-2509/resolve/main/transformer/config.json",
+  "date": "2025-09-22",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 316776,
+   "likes": 1273,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "bagel",
+  "label": "BAGEL MoT (14.6B-A7B)",
+  "family": "bytedance",
+  "path": "models/bytedance/bagel",
+  "figure": null,
+  "config": "https://hf-mirror.com/ByteDance-Seed/BAGEL-7B-MoT/resolve/main/config.json",
+  "date": "2025-05-19",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 9799,
+   "likes": 1227,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "step1x-edit",
+  "label": "Step1X-Edit (12.4B)",
+  "family": "stepfun",
+  "path": "models/stepfun/step1x-edit",
+  "figure": null,
+  "config": null,
+  "date": "2025-04-23",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 330,
+   "likes": 337,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "instruct-pix2pix",
+  "label": "Instruct-Pix2Pix (0.86B)",
+  "family": "pix2pix",
+  "path": "models/pix2pix/instruct-pix2pix",
+  "figure": null,
+  "config": "https://hf-mirror.com/timbrooks/instruct-pix2pix/resolve/main/unet/config.json",
+  "date": "2023-01-20",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 39255,
+   "likes": 1180,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "omnigen2",
+  "label": "OmniGen2 (7.8B)",
+  "family": "omnigen",
+  "path": "models/omnigen/omnigen2",
+  "figure": null,
+  "config": "https://hf-mirror.com/OmniGen2/OmniGen2/resolve/main/transformer/config.json",
+  "date": "2025-06-06",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 5256,
+   "likes": 463,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hidream-e1",
+  "label": "HiDream-E1 (17B)",
+  "family": "hidream",
+  "path": "models/hidream/hidream-e1",
+  "figure": null,
+  "config": "https://hf-mirror.com/HiDream-ai/HiDream-E1-Full/resolve/main/transformer/config.json",
+  "date": "2025-04-27",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 461,
+   "likes": 217,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux1-fill-dev",
+  "label": "FLUX.1-Fill-dev (12B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux1-fill-dev",
+  "figure": null,
+  "config": null,
+  "date": "2024-11-20",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 47472,
+   "likes": 1446,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "joyai-image-edit",
+  "label": "JoyAI-Image-Edit (16.3B)",
+  "family": "jd",
+  "path": "models/jd/joyai-image-edit",
+  "figure": null,
+  "config": "https://hf-mirror.com/jdopensource/JoyAI-Image-Edit-Diffusers/resolve/main/transformer/config.json",
+  "date": "2026-04-10",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 109339,
+   "likes": 23,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "firered-image-edit-1-0",
+  "label": "FireRed-Image-Edit-1.0 (20.4B)",
+  "family": "fireredteam",
+  "path": "models/fireredteam/firered-image-edit-1-0",
+  "figure": null,
+  "config": "https://hf-mirror.com/FireRedTeam/FireRed-Image-Edit-1.0/resolve/main/transformer/config.json",
+  "date": "2026-02-12",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 43281,
+   "likes": 358,
+   "src": "hf"
+  }
+ }
+]

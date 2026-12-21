@@ -1,0 +1,437 @@
+[
+ {
+  "key": "svd-img2vid-xt",
+  "label": "SVD-XT (1.5B)",
+  "family": "stability",
+  "path": "models/stability/svd-img2vid-xt",
+  "figure": null,
+  "config": "https://hf-mirror.com/stabilityai/stable-video-diffusion-img2vid-xt/resolve/main/unet/config.json",
+  "date": "2023-11-20",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 233539,
+   "likes": 3423,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cogvideox-2b",
+  "label": "CogVideoX-2B (2B)",
+  "family": "cog",
+  "path": "models/cog/cogvideox-2b",
+  "figure": null,
+  "config": "https://hf-mirror.com/THUDM/CogVideoX-2b/resolve/main/transformer/config.json",
+  "date": "2024-08-05",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 11962,
+   "likes": 386,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cogvideox-5b",
+  "label": "CogVideoX-5B (5B)",
+  "family": "cog",
+  "path": "models/cog/cogvideox-5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/zai-org/CogVideoX-5b/resolve/main/transformer/config.json",
+  "date": "2024-08-17",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 7430,
+   "likes": 711,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cogvideox1-5-5b",
+  "label": "CogVideoX1.5-5B (5B)",
+  "family": "cog",
+  "path": "models/cog/cogvideox1-5-5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/zai-org/CogVideoX1.5-5B/resolve/main/transformer/config.json",
+  "date": "2024-11-02",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 533,
+   "likes": 79,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuanvideo",
+  "label": "HunyuanVideo (13B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuanvideo",
+  "figure": null,
+  "config": null,
+  "date": "2024-12-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 10515,
+   "likes": 2376,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuanvideo-1-5",
+  "label": "HunyuanVideo-1.5 (8.3B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuanvideo-1-5",
+  "figure": null,
+  "config": "https://hf-mirror.com/tencent/HunyuanVideo-1.5/resolve/main/transformer/480p_t2v/config.json",
+  "date": "2025-11-18",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1959,
+   "likes": 677,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-1-t2v-1-3b",
+  "label": "Wan2.1-T2V-1.3B (1.3B)",
+  "family": "wan",
+  "path": "models/wan/wan2-1-t2v-1-3b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.1-T2V-1.3B/resolve/main/config.json",
+  "date": "2025-02-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 98950,
+   "likes": 714,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-1-t2v-14b",
+  "label": "Wan2.1-T2V-14B (14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-1-t2v-14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.1-T2V-14B/resolve/main/config.json",
+  "date": "2025-02-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 191847,
+   "likes": 1606,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-2-ti2v-5b",
+  "label": "Wan2.2-TI2V-5B (5B)",
+  "family": "wan",
+  "path": "models/wan/wan2-2-ti2v-5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.2-TI2V-5B/resolve/main/config.json",
+  "date": "2025-07-18",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 21703,
+   "likes": 1197,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-2-t2v-a14b",
+  "label": "Wan2.2-T2V (28.6B-A14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-2-t2v-a14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.2-T2V-A14B/resolve/main/high_noise_model/config.json",
+  "date": "2025-07-24",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 7782,
+   "likes": 667,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cosmos-predict2-2b-v2w",
+  "label": "Cosmos-Predict2-2B (2B)",
+  "family": "nvidia",
+  "path": "models/nvidia/cosmos-predict2-2b-v2w",
+  "figure": null,
+  "config": null,
+  "date": "2025-04-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 23513,
+   "likes": 128,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cosmos-predict2-14b-v2w",
+  "label": "Cosmos-Predict2-14B (14B)",
+  "family": "nvidia",
+  "path": "models/nvidia/cosmos-predict2-14b-v2w",
+  "figure": null,
+  "config": null,
+  "date": "2025-04-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 81,
+   "likes": 31,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cosmos-predict2-5-2b",
+  "label": "Cosmos-Predict2.5-2B (2B)",
+  "family": "nvidia",
+  "path": "models/nvidia/cosmos-predict2-5-2b",
+  "figure": null,
+  "config": null,
+  "date": "2025-07-23",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 10349,
+   "likes": 229,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cosmos-predict2-5-14b",
+  "label": "Cosmos-Predict2.5-14B (14B)",
+  "family": "nvidia",
+  "path": "models/nvidia/cosmos-predict2-5-14b",
+  "figure": null,
+  "config": null,
+  "date": "2025-09-05",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2495,
+   "likes": 34,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "ltx-video",
+  "label": "LTX-Video (2B)",
+  "family": "lightricks",
+  "path": "models/lightricks/ltx-video",
+  "figure": null,
+  "config": "https://hf-mirror.com/Lightricks/LTX-Video/resolve/main/transformer/config.json",
+  "date": "2024-10-31",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2511390,
+   "likes": 2453,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "ltx-2",
+  "label": "LTX-2 (19B)",
+  "family": "lightricks",
+  "path": "models/lightricks/ltx-2",
+  "figure": null,
+  "config": "https://hf-mirror.com/Lightricks/LTX-2/resolve/main/transformer/config.json",
+  "date": "2026-01-03",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 607339,
+   "likes": 1779,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "allegro",
+  "label": "Allegro (2.8B)",
+  "family": "rhymes",
+  "path": "models/rhymes/allegro",
+  "figure": null,
+  "config": "https://hf-mirror.com/rhymes-ai/Allegro/resolve/main/transformer/config.json",
+  "date": "2024-10-16",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 297,
+   "likes": 263,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "open-sora-v2",
+  "label": "Open-Sora-v2 (11B)",
+  "family": "hpcai",
+  "path": "models/hpcai/open-sora-v2",
+  "figure": null,
+  "config": null,
+  "date": "2025-03-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 7613,
+   "likes": 193,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "stepvideo-t2v",
+  "label": "Step-Video-T2V (30B)",
+  "family": "stepfun",
+  "path": "models/stepfun/stepvideo-t2v",
+  "figure": null,
+  "config": "https://hf-mirror.com/stepfun-ai/stepvideo-t2v/resolve/main/transformer/config.json",
+  "date": "2025-02-14",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 216,
+   "likes": 478,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "minimax-h3",
+  "label": "MiniMax-H3 (33B)",
+  "family": "minimax",
+  "path": "models/minimax/minimax-h3",
+  "figure": null,
+  "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-H3/resolve/main/transformer/config.json",
+  "date": "2026-07-28",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 6145931,
+   "likes": 7357,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-1-i2v-14b-720p",
+  "label": "Wan2.1-I2V-14B-720P (14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-1-i2v-14b-720p",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.1-I2V-14B-720P/resolve/main/config.json",
+  "date": "2025-03-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 127380,
+   "likes": 64,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-2-i2v-a14b",
+  "label": "Wan2.2-I2V (28.6B-A14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-2-i2v-a14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.2-I2V-A14B-Diffusers/resolve/main/transformer/config.json",
+  "date": "2025-07-28",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 182640,
+   "likes": 329,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-1-vace-14b",
+  "label": "Wan2.1-VACE-14B (14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-1-vace-14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.1-VACE-14B/resolve/main/config.json",
+  "date": "2025-05-13",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 137566,
+   "likes": 525,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-1-vace-1-3b",
+  "label": "Wan2.1-VACE-1.3B (1.3B)",
+  "family": "wan",
+  "path": "models/wan/wan2-1-vace-1-3b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.1-VACE-1.3B/resolve/main/config.json",
+  "date": "2025-05-13",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 54872,
+   "likes": 165,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-2-s2v-14b",
+  "label": "Wan2.2-S2V-14B (14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-2-s2v-14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.2-S2V-14B/resolve/main/config.json",
+  "date": "2025-08-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 60912,
+   "likes": 516,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "wan2-2-animate-14b",
+  "label": "Wan2.2-Animate-14B (14B)",
+  "family": "wan",
+  "path": "models/wan/wan2-2-animate-14b",
+  "figure": null,
+  "config": "https://hf-mirror.com/Wan-AI/Wan2.2-Animate-14B/resolve/main/config.json",
+  "date": "2025-09-11",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 156964,
+   "likes": 1333,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "animatediff-v1-5",
+  "label": "AnimateDiff v1.5 (0.45B)",
+  "family": "guoyww",
+  "path": "models/guoyww/animatediff-v1-5",
+  "figure": null,
+  "config": "https://hf-mirror.com/guoyww/animatediff-motion-adapter-v1-5-2/resolve/main/config.json",
+  "date": "2023-11-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 33831,
+   "likes": 31,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "ltx-2-5",
+  "label": "LTX-2.5 (19B)",
+  "family": "lightricks",
+  "path": "models/lightricks/ltx-2-5",
+  "figure": null,
+  "config": null,
+  "date": "2026-07-23",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 3297334,
+   "likes": 15835,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "framepack-i2v-hy",
+  "label": "FramePack I2V-HY (12.9B)",
+  "family": "lllyasviel",
+  "path": "models/lllyasviel/framepack-i2v-hy",
+  "figure": null,
+  "config": "https://hf-mirror.com/lllyasviel/FramePackI2V_HY/resolve/main/config.json",
+  "date": "2025-03-29",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 336845,
+   "likes": 135,
+   "src": "hf"
+  }
+ }
+]

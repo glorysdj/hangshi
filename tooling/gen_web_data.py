@@ -27,6 +27,24 @@ FAM_NAME = {
  'amd':'AMD','motif':'Motif Technologies','badtheorylabs':'Bad Theory Labs',
  'soofi':'Soofi Project','infix':'InfiX','blackforest':'Black Forest Labs',
  'caveman':'Caveman',
+ # image/video-gen 类别的家族（2026-12-16 新增）
+ 'stability':'Stability AI','cog':'Z.ai (Cog)','pixart':'PixArt (Alpha/Sigma)',
+ 'baai':'BAAI (Emu)','hidream':'HiDream','wan':'Alibaba (Wan)',
+ 'lightricks':'Lightricks','rhymes':'Rhymes AI','hpcai':'HKU (Open-Sora)',
+ # 3d-gen / image-edit 类别的家族（2026-12-16 新增）
+ 'microsoft':'Microsoft','bytedance':'ByteDance (Seed)','omnigen':'OmniGen',
+ 'pix2pix':'pix2pix (Instruct)',
+ # stt / tts 类别的家族（2026-12-16 HF 全量扫描波新增）
+ 'whisper':'Whisper','crisper':'Crisper','funaudio':'FunAudioLLM','kokoro':'Kokoro',
+ 'chatterbox':'Chatterbox','f5-tts':'F5-TTS','openbmb':'OpenBMB','fishaudio':'Fish Audio',
+ 'bosonai':'Boson AI','zyphra':'Zyphra','k2fsa':'k2-fsa','narilabs':'Nari Labs',
+ 'moss':'OpenMOSS',
+ # omni（全模态）类别的家族（2026-12-16 新增；qwen/minicpm/kimi/glm 复用已有）
+ 'kyutai':'Kyutai','baichuan':'Baichuan',
+ # 图像/视频/编辑刷新波新增家族（2026-12-16；tencent/blackforest/baidu/wan/lightricks/qwen 复用已有）
+ 'tongyi':'Alibaba (Tongyi)','lodestones':'Chroma (Lodestones)','alpha-vllm':'Alpha-VLLM',
+ 'jd':'JD (JoyAI)','fireredteam':'FireRed (XHS)','guoyww':'AnimateDiff (guoyww)',
+ 'lllyasviel':'FramePack (lllyasviel)',
 }
 # Official marketed sizes for models whose gallery/manifest label omits them (B units).
 KNOWN_SIZE_B = {
@@ -52,6 +70,13 @@ OVERRIDE_SIZE_B = {
  'minicpm-moe-8x2b': (13.9, 4.3),
  # 官方模型卡 Parameter Scale 表（config 结构估算会低估激活：512 专家选 8 + 前 4 层 dense）
  'ling-3-1-flash': (560.0, 25.0), 'ling-3-0-flash': (124.0, 5.1),
+ # 仓名里的标称尺寸 ≠ HF API safetensors.parameters 整仓求和（label 最左数字会误取标称值）
+ 'voxtral-mini-4b-realtime': (4.43, None),
+ 'qwen3-tts-1.7b-customvoice': (1.92, None), 'qwen3-tts-0.6b-base': (0.91, None),
+ 'higgs-tts-3-4b': (4.65, None),
+ # omni：仓名标称 ≠ 整仓求和（label 最左数字误取标称：30B/7B/3B/7B）
+ 'qwen3-omni-30b-a3b': (35.26, 3.0), 'qwen2.5-omni-7b': (10.73, None),
+ 'qwen2.5-omni-3b': (5.54, None), 'kimi-audio-7b-instruct': (9.77, None),
 }
 # size must be a standalone token like "12B" / "1.6T": the trailing \b stops
 # the "2 T" in "Mellum2 Thinking" from parsing (T glued into "Thinking")

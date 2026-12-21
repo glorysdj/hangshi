@@ -1,0 +1,407 @@
+[
+ {
+  "key": "sdxl-base-1-0",
+  "label": "SDXL Base 1.0 (2.6B)",
+  "family": "stability",
+  "path": "models/stability/sdxl-base-1-0",
+  "figure": null,
+  "config": "https://hf-mirror.com/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/unet/config.json",
+  "date": "2023-07-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 4690871,
+   "likes": 8467,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "sd3-medium",
+  "label": "SD3-Medium (2B)",
+  "family": "stability",
+  "path": "models/stability/sd3-medium",
+  "figure": null,
+  "config": null,
+  "date": "2024-06-12",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 15569,
+   "likes": 530,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "sd3-5-large",
+  "label": "SD3.5-Large (8B)",
+  "family": "stability",
+  "path": "models/stability/sd3-5-large",
+  "figure": null,
+  "config": null,
+  "date": "2024-10-22",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 43303,
+   "likes": 3945,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux1-schnell",
+  "label": "FLUX.1-schnell (12B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux1-schnell",
+  "figure": null,
+  "config": null,
+  "date": "2024-07-31",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 285718,
+   "likes": 7124,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux1-dev",
+  "label": "FLUX.1-dev (12B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux1-dev",
+  "figure": null,
+  "config": null,
+  "date": "2024-07-31",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 285771,
+   "likes": 16275,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux2-dev",
+  "label": "FLUX.2-dev (32B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux2-dev",
+  "figure": null,
+  "config": null,
+  "date": "2025-11-22",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 310779,
+   "likes": 2679,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux2-klein-9b",
+  "label": "FLUX.2-klein-9B (9B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux2-klein-9b",
+  "figure": null,
+  "config": null,
+  "date": "2026-01-14",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 77021,
+   "likes": 1992,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux2-klein-4b",
+  "label": "FLUX.2-klein-4B (4B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux2-klein-4b",
+  "figure": null,
+  "config": "https://hf-mirror.com/black-forest-labs/FLUX.2-klein-4B/resolve/main/transformer/config.json",
+  "date": "2026-01-14",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 493486,
+   "likes": 1193,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen-image",
+  "label": "Qwen-Image (20B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen-image",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen-Image/resolve/main/transformer/config.json",
+  "date": "2025-08-02",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 395823,
+   "likes": 2700,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen-image-2512",
+  "label": "Qwen-Image-2512 (20B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen-image-2512",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen-Image-2512/resolve/main/transformer/config.json",
+  "date": "2025-12-30",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 31477,
+   "likes": 975,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuan-image-2-1",
+  "label": "HunyuanImage-2.1 (17B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuan-image-2-1",
+  "figure": null,
+  "config": null,
+  "date": "2025-09-05",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 348,
+   "likes": 357,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuan-image-3-0",
+  "label": "HunyuanImage-3.0-Instruct (80B-A13B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuan-image-3-0",
+  "figure": null,
+  "config": "https://hf-mirror.com/tencent/HunyuanImage-3.0-Instruct/resolve/main/config.json",
+  "date": "2025-09-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2106,
+   "likes": 424,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cogview4-6b",
+  "label": "CogView4-6B (6B)",
+  "family": "cog",
+  "path": "models/cog/cogview4-6b",
+  "figure": null,
+  "config": "https://hf-mirror.com/zai-org/CogView4-6B/resolve/main/transformer/config.json",
+  "date": "2025-03-03",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 5322,
+   "likes": 257,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "glm-image",
+  "label": "GLM-Image (17B)",
+  "family": "cog",
+  "path": "models/cog/glm-image",
+  "figure": null,
+  "config": "https://hf-mirror.com/zai-org/GLM-Image/resolve/main/transformer/config.json",
+  "date": "2026-01-08",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 27465,
+   "likes": 1101,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "sana-1600m",
+  "label": "Sana-1.6B (1.6B)",
+  "family": "nvidia",
+  "path": "models/nvidia/sana-1600m",
+  "figure": null,
+  "config": "https://hf-mirror.com/Efficient-Large-Model/Sana_1600M_1024px_BF16_diffusers/resolve/main/transformer/config.json",
+  "date": "2024-12-12",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 0,
+   "likes": 7,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "pixart-sigma",
+  "label": "PixArt-Sigma-XL-2 (0.6B)",
+  "family": "pixart",
+  "path": "models/pixart/pixart-sigma",
+  "figure": null,
+  "config": "https://hf-mirror.com/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS/resolve/main/transformer/config.json",
+  "date": "2024-04-11",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 5964,
+   "likes": 112,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "emu3-gen",
+  "label": "Emu3-Gen (8B)",
+  "family": "baai",
+  "path": "models/baai/emu3-gen",
+  "figure": null,
+  "config": "https://hf-mirror.com/BAAI/Emu3-Gen/resolve/main/config.json",
+  "date": "2024-09-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 381,
+   "likes": 229,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hidream-i1-full",
+  "label": "HiDream-I1-Full (17B)",
+  "family": "hidream",
+  "path": "models/hidream/hidream-i1-full",
+  "figure": null,
+  "config": "https://hf-mirror.com/HiDream-ai/HiDream-I1-Full/resolve/main/transformer/config.json",
+  "date": "2025-04-06",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1178,
+   "likes": 1005,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "longcat-image",
+  "label": "LongCat-Image (6B)",
+  "family": "meituan",
+  "path": "models/meituan/longcat-image",
+  "figure": null,
+  "config": "https://hf-mirror.com/meituan-longcat/LongCat-Image/resolve/main/transformer/config.json",
+  "date": "2025-12-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 11889,
+   "likes": 252,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "minimax-h3-image",
+  "label": "MiniMax-H3-Image (33.1B)",
+  "family": "minimax",
+  "path": "models/minimax/minimax-h3-image",
+  "figure": null,
+  "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-H3-Image/resolve/main/transformer/config.json",
+  "date": "2026-11-03",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1057929,
+   "likes": 1661,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen-image-2-1",
+  "label": "Qwen-Image-2.1 (7.1B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen-image-2-1",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen-Image-2.1/resolve/main/transformer/config.json",
+  "date": "2026-09-14",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 325127,
+   "likes": 3808,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "z-image-turbo",
+  "label": "Z-Image-Turbo (6.15B)",
+  "family": "tongyi",
+  "path": "models/tongyi/z-image-turbo",
+  "figure": null,
+  "config": "https://hf-mirror.com/Tongyi-MAI/Z-Image-Turbo/resolve/main/transformer/config.json",
+  "date": "2025-11-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 849041,
+   "likes": 5416,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "hunyuan-dit-v1-2",
+  "label": "HunyuanDiT v1.2 (1.5B)",
+  "family": "tencent",
+  "path": "models/tencent/hunyuan-dit-v1-2",
+  "figure": null,
+  "config": "https://hf-mirror.com/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers/resolve/main/transformer/config.json",
+  "date": "2024-07-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 403,
+   "likes": 31,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "chroma1-hd",
+  "label": "Chroma1-HD (8.9B)",
+  "family": "lodestones",
+  "path": "models/lodestones/chroma1-hd",
+  "figure": null,
+  "config": "https://hf-mirror.com/lodestones/Chroma1-HD/resolve/main/transformer/config.json",
+  "date": "2025-08-08",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 124022,
+   "likes": 488,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "ernie-image",
+  "label": "ERNIE-Image (8.0B)",
+  "family": "baidu",
+  "path": "models/baidu/ernie-image",
+  "figure": null,
+  "config": "https://hf-mirror.com/baidu/ERNIE-Image/resolve/main/transformer/config.json",
+  "date": "2026-04-07",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2356,
+   "likes": 619,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "lumina-image-2-0",
+  "label": "Lumina-Image-2.0 (2.6B)",
+  "family": "alpha-vllm",
+  "path": "models/alpha-vllm/lumina-image-2-0",
+  "figure": null,
+  "config": null,
+  "date": "2025-01-22",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 2333,
+   "likes": 377,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "flux-3-image-klein",
+  "label": "FLUX.3-image-klein (5.5B)",
+  "family": "blackforest",
+  "path": "models/blackforest/flux-3-image-klein",
+  "figure": null,
+  "config": null,
+  "date": "2026-10-13",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 127321,
+   "likes": 1332,
+   "src": "hf"
+  }
+ }
+]

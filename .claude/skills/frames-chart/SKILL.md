@@ -1,9 +1,9 @@
 ---
 name: frames-chart
-description: 行什「框架图」tab（Tab 3，开源推理框架 GitHub stars × 时间三图）的创建与更新——gen_frames_data.py 双源数据（GitHub API + Wayback + star-history 重建）、加框架的三处同步、颜色槽/表格/手动上图规则、验收与坑。Use when 新增/更新框架图里的框架或 stars 数据、修框架图显示问题、回答"框架图多久没更新/颜色怎么对不上"。
+description: 行什「推理框架图」tab（Tab 3，开源推理框架 GitHub stars × 时间三图；原名「框架图」，2026-12-17 改名）的创建与更新——gen_frames_data.py 双源数据（GitHub API + Wayback + star-history 重建）、加框架的三处同步、颜色槽/表格/手动上图规则、验收与坑。Use when 新增/更新推理框架图里的框架或 stars 数据、修框架图显示问题、回答"框架图多久没更新/颜色怎么对不上"。
 ---
 
-# 行什 · 框架图（frames-chart）
+# 行什 · 推理框架图（frames-chart）
 
 Tab 3 = GitHub stars × 时间折线，拆三张 SVG（**≥10k ⭐ 每 20k 一档 / 2k–10k ⭐ 每 1k 一档 / <2k ⭐ 每 500 一档**——<2k 单独一张是 glorysdj 2026-12-15 全景扫描后定的；一档基础高 `HB=58`；`yscale()` 里按可见系列数自动拉高 `stepH=max(HB,(n×17+12)/档数)`——线尾标注避让是 17px/条，系列一多（66 仓全景时小图 54 条）58/档装不下，必须保证净高 ≥ n×17。**<1k ⭐ 小仓上小图有门槛**（glorysdj 2026-12-15）：只画「与 Intel/Arc 有关」(`INTEL_ARC` 人工集合) 或「近30天涨星≥100」(`FAST30`，`g30()` 从 history 算) 的；≥1k 照旧全画、手动系列照画；被挡的小仓不上图例、只留在表格。294 仓全景下小图 51 条线（挡掉 187 条）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**宽度动态：`segT=segQ=max(200,(hangshiAvail()−L−R)/7)`，与谱系图同一公式**（Tab 3 `L=50, R=270`，Tab 1 `L=170, R=30`，两边 L+R 不同但保底总宽同 1720 → 六图永远同宽，见已知坑 6），图例点击过滤、线尾直接标注（`R=270` = 右侧纵坐标刻度列 ~40 + "名字+当前 ⭐"列，标注 x 钉死在 `L+spanX+56`——曲线收在"今天"不在右缘，跟端点走会撞刻度列）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
 
@@ -39,7 +39,7 @@ web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],
 
 ## Step 2 · 更新（日常）
 
-每日 CI（cron 30 3 * * * UTC = 北京 ~11:30，常延迟）自动重抓并 auto commit；`continue-on-error`，失败不阻塞其它步骤——"框架图没更新"先看 Actions 里这一步是否红了。手动重跑就是本地跑脚本后 commit frames.json。
+每日 CI（cron 30 3 * * * UTC = 北京 ~11:30，常延迟）自动重抓并 auto commit；`continue-on-error`，失败不阻塞其它步骤——"推理框架图没更新"先看 Actions 里这一步是否红了。手动重跑就是本地跑脚本后 commit frames.json。
 
 ## Step 3 · 页面机制（改显示前必读）
 
@@ -47,6 +47,7 @@ web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],
 - **手动上图**（页面右下角输入框）：`normRepo` 归一 → GitHub API 验证存在 → 拉 star-history SVG 现场重建 history → 追加系列标 `user:true`，画**虚线**（`stroke-dasharray 7 4`）；存 `localStorage['hangshi.framesUser']`，刷新自动重加。这是访客临时行为，**不落库**；要永久收录走 Step 1。
 - 手动系列 API 限额：浏览器直连 api.github.com 60/小时/IP，403 时报"限额稍后再试"。
 - 表格 hover 行 → 图上高亮（`setHl`）；`frames.json` 缺失时图例区直接提示先跑脚本。
+- **Insights section**（`#finsight`，glorysdj 2026-12-15 要求加；Tab 3 IIFE `renderInsights()`）：8 张趋势卡（`INS_TRENDS`：正则打 `frames_meta.json` 明文栏——默认 blob=hardware+core_design，`src:'hw'/'cd'` 只数单栏，`fam:true` 数硬件栏点名 ≥3 平台族 `INS_FAMS`）+ 值得关注表（`g30()` 近30天涨星 top10，排除 `r.user` 手动系列，理由=core_design 明文第一句截断）。命中数页内实时算、每日 CI 刷新不腐；卡上例证 chip 必须同样命中该正则才渲染（离线选例时先验证命中）。改趋势结论=改 `INS_TRENDS` 的文案/正则/例证，不许引入 meta 之外的"记忆结论"。
 - **小图门槛**：`makeChart(svgId, lo, hi, step, keep)` 第 5 参 = 区间外附加过滤，小图传 `smallKeep`；`INTEL_ARC` 集合（小写 repo）= 逐仓核对 GitHub description/topics/README 后人工圈定（Arc Pro/Battlemage/SYCL 引擎、OpenVINO/Intel 官方、Intel Core Ultra NPU；只提 "x86 / Intel Mac / intelligent" 不算）。新加 Arc 相关仓进 REPOS 时**记得同步进这个集合**；仓涨过 1k 自动进门槛外照画，不用摘。
 
 ## Step 4 · 验收

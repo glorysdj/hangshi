@@ -1,0 +1,272 @@
+[
+ {
+  "key": "kokoro-82m",
+  "label": "Kokoro-82M (0.08B)",
+  "family": "kokoro",
+  "path": "models/kokoro/kokoro-82m",
+  "figure": null,
+  "config": "https://hf-mirror.com/hexgrad/Kokoro-82M/resolve/main/config.json",
+  "date": "2024-12-26",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 13986562,
+   "likes": 7523,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "chatterbox",
+  "label": "Chatterbox (0.53B)",
+  "family": "chatterbox",
+  "path": "models/chatterbox/chatterbox",
+  "figure": null,
+  "config": null,
+  "date": "2025-04-24",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 4153330,
+   "likes": 1971,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "cosyvoice2-0.5b",
+  "label": "CosyVoice2-0.5B (0.5B)",
+  "family": "funaudio",
+  "path": "models/funaudio/cosyvoice2-0.5b",
+  "figure": null,
+  "config": null,
+  "date": "2025-07-29",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 14080,
+   "likes": 103,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "f5-tts-v1",
+  "label": "F5-TTS (0.34B)",
+  "family": "f5-tts",
+  "path": "models/f5-tts/f5-tts-v1",
+  "figure": null,
+  "config": null,
+  "date": "2024-10-07",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1040011,
+   "likes": 1232,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen3-tts-1.7b-customvoice",
+  "label": "Qwen3-TTS-1.7B-CustomVoice (1.92B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen3-tts-1.7b-customvoice",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice/resolve/main/config.json",
+  "date": "2026-01-21",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1305545,
+   "likes": 2325,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "qwen3-tts-0.6b-base",
+  "label": "Qwen3-TTS-0.6B-Base (0.91B)",
+  "family": "qwen",
+  "path": "models/qwen/qwen3-tts-0.6b-base",
+  "figure": null,
+  "config": "https://hf-mirror.com/Qwen/Qwen3-TTS-12Hz-0.6B-Base/resolve/main/config.json",
+  "date": "2026-01-21",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1042472,
+   "likes": 383,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "voxcpm2",
+  "label": "VoxCPM2 (2.29B)",
+  "family": "openbmb",
+  "path": "models/openbmb/voxcpm2",
+  "figure": null,
+  "config": "https://hf-mirror.com/openbmb/VoxCPM2/resolve/main/config.json",
+  "date": "2026-04-03",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1279542,
+   "likes": 1368,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "voxcpm-0.5b",
+  "label": "VoxCPM (0.5B)",
+  "family": "openbmb",
+  "path": "models/openbmb/voxcpm-0.5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/openbmb/VoxCPM-0.5B/resolve/main/config.json",
+  "date": "2025-09-16",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 4457,
+   "likes": 657,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "vibevoice-realtime-0.5b",
+  "label": "VibeVoice-Realtime (1.02B)",
+  "family": "microsoft",
+  "path": "models/microsoft/vibevoice-realtime-0.5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/microsoft/VibeVoice-Realtime-0.5B/resolve/main/config.json",
+  "date": "2025-12-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 69846,
+   "likes": 1319,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "vibevoice-1.5b",
+  "label": "VibeVoice (2.7B)",
+  "family": "microsoft",
+  "path": "models/microsoft/vibevoice-1.5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/microsoft/VibeVoice-1.5B/resolve/main/config.json",
+  "date": "2025-08-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 48711,
+   "likes": 2523,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "fish-s2-pro",
+  "label": "Fish Speech S2-Pro (4.56B)",
+  "family": "fishaudio",
+  "path": "models/fishaudio/fish-s2-pro",
+  "figure": null,
+  "config": "https://hf-mirror.com/fishaudio/s2-pro/resolve/main/config.json",
+  "date": "2026-03-09",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 64793,
+   "likes": 1568,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "fish-drama-3",
+  "label": "Fish Speech Drama-3 (35.9B-A3B)",
+  "family": "fishaudio",
+  "path": "models/fishaudio/fish-drama-3",
+  "figure": null,
+  "config": "https://hf-mirror.com/fishaudio/drama-3/resolve/main/config.json",
+  "date": "2026-10-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 145457,
+   "likes": 1401,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "higgs-tts-3-4b",
+  "label": "Higgs-TTS-3-4B (4.65B)",
+  "family": "bosonai",
+  "path": "models/bosonai/higgs-tts-3-4b",
+  "figure": null,
+  "config": "https://hf-mirror.com/bosonai/higgs-tts-3-4b/resolve/main/config.json",
+  "date": "2026-06-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 44075,
+   "likes": 901,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "zonos-v0.1",
+  "label": "Zonos-v0.1 (1.62B)",
+  "family": "zyphra",
+  "path": "models/zyphra/zonos-v0.1",
+  "figure": null,
+  "config": "https://hf-mirror.com/Zyphra/Zonos-v0.1-transformer/resolve/main/config.json",
+  "date": "2025-02-06",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 47584,
+   "likes": 434,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "omnivoice",
+  "label": "OmniVoice (0.61B)",
+  "family": "k2fsa",
+  "path": "models/k2fsa/omnivoice",
+  "figure": null,
+  "config": "https://hf-mirror.com/k2-fsa/OmniVoice/resolve/main/config.json",
+  "date": "2026-03-30",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 3665160,
+   "likes": 1815,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "dia-1.6b",
+  "label": "Dia-1.6b (1.61B)",
+  "family": "narilabs",
+  "path": "models/narilabs/dia-1.6b",
+  "figure": null,
+  "config": "https://hf-mirror.com/nari-labs/Dia-1.6B-0626/resolve/main/config.json",
+  "date": "2025-06-26",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 28828,
+   "likes": 135,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "moss-tts-v1.5",
+  "label": "MOSS-TTS (8.49B)",
+  "family": "moss",
+  "path": "models/moss/moss-tts-v1.5",
+  "figure": null,
+  "config": "https://hf-mirror.com/OpenMOSS-Team/MOSS-TTS-v1.5/resolve/main/config.json",
+  "date": "2026-05-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 64342,
+   "likes": 221,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "fun-cosyvoice3-0.5b",
+  "label": "Fun-CosyVoice3-0.5B (0.5B)",
+  "family": "funaudio",
+  "path": "models/funaudio/fun-cosyvoice3-0.5b",
+  "figure": null,
+  "config": "https://hf-mirror.com/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/resolve/main/config.json",
+  "date": "2025-12-11",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 132012,
+   "likes": 702,
+   "src": "hf"
+  }
+ }
+]
