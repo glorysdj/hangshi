@@ -32,13 +32,14 @@
 
 家族数量：blackforest×2, qwen×2, bytedance×1, fireredteam×1, hidream×1, jd×1, omnigen×1, pix2pix×1, stepfun×1
 
-## category: image-gen（27）
+## category: image-gen（28）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
 | Lumina-Image-2.0 (2.6B) | alpha-vllm | `models/alpha-vllm/lumina-image-2-0` | — |
 | Emu3-Gen (8B) | baai | `models/baai/emu3-gen` | ✓ |
 | ERNIE-Image (8.0B) | baidu | `models/baidu/ernie-image` | ✓ |
+| Unlimited-SVG (3.3B) | baidu | `models/baidu/unlimited-svg` | ✓ |
 | FLUX.1-dev (12B) | blackforest | `models/blackforest/flux1-dev` | — |
 | FLUX.1-schnell (12B) | blackforest | `models/blackforest/flux1-schnell` | — |
 | FLUX.2-dev (32B) | blackforest | `models/blackforest/flux2-dev` | — |
@@ -64,7 +65,7 @@
 | HunyuanImage-3.0-Instruct (80B-A13B) | tencent | `models/tencent/hunyuan-image-3-0` | ✓ |
 | Z-Image-Turbo (6.15B) | tongyi | `models/tongyi/z-image-turbo` | ✓ |
 
-家族数量：blackforest×6, qwen×3, stability×3, tencent×3, cog×2, alpha-vllm×1, baai×1, baidu×1, hidream×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, tongyi×1
+家族数量：blackforest×6, qwen×3, stability×3, tencent×3, baidu×2, cog×2, alpha-vllm×1, baai×1, hidream×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, tongyi×1
 
 ## category: omni（9）
 
@@ -103,7 +104,7 @@
 
 家族数量：nvidia×3, qwen×2, whisper×2, cohere×1, crisper×1, funaudio×1, glm×1, meta×1, microsoft×1, mistral×1
 
-## category: text-gen（198）
+## category: text-gen（199）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -111,6 +112,7 @@
 | Molmo3 (4B) | ai2 | `models/ai2/molmo3-4b` | ✓ |
 | Molmo3 (8B) | ai2 | `models/ai2/molmo3-8b` | ✓ |
 | Olmicro (2.7B) | ai2 | `models/ai2/olmicro-2-7b` | ✓ |
+| Olmo Research Preview (72B-A4B) | ai2 | `models/ai2/olmo-research-preview-72b-a4b-base` | — |
 | Kolibri-1 (78B) | alephalpha | `models/alephalpha/kolibri-1-78b` | ✓ |
 | Amazon Ergo (1.1T-A55B) | amazon | `models/amazon/amazon-ergo-1-1t-a55b` | ✓ |
 | Instella-MoE (16B-A3B) | amd | `models/amd/instella-moe-16b-a3b` | ✓ |
@@ -306,9 +308,9 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, glm×9, ant×8, minimax×8, nvidia×8, tencent×8, gemma×6, xiaomi×5, ai2×4, cohere×4, liquid×4, meta×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, glm×9, ant×8, minimax×8, nvidia×8, tencent×8, gemma×6, ai2×5, xiaomi×5, cohere×4, liquid×4, meta×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
 
-## category: tts（18）
+## category: tts（20）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -321,6 +323,8 @@
 | Fun-CosyVoice3-0.5B (0.5B) | funaudio | `models/funaudio/fun-cosyvoice3-0.5b` | ✓ |
 | OmniVoice (0.61B) | k2fsa | `models/k2fsa/omnivoice` | ✓ |
 | Kokoro-82M (0.08B) | kokoro | `models/kokoro/kokoro-82m` | ✓ |
+| LongCat-AudioDiT2 AR (2.5B) | longcat | `models/longcat/longcat-audiodit2-ar` | ✓ |
+| LongCat-AudioDiT2 NAR (3.5B) | longcat | `models/longcat/longcat-audiodit2-nar` | ✓ |
 | VibeVoice (2.7B) | microsoft | `models/microsoft/vibevoice-1.5b` | ✓ |
 | VibeVoice-Realtime (1.02B) | microsoft | `models/microsoft/vibevoice-realtime-0.5b` | ✓ |
 | MOSS-TTS (8.49B) | moss | `models/moss/moss-tts-v1.5` | ✓ |
@@ -331,7 +335,7 @@
 | Qwen3-TTS-1.7B-CustomVoice (1.92B) | qwen | `models/qwen/qwen3-tts-1.7b-customvoice` | ✓ |
 | Zonos-v0.1 (1.62B) | zyphra | `models/zyphra/zonos-v0.1` | ✓ |
 
-家族数量：fishaudio×2, funaudio×2, microsoft×2, openbmb×2, qwen×2, bosonai×1, chatterbox×1, f5-tts×1, k2fsa×1, kokoro×1, moss×1, narilabs×1, zyphra×1
+家族数量：fishaudio×2, funaudio×2, longcat×2, microsoft×2, openbmb×2, qwen×2, bosonai×1, chatterbox×1, f5-tts×1, k2fsa×1, kokoro×1, moss×1, narilabs×1, zyphra×1
 
 ## category: video-gen（29）
 

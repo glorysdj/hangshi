@@ -403,5 +403,20 @@
    "likes": 1332,
    "src": "hf"
   }
+ },
+ {
+  "key": "unlimited-svg",
+  "label": "Unlimited-SVG (3.3B)",
+  "family": "baidu",
+  "path": "models/baidu/unlimited-svg",
+  "figure": null,
+  "config": "https://hf-mirror.com/baidu/Unlimited-SVG/resolve/main/config.json",
+  "date": "2026-11-25",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 57131,
+   "likes": 3540,
+   "src": "hf"
+  }
  }
 ]
