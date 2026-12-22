@@ -418,5 +418,35 @@
    "likes": 3540,
    "src": "hf"
   }
+ },
+ {
+  "key": "ideogram-4-6-dev",
+  "label": "Ideogram 4.6 dev (9.3B)",
+  "family": "ideogram",
+  "path": "models/ideogram/ideogram-4-6-dev",
+  "figure": null,
+  "config": null,
+  "date": "2026-12-01",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 10746,
+   "likes": 1478,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "sensenova-u1-6",
+  "label": "SenseNova-U1.6 (17.5B)",
+  "family": "sensenova",
+  "path": "models/sensenova/sensenova-u1-6",
+  "figure": null,
+  "config": "https://hf-mirror.com/sensenova/SenseNova-U1.6-8B-MoT/resolve/main/config.json",
+  "date": "2026-11-16",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 4193,
+   "likes": 118,
+   "src": "hf"
+  }
  }
 ]

@@ -272,8 +272,8 @@
  {
   "key": "longcat-audiodit2-nar",
   "label": "LongCat-AudioDiT2 NAR (3.5B)",
-  "family": "longcat",
-  "path": "models/longcat/longcat-audiodit2-nar",
+  "family": "meituan",
+  "path": "models/meituan/longcat-audiodit2-nar",
   "figure": null,
   "config": "https://hf-mirror.com/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/resolve/main/dmdr/config.json",
   "date": "2026-12-09",
@@ -287,8 +287,8 @@
  {
   "key": "longcat-audiodit2-ar",
   "label": "LongCat-AudioDiT2 AR (2.5B)",
-  "family": "longcat",
-  "path": "models/longcat/longcat-audiodit2-ar",
+  "family": "meituan",
+  "path": "models/meituan/longcat-audiodit2-ar",
   "figure": null,
   "config": "https://hf-mirror.com/meituan-longcat/LongCat-AudioDiT2-AR-2.5B/resolve/main/dmdr/config.json",
   "date": "2026-12-09",
@@ -296,6 +296,51 @@
   "stats": {
    "downloads30d": 0,
    "likes": 9,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "zonos3-mini",
+  "label": "Zonos3 Mini (0.9B)",
+  "family": "zyphra",
+  "path": "models/zyphra/zonos3-mini",
+  "figure": null,
+  "config": "https://hf-mirror.com/Zyphra/ZONOS3-Mini/resolve/main/config.json",
+  "date": "2026-11-09",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 381633,
+   "likes": 510,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "replica-harf-eg",
+  "label": "Replica-Harf (0.6B)",
+  "family": "tokenaii",
+  "path": "models/tokenaii/replica-harf-eg",
+  "figure": null,
+  "config": "https://hf-mirror.com/tokenaii/Replica-Harf-EG/resolve/main/config.json",
+  "date": "2026-11-22",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 514734,
+   "likes": 2,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "phonon-31m-en",
+  "label": "Phonon (0.04B)",
+  "family": "gradium",
+  "path": "models/gradium/phonon-31m-en",
+  "figure": null,
+  "config": "https://hf-mirror.com/gradium/phonon-31m-en/resolve/main/config.json",
+  "date": "2026-10-19",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 536658,
+   "likes": 228,
    "src": "hf"
   }
  }
