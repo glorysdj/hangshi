@@ -26,7 +26,8 @@ def gh_bin():
 GH = gh_bin()
 
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
-# 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓（共 99）；
+# 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
+# 2026-12-22 四波补 Skydive 平替 6 仓（共 105）；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -139,6 +140,13 @@ REPOS = {
     "Anil-matcha/open-skydive": "open-skydive",
     "saadkamal/opensky": "OpenSky",
     "lymvista/DeskDive": "DeskDive",
+    # ---- 四波补充 Skydive 平替（2026-12-22，GitHub skydive 榜 + computer-use 新仓巡检）----
+    "web-casa/divemakeup": "Divemakeup",
+    "milind-soni/tiptour-macos": "TipTour",
+    "icodehq/icode-dive": "icode-dive",
+    "MiG-NJU/MiniSkydive": "MiniSkydive",
+    "Valen-Team/open-skydive": "open-skydive (Valen)",
+    "EschatiaLabs/localdive": "localdive",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "agents.json"
 STEP_DAYS = 2  # 采样步长
