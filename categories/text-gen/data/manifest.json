@@ -2953,5 +2953,20 @@
       "likes": 364,
       "src": "hf"
     }
+  },
+  {
+    "key": "olmo-research-preview-72b-a4b-base",
+    "label": "Olmo Research Preview (72B-A4B)",
+    "family": "ai2",
+    "path": "models/ai2/olmo-research-preview-72b-a4b-base",
+    "figure": null,
+    "config": null,
+    "date": "2026-12-15",
+    "dateSource": "hf-created",
+    "stats": {
+      "downloads30d": 4,
+      "likes": 18,
+      "src": "hf"
+    }
   }
 ]
