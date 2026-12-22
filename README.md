@@ -9,7 +9,7 @@
 | 谱系图 | `/` | 两个类别可切换：文本生成 194 / 53 家族、Omni 生成 116 / 49 家族（图像 27 · 视频 29 · 3D 5 · 编辑 11 · 语音识别 14 · 语音合成 18 · 视频超分 3 · 全模态 9，按模态分目录存、合并画一张）；四张图：时间谱 / 尺寸谱 / 性能谱 / AA 性能谱（后两张只在文本生成显示） |
 | 模型图 | `#forward` | 代表模型的一次 forward 解剖：每个算子列计算式 + `[B,S,·]` shape + FLOPs + 参数量，代码锚定 transformers / vLLM / SGLang 指定 commit，附架构图与自绘前向管线图 |
 | 推理框架图 | `#frames` | 294 个开源推理框架的 GitHub stars × 时间折线（三张图）+ 四栏元数据表 |
-| Agent 框架图 | `#agents` | 99 个开源 agent 框架的 GitHub stars × 时间折线（三张图）+ 八类形状图例 + 四栏元数据表 |
+| Agent 框架图 | `#agents` | 105 个开源 agent 框架的 GitHub stars × 时间折线（三张图）+ 八类形状图例 + 四栏元数据表 |
 | 框架分析 | `#analysis` | 对指定框架逐个分析五块：roadmap / RFC 讨论 / release 时间（含间隔）/ release feature / 热门技术讨论；框架由 glorysdj 指定逐个添加 |
 
 本地预览：`cd web && python3 -m http.server 8021` → <http://127.0.0.1:8021/> 🐻‍❄️
@@ -58,7 +58,7 @@ sample · Qwen4-35B-A3B（4457×8608，点击查看原图）：🐻‍❄️
 
 ## Agent 框架图
 
-99 个热门开源 agent 框架（候选池人工圈定：首波 90 + 二波补 UI-TARS / UI-TARS-desktop / Mobile-Agent / LeRobot / openpi 5 仓 + 三波补 Skydive 平替线 freefall / open-skydive / OpenSky / DeskDive 4 仓）。用法八类、形状 = 类别（图例/表格/线尾统一，形状条可点整类开关三张图）：○编排框架 53 · ▲Coding Agent 17 · ⬠Computer Use 9 · ▢低代码/平台 8 · ⬡记忆层 4 · ◆Browser Use 3 · ✦研究代理 3 · ✶Robot Use 2。与推理框架图同款三张图：big ≥100k ⭐（11）/ mid 20k–100k（49）/ small <20k（39），宽度与其它图恒一致、线尾标签自动避让零重叠；图下表格按当前 ⭐ 降序，四栏元数据 = 语言 / 来源 / 兼容模型 / 核心设计；hover 表格行 / 图例 / 线尾标签联动高亮；页底 Insights 9 张思路卡片（正则打在 `agent_meta.json` 明文栏上实时计数）+ 值得关注 top10（近 30 天涨星）。🐻‍❄️
+105 个热门开源 agent 框架（候选池人工圈定：首波 90 + 二波补 UI-TARS / UI-TARS-desktop / Mobile-Agent / LeRobot / openpi 5 仓 + 三波补 Skydive 平替线 freefall / open-skydive / OpenSky / DeskDive 4 仓 + 2026-12-22 四波补 Skydive 平替 Divemakeup / TipTour / icode-dive / MiniSkydive / open-skydive (Valen) / localdive 6 仓）。用法八类、形状 = 类别（图例/表格/线尾统一，形状条可点整类开关三张图）：○编排框架 53 · ▲Coding Agent 17 · ⬠Computer Use 15 · ▢低代码/平台 8 · ⬡记忆层 4 · ◆Browser Use 3 · ✦研究代理 3 · ✶Robot Use 2。与推理框架图同款三张图：big ≥100k ⭐（11）/ mid 20k–100k（51）/ small <20k（43），宽度与其它图恒一致、线尾标签自动避让零重叠；图下表格按当前 ⭐ 降序，四栏元数据 = 语言 / 来源 / 兼容模型 / 核心设计；hover 表格行 / 图例 / 线尾标签联动高亮；页底 Insights 9 张思路卡片（正则打在 `agent_meta.json` 明文栏上实时计数）+ 值得关注 top10（近 30 天涨星）。🐻‍❄️
 
 数据口径：当前值与创建时间 = GitHub API 精确；历史 = star-history.com SVG 曲线重建（`tooling/gen_agent_data.py` → `web/data/agents.json`）。四栏只信各仓 README 明文，出处记在 `web/data/agent_meta.json` 的 `evidence`（README:行号 引证），未明文一律标 `?`。页内可手动加框架（虚线系列，只存本浏览器）。🐻‍❄️
 

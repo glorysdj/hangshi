@@ -1,1705 +1,1816 @@
 {
- "generated": "2026-12-17T10:17:15+08:00",
- "source": "手工采集自各仓 README 明文（存档 /tmp/agreadme，2026-12-17）",
- "meta": [
-  {
-   "repo": "langchain-ai/langchain",
-   "short": "LangChain",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "LangChain",
-   "models": [
-    "多供应商 Integrations（README:55 Chat & embedding models 集成库）",
-    "示例 openai:gpt-5.5（README:38）"
-   ],
-   "core_design": "构建 agent 与 LLM 应用的框架：可互操作组件链 + 第三方集成（README:24）；生态含 Deep Agents/LangGraph/LangSmith（README:53-57）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langchain-ai; README:42 our framework",
-    "models": "README:38,55",
-    "core_design": "README:24,53-57"
-   }
-  },
-  {
-   "repo": "langchain-ai/langgraph",
-   "short": "LangGraph",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "LangChain",
-   "models": "?",
-   "core_design": "低层 agent 编排框架：durable execution 断点续跑 / human-in-the-loop / 短期+长期 memory（README:39-41）；面向长时运行有状态 agent（README:24）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langchain-ai",
-    "models": "README 未点名供应商",
-    "core_design": "README:24,39-41"
-   }
-  },
-  {
-   "repo": "langchain-ai/langgraphjs",
-   "short": "LangGraph.js",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "LangChain",
-   "models": "?",
-   "core_design": "LangGraph 的 JS/TS 版：durable execution / human-in-the-loop / memory / graph+checkpointing API（README:12,37-39,59）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langchain-ai",
-    "models": "README 未点名供应商",
-    "core_design": "README:12,37-39,59"
-   }
-  },
-  {
-   "repo": "langchain-ai/deepagents",
-   "short": "DeepAgents",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "LangChain",
-   "models": [
-    "任意支持 tool calling 的 LLM：frontier/open-weight/local（README:30）",
-    "示例 openai:gpt-6-astra（README:59）"
-   ],
-   "core_design": "开箱即用的 agent harness：sub-agents 隔离上下文 / 文件系统 / 上下文管理 / 持久记忆 / shell / human-in-the-loop / skills / MCP 工具（README:24,35-42）；构建于 LangGraph（README:31）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langchain-ai",
-    "models": "README:30,59",
-    "core_design": "README:24,31,35-42"
-   }
-  },
-  {
-   "repo": "microsoft/autogen",
-   "short": "AutoGen",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Microsoft",
-   "models": [
-    "OpenAI（README:51,55 GPT-4o / gpt-4.1）"
-   ],
-   "core_design": "多智能体 AI 应用框架：自主或人机协作（README:16）；AgentChat + MCP workbench（README:73-97）；已归档、官方建议迁移 Microsoft Agent Framework（README:19-29）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:21 Microsoft",
-    "models": "README:51,55",
-    "core_design": "README:16,19-29"
-   }
-  },
-  {
-   "repo": "ag2ai/ag2",
-   "short": "AG2",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "AG2（ag2.ai 社区，维护者 Chi Wang / Qingyun Wu，README:56）",
-   "models": [
-    "按供应商装 extra：openai / anthropic / gemini / ollama 等（README:132,139）"
-   ],
-   "core_design": "开源 AgentOS：Agent 核心（接供应商/调工具）+ tools + human-in-the-loop + Network hub/typed channels 多智能体编排（README:52,181-184,91）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:56",
-    "models": "README:132,139",
-    "core_design": "README:52,91,181-184"
-   }
-  },
-  {
-   "repo": "microsoft/semantic-kernel",
-   "short": "Semantic Kernel",
-   "kind": "orchestrate",
-   "language": "C#/.NET; Python; Java",
-   "origin": "Microsoft",
-   "models": [
-    "Azure OpenAI / OpenAI（README:42-49）",
-    "本地 Ollama / LMStudio / ONNX（README:34）"
-   ],
-   "core_design": "企业级 agent 编排框架：Agent Framework（工具/记忆/规划）+ 多智能体系统 + 插件（native 函数/OpenAPI/MCP）+ 向量库 + Process Framework（README:8,29-35）",
-   "evidence": {
-    "language": "GitHub API language; README:21-23 系统要求",
-    "origin": "GitHub owner microsoft",
-    "models": "README:34,42-49",
-    "core_design": "README:8,29-35"
-   }
-  },
-  {
-   "repo": "crewAIInc/crewAI",
-   "short": "CrewAI",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "CrewAI（crewai.com，README:69 AMP Suite）",
-   "models": "?",
-   "core_design": "多智能体自动化框架：Crews 角色制自主协作 + Flows 事件驱动精确工作流控制（README:58-62）；低层可定制全部内部提示与执行逻辑（README:146）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:69",
-    "models": "README:125 只泛提 LLM 与 guardrails",
-    "core_design": "README:58-62,146"
-   }
-  },
-  {
-   "repo": "FoundationAgents/MetaGPT",
-   "short": "MetaGPT",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "DeepWisdom / FoundationAgents（docs.deepwisdom.ai，README:65）",
-   "models": [
-    "openai / azure / ollama / groq 等 api_type（README:80）"
-   ],
-   "core_design": "多智能体框架：软件公司 as 多智能体系统——一行需求产出文档/代码，内置产品经理/架构师/工程师角色 + SOP 编排，Code = SOP(Team)（README:13,42-44）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:65",
-    "models": "README:80",
-    "core_design": "README:13,42-44"
-   }
-  },
-  {
-   "repo": "OpenBMB/ChatDev",
-   "short": "ChatDev",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "OpenBMB / ModelBest（GitHub owner OpenBMB）",
-   "models": "?",
-   "core_design": "ChatDev 2.0 DevAll：零代码多智能体平台——可视化画布拖拽编排多智能体工作流 + Python SDK 批量执行（README:9,20,238,245）；1.0 为软件开发多智能体",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner OpenBMB",
-    "models": "README:129 只说 .env 配供应商凭据，未点名",
-    "core_design": "README:9,20,238,245"
-   }
-  },
-  {
-   "repo": "OpenBMB/XAgent",
-   "short": "XAgent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "OpenBMB / XAgent Team（README:33）",
-   "models": [
-    "OpenAI（README:118 配置文件要 OpenAI 凭据）"
-   ],
-   "core_design": "实验性自主 LLM agent：Dispatcher 任务分发 + Planner 子任务规划 + Actor 工具执行三段；ToolServer docker 沙箱内安全执行（README:28,45,51-53,63）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:33; GitHub owner OpenBMB",
-    "models": "README:118",
-    "core_design": "README:28,45,51-53,63"
-   }
-  },
-  {
-   "repo": "camel-ai/camel",
-   "short": "CAMEL",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "CAMEL-AI（100+ 研究者社区，README:42,130）",
-   "models": [
-    "OpenAI（README:250-272 ModelPlatformType.OPENAI）"
-   ],
-   "core_design": "多智能体框架/研究社区：数据生成·任务自动化·世界模拟三方向；stateful memory、可模拟至 1M agent 找 agent scaling laws（README:112,120,141,175-222）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:42,130",
-    "models": "README:250-272",
-    "core_design": "README:112,120,141"
-   }
-  },
-  {
-   "repo": "huggingface/smolagents",
-   "short": "smolagents",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Hugging Face（GitHub owner huggingface）",
-   "models": [
-    "任意 LLM：本地 transformers/ollama、Hub inference providers、OpenAI/Anthropic 等（README:42）",
-    "LiteLLM 接 100+ LLM（README:93-101）",
-    "OpenAI 兼容服务器如 Together（README:106-114）"
-   ],
-   "core_design": "code agents：agent 直接写代码执行动作（README:30,230）；极简——agent 逻辑约 1,000 行代码、抽象压到 raw code 之上最小形状（README:36）；工具/agent 可推送到 HF Hub 共享（README:40）；模态无关支持文本/视觉/视频/音频（README:44）；带 CLI（README:194）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner huggingface",
-    "models": "README:42,93-101,106-114",
-    "core_design": "README:30,36,40,44,194,230"
-   }
-  },
-  {
-   "repo": "agentscope-ai/agentscope",
-   "short": "AgentScope",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "agentscope-ai（GitHub owner；文档站 docs.agentscope.io README:11）",
-   "models": [
-    "主要供应商 LLM/embedding/TTS：OpenAI、Anthropic、Gemini、DashScope、DeepSeek、Moonshot、Volcengine、xAI、Ollama（README:130）",
-    "RealtimeAgent 支持 DashScope/OpenAI/Gemini/xAI realtime API（README:84）"
-   ],
-   "core_design": "AgentScope 2.0：不靠强 prompt/固定编排约束 agent（README:64-70）；积木 = ReAct 循环（结构化输出、实时中断续跑、并发工具批执行）+ Toolkit（Python 工具/MCP/skills，内置 shell/文件/搜索编码工具）+ Context 自动压缩/RAG/记忆中间件 + 可换后端记忆（ReMe、Mem0）（README:128-135）；Agent Service 层：Agent Team leader-worker 编排、RAG 服务、MCP & Skill Hub、后台任务卸载续跑（README:186-189,222）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner agentscope-ai; README:11",
-    "models": "README:84,130",
-    "core_design": "README:64-70,128-135,186-189,222"
-   }
-  },
-  {
-   "repo": "openai/swarm",
-   "short": "Swarm",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "OpenAI（GitHub owner openai）",
-   "models": [
-    "内部只实例化 OpenAI client（README:106）——即 OpenAI Chat Completions"
-   ],
-   "core_design": "实验性/教学用轻量多智能体编排：Agent = instructions + functions，handoff 靠函数返回另一个 agent + context variables 传递（README:27-44,229）；官方已声明由 OpenAI Agents SDK 取代、生产建议迁移（README:6-8）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner openai",
-    "models": "README:106",
-    "core_design": "README:3,6-8,27-44,229"
-   }
-  },
-  {
-   "repo": "openai/openai-agents-python",
-   "short": "OpenAI Agents SDK",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "OpenAI（GitHub owner openai）",
-   "models": [
-    "供应商无关：OpenAI Responses 与 Chat Completions API + 100+ 其他 LLM（README:3）"
-   ],
-   "core_design": "轻量多智能体工作流框架：核心概念 = Agent（instructions/tools/guardrails/handoffs）、Sandbox agents（容器内长时任务、git 仓库挂载）、Realtime/Voice agents、agents-as-tools/handoffs、Sessions 自动会话历史、内置 tracing、human-in-the-loop（README:12-21,75-90）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner openai",
-    "models": "README:3",
-    "core_design": "README:12-21,75-90"
-   }
-  },
-  {
-   "repo": "pydantic/pydantic-ai",
-   "short": "PydanticAI",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Pydantic（GitHub owner pydantic；README:366 Part of the Pydantic Stack）",
-   "models": [
-    "示例 anthropic:claude-fable-5-2（README:54）、openai:gpt-6.1-sol（README:112）",
-    "宣称 Every model, every interface, typed end to end（README:21）"
-   ],
-   "core_design": "类型驱动的 agent 框架：从类型化数据抽取到长时多智能体协作（README:38）；Pydantic AI Harness 造编码代理——Coder capability（文件/shell/repo 上下文/sub-agents）+ LocalWorkspace/Docker/E2B/Modal 沙箱 + WebSearch + Advisor 第二意见（README:49-59）；Durable Execution 接 Temporal 断点续跑（README:130-167）；realtime voice、图像生成、Logfire 观测（README:169,204,226）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner pydantic; README:366",
-    "models": "README:21,54,112",
-    "core_design": "README:38,49-59,130-167,226"
-   }
-  },
-  {
-   "repo": "agno-agi/agno",
-   "short": "Agno",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Agno（GitHub owner agno-agi；os.agno.com README:37）",
-   "models": "?（README:47 只泛说 Choose your models，README:35 只说 .env 配模型凭据，未点名供应商）",
-   "core_design": "主动式 agent 平台：agent 盯 GitHub/Slack 等信息源按目标主动干活（README:17）；靠 coding agents/自定义 agent/多智能体 teams/workflows 完成工作，自部署在自己云、角色+服务账号控权（README:19-21）；组件 = Agno SDK（Python 建 agent/teams/workflows）+ AgentOS+PostgreSQL 运行时（README:35,47）+ Super Agent + CompanyOS + Control Plane 审计（README:49-51）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner agno-agi; README:37",
-    "models": "README:35,47 未点名",
-    "core_design": "README:17,19-21,35,47-51"
-   }
-  },
-  {
-   "repo": "letta-ai/letta",
-   "short": "Letta",
-   "kind": "orchestrate",
-   "language": "?",
-   "origin": "Letta（f.k.a. MemGPT，README:5）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "stateful agents：能随时间学习改进的持久记忆（README:3）；现源码迁至 letta-ai/letta-code——agent harness + 终端 UI + App Server + Slack/Telegram/Discord channels + TS SDK（README:5,29-31）；V1 API server 归档在 archive 分支（README:38）",
-   "evidence": {
-    "language": "GitHub API 返回空（README 只说 npm/TS SDK 接口，未标仓库语言）",
-    "origin": "README:5",
-    "models": "README 未点名",
-    "core_design": "README:3,5,29-31,38"
-   }
-  },
-  {
-   "repo": "microsoft/TaskWeaver",
-   "short": "TaskWeaver",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Microsoft（GitHub owner microsoft）",
-   "models": [
-    "api_type: azure or openai（README:168）；配置示例 OpenAI（README:97-99）",
-    "可接本地部署的较小 LLM（README:30）"
-   ],
-   "core_design": "code-first agent 框架：把用户请求解析成代码片段、以函数形态插件有状态协调执行数据分析任务（README:13-15）；Planner/CodeInterpreter 角色 + container 沙箱代码执行（README:33）；角色间共享 memory（README:28）、静态/动态 experience 选择（README:29）、AgentOps 可观测（README:27）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner microsoft",
-    "models": "README:30,97-99,168",
-    "core_design": "README:13-15,27-29,33"
-   }
-  },
-  {
-   "repo": "microsoft/promptflow",
-   "short": "PromptFlow",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Microsoft（GitHub owner microsoft）",
-   "models": [
-    "OpenAI / Azure OpenAI connection（README:71-80）"
-   ],
-   "core_design": "LLM 应用的 flow 开发-调试-评测-部署工具链：flow = 把 LLM、prompt、Python 代码、tools 串成可执行图（flow.dag.yaml 声明节点/连接/模型 README:85-87）；LLM 交互 tracing（README:35）、大数据集质量/性能评测接 CI/CD（README:37-38）、部署到自选 serving 平台（README:40）；VS Code 扩展（README:107-113）；⚠ 官方警告 2027-04-20 退役、不再推荐新开发、建议迁移 Microsoft Agent Framework（README:4-8）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner microsoft",
-    "models": "README:71-80",
-    "core_design": "README:4-8,35,37-40,85-87,107-113"
-   }
-  },
-  {
-   "repo": "julep-ai/julep",
-   "short": "Julep",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Julep（GitHub owner julep-ai，README:1）",
-   "models": [
-    "示例 anthropic:claude-haiku-4-5-20251001（README:49）"
-   ],
-   "core_design": "durable、可组合的 agent：@flow/@tool/@pure 声明式流程，崩溃可续跑、安全重试、每步可解释（README:3,24-49）；MCP 工具走冻结快照 + secret:// 引用 + worker 侧 preflight 校验（README:78-95）；CLI 定位 \"dbt for agents\"：发现整个 agent 模块、跨 agent 图/DAG 选择器与部署（README:102-117）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner julep-ai",
-    "models": "README:49",
-    "core_design": "README:3,24-49,78-95,102-117"
-   }
-  },
-  {
-   "repo": "firebase/genkit",
-   "short": "Genkit",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "Google Firebase（README:4 built and used in production by Google's Firebase）",
-   "models": [
-    "统一接口接数百模型：Google、OpenAI、Anthropic、Ollama 等供应商插件（README:51-53）"
-   ],
-   "core_design": "全栈 AI 应用框架：多语言 SDK——JS/TS 与 Go 生产可用、Python beta、Dart preview（README:4-9）；AI workflows + RAG 检索（README:97-98）；本地 CLI + Developer UI：跑/评测 flow、比对模型、执行 trace 调试（README:76-77,136-145）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:4",
-    "models": "README:51-53",
-    "core_design": "README:4-9,76-77,97-98,136-145"
-   }
-  },
-  {
-   "repo": "vercel/ai",
-   "short": "Vercel AI SDK",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "Vercel（GitHub owner vercel；Vercel AI Gateway README:18）",
-   "models": [
-    "Vercel AI Gateway 开箱接 100+ 模型，'provider/model' 字符串（README:18）",
-    "供应商直连包 @ai-sdk/openai / anthropic / google（README:176-184）"
-   ],
-   "core_design": "TypeScript 的 AI 模型 SDK：类型安全结构化输出（Zod/Valibot/JSON Schema）（README:13）；自动多步工具循环 ToolLoopAgent（README:14）；流式 async iterable（README:15）；文本之外 embeddings/rerank/图像/语音/转录/视频/realtime 一库覆盖（README:16）；内置 mock 模型测试、MCP client、OpenTelemetry（README:17）；可选 React/Vue/Svelte/Angular/TUI UI 层（README:20）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner vercel; README:18",
-    "models": "README:18,176-184",
-    "core_design": "README:13-20"
-   }
-  },
-  {
-   "repo": "mastra-ai/mastra",
-   "short": "Mastra",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "Mastra（GitHub owner mastra-ai）",
-   "models": [
-    "一个标准接口接 40+ providers：OpenAI、Anthropic、Gemini 等（README:21）"
-   ],
-   "core_design": "现代 TS 栈的 AI 应用/agent 框架（README:11）：autonomous agents 用 LLM+工具循环推理到最终答案（README:23）+ graph-based workflow 引擎做显式多步编排（README:25）；可打包进 React/Next.js/Node 或独立端点，兼容 AI SDK UI 与 CopilotKit（README:31）；可编写 MCP server 对外暴露 agents/tools（README:33）；Studio 本地开发界面（README:67）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner mastra-ai",
-    "models": "README:21",
-    "core_design": "README:11,23,25,31,33,67"
-   }
-  },
-  {
-   "repo": "VoltAgent/voltagent",
-   "short": "VoltAgent",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "VoltAgent（GitHub owner VoltAgent；voltagent.dev）",
-   "models": [
-    "换 OpenAI/Anthropic/Google 等只改 config 不重写 agent 逻辑（README:54）",
-    "语音：OpenAI/ElevenLabs 或自定义（README:59）"
-   ],
-   "core_design": "端到端 agent 工程平台 = 开源 TS 框架 + VoltOps Console（云/自部署：观测、部署、评测、guardrails、prompt 管理）（README:39-42）；框架侧：typed agents Core Runtime + 声明式 Workflow Engine + supervisor/sub-agents 多智能体层级 + Zod 类型工具与 MCP + 持久 memory 适配器 + resumable streaming + RAG 检索 + guardrails + evals（README:50-61）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner VoltAgent",
-    "models": "README:54,59",
-    "core_design": "README:39-42,50-61"
-   }
-  },
-  {
-   "repo": "google/adk-python",
-   "short": "Google ADK",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Google（GitHub owner google）",
-   "models": [
-    "为 Gemini 优化、宣称 model-agnostic（README:35-36）",
-    "示例 model=\"gemini-3.5-flash\"（README:123）"
-   ],
-   "core_design": "code-first agent 框架：Workflow Runtime 图执行引擎——routing/fan-out fan-in/循环/重试/状态管理/HITL/嵌套 workflow（README:40-43）；Task API 结构化 agent 间委派（多轮任务模式、受控输出）（README:45-47）；模块化多智能体层级（README:49-50）；工具生态含 prebuilt/自定义/OpenAPI/MCP（README:52-53）；dev UI + eval + 云端部署（README:159-178）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google",
-    "models": "README:35-36,123",
-    "core_design": "README:40-53,159-178"
-   }
-  },
-  {
-   "repo": "google/adk-js",
-   "short": "ADK JS",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "Google（GitHub owner google）",
-   "models": [
-    "示例 model: 'gemini-flash-latest'（README:94）"
-   ],
-   "core_design": "ADK 的 TypeScript 版：面向 Node.js 与浏览器双运行时，ESM/CommonJS/web bundles，Zod v3/v4 工具参数类型推导（README:29-40）；sequential/parallel/loop/routed 多智能体编排 + A2A 协议委派远端 agent（README:46-47）；CLI + dev UI（README:49）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google",
-    "models": "README:94",
-    "core_design": "README:29-40,46-47,49"
-   }
-  },
-  {
-   "repo": "google/adk-java",
-   "short": "ADK Java",
-   "kind": "orchestrate",
-   "language": "Java",
-   "origin": "Google（GitHub owner google）",
-   "models": [
-    "示例 .model(\"gemini-2.0-flash\") // Or your preferred models（README:87）"
-   ],
-   "core_design": "ADK 的 Java 版：与 Google Cloud 服务深度集成的 code-first agent 工具包，agent 逻辑/编排/工具全在 Java 代码里定义（README:23-27）；功能与 Python ADK 对齐（README:78）；多智能体层级组合（README:40-41）+ dev UI/评测 + A2A 集成（README:93-103）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google",
-    "models": "README:87",
-    "core_design": "README:23-27,40-41,78,93-103"
-   }
-  },
-  {
-   "repo": "google/ax",
-   "short": "Google AX",
-   "kind": "orchestrate",
-   "language": "Go",
-   "origin": "Google（GitHub owner google）",
-   "models": [
-    "model 资源声明式配置，示例 provider google / gemini-3.8-flash（README:188-189）",
-    "quickstart：Antigravity coding agent 的 Gemini 凭据留在沙箱外（README:134）"
-   ],
-   "core_design": "k8s 风格的 agent 执行基础设施：task.yaml 声明 Gateway/Workspace/Task 资源（README:15-33）；Task 在隔离沙箱跑不可信 agent 代码带 CPU/内存限额（README:72）；Workspace 预挂 Git 仓库/MCP server/skill 包让 agent 热启动（README:73）；ax suspend/resume 断点续跑保住 /workspace（README:76,118-119）；logs/metrics/traces 观测（README:143）；官方警告 API 未稳定（README:7-9）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google",
-    "models": "README:134,188-189",
-    "core_design": "README:7-9,15-33,72-76,118-119,143"
-   }
-  },
-  {
-   "repo": "strands-agents/sdk-python",
-   "short": "Strands Agents",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "strands-agents（GitHub owner；README 未点名公司）",
-   "models": [
-    "一等支持 Amazon Bedrock、Anthropic、OpenAI、Gemini + 更多/自定义 provider（README:90-91）",
-    "Any model, any cloud（README:88）"
-   ],
-   "core_design": "model-driven agent SDK：几行代码的 agent loop（README:16）；monorepo 交付 Python/TypeScript SDK + Rust developer preview + harness + strands CLI + MCP server + Box/Shell/Evals 组件（README:33-42,75-79）；内置 context 管理/执行限额/观测/guardrails/tracing/memory/MCP/多智能体 patterns（README:52-59,88）",
-   "evidence": {
-    "language": "GitHub API language（该仓主体为 TS monorepo，SDK 另有 Python/Rust）",
-    "origin": "GitHub owner strands-agents",
-    "models": "README:88,90-91",
-    "core_design": "README:16,33-42,52-59,75-79,88"
-   }
-  },
-  {
-   "repo": "elizaOS/eliza",
-   "short": "ElizaOS",
-   "kind": "orchestrate",
-   "language": "TypeScript",
-   "origin": "elizaOS（GitHub owner）",
-   "models": "?（README:5 只说 cloud serves model access，未点名供应商）",
-   "core_design": "Eliza v4 on Vibestack：kernel + agent host + device image + 云服务 + assistant plugins 的形式化规格仓（README:3-4）；agent 跑在设备上、云只管身份/计费/模型接入（README:5）；用 Quint 模型 + VibeLang/Effect 生成契约，pnpm check 用 Dafny 证明 safety obligations、跑 model traces 校验与回放（README:6-12,25-27）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner elizaOS",
-    "models": "README:5 未点名",
-    "core_design": "README:3-12,25-27"
-   }
-  },
-  {
-   "repo": "SciSharp/BotSharp",
-   "short": "BotSharp",
-   "kind": "orchestrate",
-   "language": "C#",
-   "origin": "SciSharp（GitHub owner SciSharp）",
-   "models": [
-    "ChatGPT 3.5/4o/o1、Gemini 2、LLaMA 3、Claude Sonnet 3.5、DeepSeek V3、HuggingFace（README:26,160）",
-    "插件包：AzureOpenAI/OpenAI/AnthropicAI/DeepSeekAI/LLamaSharp（README:88-95）"
-   ],
-   "core_design": "把 LLM 接进既有业务应用的开源 agent 框架（README:1-2）：内置多智能体+带状态会话、多 planning 策略、内置 RAG/向量 memory、多 agent 分工协作、一处构建/测试/评测/审计；SvelteKit BotSharp UI 控制台 + REST OpenAPI + WebSocket + Messenger/Slack/Telegram 渠道 + 可视化 MCP 管理（README:23-32）；Computer/Browser Use 在 roadmap（README:135-136）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner SciSharp",
-    "models": "README:26,88-95,160",
-    "core_design": "README:1-2,23-32,135-136"
-   }
-  },
-  {
-   "repo": "agentuniverse-ai/agentUniverse",
-   "short": "agentUniverse",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "蚂蚁集团 AntGroup（README:17 明文 originates from the real-world financial business practices of AntGroup）",
-   "models": [
-    "多供应商配置表：Qwen、DeepSeek、OpenAI(GPT-4o/o1/o3)、Claude、Gemini、Llama、Kimi/Moonshot、文心 ERNIE、ChatGLM、百川、豆包（README:34-44）"
-   ],
-   "core_design": "面向领域专家级 agent 的多智能体框架：协作模式经金融行业实战验证——PEER（多智能体，README:126）与 DOE（Data-fining/Opinion-inject/Express 三角色，README:26）等 pattern 组件；领域 prompt/SOP 注入与知识构建管理（README:139）；附可视化 agentic workflow 画布平台（README:101）与 MCP server 使用/发布（README:89）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:17",
-    "models": "README:34-44",
-    "core_design": "README:17,26,101,126,139"
-   }
-  },
-  {
-   "repo": "trpc-group/trpc-agent-go",
-   "short": "trpc-agent-go",
-   "kind": "orchestrate",
-   "language": "Go",
-   "origin": "trpc-group（GitHub owner；README 未点名公司）",
-   "models": [
-    "OpenAI、DeepSeek 等多家 LLM provider（README:289,726）；示例 openai.New(\"deepseek-chat\") + OPENAI_BASE_URL（README:302-303,339-340）"
-   ],
-   "core_design": "Go 原生生产级 agent 全家桶：LLM agents + GraphAgent 类型安全图工作流（README 自称功能等价 LangGraph for Go，README:40-41）+ chain/parallel/cycle 多智能体协作（README:42）+ function/MCP/web search/代码执行工具（README:43）+ session/memory/artifacts 持久状态与知识检索（README:45）+ SKILL.md agent skills 与 Hermes 式 self-evolution 会话复盘沉淀（README:46-48,274）+ A2A/AG-UI/MCP 互操作 + OpenTelemetry/Langfuse 观测（README:52-53）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner trpc-group",
-    "models": "README:289,302-303,339-340,726",
-    "core_design": "README:40-48,52-53,274"
-   }
-  },
-  {
-   "repo": "AgentEra/Agently",
-   "short": "Agently",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "AgentEra（GitHub owner；agently.tech README:19）",
-   "models": [
-    "OpenAICompatible provider：DeepSeek 端点示例（README:106-116）",
-    "本地 Ollama：qwen2.5:7b 改配置即切（README:144-156）"
-   ],
-   "core_design": "AI Application Runtime 框架：contract-first 结构化输出 + structured streaming 类型化完成事件（README:5,250,271）；可观测 Actions 工具执行与 runtime Skills（README:301,364）；restart-safe/recoverable 信号驱动 workflow、执行快照（README:33,57）；AgentExecution fluent typed API，IDE 内可见 effort/strategy/并发选项（README:40-41）；自我定位是 AI execution substrate——区别于 AutoGen 的开放对话与裸 SDK（README:77-89）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner AgentEra; README:19",
-    "models": "README:106-116,144-156",
-    "core_design": "README:5,33,40-41,57,77-89,250,271,301,364"
-   }
-  },
-  {
-   "repo": "wanxingai/LightAgent",
-   "short": "LightAgent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "wanxingai（GitHub owner）",
-   "models": [
-    "兼容 OpenAI 风格 provider：OpenAI、OpenRouter、智谱 ChatGLM、百川、StepFun、DeepSeek、Qwen、vLLM、llama.cpp 等 OpenAI 兼容端点（README:75）"
-   ],
-   "core_design": "几行 Python 起步的轻量 agent 框架，不用 LangChain/LlamaIndex（README:66）；原生集成 mem0 长期记忆（README:67）+ 自定义工具与 MCP（README:69）；LightSwarm 意图识别+任务委派做多智能体（README:71）；LightFlow 确定性多步 workflow：DAG 依赖/步骤传参/重试/断点 checkpoint/resume/approval 节点（README:72）；event-sourced Agent Runtime：durable Sessions/replay/checkpoint/fork、Inbox/Goals/Budgets/Jobs/subagents、SQLite FTS5 检索（README:82）；LightDAG 运行期动态 DAG：工件须经应用侧验证才发布、leases+fencing 断点安全续跑（README:83）；HumanApprovalHook 人工审批（README:80）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner wanxingai",
-    "models": "README:75",
-    "core_design": "README:66-67,69-72,80,82-83"
-   }
-  },
-  {
-   "repo": "agentjido/jido",
-   "short": "Jido",
-   "kind": "orchestrate",
-   "language": "Elixir",
-   "origin": "agentjido（GitHub owner；README 未点名公司）",
-   "models": [
-    "仅 live 测试示例出现 OpenAI 凭据环境变量（README:85），其余 README 未点名供应商"
-   ],
-   "core_design": "Elixir/OTP 生态 agent 框架：main 分支为 V3 beta，把 jido/jido_action/jido_signal/jido_ai 四仓合并为一个 Mix project + 一个 OTP application（README:3-9）；Jido.Flow 作 agent 行为边界，Actions 与 Flows 编译为 Runic workflows（README:25-26）；Joi schemas 作数据边界（README:27）；附 ReAct memory 基准——用确定性本地 inference client 不真调模型（README:97-101）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner agentjido",
-    "models": "README:85",
-    "core_design": "README:3-9,25-27,97-101"
-   }
-  },
-  {
-   "repo": "ThousandBirdsInc/chidori",
-   "short": "chidori",
-   "kind": "orchestrate",
-   "language": "Rust",
-   "origin": "ThousandBirdsInc（GitHub owner）",
-   "models": [
-    "OpenRouter 登录内置（README:162-163）；自带 Anthropic/OpenAI 凭据（README:164,217）",
-    "任意 OpenAI 兼容端点：DeepSeek、Groq、Ollama、vLLM、LiteLLM（README:223-231）"
-   ],
-   "core_design": "默认每次运行 durable/replayable/resumable 的 agent 框架（README:8）：agent 写普通 async TypeScript，所有副作用（LLM 调用/工具调用/HTTP）都经 runtime 记录为 host call（README:12-13）；replay 零 LLM 调用字节级复现（README:14）；每个 host call safepoint 打 checkpoint，进程崩溃后新进程原地续跑（README:66-67）；单个 Rust 二进制 + 内嵌纯 Rust JS 引擎 + TS/Python SDK，无 Node 无 DSL（README:15-16）；provider 缓存约 Anthropic 基础输入价 10%、replay 免费（README:97）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner ThousandBirdsInc",
-    "models": "README:162-164,217,223-231",
-    "core_design": "README:8,12-16,66-67,97"
-   }
-  },
-  {
-   "repo": "yomorun/yomo",
-   "short": "Yomo",
-   "kind": "orchestrate",
-   "language": "Rust",
-   "origin": "yomorun（GitHub owner；get.yomo.run）",
-   "models": [
-    "上手示例用 Ollama 作 LLM provider（README:39-42,143-146）"
-   ],
-   "core_design": "LLM Function Calling 框架，构建可扩展超低延迟 AI agent（README:7）；serverless LLM Tools/Skills 部署管理（README:16）；每个数据包默认 TLS v1.3 加密（README:17）；geo-distributed 架构把 AI 推理与工具放到离用户更近的节点（README:19,102）",
-   "evidence": {
-    "language": "GitHub API language（GitHub API 现标 Rust）",
-    "origin": "GitHub owner yomorun",
-    "models": "README:39-42,143-146",
-    "core_design": "README:7,16-19,102"
-   }
-  },
-  {
-   "repo": "go-kratos/blades",
-   "short": "Blades",
-   "kind": "orchestrate",
-   "language": "Go",
-   "origin": "go-kratos（GitHub owner；kratos 生态）",
-   "models": [
-    "contrib 模块：OpenAI、Anthropic、Gemini、MCP、OpenTelemetry（README:19,34-36,111）",
-    "示例 openai.NewChat(\"gpt-5\")（README:55,128）"
-   ],
-   "core_design": "Go 事件驱动多模态 agent 框架（README:12）：event.Input/event.Output 事件优先 runtime，含流式文本/工具生命周期/turn 结束/Done（README:18）；provider-neutral 内核——根模块不依赖任何 provider SDK，集成全在 contrib/（README:19）；content.Part 统一多模态内容接口（README:20）；ToolSpec/Tool 工具循环带 policy 过滤与 hooks（README:21）；flow/ 提供 sequential/parallel/loop/routing/deep 组合，任何 Agent 可包成工具（README:22）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner go-kratos",
-    "models": "README:19,34-36,55,111,128",
-    "core_design": "README:12,18-22"
-   }
-  },
-  {
-   "repo": "clacky-ai/openclacky",
-   "short": "OpenClacky",
-   "kind": "orchestrate",
-   "language": "Ruby",
-   "origin": "clacky-ai（GitHub owner；openclacky.com；README:19 列出 MiraclePlus/ZhenFund/红杉中国/高瓴投资）",
-   "models": [
-    "BYOK 任意 OpenAI 兼容模型（README:17,206）",
-    "开箱支持 Claude(Anthropic)、GPT(OpenAI)、DeepSeek、Kimi(Moonshot)、MiniMax、OpenRouter 或自定义端点（README:208）"
-   ],
-   "core_design": "主打 token 成本最低的开源 agent harness（MIT，README:17）：以 Claude Code 为 1.0× 基线的相对成本表（README:27-30）；近 100% prompt cache 命中——系统提示永不变更 + Insert-then-Compress（README:51）；只留 16 个核心工具、能力经 invoke_skill 元工具外移到 Skill 生态（README:54）；空闲自动压缩（README:60）；Skill 自进化 + 飞书/企微/微信/Discord/Telegram IM 集成（README:43-44）；CLI/Web/桌面/Docker 多种入口（README:78-121）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner clacky-ai; README:19",
-    "models": "README:17,206,208",
-    "core_design": "README:17,27-30,43-44,51,54,60,78-121"
-   }
-  },
-  {
-   "repo": "evalstate/fast-agent",
-   "short": "fast-agent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "evalstate（GitHub owner；fast-agent.ai）",
-   "models": [
-    "示例 --model opus（README:37）",
-    "llama.cpp 自动配置本地模型（README:46）；Hugging Face MCP OAuth 连接（README:40,128）"
-   ],
-   "core_design": "MCP 优先的终端编码/agent CLI（README:24-30）：Programmatic Tool Calling——模型写简洁 async Python 在 pydantic-monty 沙箱执行，asyncio.gather 并发编排 shell/文件/MCP 调用、只回传聚合摘要（README:55-57），store()/load() 跨轮持久中间状态（README:59）；完整 MCP client+server runtime：Streamable HTTP/STDIO/OAuth/Elicitations/Sampling with Tools/Skills over MCP 带 SHA-256 manifest 校验（README:111）；跑在真实终端主 buffer：原生 scrollback、OSC 133/OSC 7501/DEC 2026 协议（README:85-88）；配 Herdr 做多 agent 编排 + 人可接管 + prompt cache keep-warm（README:95-99）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner evalstate",
-    "models": "README:37,40,46,128",
-    "core_design": "README:24-30,55-59,85-88,95-99,111"
-   }
-  },
-  {
-   "repo": "DemonDamon/AgenticX",
-   "short": "AgenticX",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "DemonDamon（GitHub owner；README 未点名公司）",
-   "models": [
-    "15+ providers：OpenAI、Anthropic、Ollama、Gemini、Kimi/Moonshot、MiniMax、Ark/VolcEngine、智谱、千帆、百炼/Dashscope，带响应缓存与 failover 路由（README:56）",
-    "embedding：OpenAI、百炼、SiliconFlow、LiteLLM（README:70）"
-   ],
-   "core_design": "统一 agent 技术栈 = 共享能力核 + 两种产品形态（README:35-39）：Core/Runtime 是 Python SDK+Studio Server+Agent Runtime（编排/工具/MCP/记忆/知识库/Skills/Hooks/模型适配/沙箱/观测/评测）；Near Desktop 是 Electron+React 本地优先工作台；Enterprise 带 Web Portal+Admin Console+Go AI Gateway（鉴权/配额/模型中继/审计）；Agent Core 按 12-Factor Agents 方法论 + Meta-Agent CEO 调度器 + agent 团队管理（README:50）；图工作流引擎+Flow（README:53）；分层记忆 core/episodic/semantic + Mem0 深度集成（README:55）；A2A+MCP 双协议（README:57）；知识库 GraphRAG + doc brain/code brain 多脑隔离（README:66-67）；长时自主编码：多任务源轮询+隔离 workspace+项目状态机（README:78-79）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner DemonDamon",
-    "models": "README:56,70",
-    "core_design": "README:35-39,50,53,55,57,66-67,78-79"
-   }
-  },
-  {
-   "repo": "ShenSeanChen/waku-agent",
-   "short": "waku-agent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "seanchen.io（README:12 Built by seanchen.io）",
-   "models": [
-    "Anthropic（默认）、OpenAI、Gemini、DeepSeek、MiniMax 等——WAKU_PROVIDER 选一家贴一个凭据即可（README:82-84）；Openrouter 示例（README:56）"
-   ],
-   "core_design": "本地优先个人助理，演示严肃 agent 的五根支柱：Harness·Loop·Memory·Eval/LLM-Ops·Always-on，不用框架藏起关键部分（README:10-11）；记忆就是一个 SQLite 文件（README:14）；semantic+episodic+procedural 记忆带『是否记』闸门与『记什么』筛选（README:15-16）；主 loop 约 95 行纯 Python 可单步走读（README:17）；确定性测试与 LLM-as-judge 评测并排、带发布闸门（README:19）；always-on：事件先落盘再唤醒，崩溃不丢（README:20-21）；本地 dashboard 实时看消息流过 harness（README:18）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:12",
-    "models": "README:56,82-84",
-    "core_design": "README:10-21"
-   }
-  },
-  {
-   "repo": "TencentCloudADP/youtu-agent",
-   "short": "Youtu-Agent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "腾讯云 ADP（GitHub owner TencentCloudADP）",
-   "models": [
-    "建立在 openai-agents 之上、可扩展多种模型 API（DeepSeek 到 gpt-oss）（README:34）",
-    "示例 UTU_LLM_MODEL=deepseek-chat + api.deepseek.com（README:268-269,279）",
-    "基准用纯 open-weight 模型 DeepSeek-V3/V3.1（README:28,59）"
-   ],
-   "core_design": "agent 自动化生成 + 混合提示扩展 agent 生产力（README:1）：Workflow 模式管标准任务、Meta-Agent 模式接复杂需求，自动生成工具代码/prompt/配置（README:29-30）；Agent RL 模块提供端到端强化学习完整管线、接分布式框架解决稳定性与扩展性（README:31）；纯开源模型拿下 WebWalkerQA 71.47% / GAIA 72.8% 开源基线（README:28,59）；支持 Anthropic Claude Code skills 式 Agent Skills（README:38）；内置数据分析/文献综述/文件整理/RAG/PPT 生成用例（README:33）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner TencentCloudADP",
-    "models": "README:28,34,59,268-269,279",
-    "core_design": "README:1,28-31,33,38"
-   }
-  },
-  {
-   "repo": "google-antigravity/antigravity-sdk-python",
-   "short": "Antigravity SDK",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Google（GitHub owner google-antigravity；README:1 Google Antigravity SDK）",
-   "models": [
-    "由 Antigravity 与 Gemini 驱动（README:3-4）；示例配 Gemini 凭据（README:27）",
-    "Gemini Enterprise Agent Platform（原 Vertex AI）两种鉴权：API key express 模式 / 项目+ADC 标准模式（README:32-53）",
-    "本地离线：Gemma 4 + LiteRT-LM，建议 ≥24GB 显存（README:330-335）"
-   ],
-   "core_design": "构建 agent 的 Python SDK：安全/可扩展/有状态的 infrastructure 层抽象 agentic loop，你只管 agent 做什么不管怎么跑（README:4-6）；运行依赖编译 runtime 二进制、只随 PyPI 平台 wheel 分发，clone 仓库跑不起来（README:15-19）；流式 reasoning 增量 + 强类型 ToolCall 事件（README:146-155）；Conversation 会话 + 文件系统/内存字节附件自动 MIME 推断（README:184,228）；MCP stdio server 接入（README:274-285）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google-antigravity; README:1",
-    "models": "README:3-4,27,32-53,330-335",
-    "core_design": "README:4-6,15-19,146-155,184,228,274-285"
-   }
-  },
-  {
-   "repo": "kagent-dev/kagent",
-   "short": "Kagent",
-   "kind": "orchestrate",
-   "language": "Go",
-   "origin": "kagent-dev（GitHub owner；kagent.dev）",
-   "models": "?（README 只点名 agent runtime——Go/Python ADK、Codex、Claude、自定义（README:73,105），未点名 LLM 供应商）",
-   "core_design": "Kubernetes 原生 agent 框架：CRD + Controller 监听 kagent 自定义资源、准备 agent 并管会话，对外暴露 gRPC/A2A/MCP API（README:103）；Harness 定义 agent 怎么跑——内置 Go/Python ADK、Codex、Claude 或自定义 runtime（README:73,105）；内置 MCP server 带 Kubernetes/Istio/Helm/Argo/Prometheus/Grafana/Cilium 工具，经 RemoteMCPServer 资源接入（README:75）；Sessions 跨交互保会话与任务历史，可 suspend/resume/checkpoint/fork（README:76）；OpenTelemetry tracing（README:77）；YAML 声明式配置进版本库、走 GitOps（README:85）；Substrate 管 agent 生命周期含挂起/恢复/快照（README:106）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner kagent-dev",
-    "models": "README:73,105 只点 runtime 未点 LLM",
-    "core_design": "README:73,75-77,85,103,105-106"
-   }
-  },
-  {
-   "repo": "langgenius/dify",
-   "short": "Dify",
-   "kind": "lowcode",
-   "language": "Python",
-   "origin": "langgenius（GitHub owner；Dify Cloud / docs.dify.ai）",
-   "models": "?（README:92 只说可比较 hosted models 与自己运行的模型，未点名供应商）",
-   "core_design": "低代码构建 AI agent 与 workflow 的平台（README:1）：Workflows 按主题路由、暂停等队友审阅、定时/webhook 触发（README:48）；agents 连接工具（README:57）；Knowledge & RAG：导入文件/网页、选择切分与索引、测试检索命中段落（README:70）；Chatflows 跨消息保持上下文（README:81）；模型与 prompt 对照测试（README:92）；发布成 web app/站点嵌入/API 调用（README:103）；Docker Compose 自部署（README:106）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langgenius",
-    "models": "README:92 未点名",
-    "core_design": "README:1,48,57,70,81,92,103,106"
-   }
-  },
-  {
-   "repo": "langflow-ai/langflow",
-   "short": "Langflow",
-   "kind": "lowcode",
-   "language": "Python",
-   "origin": "langflow-ai（GitHub owner；langflow.org）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "拖拽式可视化 agent/flow 构建器（README:20）：任意组件可用 Python 改源码定制（README:21）；交互式 playground 逐步控制测试（README:22）；多智能体编排 + 会话管理 + 检索（README:23）；部署为 API 或导出 JSON 给 Python 应用（README:24）；部署为 MCP server 把 flow 变成 MCP client 的工具（README:25）；LangSmith/LangFuse 观测（README:26）；Windows/macOS Desktop 版免管环境（README:31-32）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner langflow-ai",
-    "models": "README 未点名",
-    "core_design": "README:20-26,31-32"
-   }
-  },
-  {
-   "repo": "FlowiseAI/Flowise",
-   "short": "Flowise",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "FlowiseAI（GitHub owner；Flowise Cloud）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "可视化搭建 AI agent（README:22 Build AI Agents, Visually）；⚠ README 顶部声明仓库已归档、见 Future of Flowise 讨论（README:20）；npm 全局装 + npx flowise start 起 localhost:3000（README:45-53）；Docker Compose/镜像与多云自部署文档（README:57-66,179-184）；Flowise Cloud 托管（README:221）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner FlowiseAI",
-    "models": "README 未点名",
-    "core_design": "README:20,22,45-53,57-66,179-184,221"
-   }
-  },
-  {
-   "repo": "n8n-io/n8n",
-   "short": "n8n",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "n8n-io（GitHub owner；n8n.io）",
-   "models": [
-    "可接 OpenAI、Anthropic、Google 或开源模型，换 provider 不改架构（README:12）"
-   ],
-   "core_design": "fair-code 的 AI agent + workflow 自动化平台：可视化画布 + 自定义代码、自部署或云、1500+ 集成（README:5）；多步 agent 带逻辑/工具调用/人工审批/全观测（README:13）；需要时嵌 JavaScript/Python/npm 包（README:14）；企业侧 RBAC/审计/敏感数据（README:15）；9,000+ workflow 模板（README:16）；Sustainable Use License + EE 双许可（README:51）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner n8n-io",
-    "models": "README:12",
-    "core_design": "README:5,13-16,51"
-   }
-  },
-  {
-   "repo": "Kortix-ai/suna",
-   "short": "Suna",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "Kortix（GitHub owner Kortix-ai；kortix.com）",
-   "models": [
-    "Kortix 托管模型 / 自带 provider 凭据 / ChatGPT 订阅 / Claude 订阅，全部请求走 Kortix LLM gateway 带预算与访问规则（README:103）",
-    "开源、任意模型，跑在你自己的基础设施（README:23,137）"
-   ],
-   "core_design": "开源 CompanyOS——AI-native 公司的操作系统（README:10）：agents/skills/memory/connectors 全存进一个你拥有的 git repo（README:14-15）；在 pi（开源 agent harness）上写自定义 agent、Kortix 部署上云补齐单会话缺的一切（README:46-48）；event-driven：定时/签名 webhook/connector 事件/合并变更请求拉起 agent，代码过滤器先筛噪再进模型（README:53）；Swarms：后台 hand-off、workflow 协调多 agent、单配置并行数千 agent（README:55）；算力一次性、状态持久，按加机器扩容（README:57）；3,000+ app connectors + MCP/OpenAPI/GraphQL/HTTP，凭据留在服务端不进机器（README:101）；全团队共享同一 agent 与记忆的 multiplayer + 角色权限（README:135-137）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner Kortix-ai",
-    "models": "README:23,103,137",
-    "core_design": "README:10,14-15,46-48,53,55,57,101,135-137"
-   }
-  },
-  {
-   "repo": "CopilotKit/CopilotKit",
-   "short": "CopilotKit",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "CopilotKit（GitHub owner；docs.copilotkit.ai；AG-UI 协议团队 README:39）",
-   "models": [
-    "示例 BuiltInAgent model \"openai:gpt-6-luna\"（README:99）；宣称接入你已有的任意框架 agent（README:35）"
-   ],
-   "core_design": "把 agent 放进真实用户前端的开源栈：已有 agent 不管什么框架，加 chat/generative UI/shared state/human-in-the-loop 到 React、Angular、Vue、React Native（README:35）；CopilotKit Intelligence：跨会话记忆 + Continual Learning 把真实使用沉淀成可审阅的 Skills（README:37,214）；Generative UI 三条路：自家组件/A2UI 规格/沙箱化 MCP Apps（README:147,184）；Voice 与 WebMCP 把应用动作暴露给浏览器 agent（README:152）；团队维护 AG-UI 协议——Google/Microsoft/AWS/LangChain/Mastra/PydanticAI 等采用（README:39）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner CopilotKit; README:39",
-    "models": "README:35,99",
-    "core_design": "README:35,37,39,147,152,184,214"
-   }
-  },
-  {
-   "repo": "ComposioHQ/composio",
-   "short": "Composio",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "Composio（GitHub owner ComposioHQ；dashboard.composio.dev）",
-   "models": "?（README 的 provider 指 agent 框架适配器：OpenAI/OpenAI Agents/Anthropic/Claude Agent SDK/Vercel AI SDK/LangChain 等（README:34,116-122），未点名 LLM 供应商）",
-   "core_design": "给 agent 供 2000+ 预鉴权 toolkits + 按用户 session + 认证 + triggers + 沙箱，把意图变成跨应用动作（README:27）；SDK monorepo：@composio/core TS SDK + Python SDK + composio CLI + 各框架 provider adapters（README:31-34）；composio.create(user) 按用户建 session 把 tools 交给 agent（README:38,56）；每个 session 还可暴露托管 MCP 端点给 Claude/Cursor 等 MCP client（README:98）；CLI 给编码代理本地工具面：search/execute/link/run（README:102,110）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner ComposioHQ",
-    "models": "README:34,116-122 只点框架未点 LLM",
-    "core_design": "README:27,31-34,38,56,98,102,110"
-   }
-  },
-  {
-   "repo": "openclaw/openclaw",
-   "short": "OpenClaw",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "OpenClaw Foundation——独立 501(c)(3) 基金会雇核心团队并签名发版（README:112）",
-   "models": "?（README:77 只说支持 hosted 与 local model providers，未点名供应商）",
-   "core_design": "跑在你自己设备上、从你常用聊天入口对话的开源个人助理（README:1）；架构 = Gateway 居中，Control UI/CLI/TUI 连接它（README:73）；工具/skills/plugins 扩展体系（README:77）；macOS/Linux/Windows 安装脚本自动备 Node 运行时（README:28-37）；npm 全局包装 + openclaw onboard --install-daemon 引导（README:43,58）；基金会由 Amazon/OpenAI/Red Hat 等捐赠与基础设施赞助（README:112,126）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:112",
-    "models": "README:77 未点名",
-    "core_design": "README:1,28-37,43,58,73,77,112,126"
-   }
-  },
-  {
-   "repo": "sst/opencode",
-   "short": "OpenCode",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "sst/anomalyco（GitHub owner sst；发布走 anomalyco/tap，opencode.ai）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "开源 AI 编码 agent（README:10 The open source AI coding agent）：终端 TUI 为主，另有 Desktop App（BETA，macOS Apple Silicon/Intel 等）（README:67-72）；内置两个 agent 用 Tab 切换——build 默认全权限开发、plan 只读分析默认拒绝改文件（README:89-92），外加 general subagent 做复杂搜索与多步任务（README:97）；curl/npm/brew/pacman/mise/nix 多通道安装（README:49-60）；文档与 Building on OpenCode 二次开发入口（README:102,110）",
-   "evidence": {
-    "language": "GitHub API language（GitHub API 现标 Rust）",
-    "origin": "GitHub owner sst; README:42 发布渠道 anomalyco",
-    "models": "README 未点名",
-    "core_design": "README:10,49-60,67-72,89-97,102,110"
-   }
-  },
-  {
-   "repo": "deepseek-ai/deepseek-harness",
-   "short": "DeepSeek Harness",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "DeepSeek AI（README:5 developed by DeepSeek AI）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "DeepSeek 开源 agent harness（dsh）（README:5）：everything-is-a-plugin 架构（README:7）；基于 Cordis——按『时空可组合性编程范式』论文设计（README:7）；处于 developer preview、明示将有破坏兼容的改动（README:13）；运行前先读 SAFETY.md 安全告示（README:15）；npx @deepseek-ai/dsh web 即跑，或源码 pnpm build（README:24-39）；插件仓打 dsh-plugin topic 便于发现（README:46）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:5",
-    "models": "README 未点名",
-    "core_design": "README:5-7,13,15,24-39,46"
-   }
-  },
-  {
-   "repo": "NousResearch/hermes-agent",
-   "short": "Hermes-Agent",
-   "kind": "coding",
-   "language": "Python",
-   "origin": "Nous Research（GitHub owner NousResearch；portal.nousresearch.com）",
-   "models": [
-    "任意模型：Nous Portal、OpenRouter、OpenAI、自有端点及更多，hermes model 一条命令切换不改代码（README:21）",
-    "Tool Gateway 经订阅路由 web search、FAL 图像生成、OpenAI TTS、Browser Use 云浏览器（README:130）"
-   ],
-   "core_design": "开源个人 agent：完整 TUI 终端界面——多行编辑/斜杠命令补全/历史/中断重定向/流式工具输出（README:24）；Telegram/Discord/Slack/WhatsApp/Signal/CLI 单一 gateway 进程全接入，语音转写、跨平台会话连续（README:25）；内置 cron 调度：日报/夜间备份/周审计自然语言无人值守（README:27）；40+ tools 工具集体系（README:175）；批量 trajectory 生成 + 压缩用于训练下一代 tool-calling 模型——自带研究属性（README:30）；Nous Portal 订阅免去为模型/搜索/图像/TTS/浏览器分收集 5 套凭据（README:125-127）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner NousResearch",
-    "models": "README:21,130",
-    "core_design": "README:24-27,30,125-127,175"
-   }
-  },
-  {
-   "repo": "google-gemini/gemini-cli",
-   "short": "Gemini CLI",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "Google（GitHub owner google-gemini）",
-   "models": [
-    "Gemini 模型：可选定具体 Gemini 模型（README:144）；面向 Gemini Code Assist Standard/Enterprise 许可与 Code Assist for GitHub，plus legacy 付费 API/Vertex 凭据（README:13,24）",
-    "⚠ 官方声明未针对 Gemini 4+ 调优、别用它做模型基准（README:15-16）"
-   ],
-   "core_design": "开源终端 agent，为维护企业 Gemini Code Assist on Google Cloud 工作流而保留（README:26）；README 顶部指引选对 Google CLI（README:11-24）；MCP server 接新能力，含 Imagen/Veo/Lyria 媒体生成（README:120-121）；非交互模式进脚本做工作流自动化（README:122）；preview/stable/nightly 三发版通道（README:78-105）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner google-gemini",
-    "models": "README:13,15-16,24,144",
-    "core_design": "README:11-26,78-105,120-122"
-   }
-  },
-  {
-   "repo": "All-Hands-AI/OpenHands",
-   "short": "OpenHands",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "All Hands AI（GitHub owner All-Hands-AI；openhands.dev / docs.openhands.dev）",
-   "models": [
-    "Bring your own model——宣称 Use with any LLM，配 LLM profiles（README:44）；README 未点名具体供应商"
-   ],
-   "core_design": "现改名 Agent Canvas：自部署的 coding agent 开发者控制中心（README:7）；开箱跑开源 OpenHands agent，也可跑 Claude Code、Codex、Gemini CLI、Pi、OpenCode 或任何 ACP（Agent-Client Protocol）兼容 agent（README:10,36,45）；agent backend 可插拔：本机默认，也能 Docker 容器、VM、公司基础设施、OpenHands Cloud（README:34,40-41）；automations：定时/事件触发、集成 Slack/GitHub/Linear/Notion（README:42-43）；仓库边界：本仓 = Agent Canvas 前端 + 本地栈编排，另有 typescript-client 对接 Agent Server API（README:229-231）；四种安装：无沙箱/Docker 沙箱/多 Docker/源码（README:62-175）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner All-Hands-AI; README:47",
-    "models": "README:44 未点名",
-    "core_design": "README:7,10,34,36,40-45,62-175,229-231"
-   }
-  },
-  {
-   "repo": "SWE-agent/SWE-agent",
-   "short": "SWE-agent",
-   "kind": "coding",
-   "language": "Python",
-   "origin": "Princeton / Stanford 研究者（README:37 built and maintained by researchers from Princeton University and Stanford University）",
-   "models": [
-    "\"your language model of choice (e.g. GPT-4o or Claude Sonnet 4)\"（README:27）",
-    "新闻条目：SWE-agent 1.0 + Claude 3.7 拿下 SWE-bench verified/full SoTA（README:43-44）；SWE-agent-LM-32b 开源权重 SoTA（README:42）"
-   ],
-   "core_design": "让语言模型自主用工具修复真实 GitHub repo issue、找网络安全漏洞（EnIGMA）、做任意任务（README:27-30）；开源项目里 SWE-bench SOTA（README:32）；free-flowing：把最大 agency 留给 LM 而非硬编码流程（README:33）；单个 yaml 配置全可调（README:34）；面向研究、simple & hackable by design（README:35）；⚠ README 顶部警告：开发重心已转移到 mini-swe-agent、官方推荐今后用 mini-SWE-agent（README:19-24）；mini-SWE-agent 100 行 Python 拿 65% SWE-bench verified（README:41）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:37",
-    "models": "README:27,42-44",
-    "core_design": "README:19-24,27-35,41"
-   }
-  },
-  {
-   "repo": "Aider-AI/aider",
-   "short": "Aider",
-   "kind": "coding",
-   "language": "Python",
-   "origin": "Aider-AI（GitHub owner；aider.chat）",
-   "models": [
-    "最佳搭配 Claude 3.7 Sonnet、DeepSeek R1 & Chat V3、OpenAI o1、o3-mini、GPT-4o，可连几乎任意 LLM 含本地模型（README:45）",
-    "CLI 示例：--model deepseek / sonnet / o3-mini 各配对应凭据（README:113-119）"
-   ],
-   "core_design": "终端里的 AI 结对编程（README:6）：新项目或既有 codebase 均可（README:11）；repomap——给整个 codebase 建地图帮助大项目工作（README:52）；支持 100+ 代码语言（README:59）；自动 git commit 带像样的 commit message、用熟悉 git 工具 diff/undo（README:66）；IDE watch 模式：在代码里写注释 aider 就开始干活（README:73）；图像与网页进 chat 作视觉上下文（README:80）；voice-to-code（README:84）；自动 lint & test（README:91）；copy/paste workflow：与任意 web chat LLM 来回粘贴代码上下文（README:101）；README 徽章自报安装 6.8M、每周 15B tokens（README:30-32）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner Aider-AI",
-    "models": "README:45,113-119",
-    "core_design": "README:6,11,30-32,52,59,66,73,80,84,91,101"
-   }
-  },
-  {
-   "repo": "cline/cline",
-   "short": "Cline",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "cline（GitHub owner；cline.bot）",
-   "models": [
-    "官方 provider 表：Anthropic（Claude Opus/Sonnet/Haiku）、OpenAI（GPT 系列）、Google（Gemini 系列）、OpenRouter 200+ 模型、Vercel AI Gateway、AWS Bedrock（Claude/Llama 等）、Azure/GCP Vertex、Cerebras/Groq（README:156-163）；宣称不锁定单一供应商（README:152）"
-   ],
-   "core_design": "开源编码 agent，跑在 IDE、终端和桌面（README:8）：CLI（交互 chat 或 CI/CD 全 headless）、Desktop App、VS Code 扩展、JetBrains 插件、SDK（同引擎造自己的 agent：自定义工具/多 agent 团队/connectors/定时自动化）五入口（README:44-107）；Plan and Act 双模式（README:142）；Rules 与 Skills（README:146）；跨项目改代码 + 跑 bash（README:134-138）；plugins/MCP server 扩展（README:167）；Multi-Agent Teams（README:187）；Scheduled Agents（README:195）；接 Slack/Telegram/Discord 等 IM（README:206-215）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner cline",
-    "models": "README:152,156-163",
-    "core_design": "README:8,44-107,134-146,167,187,195,206-215"
-   }
-  },
-  {
-   "repo": "aaif-goose/goose",
-   "short": "Goose",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "Agentic AI Foundation（AAIF）——goose 隶属 Linux Foundation 下的 AAIF（README:25）",
-   "models": [
-    "85+ providers：Anthropic、OpenAI、Gemini、OpenRouter、Amazon Bedrock 等（README:47）",
-    "本地模型直接进程内加载，不需要 Ollama 或独立推理服务（README:34,47）"
-   ],
-   "core_design": "两层：oi-kit = 可复用 Rust agent 组件，goose = 用 oi-kit 构建的完整 agent（desktop/CLI 或做你自己的 agent 底座）（README:23）；组合式 runtime：state machine + operations + tools + model providers + context management，接口/策略/存储归你的应用（README:29）；从持久化会话恢复、由 state machine 决定下一步（README:32）；core runtime 可跑原生应用/服务器/WebAssembly（README:33）；Rust 暴露完整 runtime，Python/Kotlin 绑定目前只覆盖 provider/streaming/compaction、oi-kit 处于 alpha（README:36）；goose 通用 agent：编码/研究/写作/自动化/数据分析，MCP 接工具数据（README:45）；可经 ACP 在其上建自己的 app（goose Desktop 即如此）（README:59-67）；Custom Distributions 预配 provider/品牌自建发行版（README:79）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:25",
-    "models": "README:34,47",
-    "core_design": "README:23,29-36,45,59-67,79"
-   }
-  },
-  {
-   "repo": "ruvnet/ruflo",
-   "short": "Ruflo",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "ruvnet（GitHub owner；ruOS 控制台 ruos.cognitum.one README:38）",
-   "models": "?（README 只点名宿主 agent——Claude Code 与 Codex（README:12），未点名 LLM 供应商）",
-   "core_design": "agent meta-harness for Claude Code and Codex——给现成编码 agent 加编排层（README:12）：npx ruflo init 往项目注入 agents/hooks/memory/MCP server，Claude Code 下次启动自动接管（README:60）；两条安装路径差异大：Claude Code Plugin（零项目文件、按 plugin 给 slash commands/skills）vs CLI init（完整 loop：98 agents、60+ commands、30 skills、MCP server、hooks、daemon）（README:75-79）；Codex 等其他 MCP client 直接挂 `ruflo mcp start`（README:60,96）；swarm 编排：多 agent 评审/写测试/总结（README:57）；Mission Control 控制台：监控 workflow/agent/模型/token/成本，Claude 反过来可操作控制台、带权限档位（README:145-158）；独立 TUI 不依赖 Claude Code（README:98）；ruOS Desktop 云控制台入口（README:34-38）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner ruvnet; README:38",
-    "models": "README:12 只点宿主 agent 未点 LLM",
-    "core_design": "README:12,34-38,57,60,75-79,96-98,145-158"
-   }
-  },
-  {
-   "repo": "herdrdev/herdr",
-   "short": "Herdr",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "herdrdev（GitHub owner；herdr.dev）",
-   "models": "?（它不接 LLM——README 只点名它承载的 agent：claude code、codex、cursor、opencode、grok 等（README:35），未点名模型供应商）",
-   "core_design": "coding agent 的终端运行时——\"the runtime your coding agents live on\"（README:29）：tmux 式多路复用但 agent-aware；多机一窗：本机与 ssh 机器并存、统一 agent 列表、各自独立重连（README:32）；每个 pane 标 working/blocked/idle，agent 停下等人回答会主动提醒（README:33）；agent-native：agent 经 CLI 与 socket API 操作 herdr——开 pane、互相发 prompt、等另一个 agent 真正阻塞（README:34）；不包装不替代你已有的 agent、只拥有它们的终端（README:35）；键盘（tmux prefix）与鼠标同等一等公民（README:36）；plugins 市场（README:37）；单个 Rust 二进制、无 Electron，跑在你现有终端里（README:38）；ctrl+b q detach、herdr 重连（README:56）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner herdrdev",
-    "models": "README:35 只点 agent 未点模型",
-    "core_design": "README:29,32-38,56"
-   }
-  },
-  {
-   "repo": "kilo-org/kilocode",
-   "short": "Kilo Code",
-   "kind": "coding",
-   "language": "TypeScript",
-   "origin": "kilo-org（GitHub owner；kilo.ai）",
-   "models": "?（README 未点名供应商）",
-   "core_design": "Kilo agentic engineering 平台：VS Code 扩展 + CLI + JetBrains 插件三入口（README:35-77）；Kilo CLI 是 OpenCode 的 fork、为 Kilo 平台增强（README:164）；终端与浏览器控制：跑命令、自动化网页（README:131）；Kilo Marketplace 安装 agents/skills/MCP servers/plugins 扩展能力（README:132）；Autonomous Mode 进 CI/CD（README:135）；CLI 多通道安装：npm/pnpm/bun/curl/brew/AUR + GitHub Releases 二进制（含 x64-baseline 老 CPU 兼容与 musl 静态构建）（README:48-66,100-112）；⚠ README 顶部：main 分支不再收新特性、新功能 PR 一律进 v2（README:1-3）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner kilo-org",
-    "models": "README 未点名",
-    "core_design": "README:1-3,35-77,100-112,131-135,164"
-   }
-  },
-  {
-   "repo": "codewhale-hq/Codewhale",
-   "short": "Codewhale",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "codewhale-hq（GitHub owner；codewhale.net）",
-   "models": [
-    "50+ 内置 provider 与本地模型：Anthropic、OpenAI、DeepSeek（默认 deepseek-flash/V4.1 Flash）、Google、Mistral、Moonshot、OpenRouter、xAI、任意 OpenAI 兼容端点，本地经 Ollama/vLLM/SGLang（README:92-96）",
-    "会话截图自注：step-5 on StepFun（README:30）；无凭据时自动探本地 Ollama（README:77-78）"
-   ],
-   "core_design": "Rust 写的开源编码 agent：桌面 app 或终端、任意模型、一个任务拆给多个 agent、agent 每一行代码都可读（README:8）；Desktop 自带引擎、不依赖终端版、不加 PATH 命令（README:38-42）；安装：脚本装校验和验证的 codewhale/codew、Windows winget、npm 包包装同一发布二进制、cargo 源码构建（README:47-56）；/provider F3 选 provider 贴 key 选模型、/model 会话中切换与路由（README:76-77,96）；session audit 记录改动文件/命令/web 与 MCP 调用/sub-agent（README:100）；Sub-agents、Fleets、workflows 多轮目标编排（README:104-107）；permissions/sandboxing/privacy 独立章节（README:140）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner codewhale-hq",
-    "models": "README:30,77-78,92-96",
-    "core_design": "README:8,38-42,47-56,76-77,96,100,104-107,140"
-   }
-  },
-  {
-   "repo": "tinyhumansai/openhuman",
-   "short": "OpenHuman",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "tinyhumansai（GitHub owner；tinyhumans.gitbook.io/openhuman）",
-   "models": "?（README:252 只说与 Claude Code/Codex/OpenClaw/Hermes 同样的 BYOK models，未点名供应商）",
-   "core_design": "宣称最快最省的开源 agent harness：一台 $10 VPS 跑 500+ agent（README:4）；面向人 = 桌面 app、面向开发者 = Rust 库（README:5）；省的原因：harness 不给每个 agent 开重进程、不每次重发大 prompt——约 8× 少内存/CPU（README:76,112）；自带深度记忆：每轮前按 token 预算挑出相关内容带引用交给模型，开箱可用、换 memory engine 只改设置（README:187-189）；即时浏览器与桌面控制：真浏览器 + Jev 从屏幕按钮直接选点击（不用截图），付款动作前必停（README:201-203）；自报基准：中位耗时一半以内、2.6× 少 token、峰值内存 68MB（7.7× 少）、全程 $0.05（README:235,244-246）；功能面与 Claude Code/Codex/OpenClaw/Hermes 同型：agent loop+工具+MCP+skills+BYOK+memory，桌面/终端/headless 服务器三形态（README:252）；上线一周连续九天 GitHub trending 第一（README:48）；早期 beta（README:50）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner tinyhumansai",
-    "models": "README:252 未点名",
-    "core_design": "README:4-5,48-50,76,112,187-189,201-203,235,244-246,252"
-   }
-  },
-  {
-   "repo": "openinterpreter/openinterpreter",
-   "short": "Open Interpreter",
-   "kind": "coding",
-   "language": "Rust",
-   "origin": "openinterpreter（GitHub owner；openinterpreter.com）",
-   "models": [
-    "任意所选 OpenAI 兼容 provider 走 Chat Completions（README:112）；TUI 内 /model 切 provider 与模型（README:111）",
-    "README 头条：用 Rust 重实现 Kimi 官方推荐的 Kimi Code harness 以榨取 Kimi K3 性能（README:16-18）"
-   ],
-   "core_design": "OpenAI Codex 的 fork，主打模拟各家 agent harness 以在低成本模型上拿最好性能（README:47）；/harness 热切：native、claude-code、claude-code-bare、kimi-cli、qwen-code、deepseek-tui 等（README:49-61）；ACP 兼容：编辑器/客户端配 `interpreter acp` 即接入（README:68-70）；Codex 兼容：保留 OpenAI Codex SDK、一行改动换用它，说同一 Codex exec 协议、自带兼容性测试脚本（README:72-80）；portable by default：只靠 MCP/ACP/Codex exec 协议，产品数据独立存放（README:87-95）；Computer Use：自带 QA skill 让任意模型操作测试界面——经 agent-browser 驱动真浏览器、经 trycua 测原生应用（README:104-106）；支持 exec/MCP/skills/hooks/permissions/AGENTS.md（README:119）",
-   "evidence": {
-    "language": "GitHub API language（GitHub API 现标 Rust，早期版本为 Python）",
-    "origin": "GitHub owner openinterpreter",
-    "models": "README:16-18,111-112",
-    "core_design": "README:47,49-61,68-70,72-80,87-95,104-106,119"
-   }
-  },
-  {
-   "repo": "AntonOsika/gpt-engineer",
-   "short": "gpt-engineer",
-   "kind": "coding",
-   "language": "Python",
-   "origin": "AntonOsika / gpt-engineer-org（GitHub owner；关系至商业版 gptengineer.app README:84）",
-   "models": [
-    "默认支持 OpenAI 模型（OpenAI API 或 Azure OpenAI API）及 Anthropic 模型（README:105）",
-    "custom model 文档支持 local model、azure 等（README:46-47）；上手配 OPENAI_API_KEY（README:42-45）"
-   ],
-   "core_design": "自称 \"The OG code generation experimentation platform\"——自然语言描述软件、看 AI 写并执行代码、再让 AI 改进（README:10,17-20）；README 顶部即指路后继：托管服务去 gptengineer.app、要 hackable CLI 去 aider（README:12-14）；Pre-prompts 预置角色（README:92）、Vision 输入（README:97）、benchmark custom agents（README:68）、开源/本地/替代模型支持（README:103）；Docker 与浏览器内运行（README:51-53）；定位实验平台而非产品，维护性让位于 aider（README:14）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner AntonOsika; README:84",
-    "models": "README:42-47,105",
-    "core_design": "README:10,12-14,17-20,51-53,68,92,97,103"
-   }
-  },
-  {
-   "repo": "yoheinakajima/babyagi",
-   "short": "BabyAGI",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Yohei Nakajima（GitHub owner yoheinakajima；README:5 自称 built by Yohei）",
-   "models": [
-    "OpenAI：函数元数据 key_dependencies=[\"openai_api_key\"]（README:93）、示例 add_key_wrapper('openai_api_key', os.environ['OPENAI_API_KEY'])（README:138,215,232）"
-   ],
-   "core_design": "自构建（self-building）自主 agent 实验框架（README:11）：2023-03 引入 task planning 的初代 BabyAGI 已归档到 babyagi_archive（README:4）；README 顶部自警：由从未当过开发者的人构建、只为分享想法与讨论、非生产用（README:7）；核心抽象 = 注册带元数据的函数：函数间依赖图 + 可加载的 function pack（README:64-75,122）；secret/依赖经 key wrapper 统一管理（README:137-138）；triggers 自动工作流减少人工介入、但要防递归执行与依赖冲突（README:169）；localhost:8080/dashboard 可视化依赖图（README:55,177）；预载函数集（README:188）；self-building 回路：code_writing_functions 里的 process_user_input 让 agent 写自己的函数（README:202-206）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner yoheinakajima; README:5",
-    "models": "README:93,138,215,232",
-    "core_design": "README:4-7,11,64-75,122,137-138,169,177,188,202-206"
-   }
-  },
-  {
-   "repo": "Significant-Gravitas/AutoGPT",
-   "short": "AutoGPT",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "Significant Gravitas（GitHub owner Significant-Gravitas；agpt.co / platform.agpt.co）",
-   "models": "?（对照表只说 Hosted Platform 模型内置 Built in、自托管 Bring your own model credentials or a local model（README:139），未点名供应商）",
-   "core_design": "从初代自主 agent 进化成 \"Your team of AI Experts\" 平台（README:7）：Otto · Head of AI 负责跨专家协调、把成果交回给你（README:24,58）；预置专家：SEO 内容 Maria、客户拓展 Max、行政助理 Frankie，各带角色、可用你的指令/context/skills/连接应用塑形（README:54-61）；一次对话派合适专家接活、持续汇报（README:52）；要更多控制：visual builder 连 block/分支逻辑/查执行（README:147-149）、workflow marketplace（README:150）、API + MCP server 从自己代码或编码 agent 里跑 workflow（README:152）；Hosted vs 自托管对照：模型接入/成本/数据归属（README:136-142）；老的 AutoGPT Classic 另列一节保留（README:175）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner Significant-Gravitas",
-    "models": "README:136-142 未点名",
-    "core_design": "README:7,24,52,54-61,136-142,147-152,175"
-   }
-  },
-  {
-   "repo": "reworkd/AgentGPT",
-   "short": "AgentGPT",
-   "kind": "lowcode",
-   "language": "TypeScript",
-   "origin": "reworkd（GitHub owner；agentgpt.reworkd.ai README:31）",
-   "models": [
-    "OpenAI：前置要求明确要一个 OpenAI API key（README:53）；setup CLI 写入 .env 的 API Keys（README:40）"
-   ],
-   "core_design": "浏览器里组装/配置/部署自主 AI agent（README:5）：给 AI 起名、指定任意目标，它循环\"想任务→执行→从结果学习\"逼近目标（README:24-26）；官方在线 demo 站点（README:31）；自带自动 setup CLI 一条龙：.env+凭据、MySQL 数据库、FastAPI 后端、Next.js 前端（README:39-43）；依赖 Docker + Node + Git（README:50-52）；起好后 localhost:3000 使用（README:77）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner reworkd; README:31",
-    "models": "README:40,53",
-    "core_design": "README:5,24-26,31,39-43,50-52,77"
-   }
-  },
-  {
-   "repo": "HKUDS/nanobot",
-   "short": "nanobot",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "HKUDS（GitHub owner HKUDS；nanobot.wiki）",
-   "models": [
-    "Settings→Models 预置：OpenRouter、Anthropic、OpenAI、Gemini、DeepSeek、Codex/Copilot OAuth、本地 Ollama/vLLM/LM Studio（README:125）",
-    "前置要求：cloud provider、OAuth 订阅或本地模型服务器三选一（README:54）"
-   ],
-   "core_design": "HKUDS 出品的轻量个人 agent：curl 脚本/pip/uv/源码四种安装，打包安装内置 WebUI+TUI、无需前端构建（README:52-104）；WebUI 加 model preset 即用（README:125）；TUI 与 WebUI 共享同一 gateway 与历史；nanobot agent -m 单发 CLI；服务器跑 gateway + 本地 ssh 接入的远程用法（README:132-146）；文档面：Providers & Models、MCP Presets & Apps、Image Generation、Memory & Dream、Scheduled Tasks & Triggers（README:165-166）；README 跟 main、installer 装最新 stable（README:57）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner HKUDS",
-    "models": "README:54,125",
-    "core_design": "README:52-57,104,125,132-146,165-166"
-   }
-  },
-  {
-   "repo": "zhayujie/CowAgent",
-   "short": "CowAgent",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "zhayujie（GitHub owner；docs.cowagent.ai）",
-   "models": [
-    "主流供应商全家桶：DeepSeek、Claude、OpenAI、Gemini、Qwen、GLM、Kimi、MiniMax、Doubao 等，web 控制台一键换（README:59,149-160）",
-    "chat/vision/图像生成/ASR/TTS/embedding 六类能力可各路由到不同供应商（README:145）",
-    "Custom：本地模型/第三方代理（README:162）；CowAgent 网关一 key 用多家（README:160）"
-   ],
-   "core_design": "开源个人 agent：主动规划任务、用 tools/skills/MCP，靠长期记忆+知识库+self-evolution 逐渐了解你（README:20）；multi-model/multi-channel/multi-agent，轻量可扩展，24/7 跑在电脑或服务器（README:22）；三层记忆：context→daily→core + 自动 Deep Dream 蒸馏 + 关键词/向量混合检索（README:52）；知识自动整理成 Markdown wiki + 可视化知识图谱持续演化（README:53）；Self-Evolution：自动复盘对话以改进 skills、跟进未完成任务、巩固记忆与知识（README:54）；Skill Hub/GitHub/ClawHub 一键装 skills、自然语言造 skills（README:55）；内置文件/终端/浏览器/调度器/记忆检索/网搜等 10+ 工具 + 原生 MCP（README:56）；渠道：Web/微信/飞书/钉钉/企微/QQ/公众号/Telegram/Slack（README:57）；多 agent 团队：各带角色/模型/skills/知识、共享会话协作（README:51,135）；iOS/Android/HarmonyOS app 公测（README:61）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner zhayujie",
-    "models": "README:59,145,149-162",
-    "core_design": "README:20,22,51-57,61,135"
-   }
-  },
-  {
-   "repo": "agentscope-ai/QwenPaw",
-   "short": "QwenPaw",
-   "kind": "orchestrate",
-   "language": "Python",
-   "origin": "agentscope-ai（GitHub owner；qwenpaw.agentscope.io，AgentScope 生态）",
-   "models": [
-    "自带 QwenPaw-Flash 系列（2B/4B/9B/35B-A3B/27B）为 agent 任务训练，内置 QwenPaw Local runtime 无凭据无云依赖（README:37）",
-    "另支持 Ollama、LM Studio 与 14+ cloud providers（README:37）；per-Agent model routing（README:71）"
-   ],
-   "core_design": "个人 AI 助理：本地或云部署、数据留在本机、无第三方托管无数据上传（README:32,43）；安全内建：kernel 级 Sandbox + Tool Guard + File Guard + Skill Scanner + Access Policy，危险命令执行前拦截（README:38）；多 agent 并行：独立 agent 各带记忆/skills、运行期 sub-agents、ACP 跨系统编排（README:39）；统一文件 workspace：浏览/预览/编辑/diff/上传下载（README:40）；Skills（调度/文档/浏览器/新闻）+ plugin 架构与市场 + MCP 组合成定制 workflow（README:41）；渠道全覆盖：钉钉/飞书/微信/Discord/Telegram/iMessage/QQ + Console/TUI/桌面 app（README:42）；六种部署：pip/脚本/Docker/阿里云 ECS/AgentScope Platform/ModelScope（README:97-270）；自托管多用户 QwenPaw Hub（README:73）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner agentscope-ai",
-    "models": "README:37,71",
-    "core_design": "README:32,38-43,73,97-270"
-   }
-  },
-  {
-   "repo": "browser-use/browser-use",
-   "short": "Browser Use",
-   "kind": "browser",
-   "language": "Python",
-   "origin": "browser-use（GitHub owner；browser-use.com / cloud.browser-use.com）",
-   "models": [
-    "Runs on any LLM，本地或 Browser Use Cloud（README:44）",
-    "默认 model `bu-4.0` 走 Browser Use gateway，一个凭据同时覆盖模型与云浏览器（README:138）",
-    "内置 ChatOpenAI（示例 gpt-6-luna）/ChatAnthropic/ChatGoogle，任意 Pydantic AI model 串如 groq:llama-3.3-70b-versatile（README:162,175）"
-   ],
-   "core_design": "宣称 stealth browser infrastructure for AI agents：Stealth Bench V2 97.6%、BrowserArena #1 91%（README:42）；1.0 架构极简：\"The model, a REPL and CDP. That's the whole agent\"——模型写 Python cell，REPL 经 CDP 在真 Chrome 执行回传，finish(result) 收尾（README:46-56）；agent 层构建在 Pydantic AI 上、对 raw CDP + browser-harness 助手编程（README:111）；三条路径：Fully Hosted Cloud / CLI（把安装 prompt 贴进 Claude Code/Codex/Hermes/OpenClaw）/ Python 库（README:81-83,99-111）；`browser-use --mcp` 把同一套 Python 作单个 browser_exec 工具走 MCP（README:105）；secrets：sensitive_data 按域注入、模型经 type_secret 输入、输出/检查点里替换成 <secret:>（README:180）；自带 Browser Use Benchmark v2（README:192）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner browser-use",
-    "models": "README:44,138,162,175",
-    "core_design": "README:42,46-56,81-83,99-111,105,180,192"
-   }
-  },
-  {
-   "repo": "browserbase/stagehand",
-   "short": "Stagehand",
-   "kind": "browser",
-   "language": "TypeScript",
-   "origin": "Browserbase（GitHub owner browserbase；可跑在 Browserbase 云上 README:337）",
-   "models": [
-    "示例 model \"openai/gpt-5.4-mini\"（README:61,118）",
-    "Browserbase Model Gateway：无需配模型、按动作选最便宜模型；cache=True 相同调用直接回放不花 token（README:361-362）"
-   ],
-   "core_design": "browser agents 的 SDK（README:12）：像人一样用浏览器——登录一次会话保持，cookies 存 ./browser-data 下次开局已登录（README:49-58）；三原语：observe() 返回真实 selector 使凭据不经模型（README:125）、act() 网站改版表单后自愈（README:131）、extract() 按 schema 校验出结构化数据（README:135）；TS 与 Python 双 SDK（README:54,99）；自部署或 Run it on Browserbase 云浏览器（README:337）；Hosted MCP：不装任何东西直接用浏览器工具（README:395）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner browserbase; README:337",
-    "models": "README:61,118,361-362",
-    "core_design": "README:12,49-58,99,125,131,135,337,361-362,395"
-   }
-  },
-  {
-   "repo": "Skyvern-AI/skyvern",
-   "short": "Skyvern",
-   "kind": "browser",
-   "language": "Python",
-   "origin": "Skyvern-AI（GitHub owner；skyvern.com / app.skyvern.com README:62）",
-   "models": [
-    "官方 provider 表：OpenAI（GPT-5.5/5.4/5/GPT-4.1/o3/o4-mini）、Anthropic（Claude 4.7/4.6/4.5 系）、Azure OpenAI、AWS Bedrock、Gemini（3.1 Pro/3 Flash/2.5）、OpenRouter、经 liteLLM 的任意 OpenAI 兼容端点（README:569-576）；.env 配 LLM 凭据（README:104）"
-   ],
-   "core_design": "用 LLM + 计算机视觉自动化浏览器工作流（README:13）；不写 DOM/XPath 定制脚本——靠 Vision LLM 看页面映射到动作：没见过的网站无需定制代码可用、布局改版免疫、一个 workflow 套用到大量网站（README:32-50）；2.0 = swarm of agents 理解网站并规划执行，WebVoyager 85.8% 的技术报告（README:39,51）；SDK 定位 = Playwright 扩展：自然语言操作元素/抽数据，传统 selector 失败自动 AI fallback（README:135-184）；page.agent.run_workflow 跑预建 workflow（README:163）；形态：Skyvern Cloud / 本地 UI+Server（pip 或 Docker Compose）/ 接管你已登录的现有 Chrome（README:59-104,278-287）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner Skyvern-AI; README:62",
-    "models": "README:104,569-576",
-    "core_design": "README:13,32-51,104,135-163,184,278-287"
-   }
-  },
-  {
-   "repo": "jackwener/OpenCLI",
-   "short": "OpenCLI",
-   "kind": "computer",
-   "language": "JavaScript",
-   "origin": "jackwener（GitHub owner；README:19,25 含 NiuProxy/Thordata 赞助）",
-   "models": "?（本身不接 LLM——README 只说给 Claude Code/Cursor 等 agent 装 opencli-browser skill 后代其操作网页（README:34），未点名模型供应商）",
-   "core_design": "把任意网站变成人类与 agent 都能用的确定性 CLI 界面，也可对你的已登录 Chrome 跑 Browser Use（README:3-4）；三种自动化：内置站点 adapters（Bilibili/知乎/小红书/Reddit/HackerNews/Twitter/X 等）（README:33）、agent 经 opencli-browser skill 在你的登录浏览器里 navigate/click/fill/extract（README:34）、opencli-adapter-author skill 从侦察到字段解码到 adapter test 端到端写新 adapter（README:35,221）；连接方式：Browser Bridge 扩展（Chrome/Edge/Brave/Arc/Chromium）+ 本地 daemon 按需自启（README:72,84）；agent command contract：默认 JSON——成功 {ok:true,data}、失败 {ok:false,error:{code,message,hint}} + 非零退出码（README:40-43）；多步 browser session 跨调用保持、显式 close（README:147）；附带 Web→Markdown、browser-login keepalive、doctor 诊断（README:67,127）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner jackwener",
-    "models": "README:34 只点 agent 未点模型",
-    "core_design": "README:3-4,33-35,40-43,67,72,84,127,147,221"
-   }
-  },
-  {
-   "repo": "Core-Mate/OpenGUI",
-   "short": "OpenGUI",
-   "kind": "computer",
-   "language": "HTML",
-   "origin": "Core-Mate（GitHub owner；core-mate.com README:53）",
-   "models": "?（README:162 只说 GUI 执行需带图像输入 + tool calling 的模型、DSH 默认用当前会话模型可配视觉模型兜底，未点名供应商）",
-   "core_design": "Android 移动端 GUI agent 框架：帮 AI agent 在真机上看懂并操作 app 界面（README:23,27）；主打 plugin 化挂在 WorkBuddy 或 DeepSeek Harness（DSH）上用：装 plugin、连手机、说任务，不必部署完整后端（README:31-32,43）；靠真实截图理解 app：开 app/点击/滑动/输入/返回/跨屏多步操作（README:37-39）；app 测试：验功能与 workflow、记录问题带复现步骤和截图并总结（README:40）；WorkBuddy 工作台可视化：看手机屏/任务步骤/报告、可接管可停止（README:42）；完整栈自部署：repo 根开 Claude Code/Codex/OpenCode 部署，server 目录跑 CLI：do 返回 executionId 异步、status/cancel 管任务（README:164-186）；REST API + skill 支持 Codex/Claude Code 远程控制与 Discord（README:191）；商业配套 CoreMate：官方托管/更新的 Android 云手机集群上并行跑社媒运营（README:47-51）",
-   "evidence": {
-    "language": "GitHub API language（GitHub API 现标 HTML，主体另有 Node/Android 代码）",
-    "origin": "GitHub owner Core-Mate; README:53",
-    "models": "README:162 未点名",
-    "core_design": "README:23,27,31-32,37-43,47-51,162,164-191"
-   }
-  },
-  {
-   "repo": "mem0ai/mem0",
-   "short": "Mem0",
-   "kind": "memory",
-   "language": "Python",
-   "origin": "Mem0（GitHub owner mem0ai；app.mem0.ai / docs.mem0.ai）",
-   "models": [
-    "默认 LLM 是 OpenAI 的 gpt-6-luna，支持多种 LLM（见 Supported LLMs 文档）（README:197）；用法示例直接用 OpenAI client（README:204-218）"
-   ],
-   "core_design": "agent 的通用记忆层：User/Session/Agent 多层状态持久保留 + 自适应个性化（README:79）；2026-04 新记忆算法（README:48）：单遍 ADD-only 抽取——一次 LLM call、无 UPDATE/DELETE、记忆只累积不覆盖（README:58）；agent 确认过的动作事实一等公民入库（README:59）；实体抽取+embedding+跨记忆链接助检索（README:60）；semantic+BM25+entity 多信号并行打分融合（README:61）；Temporal Reasoning：对当前状态/过往事件/未来计划排对日期实例（README:62）；自报基准：LoCoMo 71.4→92.5、LongMemEval 94.4、BEAM 1M 64.1，评测框架开源可复现（README:50-52,64,68-69）；agent 自助注册：mem0 init --agent 五秒拿可用 key、主人可后认领账号且记忆保留（README:92-108）；三形态：pip/npm 库、docker compose 一键自托管 server、云平台（README:113-153）；Agent Skills 集成（README:173）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner mem0ai",
-    "models": "README:197,204-218",
-    "core_design": "README:48,50-52,58-62,64,68-69,79,92-108,113-153,173"
-   }
-  },
-  {
-   "repo": "getzep/graphiti",
-   "short": "Graphiti",
-   "kind": "memory",
-   "language": "Python",
-   "origin": "Zep / getzep（GitHub owner getzep；getzep.com；配套托管平台 Zep README:79-87）",
-   "models": [
-    "前置：OpenAI、Anthropic、Google Gemini 或任意 OpenAI 兼容 provider 的凭据（README:167）",
-    "可选 extras：graphiti-core[anthropic] / [google-genai]，Groq 走 OpenAIGenericClient base_url 不需 extra（README:246-257）；Anthropic/Gemini 之外还支持 Groq、DeepSeek、Together 等（README:281）",
-    "Azure OpenAI：LLM 推理与 embedding 都走 Azure 的 OpenAI v1 兼容层（README:447-458）"
-   ],
-   "core_design": "给 AI agent 构建 temporal context graph 的框架：区别于静态知识图谱——事实带有效期窗口、追踪随时间变化、保留到源数据的 provenance、支持 prescribed + learned 两种 ontology（README:37-39,63）；持续把交互/企业数据/外部信息增量并入图，不需整图重算、支持精确历史查询（README:41-44）；hybrid retrieval = semantic embedding + BM25 + graph traversal，低延迟（README:50,133）；vs GraphRAG：静态文档摘要 vs 动态演化时间图（README:144-149）；与 Zep 分工：Graphiti = 开源自建框架 BYO 图库，Zep = 托管平台（自家 Konig 图数据库、sub-200ms 检索、dashboard/CLI/多语言 SDK）（README:89-108）；图后端可选 FalkorDB / Amazon Neptune / Relate / 默认 ':memory:'（README:196-239）；论文 Zep: A Temporal Knowledge Graph Architecture（README:92）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner getzep; README:79-87",
-    "models": "README:167,246-257,281,447-458",
-    "core_design": "README:37-44,50,63,89-108,133,144-149,196-239,92"
-   }
-  },
-  {
-   "repo": "topoteretes/cognee",
-   "short": "Cognee",
-   "kind": "memory",
-   "language": "Python",
-   "origin": "topoteretes（GitHub owner；docs.cognee.ai）",
-   "models": [
-    "默认 OpenAI：.env 里 LLM_API_KEY（README:90-93）",
-    "任意 provider：Anthropic、Gemini、Azure OpenAI、AWS Bedrock、Ollama、OpenRouter 及 OpenAI 兼容端点（README:98）",
-    "无凭据也行：小本地模型纯 CPU 免费跑（装 gliner extra）（README:45,147）"
-   ],
-   "core_design": "免费开源 AI memory platform：给 agent 跨会话持久长期记忆，把文档/代码/对话变成可检索复用的自部署 knowledge graph（README:42）；三类用法：Company Brain 共享记忆（决策连回讨论与实现）、跨 run 保留项目上下文与教训、按自定义 data model + ontology  grounding 领域实体关系（README:72-74）；记忆 API：cognee.remember() 永久入图（跑 add+cognify+improve）、带 session_id 先写快速 session memory 后台同步入图、查询 auto-routing 自动选策略（README:111-122）；CLI：cognee-cli remember/recall/forget、-ui 起本地 UI（README:138-143）；pipeline = Store（文档/对话/代码/数据库记录/agent 工作所得）→ Process（文本抽实体关系+可检索 chunk、代码抽符号依赖图，每 dataset 一份永久记忆）（README:177-178）；整套 memory layer 可只靠 Postgres 跑（README:274）；背后研究：Graph-free Retrieval with Graph-Modified Embeddings、Optimizing the Interface Between Knowledge Graphs and LLMs（README:67-68）；自带 benchmarks（README:282）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner topoteretes",
-    "models": "README:45,90-98,147",
-    "core_design": "README:42,67-68,72-74,111-122,138-143,177-178,274,282"
-   }
-  },
-  {
-   "repo": "hindsightai/hindsight",
-   "short": "Hindsight",
-   "kind": "memory",
-   "language": "Python",
-   "origin": "hindsightai（GitHub owner；hindsight.ai/oss；论文 arxiv 2512.12818 README:5）",
-   "models": [
-    "25+ LLM providers 经 HINDSIGHT_API_LLM_PROVIDER：hosted（openai、anthropic、gemini、groq、bedrock、vertexai、minimax、deepseek、atlas、meta 等）、纯本地（ollama、lmstudio、llamacpp）、任意 OpenAI 兼容端点、网关 litellm/litellmrouter（README:84）",
-    "已有订阅免凭据：openai-codex（ChatGPT Plus/Pro）、claude-code（Claude Pro/Max）、cursor、github-copilot（README:84）",
-    "LiteLLM wrapper 之下覆盖 100+ models（README:222,235）"
-   ],
-   "core_design": "agent memory system：重点是让 agent 随时间 learning 而非只 recall 对话史（README:24）；三操作 retain / recall / reflect + memory types、observations、mental models & pages、decision models 核心概念（README:37）；自称消除 RAG 与 knowledge graph 的短板、长期记忆任务 SOTA，benchmark 由 Virginia Tech Sanghani 中心等第三方复现、per-model 精度/延迟/成本持续发布在 benchmarks.hindsight.ai（README:28,50,52）；部署全家桶：Docker、外部 PostgreSQL、pip bare metal、Helm/K8s、Managed 托管、Python embedded 无 server（README:68-192）；接入最省事 = LLM Wrapper 两行：wrap_openai()/wrap_anthropic() 换掉 client，每次调用自动存取记忆，bank/预算/fact types 可按 call 用 hindsight_* kwargs 覆盖（README:209-235）；框架集成表：LangGraph/LlamaIndex/CrewAI/Pydantic AI/OpenAI Agents SDK/Google ADK/Agno/Strands/AutoGen/Vercel AI SDK/Haystack（README:246）；MCP server + npx skills 给 Claude Code/Cursor 装文档 skill（README:36,58-62）；自称财富 500 强生产使用（README:54）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner hindsightai; README:5",
-    "models": "README:84,222,235",
-    "core_design": "README:24,28,36-37,50-54,58-62,68-192,209-235,246"
-   }
-  },
-  {
-   "repo": "assafelovic/gpt-researcher",
-   "short": "GPT-Researcher",
-   "kind": "research",
-   "language": "Python",
-   "origin": "assafelovic（GitHub owner；docs.gptr.dev）",
-   "models": [
-    "OPENAI_API_KEY 上手（README:115）；OPENAI_BASE_URL 接任意 OpenAI 兼容 API（本地模型、其他 provider）（README:126-129）",
-    "报告内 AI 配图用 Google Gemini（Nano Banana），默认 models/gemini-2.5-flash-image（README:81,201-207）；可选 LangChain tracing（README:122-123）"
-   ],
-   "core_design": "自称首个面向 web 与本地研究的开源 deep research agent（README:25）；使命：用 AI 给个人与组织提供准确、无偏、有事实依据的信息（README:29）；架构 = planner + execution agents + publisher：planner 生成研究问题、execution 逐题收集、publisher 汇总成报告（README:59）；五步：按 query 建任务 agent → 生成 collectively 客观的问题集 → crawler agent 逐题抓取 → 每资源摘要+来源追踪 → 过滤聚合出终报（README:66-70）；可作 Claude Skill 安装（npx skills add assafelovic/gpt-researcher）直接扩展 Claude 深度研究（README:49-55）；MCP client：RETRIEVER=tavily,mcp 混合 web+MCP，从 GitHub repo/数据库/自定义 API 研究（README:165-178）；Deep Research：递归树状探索、深入子题保持广度（README:221）；全程保持 memory 与 context（README:87）；pip 包 / 独立运行多形态（README:143）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner assafelovic",
-    "models": "README:81,115,122-129,201-207",
-    "core_design": "README:25,29,49-55,59,66-70,87,143,165-178,221"
-   }
-  },
-  {
-   "repo": "bytedance/deer-flow",
-   "short": "DeerFlow",
-   "kind": "research",
-   "language": "Python",
-   "origin": "字节跳动（GitHub owner bytedance；deerflow.tech）",
-   "models": [
-    "model-agnostic：任何实现 OpenAI 兼容 API 的 LLM 都能跑；推荐长上下文（100k+）、带 reasoning、多模态、强 tool-use 的模型（README:142-147）",
-    "文档专章：DeepSeek web search / thinking mode / 引用摘录（README:113）；BytePlus Agent Plan 一 key 通吃 LLM + Seedream 图像幻灯 + Seedance 2.5 视频（商业配套 README:30-31）"
-   ],
-   "core_design": "DeerFlow 2.0 = 开源 super agent harness：编排 sub-agents、memory、sandboxes，靠可扩展 skills 做几乎任何事（README:10）；2.0 是 ground-up 重写、与 v1 零共享代码，老 Deep Research 框架在 1.x 分支继续维护（README:15）；2026-02-28 发 2.0 后登顶 GitHub Trending #1（README:8）；从 Deep Research 长成大工具：社区拿它做数据管线/slide deck/dashboard/内容自动化（README:96）；姊妹项目 LLM Space：桌面端原型 agent 想法、逐 harness step 检视、回放失败、benchmark（README:26）；集成 BytePlus 自研 InfoQuest 智能搜索+抓取工具集（README:36）；一行 prompt 让 Claude Code/Codex/Cursor/Windsurf 按 Install.md 自动装机（README:48-54）；make setup 交互向导约 2 分钟写 config.yaml+.env（README:61）；sandbox 提供方：boxd 机器、BytePlus veFaaS 云沙箱（SigV4 控制面 + TOS 挂载）（README:117-118）；Skills & Tools 含 Claude Code 集成、MCP、sub-agents 任务委派 + SQLite checkpoint、长期记忆 + OpenViking memory backend、RAGFlow 私有知识检索（README:119-127）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner bytedance",
-    "models": "README:30-31,113,142-147",
-    "core_design": "README:8,10,15,26,36,48-54,61,96,117-127"
-   }
-  },
-  {
-   "repo": "MiroMindAI/MiroFlow",
-   "short": "MiroFlow",
-   "kind": "research",
-   "language": "Python",
-   "origin": "MiroMind AI（GitHub owner MiroMindAI；demo 站 dr.miromind.ai README:21）",
-   "models": [
-    "上手配 OPENROUTER_API_KEY（README:83）",
-    "Supported Models：GPT、Claude、Gemini、Qwen 等（README:129）"
-   ],
-   "core_design": "开源 research agent 框架（2025-08-08 v0.1 完全开源 README:60）；生态：MiroThinker = 原生支持 tool-assisted reasoning 的开源 agent（README:34）、MiroVerse = 147k 条支持 research agent 训练的开源数据（README:35）；战报：v0.3 把 GPT-5 未来事件预测准确率提升 11%、登顶 FutureX 未来预测基准 #1（README:56-57）；v0.2 多个 agentic 基准 SoTA：HLE 27.2% / HLE-Text-Only 29.5% / BrowserComp-EN 33.2% / BrowserComp-ZH 47.1（README:58）；GAIA Validation Trace 公开 73.94% pass@1（README:59）；基准表直接对比 OpenAI/Gemini Deep Research、DeepSeek v3.1 等（README:147-155）；宣称 FutureX/GAIA/HLE/xBench-DeepSearch/BrowserComp 多基准 #1 可复现 SoTA（README:121）；Python ≥3.12、5 分钟上手（README:66-68）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner MiroMindAI; README:21",
-    "models": "README:83,129",
-    "core_design": "README:21,34-35,56-60,66-68,121,147-155"
-   }
-  },
-  {
-   "repo": "bytedance/UI-TARS",
-   "short": "UI-TARS",
-   "kind": "computer",
-   "language": "Python",
-   "origin": "字节跳动 Seed（seed-tars.com；论文 arXiv:2501.12326）",
-   "models": [
-    "本体即 GUI 原生模型：UI-TARS-1.5 开源在 HF ByteDance-Seed/UI-TARS-1.5-7B（README:9,22）",
-    "UI-TARS-2「All In One」：GUI/Game/Code/Tool 一体（README:21）",
-    "built upon a powerful vision-language model（README:27）；Qwen2.5-VL 绝对坐标 grounding（README:18,73）"
-   ],
-   "core_design": "GUI 原生代理：VLM 上接 RL 推理，think-before-action（README:27-29）；三套 prompt 模板 COMPUTER_USE/MOBILE_USE/GROUNDING（README:88-115）；action parser 把模型输出转 pyautogui 代码（README:64-81）；OSWorld 42.5 / Android World 64.2 / ScreenSpot-V2 94.2 等 SOTA（README:123-136）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner bytedance; README:9 seed-tars.com; README:10 arxiv 2501.12326",
-    "models": "README:9,18,21-22,27,73",
-    "core_design": "README:27-29,64-81,88-115,123-136"
-   }
-  },
-  {
-   "repo": "bytedance/UI-TARS-desktop",
-   "short": "UI-TARS Desktop",
-   "kind": "computer",
-   "language": "TypeScript",
-   "origin": "字节跳动（agent-tars.com；TARS 系列）",
-   "models": [
-    "桌面 GUI 代理由 UI-TARS + Seed-1.5-VL/1.6 系列模型驱动（README:243,248）",
-    "Agent TARS CLI 可换模型：--model doubao-1-5-thinking-vision-pro-250428 / claude-3-7-sonnet-latest（README:157-158）",
-    "v0.1.0 接入 UI-TARS-1.5 模型（README:77）"
-   ],
-   "core_design": "TARS 全栈双子项目：Agent TARS 通用多模态代理栈（CLI+Web UI、MCP 工具、headful/headless、hybrid browser agent GUI/DOM、Event Stream 上下文协议、MCP kernel；README:13,33-37,95-97,140-143）+ UI-TARS Desktop 原生 GUI 代理（本地/远程 computer & browser operators，自然语言+截图识别+鼠标键盘，Win/Mac/Browser、完全本地；README:40-45,269-274）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner bytedance; README:9 agent-tars.com",
-    "models": "README:77,157-158,243,248",
-    "core_design": "README:13,33-37,40-45,95-97,140-143,269-274"
-   }
-  },
-  {
-   "repo": "X-PLUG/MobileAgent",
-   "short": "Mobile-Agent",
-   "kind": "computer",
-   "language": "Python",
-   "origin": "阿里通义实验室（Tongyi Lab, Alibaba Group）",
-   "models": [
-    "GUI-Owl-1.5 系列：基于 Qwen3-VL，2B/4B/8B/32B/235B Instruct&Thinking 全开源（README:49）",
-    "GUI-Owl-7B/32B、UI-S1-7B、ToolCUA 开源权重（README:32-35,45,54,56）",
-    "托管 API gui-plus-2026-02-26（百炼平台，README:25）"
-   ],
-   "core_design": "手机/PC GUI 代理家族谱系：v1 单智能体视觉感知 → v2 多智能体手机 → Mobile-Agent-E 自进化 → PC-Agent → v3 跨平台多智能体（planning/progress/reflection/memory 四模块，README:58,83-90）；UI-S1 semi-online RL（README:85）；GUI-Critic-R1 操作前纠错（README:86）；OSWorld-MCP 评测（README:51）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:10 Tongyi Lab, Alibaba Group",
-    "models": "README:25,32-35,45,49,54,56",
-    "core_design": "README:51,58,83-90"
-   }
-  },
-  {
-   "repo": "huggingface/lerobot",
-   "short": "LeRobot",
-   "kind": "robot",
-   "language": "Python",
-   "origin": "Hugging Face（LeRobot team）",
-   "models": [
-    "实现 SoTA policy：IL ACT/Diffusion/VQ-BeT、RL HIL-SERL/TDMPC（README:109-110）",
-    "VLA：Pi0/Pi0Fast/Pi0.5、GR00T N1.7、SmolVLA、XVLA 等（README:111）；世界模型 VLA-JEPA 等与 reward models（README:112-113）"
-   ],
-   "core_design": "真实机器人学习全家桶（PyTorch）：硬件无关统一 Robot 接口，从 SO-100 机械臂到人形（README:20,48）；LeRobotDataset 标准格式 Parquet+MP4 挂 HF Hub 流式加载（README:22,71-74）；lerobot-train/eval/rollout 脚本一条命令（README:101-105,137）；policy/robot 插件按 lerobot_policy_ 等包名前缀自动发现（README:123,154）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:216 LeRobot team at Hugging Face",
-    "models": "README:109-113",
-    "core_design": "README:20,22,48,71-74,101-105,123,137,154"
-   }
-  },
-  {
-   "repo": "Physical-Intelligence/openpi",
-   "short": "openpi",
-   "kind": "robot",
-   "language": "Python",
-   "origin": "Physical Intelligence 团队",
-   "models": [
-    "π₀（flow VLA）、π₀-FAST（自回归 VLA + FAST action tokenizer）、π₀.₅（knowledge insulation）（README:6-8）",
-    "base ckpt 预训练 10k+ 小时机器人数据（README:10,62）；DROID/ALOHA/LIBERO 微调专家 ckpt 开箱推理（README:73-81）"
-   ],
-   "core_design": "开源机器人模型+工具包（README:3）：数据转 LeRobotDataset 后 config 驱动微调（README:52,127-149）；policy server :8000 + websocket 远程推理，把模型 GPU 与机器人环境分离（README:116,167-179）；JAX 原生 + PyTorch 双实现（README:16,192）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "README:3 Physical Intelligence team",
-    "models": "README:6-10,62,73-81",
-    "core_design": "README:3,52,116,127-149,167-179,192"
-   }
-  },
-  {
-   "repo": "walidboulanouar/freefall",
-   "short": "freefall",
-   "kind": "computer",
-   "language": "Python",
-   "origin": "个人开发者 walidboulanouar（自称 OpenAI Skydive 头号开源替代）",
-   "models": [
-    "模型无关：vendor:model 单串选 OpenAI/Anthropic/Gemini/OpenRouter/Ollama/LM Studio/vLLM，也可借 ChatGPT 计划的 Codex CLI 免密钥（README:114）",
-    "Realtime/computer-use 模型：OpenAI Realtime / Gemini Live / Gemini Computer Use（README:122）；本地 Whisper STT（README:117,171）"
-   ],
-   "core_design": "语音+屏幕代理：屏幕变更流+语音实时转写喂 planner（每行一条命令、写完即执行），快决策模型只管「为我？完成？有风险？」小判定，每行过 safety gate 再到执行器动鼠标键盘（README:21,83-100,120-121）；Dry-run/Background/Drive/Guide 四模式（README:112）；freefall mcp 让 Claude Code/Codex/Cursor 共用同一安全门看屏操作（README:125）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner walidboulanouar; README:15 #1 open-source alternative to OpenAI Skydive",
-    "models": "README:114,117,122,171",
-    "core_design": "README:21,83-100,112,120-121,125"
-   }
-  },
-  {
-   "repo": "Anil-matcha/open-skydive",
-   "short": "open-skydive",
-   "kind": "computer",
-   "language": "Python",
-   "origin": "个人开发者 Anil-matcha",
-   "models": [
-    "模型无关：openai/anthropic/gemini/openrouter/deepseek 密钥，本地 ollama/lmstudio/vllm，或 ChatGPT/Claude 订阅借 Codex / Claude Code CLI 免 API key（README:13,37-43）"
-   ],
-   "core_design": "语音+屏幕 agent：变更门控降采样截图流+请求喂 planner，每行命令写完即执行、先过 safety gate 再本地执行器（README:66-73）；Dry-run/Background/Drive 三模式+Guide 只讲不动（README:58-64）；scroll/open 等直白请求完全绕开模型本地执行（README:73）；openskydive mcp 供其它代理调用（README:55）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner Anil-matcha",
-    "models": "README:13,37-43",
-    "core_design": "README:55,58-64,66-73"
-   }
-  },
-  {
-   "repo": "saadkamal/opensky",
-   "short": "OpenSky",
-   "kind": "computer",
-   "language": "JavaScript",
-   "origin": "个人开发者 saadkamal（自称 OpenAI Skydive 最佳开源替代）",
-   "models": [
-    "ChatGPT（经 Codex 登录）/ Gemini Live 屏幕语音直播 / OpenAI Realtime / OpenRouter / 本地 Ollama+Whisper 离线（README:7,132）",
-    "MiniCPM Live 本地实时模型，屏幕语音不出机器（README:80,167-168）"
-   ],
-   "core_design": "免费桌面语音/文本代理，macOS/Windows/Linux 三平台开应用、指按钮、点击、滚动、打字（README:7）；先在活动窗口 accessibility tree 本地定位目标，命中可不发截图给模型（README:84）；show numbers 给控件编号点选、workflow 保存重放（README:86,88）；内置命令本地 ~ms 级免模型（README:40,121）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner saadkamal; README:5 best open-source alternative to OpenAI Skydive",
-    "models": "README:7,80,132,167-168",
-    "core_design": "README:7,40,84,86,88,121"
-   }
-  },
-  {
-   "repo": "lymvista/DeskDive",
-   "short": "DeskDive",
-   "kind": "computer",
-   "language": "Rust",
-   "origin": "lymvista（个人开发者）",
-   "models": [
-    "任意模型：DeepSeek deepseek-chat / Gemini 4 Live / Ollama / OpenAI 兼容 API（README:51,142-146）",
-    "本地 GPU 指针模型 Dexter-1-0.8B + 决策模型 VLX-Decide-1.0-2B（RTX 4090 实测，README:147,233-234）"
-   ],
-   "core_design": "16.3MB Rust 单二进制 Skydive 替代、无 Electron：1080p 捕获 5.74ms、真实点击/急停 10-15ms 实测（README:11,49）；capture→planner/router→safety gate→本地执行器四步环，planner 换后端只改 TOML（README:197-201）；deskdive mcp stdio JSON-RPC 直连 Claude Code/Codex/Cursor/OpenCode，六个 MCP 工具（README:151-175）；物理鼠标接管暂停、双 Esc 急停、破坏性点击锁本地 Confirm（README:178-183）；语音或文本询问窗口/UI 错误/填表（README:53）",
-   "evidence": {
-    "language": "GitHub API language",
-    "origin": "GitHub owner lymvista",
-    "models": "README:51,142-147,233-234",
-    "core_design": "README:11,49,151-175,178-183,197-201"
-   }
-  }
- ]
+  "generated": "2026-12-22T16:32:49+08:00",
+  "source": "手工采集自各仓 README 明文（存档 /tmp/agreadme，2026-12-17）",
+  "meta": [
+    {
+      "repo": "langchain-ai/langchain",
+      "short": "LangChain",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "LangChain",
+      "models": [
+        "多供应商 Integrations（README:55 Chat & embedding models 集成库）",
+        "示例 openai:gpt-5.5（README:38）"
+      ],
+      "core_design": "构建 agent 与 LLM 应用的框架：可互操作组件链 + 第三方集成（README:24）；生态含 Deep Agents/LangGraph/LangSmith（README:53-57）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langchain-ai; README:42 our framework",
+        "models": "README:38,55",
+        "core_design": "README:24,53-57"
+      }
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "short": "LangGraph",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "LangChain",
+      "models": "?",
+      "core_design": "低层 agent 编排框架：durable execution 断点续跑 / human-in-the-loop / 短期+长期 memory（README:39-41）；面向长时运行有状态 agent（README:24）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langchain-ai",
+        "models": "README 未点名供应商",
+        "core_design": "README:24,39-41"
+      }
+    },
+    {
+      "repo": "langchain-ai/langgraphjs",
+      "short": "LangGraph.js",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "LangChain",
+      "models": "?",
+      "core_design": "LangGraph 的 JS/TS 版：durable execution / human-in-the-loop / memory / graph+checkpointing API（README:12,37-39,59）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langchain-ai",
+        "models": "README 未点名供应商",
+        "core_design": "README:12,37-39,59"
+      }
+    },
+    {
+      "repo": "langchain-ai/deepagents",
+      "short": "DeepAgents",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "LangChain",
+      "models": [
+        "任意支持 tool calling 的 LLM：frontier/open-weight/local（README:30）",
+        "示例 openai:gpt-6-astra（README:59）"
+      ],
+      "core_design": "开箱即用的 agent harness：sub-agents 隔离上下文 / 文件系统 / 上下文管理 / 持久记忆 / shell / human-in-the-loop / skills / MCP 工具（README:24,35-42）；构建于 LangGraph（README:31）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langchain-ai",
+        "models": "README:30,59",
+        "core_design": "README:24,31,35-42"
+      }
+    },
+    {
+      "repo": "microsoft/autogen",
+      "short": "AutoGen",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Microsoft",
+      "models": [
+        "OpenAI（README:51,55 GPT-4o / gpt-4.1）"
+      ],
+      "core_design": "多智能体 AI 应用框架：自主或人机协作（README:16）；AgentChat + MCP workbench（README:73-97）；已归档、官方建议迁移 Microsoft Agent Framework（README:19-29）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:21 Microsoft",
+        "models": "README:51,55",
+        "core_design": "README:16,19-29"
+      }
+    },
+    {
+      "repo": "ag2ai/ag2",
+      "short": "AG2",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "AG2（ag2.ai 社区，维护者 Chi Wang / Qingyun Wu，README:56）",
+      "models": [
+        "按供应商装 extra：openai / anthropic / gemini / ollama 等（README:132,139）"
+      ],
+      "core_design": "开源 AgentOS：Agent 核心（接供应商/调工具）+ tools + human-in-the-loop + Network hub/typed channels 多智能体编排（README:52,181-184,91）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:56",
+        "models": "README:132,139",
+        "core_design": "README:52,91,181-184"
+      }
+    },
+    {
+      "repo": "microsoft/semantic-kernel",
+      "short": "Semantic Kernel",
+      "kind": "orchestrate",
+      "language": "C#/.NET; Python; Java",
+      "origin": "Microsoft",
+      "models": [
+        "Azure OpenAI / OpenAI（README:42-49）",
+        "本地 Ollama / LMStudio / ONNX（README:34）"
+      ],
+      "core_design": "企业级 agent 编排框架：Agent Framework（工具/记忆/规划）+ 多智能体系统 + 插件（native 函数/OpenAPI/MCP）+ 向量库 + Process Framework（README:8,29-35）",
+      "evidence": {
+        "language": "GitHub API language; README:21-23 系统要求",
+        "origin": "GitHub owner microsoft",
+        "models": "README:34,42-49",
+        "core_design": "README:8,29-35"
+      }
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "short": "CrewAI",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "CrewAI（crewai.com，README:69 AMP Suite）",
+      "models": "?",
+      "core_design": "多智能体自动化框架：Crews 角色制自主协作 + Flows 事件驱动精确工作流控制（README:58-62）；低层可定制全部内部提示与执行逻辑（README:146）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:69",
+        "models": "README:125 只泛提 LLM 与 guardrails",
+        "core_design": "README:58-62,146"
+      }
+    },
+    {
+      "repo": "FoundationAgents/MetaGPT",
+      "short": "MetaGPT",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "DeepWisdom / FoundationAgents（docs.deepwisdom.ai，README:65）",
+      "models": [
+        "openai / azure / ollama / groq 等 api_type（README:80）"
+      ],
+      "core_design": "多智能体框架：软件公司 as 多智能体系统——一行需求产出文档/代码，内置产品经理/架构师/工程师角色 + SOP 编排，Code = SOP(Team)（README:13,42-44）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:65",
+        "models": "README:80",
+        "core_design": "README:13,42-44"
+      }
+    },
+    {
+      "repo": "OpenBMB/ChatDev",
+      "short": "ChatDev",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "OpenBMB / ModelBest（GitHub owner OpenBMB）",
+      "models": "?",
+      "core_design": "ChatDev 2.0 DevAll：零代码多智能体平台——可视化画布拖拽编排多智能体工作流 + Python SDK 批量执行（README:9,20,238,245）；1.0 为软件开发多智能体",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner OpenBMB",
+        "models": "README:129 只说 .env 配供应商凭据，未点名",
+        "core_design": "README:9,20,238,245"
+      }
+    },
+    {
+      "repo": "OpenBMB/XAgent",
+      "short": "XAgent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "OpenBMB / XAgent Team（README:33）",
+      "models": [
+        "OpenAI（README:118 配置文件要 OpenAI 凭据）"
+      ],
+      "core_design": "实验性自主 LLM agent：Dispatcher 任务分发 + Planner 子任务规划 + Actor 工具执行三段；ToolServer docker 沙箱内安全执行（README:28,45,51-53,63）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:33; GitHub owner OpenBMB",
+        "models": "README:118",
+        "core_design": "README:28,45,51-53,63"
+      }
+    },
+    {
+      "repo": "camel-ai/camel",
+      "short": "CAMEL",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "CAMEL-AI（100+ 研究者社区，README:42,130）",
+      "models": [
+        "OpenAI（README:250-272 ModelPlatformType.OPENAI）"
+      ],
+      "core_design": "多智能体框架/研究社区：数据生成·任务自动化·世界模拟三方向；stateful memory、可模拟至 1M agent 找 agent scaling laws（README:112,120,141,175-222）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:42,130",
+        "models": "README:250-272",
+        "core_design": "README:112,120,141"
+      }
+    },
+    {
+      "repo": "huggingface/smolagents",
+      "short": "smolagents",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Hugging Face（GitHub owner huggingface）",
+      "models": [
+        "任意 LLM：本地 transformers/ollama、Hub inference providers、OpenAI/Anthropic 等（README:42）",
+        "LiteLLM 接 100+ LLM（README:93-101）",
+        "OpenAI 兼容服务器如 Together（README:106-114）"
+      ],
+      "core_design": "code agents：agent 直接写代码执行动作（README:30,230）；极简——agent 逻辑约 1,000 行代码、抽象压到 raw code 之上最小形状（README:36）；工具/agent 可推送到 HF Hub 共享（README:40）；模态无关支持文本/视觉/视频/音频（README:44）；带 CLI（README:194）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner huggingface",
+        "models": "README:42,93-101,106-114",
+        "core_design": "README:30,36,40,44,194,230"
+      }
+    },
+    {
+      "repo": "agentscope-ai/agentscope",
+      "short": "AgentScope",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "agentscope-ai（GitHub owner；文档站 docs.agentscope.io README:11）",
+      "models": [
+        "主要供应商 LLM/embedding/TTS：OpenAI、Anthropic、Gemini、DashScope、DeepSeek、Moonshot、Volcengine、xAI、Ollama（README:130）",
+        "RealtimeAgent 支持 DashScope/OpenAI/Gemini/xAI realtime API（README:84）"
+      ],
+      "core_design": "AgentScope 2.0：不靠强 prompt/固定编排约束 agent（README:64-70）；积木 = ReAct 循环（结构化输出、实时中断续跑、并发工具批执行）+ Toolkit（Python 工具/MCP/skills，内置 shell/文件/搜索编码工具）+ Context 自动压缩/RAG/记忆中间件 + 可换后端记忆（ReMe、Mem0）（README:128-135）；Agent Service 层：Agent Team leader-worker 编排、RAG 服务、MCP & Skill Hub、后台任务卸载续跑（README:186-189,222）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner agentscope-ai; README:11",
+        "models": "README:84,130",
+        "core_design": "README:64-70,128-135,186-189,222"
+      }
+    },
+    {
+      "repo": "openai/swarm",
+      "short": "Swarm",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "OpenAI（GitHub owner openai）",
+      "models": [
+        "内部只实例化 OpenAI client（README:106）——即 OpenAI Chat Completions"
+      ],
+      "core_design": "实验性/教学用轻量多智能体编排：Agent = instructions + functions，handoff 靠函数返回另一个 agent + context variables 传递（README:27-44,229）；官方已声明由 OpenAI Agents SDK 取代、生产建议迁移（README:6-8）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner openai",
+        "models": "README:106",
+        "core_design": "README:3,6-8,27-44,229"
+      }
+    },
+    {
+      "repo": "openai/openai-agents-python",
+      "short": "OpenAI Agents SDK",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "OpenAI（GitHub owner openai）",
+      "models": [
+        "供应商无关：OpenAI Responses 与 Chat Completions API + 100+ 其他 LLM（README:3）"
+      ],
+      "core_design": "轻量多智能体工作流框架：核心概念 = Agent（instructions/tools/guardrails/handoffs）、Sandbox agents（容器内长时任务、git 仓库挂载）、Realtime/Voice agents、agents-as-tools/handoffs、Sessions 自动会话历史、内置 tracing、human-in-the-loop（README:12-21,75-90）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner openai",
+        "models": "README:3",
+        "core_design": "README:12-21,75-90"
+      }
+    },
+    {
+      "repo": "pydantic/pydantic-ai",
+      "short": "PydanticAI",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Pydantic（GitHub owner pydantic；README:366 Part of the Pydantic Stack）",
+      "models": [
+        "示例 anthropic:claude-fable-5-2（README:54）、openai:gpt-6.1-sol（README:112）",
+        "宣称 Every model, every interface, typed end to end（README:21）"
+      ],
+      "core_design": "类型驱动的 agent 框架：从类型化数据抽取到长时多智能体协作（README:38）；Pydantic AI Harness 造编码代理——Coder capability（文件/shell/repo 上下文/sub-agents）+ LocalWorkspace/Docker/E2B/Modal 沙箱 + WebSearch + Advisor 第二意见（README:49-59）；Durable Execution 接 Temporal 断点续跑（README:130-167）；realtime voice、图像生成、Logfire 观测（README:169,204,226）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner pydantic; README:366",
+        "models": "README:21,54,112",
+        "core_design": "README:38,49-59,130-167,226"
+      }
+    },
+    {
+      "repo": "agno-agi/agno",
+      "short": "Agno",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Agno（GitHub owner agno-agi；os.agno.com README:37）",
+      "models": "?（README:47 只泛说 Choose your models，README:35 只说 .env 配模型凭据，未点名供应商）",
+      "core_design": "主动式 agent 平台：agent 盯 GitHub/Slack 等信息源按目标主动干活（README:17）；靠 coding agents/自定义 agent/多智能体 teams/workflows 完成工作，自部署在自己云、角色+服务账号控权（README:19-21）；组件 = Agno SDK（Python 建 agent/teams/workflows）+ AgentOS+PostgreSQL 运行时（README:35,47）+ Super Agent + CompanyOS + Control Plane 审计（README:49-51）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner agno-agi; README:37",
+        "models": "README:35,47 未点名",
+        "core_design": "README:17,19-21,35,47-51"
+      }
+    },
+    {
+      "repo": "letta-ai/letta",
+      "short": "Letta",
+      "kind": "orchestrate",
+      "language": "?",
+      "origin": "Letta（f.k.a. MemGPT，README:5）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "stateful agents：能随时间学习改进的持久记忆（README:3）；现源码迁至 letta-ai/letta-code——agent harness + 终端 UI + App Server + Slack/Telegram/Discord channels + TS SDK（README:5,29-31）；V1 API server 归档在 archive 分支（README:38）",
+      "evidence": {
+        "language": "GitHub API 返回空（README 只说 npm/TS SDK 接口，未标仓库语言）",
+        "origin": "README:5",
+        "models": "README 未点名",
+        "core_design": "README:3,5,29-31,38"
+      }
+    },
+    {
+      "repo": "microsoft/TaskWeaver",
+      "short": "TaskWeaver",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Microsoft（GitHub owner microsoft）",
+      "models": [
+        "api_type: azure or openai（README:168）；配置示例 OpenAI（README:97-99）",
+        "可接本地部署的较小 LLM（README:30）"
+      ],
+      "core_design": "code-first agent 框架：把用户请求解析成代码片段、以函数形态插件有状态协调执行数据分析任务（README:13-15）；Planner/CodeInterpreter 角色 + container 沙箱代码执行（README:33）；角色间共享 memory（README:28）、静态/动态 experience 选择（README:29）、AgentOps 可观测（README:27）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner microsoft",
+        "models": "README:30,97-99,168",
+        "core_design": "README:13-15,27-29,33"
+      }
+    },
+    {
+      "repo": "microsoft/promptflow",
+      "short": "PromptFlow",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Microsoft（GitHub owner microsoft）",
+      "models": [
+        "OpenAI / Azure OpenAI connection（README:71-80）"
+      ],
+      "core_design": "LLM 应用的 flow 开发-调试-评测-部署工具链：flow = 把 LLM、prompt、Python 代码、tools 串成可执行图（flow.dag.yaml 声明节点/连接/模型 README:85-87）；LLM 交互 tracing（README:35）、大数据集质量/性能评测接 CI/CD（README:37-38）、部署到自选 serving 平台（README:40）；VS Code 扩展（README:107-113）；⚠ 官方警告 2027-04-20 退役、不再推荐新开发、建议迁移 Microsoft Agent Framework（README:4-8）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner microsoft",
+        "models": "README:71-80",
+        "core_design": "README:4-8,35,37-40,85-87,107-113"
+      }
+    },
+    {
+      "repo": "julep-ai/julep",
+      "short": "Julep",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Julep（GitHub owner julep-ai，README:1）",
+      "models": [
+        "示例 anthropic:claude-haiku-4-5-20251001（README:49）"
+      ],
+      "core_design": "durable、可组合的 agent：@flow/@tool/@pure 声明式流程，崩溃可续跑、安全重试、每步可解释（README:3,24-49）；MCP 工具走冻结快照 + secret:// 引用 + worker 侧 preflight 校验（README:78-95）；CLI 定位 \"dbt for agents\"：发现整个 agent 模块、跨 agent 图/DAG 选择器与部署（README:102-117）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner julep-ai",
+        "models": "README:49",
+        "core_design": "README:3,24-49,78-95,102-117"
+      }
+    },
+    {
+      "repo": "firebase/genkit",
+      "short": "Genkit",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "Google Firebase（README:4 built and used in production by Google's Firebase）",
+      "models": [
+        "统一接口接数百模型：Google、OpenAI、Anthropic、Ollama 等供应商插件（README:51-53）"
+      ],
+      "core_design": "全栈 AI 应用框架：多语言 SDK——JS/TS 与 Go 生产可用、Python beta、Dart preview（README:4-9）；AI workflows + RAG 检索（README:97-98）；本地 CLI + Developer UI：跑/评测 flow、比对模型、执行 trace 调试（README:76-77,136-145）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:4",
+        "models": "README:51-53",
+        "core_design": "README:4-9,76-77,97-98,136-145"
+      }
+    },
+    {
+      "repo": "vercel/ai",
+      "short": "Vercel AI SDK",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "Vercel（GitHub owner vercel；Vercel AI Gateway README:18）",
+      "models": [
+        "Vercel AI Gateway 开箱接 100+ 模型，'provider/model' 字符串（README:18）",
+        "供应商直连包 @ai-sdk/openai / anthropic / google（README:176-184）"
+      ],
+      "core_design": "TypeScript 的 AI 模型 SDK：类型安全结构化输出（Zod/Valibot/JSON Schema）（README:13）；自动多步工具循环 ToolLoopAgent（README:14）；流式 async iterable（README:15）；文本之外 embeddings/rerank/图像/语音/转录/视频/realtime 一库覆盖（README:16）；内置 mock 模型测试、MCP client、OpenTelemetry（README:17）；可选 React/Vue/Svelte/Angular/TUI UI 层（README:20）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner vercel; README:18",
+        "models": "README:18,176-184",
+        "core_design": "README:13-20"
+      }
+    },
+    {
+      "repo": "mastra-ai/mastra",
+      "short": "Mastra",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "Mastra（GitHub owner mastra-ai）",
+      "models": [
+        "一个标准接口接 40+ providers：OpenAI、Anthropic、Gemini 等（README:21）"
+      ],
+      "core_design": "现代 TS 栈的 AI 应用/agent 框架（README:11）：autonomous agents 用 LLM+工具循环推理到最终答案（README:23）+ graph-based workflow 引擎做显式多步编排（README:25）；可打包进 React/Next.js/Node 或独立端点，兼容 AI SDK UI 与 CopilotKit（README:31）；可编写 MCP server 对外暴露 agents/tools（README:33）；Studio 本地开发界面（README:67）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner mastra-ai",
+        "models": "README:21",
+        "core_design": "README:11,23,25,31,33,67"
+      }
+    },
+    {
+      "repo": "VoltAgent/voltagent",
+      "short": "VoltAgent",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "VoltAgent（GitHub owner VoltAgent；voltagent.dev）",
+      "models": [
+        "换 OpenAI/Anthropic/Google 等只改 config 不重写 agent 逻辑（README:54）",
+        "语音：OpenAI/ElevenLabs 或自定义（README:59）"
+      ],
+      "core_design": "端到端 agent 工程平台 = 开源 TS 框架 + VoltOps Console（云/自部署：观测、部署、评测、guardrails、prompt 管理）（README:39-42）；框架侧：typed agents Core Runtime + 声明式 Workflow Engine + supervisor/sub-agents 多智能体层级 + Zod 类型工具与 MCP + 持久 memory 适配器 + resumable streaming + RAG 检索 + guardrails + evals（README:50-61）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner VoltAgent",
+        "models": "README:54,59",
+        "core_design": "README:39-42,50-61"
+      }
+    },
+    {
+      "repo": "google/adk-python",
+      "short": "Google ADK",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Google（GitHub owner google）",
+      "models": [
+        "为 Gemini 优化、宣称 model-agnostic（README:35-36）",
+        "示例 model=\"gemini-3.5-flash\"（README:123）"
+      ],
+      "core_design": "code-first agent 框架：Workflow Runtime 图执行引擎——routing/fan-out fan-in/循环/重试/状态管理/HITL/嵌套 workflow（README:40-43）；Task API 结构化 agent 间委派（多轮任务模式、受控输出）（README:45-47）；模块化多智能体层级（README:49-50）；工具生态含 prebuilt/自定义/OpenAPI/MCP（README:52-53）；dev UI + eval + 云端部署（README:159-178）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google",
+        "models": "README:35-36,123",
+        "core_design": "README:40-53,159-178"
+      }
+    },
+    {
+      "repo": "google/adk-js",
+      "short": "ADK JS",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "Google（GitHub owner google）",
+      "models": [
+        "示例 model: 'gemini-flash-latest'（README:94）"
+      ],
+      "core_design": "ADK 的 TypeScript 版：面向 Node.js 与浏览器双运行时，ESM/CommonJS/web bundles，Zod v3/v4 工具参数类型推导（README:29-40）；sequential/parallel/loop/routed 多智能体编排 + A2A 协议委派远端 agent（README:46-47）；CLI + dev UI（README:49）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google",
+        "models": "README:94",
+        "core_design": "README:29-40,46-47,49"
+      }
+    },
+    {
+      "repo": "google/adk-java",
+      "short": "ADK Java",
+      "kind": "orchestrate",
+      "language": "Java",
+      "origin": "Google（GitHub owner google）",
+      "models": [
+        "示例 .model(\"gemini-2.0-flash\") // Or your preferred models（README:87）"
+      ],
+      "core_design": "ADK 的 Java 版：与 Google Cloud 服务深度集成的 code-first agent 工具包，agent 逻辑/编排/工具全在 Java 代码里定义（README:23-27）；功能与 Python ADK 对齐（README:78）；多智能体层级组合（README:40-41）+ dev UI/评测 + A2A 集成（README:93-103）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google",
+        "models": "README:87",
+        "core_design": "README:23-27,40-41,78,93-103"
+      }
+    },
+    {
+      "repo": "google/ax",
+      "short": "Google AX",
+      "kind": "orchestrate",
+      "language": "Go",
+      "origin": "Google（GitHub owner google）",
+      "models": [
+        "model 资源声明式配置，示例 provider google / gemini-3.8-flash（README:188-189）",
+        "quickstart：Antigravity coding agent 的 Gemini 凭据留在沙箱外（README:134）"
+      ],
+      "core_design": "k8s 风格的 agent 执行基础设施：task.yaml 声明 Gateway/Workspace/Task 资源（README:15-33）；Task 在隔离沙箱跑不可信 agent 代码带 CPU/内存限额（README:72）；Workspace 预挂 Git 仓库/MCP server/skill 包让 agent 热启动（README:73）；ax suspend/resume 断点续跑保住 /workspace（README:76,118-119）；logs/metrics/traces 观测（README:143）；官方警告 API 未稳定（README:7-9）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google",
+        "models": "README:134,188-189",
+        "core_design": "README:7-9,15-33,72-76,118-119,143"
+      }
+    },
+    {
+      "repo": "strands-agents/sdk-python",
+      "short": "Strands Agents",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "strands-agents（GitHub owner；README 未点名公司）",
+      "models": [
+        "一等支持 Amazon Bedrock、Anthropic、OpenAI、Gemini + 更多/自定义 provider（README:90-91）",
+        "Any model, any cloud（README:88）"
+      ],
+      "core_design": "model-driven agent SDK：几行代码的 agent loop（README:16）；monorepo 交付 Python/TypeScript SDK + Rust developer preview + harness + strands CLI + MCP server + Box/Shell/Evals 组件（README:33-42,75-79）；内置 context 管理/执行限额/观测/guardrails/tracing/memory/MCP/多智能体 patterns（README:52-59,88）",
+      "evidence": {
+        "language": "GitHub API language（该仓主体为 TS monorepo，SDK 另有 Python/Rust）",
+        "origin": "GitHub owner strands-agents",
+        "models": "README:88,90-91",
+        "core_design": "README:16,33-42,52-59,75-79,88"
+      }
+    },
+    {
+      "repo": "elizaOS/eliza",
+      "short": "ElizaOS",
+      "kind": "orchestrate",
+      "language": "TypeScript",
+      "origin": "elizaOS（GitHub owner）",
+      "models": "?（README:5 只说 cloud serves model access，未点名供应商）",
+      "core_design": "Eliza v4 on Vibestack：kernel + agent host + device image + 云服务 + assistant plugins 的形式化规格仓（README:3-4）；agent 跑在设备上、云只管身份/计费/模型接入（README:5）；用 Quint 模型 + VibeLang/Effect 生成契约，pnpm check 用 Dafny 证明 safety obligations、跑 model traces 校验与回放（README:6-12,25-27）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner elizaOS",
+        "models": "README:5 未点名",
+        "core_design": "README:3-12,25-27"
+      }
+    },
+    {
+      "repo": "SciSharp/BotSharp",
+      "short": "BotSharp",
+      "kind": "orchestrate",
+      "language": "C#",
+      "origin": "SciSharp（GitHub owner SciSharp）",
+      "models": [
+        "ChatGPT 3.5/4o/o1、Gemini 2、LLaMA 3、Claude Sonnet 3.5、DeepSeek V3、HuggingFace（README:26,160）",
+        "插件包：AzureOpenAI/OpenAI/AnthropicAI/DeepSeekAI/LLamaSharp（README:88-95）"
+      ],
+      "core_design": "把 LLM 接进既有业务应用的开源 agent 框架（README:1-2）：内置多智能体+带状态会话、多 planning 策略、内置 RAG/向量 memory、多 agent 分工协作、一处构建/测试/评测/审计；SvelteKit BotSharp UI 控制台 + REST OpenAPI + WebSocket + Messenger/Slack/Telegram 渠道 + 可视化 MCP 管理（README:23-32）；Computer/Browser Use 在 roadmap（README:135-136）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner SciSharp",
+        "models": "README:26,88-95,160",
+        "core_design": "README:1-2,23-32,135-136"
+      }
+    },
+    {
+      "repo": "agentuniverse-ai/agentUniverse",
+      "short": "agentUniverse",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "蚂蚁集团 AntGroup（README:17 明文 originates from the real-world financial business practices of AntGroup）",
+      "models": [
+        "多供应商配置表：Qwen、DeepSeek、OpenAI(GPT-4o/o1/o3)、Claude、Gemini、Llama、Kimi/Moonshot、文心 ERNIE、ChatGLM、百川、豆包（README:34-44）"
+      ],
+      "core_design": "面向领域专家级 agent 的多智能体框架：协作模式经金融行业实战验证——PEER（多智能体，README:126）与 DOE（Data-fining/Opinion-inject/Express 三角色，README:26）等 pattern 组件；领域 prompt/SOP 注入与知识构建管理（README:139）；附可视化 agentic workflow 画布平台（README:101）与 MCP server 使用/发布（README:89）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:17",
+        "models": "README:34-44",
+        "core_design": "README:17,26,101,126,139"
+      }
+    },
+    {
+      "repo": "trpc-group/trpc-agent-go",
+      "short": "trpc-agent-go",
+      "kind": "orchestrate",
+      "language": "Go",
+      "origin": "trpc-group（GitHub owner；README 未点名公司）",
+      "models": [
+        "OpenAI、DeepSeek 等多家 LLM provider（README:289,726）；示例 openai.New(\"deepseek-chat\") + OPENAI_BASE_URL（README:302-303,339-340）"
+      ],
+      "core_design": "Go 原生生产级 agent 全家桶：LLM agents + GraphAgent 类型安全图工作流（README 自称功能等价 LangGraph for Go，README:40-41）+ chain/parallel/cycle 多智能体协作（README:42）+ function/MCP/web search/代码执行工具（README:43）+ session/memory/artifacts 持久状态与知识检索（README:45）+ SKILL.md agent skills 与 Hermes 式 self-evolution 会话复盘沉淀（README:46-48,274）+ A2A/AG-UI/MCP 互操作 + OpenTelemetry/Langfuse 观测（README:52-53）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner trpc-group",
+        "models": "README:289,302-303,339-340,726",
+        "core_design": "README:40-48,52-53,274"
+      }
+    },
+    {
+      "repo": "AgentEra/Agently",
+      "short": "Agently",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "AgentEra（GitHub owner；agently.tech README:19）",
+      "models": [
+        "OpenAICompatible provider：DeepSeek 端点示例（README:106-116）",
+        "本地 Ollama：qwen2.5:7b 改配置即切（README:144-156）"
+      ],
+      "core_design": "AI Application Runtime 框架：contract-first 结构化输出 + structured streaming 类型化完成事件（README:5,250,271）；可观测 Actions 工具执行与 runtime Skills（README:301,364）；restart-safe/recoverable 信号驱动 workflow、执行快照（README:33,57）；AgentExecution fluent typed API，IDE 内可见 effort/strategy/并发选项（README:40-41）；自我定位是 AI execution substrate——区别于 AutoGen 的开放对话与裸 SDK（README:77-89）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner AgentEra; README:19",
+        "models": "README:106-116,144-156",
+        "core_design": "README:5,33,40-41,57,77-89,250,271,301,364"
+      }
+    },
+    {
+      "repo": "wanxingai/LightAgent",
+      "short": "LightAgent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "wanxingai（GitHub owner）",
+      "models": [
+        "兼容 OpenAI 风格 provider：OpenAI、OpenRouter、智谱 ChatGLM、百川、StepFun、DeepSeek、Qwen、vLLM、llama.cpp 等 OpenAI 兼容端点（README:75）"
+      ],
+      "core_design": "几行 Python 起步的轻量 agent 框架，不用 LangChain/LlamaIndex（README:66）；原生集成 mem0 长期记忆（README:67）+ 自定义工具与 MCP（README:69）；LightSwarm 意图识别+任务委派做多智能体（README:71）；LightFlow 确定性多步 workflow：DAG 依赖/步骤传参/重试/断点 checkpoint/resume/approval 节点（README:72）；event-sourced Agent Runtime：durable Sessions/replay/checkpoint/fork、Inbox/Goals/Budgets/Jobs/subagents、SQLite FTS5 检索（README:82）；LightDAG 运行期动态 DAG：工件须经应用侧验证才发布、leases+fencing 断点安全续跑（README:83）；HumanApprovalHook 人工审批（README:80）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner wanxingai",
+        "models": "README:75",
+        "core_design": "README:66-67,69-72,80,82-83"
+      }
+    },
+    {
+      "repo": "agentjido/jido",
+      "short": "Jido",
+      "kind": "orchestrate",
+      "language": "Elixir",
+      "origin": "agentjido（GitHub owner；README 未点名公司）",
+      "models": [
+        "仅 live 测试示例出现 OpenAI 凭据环境变量（README:85），其余 README 未点名供应商"
+      ],
+      "core_design": "Elixir/OTP 生态 agent 框架：main 分支为 V3 beta，把 jido/jido_action/jido_signal/jido_ai 四仓合并为一个 Mix project + 一个 OTP application（README:3-9）；Jido.Flow 作 agent 行为边界，Actions 与 Flows 编译为 Runic workflows（README:25-26）；Joi schemas 作数据边界（README:27）；附 ReAct memory 基准——用确定性本地 inference client 不真调模型（README:97-101）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner agentjido",
+        "models": "README:85",
+        "core_design": "README:3-9,25-27,97-101"
+      }
+    },
+    {
+      "repo": "ThousandBirdsInc/chidori",
+      "short": "chidori",
+      "kind": "orchestrate",
+      "language": "Rust",
+      "origin": "ThousandBirdsInc（GitHub owner）",
+      "models": [
+        "OpenRouter 登录内置（README:162-163）；自带 Anthropic/OpenAI 凭据（README:164,217）",
+        "任意 OpenAI 兼容端点：DeepSeek、Groq、Ollama、vLLM、LiteLLM（README:223-231）"
+      ],
+      "core_design": "默认每次运行 durable/replayable/resumable 的 agent 框架（README:8）：agent 写普通 async TypeScript，所有副作用（LLM 调用/工具调用/HTTP）都经 runtime 记录为 host call（README:12-13）；replay 零 LLM 调用字节级复现（README:14）；每个 host call safepoint 打 checkpoint，进程崩溃后新进程原地续跑（README:66-67）；单个 Rust 二进制 + 内嵌纯 Rust JS 引擎 + TS/Python SDK，无 Node 无 DSL（README:15-16）；provider 缓存约 Anthropic 基础输入价 10%、replay 免费（README:97）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner ThousandBirdsInc",
+        "models": "README:162-164,217,223-231",
+        "core_design": "README:8,12-16,66-67,97"
+      }
+    },
+    {
+      "repo": "yomorun/yomo",
+      "short": "Yomo",
+      "kind": "orchestrate",
+      "language": "Rust",
+      "origin": "yomorun（GitHub owner；get.yomo.run）",
+      "models": [
+        "上手示例用 Ollama 作 LLM provider（README:39-42,143-146）"
+      ],
+      "core_design": "LLM Function Calling 框架，构建可扩展超低延迟 AI agent（README:7）；serverless LLM Tools/Skills 部署管理（README:16）；每个数据包默认 TLS v1.3 加密（README:17）；geo-distributed 架构把 AI 推理与工具放到离用户更近的节点（README:19,102）",
+      "evidence": {
+        "language": "GitHub API language（GitHub API 现标 Rust）",
+        "origin": "GitHub owner yomorun",
+        "models": "README:39-42,143-146",
+        "core_design": "README:7,16-19,102"
+      }
+    },
+    {
+      "repo": "go-kratos/blades",
+      "short": "Blades",
+      "kind": "orchestrate",
+      "language": "Go",
+      "origin": "go-kratos（GitHub owner；kratos 生态）",
+      "models": [
+        "contrib 模块：OpenAI、Anthropic、Gemini、MCP、OpenTelemetry（README:19,34-36,111）",
+        "示例 openai.NewChat(\"gpt-5\")（README:55,128）"
+      ],
+      "core_design": "Go 事件驱动多模态 agent 框架（README:12）：event.Input/event.Output 事件优先 runtime，含流式文本/工具生命周期/turn 结束/Done（README:18）；provider-neutral 内核——根模块不依赖任何 provider SDK，集成全在 contrib/（README:19）；content.Part 统一多模态内容接口（README:20）；ToolSpec/Tool 工具循环带 policy 过滤与 hooks（README:21）；flow/ 提供 sequential/parallel/loop/routing/deep 组合，任何 Agent 可包成工具（README:22）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner go-kratos",
+        "models": "README:19,34-36,55,111,128",
+        "core_design": "README:12,18-22"
+      }
+    },
+    {
+      "repo": "clacky-ai/openclacky",
+      "short": "OpenClacky",
+      "kind": "orchestrate",
+      "language": "Ruby",
+      "origin": "clacky-ai（GitHub owner；openclacky.com；README:19 列出 MiraclePlus/ZhenFund/红杉中国/高瓴投资）",
+      "models": [
+        "BYOK 任意 OpenAI 兼容模型（README:17,206）",
+        "开箱支持 Claude(Anthropic)、GPT(OpenAI)、DeepSeek、Kimi(Moonshot)、MiniMax、OpenRouter 或自定义端点（README:208）"
+      ],
+      "core_design": "主打 token 成本最低的开源 agent harness（MIT，README:17）：以 Claude Code 为 1.0× 基线的相对成本表（README:27-30）；近 100% prompt cache 命中——系统提示永不变更 + Insert-then-Compress（README:51）；只留 16 个核心工具、能力经 invoke_skill 元工具外移到 Skill 生态（README:54）；空闲自动压缩（README:60）；Skill 自进化 + 飞书/企微/微信/Discord/Telegram IM 集成（README:43-44）；CLI/Web/桌面/Docker 多种入口（README:78-121）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner clacky-ai; README:19",
+        "models": "README:17,206,208",
+        "core_design": "README:17,27-30,43-44,51,54,60,78-121"
+      }
+    },
+    {
+      "repo": "evalstate/fast-agent",
+      "short": "fast-agent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "evalstate（GitHub owner；fast-agent.ai）",
+      "models": [
+        "示例 --model opus（README:37）",
+        "llama.cpp 自动配置本地模型（README:46）；Hugging Face MCP OAuth 连接（README:40,128）"
+      ],
+      "core_design": "MCP 优先的终端编码/agent CLI（README:24-30）：Programmatic Tool Calling——模型写简洁 async Python 在 pydantic-monty 沙箱执行，asyncio.gather 并发编排 shell/文件/MCP 调用、只回传聚合摘要（README:55-57），store()/load() 跨轮持久中间状态（README:59）；完整 MCP client+server runtime：Streamable HTTP/STDIO/OAuth/Elicitations/Sampling with Tools/Skills over MCP 带 SHA-256 manifest 校验（README:111）；跑在真实终端主 buffer：原生 scrollback、OSC 133/OSC 7501/DEC 2026 协议（README:85-88）；配 Herdr 做多 agent 编排 + 人可接管 + prompt cache keep-warm（README:95-99）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner evalstate",
+        "models": "README:37,40,46,128",
+        "core_design": "README:24-30,55-59,85-88,95-99,111"
+      }
+    },
+    {
+      "repo": "DemonDamon/AgenticX",
+      "short": "AgenticX",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "DemonDamon（GitHub owner；README 未点名公司）",
+      "models": [
+        "15+ providers：OpenAI、Anthropic、Ollama、Gemini、Kimi/Moonshot、MiniMax、Ark/VolcEngine、智谱、千帆、百炼/Dashscope，带响应缓存与 failover 路由（README:56）",
+        "embedding：OpenAI、百炼、SiliconFlow、LiteLLM（README:70）"
+      ],
+      "core_design": "统一 agent 技术栈 = 共享能力核 + 两种产品形态（README:35-39）：Core/Runtime 是 Python SDK+Studio Server+Agent Runtime（编排/工具/MCP/记忆/知识库/Skills/Hooks/模型适配/沙箱/观测/评测）；Near Desktop 是 Electron+React 本地优先工作台；Enterprise 带 Web Portal+Admin Console+Go AI Gateway（鉴权/配额/模型中继/审计）；Agent Core 按 12-Factor Agents 方法论 + Meta-Agent CEO 调度器 + agent 团队管理（README:50）；图工作流引擎+Flow（README:53）；分层记忆 core/episodic/semantic + Mem0 深度集成（README:55）；A2A+MCP 双协议（README:57）；知识库 GraphRAG + doc brain/code brain 多脑隔离（README:66-67）；长时自主编码：多任务源轮询+隔离 workspace+项目状态机（README:78-79）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner DemonDamon",
+        "models": "README:56,70",
+        "core_design": "README:35-39,50,53,55,57,66-67,78-79"
+      }
+    },
+    {
+      "repo": "ShenSeanChen/waku-agent",
+      "short": "waku-agent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "seanchen.io（README:12 Built by seanchen.io）",
+      "models": [
+        "Anthropic（默认）、OpenAI、Gemini、DeepSeek、MiniMax 等——WAKU_PROVIDER 选一家贴一个凭据即可（README:82-84）；Openrouter 示例（README:56）"
+      ],
+      "core_design": "本地优先个人助理，演示严肃 agent 的五根支柱：Harness·Loop·Memory·Eval/LLM-Ops·Always-on，不用框架藏起关键部分（README:10-11）；记忆就是一个 SQLite 文件（README:14）；semantic+episodic+procedural 记忆带『是否记』闸门与『记什么』筛选（README:15-16）；主 loop 约 95 行纯 Python 可单步走读（README:17）；确定性测试与 LLM-as-judge 评测并排、带发布闸门（README:19）；always-on：事件先落盘再唤醒，崩溃不丢（README:20-21）；本地 dashboard 实时看消息流过 harness（README:18）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:12",
+        "models": "README:56,82-84",
+        "core_design": "README:10-21"
+      }
+    },
+    {
+      "repo": "TencentCloudADP/youtu-agent",
+      "short": "Youtu-Agent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "腾讯云 ADP（GitHub owner TencentCloudADP）",
+      "models": [
+        "建立在 openai-agents 之上、可扩展多种模型 API（DeepSeek 到 gpt-oss）（README:34）",
+        "示例 UTU_LLM_MODEL=deepseek-chat + api.deepseek.com（README:268-269,279）",
+        "基准用纯 open-weight 模型 DeepSeek-V3/V3.1（README:28,59）"
+      ],
+      "core_design": "agent 自动化生成 + 混合提示扩展 agent 生产力（README:1）：Workflow 模式管标准任务、Meta-Agent 模式接复杂需求，自动生成工具代码/prompt/配置（README:29-30）；Agent RL 模块提供端到端强化学习完整管线、接分布式框架解决稳定性与扩展性（README:31）；纯开源模型拿下 WebWalkerQA 71.47% / GAIA 72.8% 开源基线（README:28,59）；支持 Anthropic Claude Code skills 式 Agent Skills（README:38）；内置数据分析/文献综述/文件整理/RAG/PPT 生成用例（README:33）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner TencentCloudADP",
+        "models": "README:28,34,59,268-269,279",
+        "core_design": "README:1,28-31,33,38"
+      }
+    },
+    {
+      "repo": "google-antigravity/antigravity-sdk-python",
+      "short": "Antigravity SDK",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Google（GitHub owner google-antigravity；README:1 Google Antigravity SDK）",
+      "models": [
+        "由 Antigravity 与 Gemini 驱动（README:3-4）；示例配 Gemini 凭据（README:27）",
+        "Gemini Enterprise Agent Platform（原 Vertex AI）两种鉴权：API key express 模式 / 项目+ADC 标准模式（README:32-53）",
+        "本地离线：Gemma 4 + LiteRT-LM，建议 ≥24GB 显存（README:330-335）"
+      ],
+      "core_design": "构建 agent 的 Python SDK：安全/可扩展/有状态的 infrastructure 层抽象 agentic loop，你只管 agent 做什么不管怎么跑（README:4-6）；运行依赖编译 runtime 二进制、只随 PyPI 平台 wheel 分发，clone 仓库跑不起来（README:15-19）；流式 reasoning 增量 + 强类型 ToolCall 事件（README:146-155）；Conversation 会话 + 文件系统/内存字节附件自动 MIME 推断（README:184,228）；MCP stdio server 接入（README:274-285）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google-antigravity; README:1",
+        "models": "README:3-4,27,32-53,330-335",
+        "core_design": "README:4-6,15-19,146-155,184,228,274-285"
+      }
+    },
+    {
+      "repo": "kagent-dev/kagent",
+      "short": "Kagent",
+      "kind": "orchestrate",
+      "language": "Go",
+      "origin": "kagent-dev（GitHub owner；kagent.dev）",
+      "models": "?（README 只点名 agent runtime——Go/Python ADK、Codex、Claude、自定义（README:73,105），未点名 LLM 供应商）",
+      "core_design": "Kubernetes 原生 agent 框架：CRD + Controller 监听 kagent 自定义资源、准备 agent 并管会话，对外暴露 gRPC/A2A/MCP API（README:103）；Harness 定义 agent 怎么跑——内置 Go/Python ADK、Codex、Claude 或自定义 runtime（README:73,105）；内置 MCP server 带 Kubernetes/Istio/Helm/Argo/Prometheus/Grafana/Cilium 工具，经 RemoteMCPServer 资源接入（README:75）；Sessions 跨交互保会话与任务历史，可 suspend/resume/checkpoint/fork（README:76）；OpenTelemetry tracing（README:77）；YAML 声明式配置进版本库、走 GitOps（README:85）；Substrate 管 agent 生命周期含挂起/恢复/快照（README:106）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner kagent-dev",
+        "models": "README:73,105 只点 runtime 未点 LLM",
+        "core_design": "README:73,75-77,85,103,105-106"
+      }
+    },
+    {
+      "repo": "langgenius/dify",
+      "short": "Dify",
+      "kind": "lowcode",
+      "language": "Python",
+      "origin": "langgenius（GitHub owner；Dify Cloud / docs.dify.ai）",
+      "models": "?（README:92 只说可比较 hosted models 与自己运行的模型，未点名供应商）",
+      "core_design": "低代码构建 AI agent 与 workflow 的平台（README:1）：Workflows 按主题路由、暂停等队友审阅、定时/webhook 触发（README:48）；agents 连接工具（README:57）；Knowledge & RAG：导入文件/网页、选择切分与索引、测试检索命中段落（README:70）；Chatflows 跨消息保持上下文（README:81）；模型与 prompt 对照测试（README:92）；发布成 web app/站点嵌入/API 调用（README:103）；Docker Compose 自部署（README:106）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langgenius",
+        "models": "README:92 未点名",
+        "core_design": "README:1,48,57,70,81,92,103,106"
+      }
+    },
+    {
+      "repo": "langflow-ai/langflow",
+      "short": "Langflow",
+      "kind": "lowcode",
+      "language": "Python",
+      "origin": "langflow-ai（GitHub owner；langflow.org）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "拖拽式可视化 agent/flow 构建器（README:20）：任意组件可用 Python 改源码定制（README:21）；交互式 playground 逐步控制测试（README:22）；多智能体编排 + 会话管理 + 检索（README:23）；部署为 API 或导出 JSON 给 Python 应用（README:24）；部署为 MCP server 把 flow 变成 MCP client 的工具（README:25）；LangSmith/LangFuse 观测（README:26）；Windows/macOS Desktop 版免管环境（README:31-32）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner langflow-ai",
+        "models": "README 未点名",
+        "core_design": "README:20-26,31-32"
+      }
+    },
+    {
+      "repo": "FlowiseAI/Flowise",
+      "short": "Flowise",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "FlowiseAI（GitHub owner；Flowise Cloud）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "可视化搭建 AI agent（README:22 Build AI Agents, Visually）；⚠ README 顶部声明仓库已归档、见 Future of Flowise 讨论（README:20）；npm 全局装 + npx flowise start 起 localhost:3000（README:45-53）；Docker Compose/镜像与多云自部署文档（README:57-66,179-184）；Flowise Cloud 托管（README:221）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner FlowiseAI",
+        "models": "README 未点名",
+        "core_design": "README:20,22,45-53,57-66,179-184,221"
+      }
+    },
+    {
+      "repo": "n8n-io/n8n",
+      "short": "n8n",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "n8n-io（GitHub owner；n8n.io）",
+      "models": [
+        "可接 OpenAI、Anthropic、Google 或开源模型，换 provider 不改架构（README:12）"
+      ],
+      "core_design": "fair-code 的 AI agent + workflow 自动化平台：可视化画布 + 自定义代码、自部署或云、1500+ 集成（README:5）；多步 agent 带逻辑/工具调用/人工审批/全观测（README:13）；需要时嵌 JavaScript/Python/npm 包（README:14）；企业侧 RBAC/审计/敏感数据（README:15）；9,000+ workflow 模板（README:16）；Sustainable Use License + EE 双许可（README:51）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner n8n-io",
+        "models": "README:12",
+        "core_design": "README:5,13-16,51"
+      }
+    },
+    {
+      "repo": "Kortix-ai/suna",
+      "short": "Suna",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "Kortix（GitHub owner Kortix-ai；kortix.com）",
+      "models": [
+        "Kortix 托管模型 / 自带 provider 凭据 / ChatGPT 订阅 / Claude 订阅，全部请求走 Kortix LLM gateway 带预算与访问规则（README:103）",
+        "开源、任意模型，跑在你自己的基础设施（README:23,137）"
+      ],
+      "core_design": "开源 CompanyOS——AI-native 公司的操作系统（README:10）：agents/skills/memory/connectors 全存进一个你拥有的 git repo（README:14-15）；在 pi（开源 agent harness）上写自定义 agent、Kortix 部署上云补齐单会话缺的一切（README:46-48）；event-driven：定时/签名 webhook/connector 事件/合并变更请求拉起 agent，代码过滤器先筛噪再进模型（README:53）；Swarms：后台 hand-off、workflow 协调多 agent、单配置并行数千 agent（README:55）；算力一次性、状态持久，按加机器扩容（README:57）；3,000+ app connectors + MCP/OpenAPI/GraphQL/HTTP，凭据留在服务端不进机器（README:101）；全团队共享同一 agent 与记忆的 multiplayer + 角色权限（README:135-137）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Kortix-ai",
+        "models": "README:23,103,137",
+        "core_design": "README:10,14-15,46-48,53,55,57,101,135-137"
+      }
+    },
+    {
+      "repo": "CopilotKit/CopilotKit",
+      "short": "CopilotKit",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "CopilotKit（GitHub owner；docs.copilotkit.ai；AG-UI 协议团队 README:39）",
+      "models": [
+        "示例 BuiltInAgent model \"openai:gpt-6-luna\"（README:99）；宣称接入你已有的任意框架 agent（README:35）"
+      ],
+      "core_design": "把 agent 放进真实用户前端的开源栈：已有 agent 不管什么框架，加 chat/generative UI/shared state/human-in-the-loop 到 React、Angular、Vue、React Native（README:35）；CopilotKit Intelligence：跨会话记忆 + Continual Learning 把真实使用沉淀成可审阅的 Skills（README:37,214）；Generative UI 三条路：自家组件/A2UI 规格/沙箱化 MCP Apps（README:147,184）；Voice 与 WebMCP 把应用动作暴露给浏览器 agent（README:152）；团队维护 AG-UI 协议——Google/Microsoft/AWS/LangChain/Mastra/PydanticAI 等采用（README:39）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner CopilotKit; README:39",
+        "models": "README:35,99",
+        "core_design": "README:35,37,39,147,152,184,214"
+      }
+    },
+    {
+      "repo": "ComposioHQ/composio",
+      "short": "Composio",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "Composio（GitHub owner ComposioHQ；dashboard.composio.dev）",
+      "models": "?（README 的 provider 指 agent 框架适配器：OpenAI/OpenAI Agents/Anthropic/Claude Agent SDK/Vercel AI SDK/LangChain 等（README:34,116-122），未点名 LLM 供应商）",
+      "core_design": "给 agent 供 2000+ 预鉴权 toolkits + 按用户 session + 认证 + triggers + 沙箱，把意图变成跨应用动作（README:27）；SDK monorepo：@composio/core TS SDK + Python SDK + composio CLI + 各框架 provider adapters（README:31-34）；composio.create(user) 按用户建 session 把 tools 交给 agent（README:38,56）；每个 session 还可暴露托管 MCP 端点给 Claude/Cursor 等 MCP client（README:98）；CLI 给编码代理本地工具面：search/execute/link/run（README:102,110）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner ComposioHQ",
+        "models": "README:34,116-122 只点框架未点 LLM",
+        "core_design": "README:27,31-34,38,56,98,102,110"
+      }
+    },
+    {
+      "repo": "openclaw/openclaw",
+      "short": "OpenClaw",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "OpenClaw Foundation——独立 501(c)(3) 基金会雇核心团队并签名发版（README:112）",
+      "models": "?（README:77 只说支持 hosted 与 local model providers，未点名供应商）",
+      "core_design": "跑在你自己设备上、从你常用聊天入口对话的开源个人助理（README:1）；架构 = Gateway 居中，Control UI/CLI/TUI 连接它（README:73）；工具/skills/plugins 扩展体系（README:77）；macOS/Linux/Windows 安装脚本自动备 Node 运行时（README:28-37）；npm 全局包装 + openclaw onboard --install-daemon 引导（README:43,58）；基金会由 Amazon/OpenAI/Red Hat 等捐赠与基础设施赞助（README:112,126）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:112",
+        "models": "README:77 未点名",
+        "core_design": "README:1,28-37,43,58,73,77,112,126"
+      }
+    },
+    {
+      "repo": "sst/opencode",
+      "short": "OpenCode",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "sst/anomalyco（GitHub owner sst；发布走 anomalyco/tap，opencode.ai）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "开源 AI 编码 agent（README:10 The open source AI coding agent）：终端 TUI 为主，另有 Desktop App（BETA，macOS Apple Silicon/Intel 等）（README:67-72）；内置两个 agent 用 Tab 切换——build 默认全权限开发、plan 只读分析默认拒绝改文件（README:89-92），外加 general subagent 做复杂搜索与多步任务（README:97）；curl/npm/brew/pacman/mise/nix 多通道安装（README:49-60）；文档与 Building on OpenCode 二次开发入口（README:102,110）",
+      "evidence": {
+        "language": "GitHub API language（GitHub API 现标 Rust）",
+        "origin": "GitHub owner sst; README:42 发布渠道 anomalyco",
+        "models": "README 未点名",
+        "core_design": "README:10,49-60,67-72,89-97,102,110"
+      }
+    },
+    {
+      "repo": "deepseek-ai/deepseek-harness",
+      "short": "DeepSeek Harness",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "DeepSeek AI（README:5 developed by DeepSeek AI）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "DeepSeek 开源 agent harness（dsh）（README:5）：everything-is-a-plugin 架构（README:7）；基于 Cordis——按『时空可组合性编程范式』论文设计（README:7）；处于 developer preview、明示将有破坏兼容的改动（README:13）；运行前先读 SAFETY.md 安全告示（README:15）；npx @deepseek-ai/dsh web 即跑，或源码 pnpm build（README:24-39）；插件仓打 dsh-plugin topic 便于发现（README:46）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:5",
+        "models": "README 未点名",
+        "core_design": "README:5-7,13,15,24-39,46"
+      }
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "short": "Hermes-Agent",
+      "kind": "coding",
+      "language": "Python",
+      "origin": "Nous Research（GitHub owner NousResearch；portal.nousresearch.com）",
+      "models": [
+        "任意模型：Nous Portal、OpenRouter、OpenAI、自有端点及更多，hermes model 一条命令切换不改代码（README:21）",
+        "Tool Gateway 经订阅路由 web search、FAL 图像生成、OpenAI TTS、Browser Use 云浏览器（README:130）"
+      ],
+      "core_design": "开源个人 agent：完整 TUI 终端界面——多行编辑/斜杠命令补全/历史/中断重定向/流式工具输出（README:24）；Telegram/Discord/Slack/WhatsApp/Signal/CLI 单一 gateway 进程全接入，语音转写、跨平台会话连续（README:25）；内置 cron 调度：日报/夜间备份/周审计自然语言无人值守（README:27）；40+ tools 工具集体系（README:175）；批量 trajectory 生成 + 压缩用于训练下一代 tool-calling 模型——自带研究属性（README:30）；Nous Portal 订阅免去为模型/搜索/图像/TTS/浏览器分收集 5 套凭据（README:125-127）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner NousResearch",
+        "models": "README:21,130",
+        "core_design": "README:24-27,30,125-127,175"
+      }
+    },
+    {
+      "repo": "google-gemini/gemini-cli",
+      "short": "Gemini CLI",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "Google（GitHub owner google-gemini）",
+      "models": [
+        "Gemini 模型：可选定具体 Gemini 模型（README:144）；面向 Gemini Code Assist Standard/Enterprise 许可与 Code Assist for GitHub，plus legacy 付费 API/Vertex 凭据（README:13,24）",
+        "⚠ 官方声明未针对 Gemini 4+ 调优、别用它做模型基准（README:15-16）"
+      ],
+      "core_design": "开源终端 agent，为维护企业 Gemini Code Assist on Google Cloud 工作流而保留（README:26）；README 顶部指引选对 Google CLI（README:11-24）；MCP server 接新能力，含 Imagen/Veo/Lyria 媒体生成（README:120-121）；非交互模式进脚本做工作流自动化（README:122）；preview/stable/nightly 三发版通道（README:78-105）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner google-gemini",
+        "models": "README:13,15-16,24,144",
+        "core_design": "README:11-26,78-105,120-122"
+      }
+    },
+    {
+      "repo": "All-Hands-AI/OpenHands",
+      "short": "OpenHands",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "All Hands AI（GitHub owner All-Hands-AI；openhands.dev / docs.openhands.dev）",
+      "models": [
+        "Bring your own model——宣称 Use with any LLM，配 LLM profiles（README:44）；README 未点名具体供应商"
+      ],
+      "core_design": "现改名 Agent Canvas：自部署的 coding agent 开发者控制中心（README:7）；开箱跑开源 OpenHands agent，也可跑 Claude Code、Codex、Gemini CLI、Pi、OpenCode 或任何 ACP（Agent-Client Protocol）兼容 agent（README:10,36,45）；agent backend 可插拔：本机默认，也能 Docker 容器、VM、公司基础设施、OpenHands Cloud（README:34,40-41）；automations：定时/事件触发、集成 Slack/GitHub/Linear/Notion（README:42-43）；仓库边界：本仓 = Agent Canvas 前端 + 本地栈编排，另有 typescript-client 对接 Agent Server API（README:229-231）；四种安装：无沙箱/Docker 沙箱/多 Docker/源码（README:62-175）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner All-Hands-AI; README:47",
+        "models": "README:44 未点名",
+        "core_design": "README:7,10,34,36,40-45,62-175,229-231"
+      }
+    },
+    {
+      "repo": "SWE-agent/SWE-agent",
+      "short": "SWE-agent",
+      "kind": "coding",
+      "language": "Python",
+      "origin": "Princeton / Stanford 研究者（README:37 built and maintained by researchers from Princeton University and Stanford University）",
+      "models": [
+        "\"your language model of choice (e.g. GPT-4o or Claude Sonnet 4)\"（README:27）",
+        "新闻条目：SWE-agent 1.0 + Claude 3.7 拿下 SWE-bench verified/full SoTA（README:43-44）；SWE-agent-LM-32b 开源权重 SoTA（README:42）"
+      ],
+      "core_design": "让语言模型自主用工具修复真实 GitHub repo issue、找网络安全漏洞（EnIGMA）、做任意任务（README:27-30）；开源项目里 SWE-bench SOTA（README:32）；free-flowing：把最大 agency 留给 LM 而非硬编码流程（README:33）；单个 yaml 配置全可调（README:34）；面向研究、simple & hackable by design（README:35）；⚠ README 顶部警告：开发重心已转移到 mini-swe-agent、官方推荐今后用 mini-SWE-agent（README:19-24）；mini-SWE-agent 100 行 Python 拿 65% SWE-bench verified（README:41）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:37",
+        "models": "README:27,42-44",
+        "core_design": "README:19-24,27-35,41"
+      }
+    },
+    {
+      "repo": "Aider-AI/aider",
+      "short": "Aider",
+      "kind": "coding",
+      "language": "Python",
+      "origin": "Aider-AI（GitHub owner；aider.chat）",
+      "models": [
+        "最佳搭配 Claude 3.7 Sonnet、DeepSeek R1 & Chat V3、OpenAI o1、o3-mini、GPT-4o，可连几乎任意 LLM 含本地模型（README:45）",
+        "CLI 示例：--model deepseek / sonnet / o3-mini 各配对应凭据（README:113-119）"
+      ],
+      "core_design": "终端里的 AI 结对编程（README:6）：新项目或既有 codebase 均可（README:11）；repomap——给整个 codebase 建地图帮助大项目工作（README:52）；支持 100+ 代码语言（README:59）；自动 git commit 带像样的 commit message、用熟悉 git 工具 diff/undo（README:66）；IDE watch 模式：在代码里写注释 aider 就开始干活（README:73）；图像与网页进 chat 作视觉上下文（README:80）；voice-to-code（README:84）；自动 lint & test（README:91）；copy/paste workflow：与任意 web chat LLM 来回粘贴代码上下文（README:101）；README 徽章自报安装 6.8M、每周 15B tokens（README:30-32）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Aider-AI",
+        "models": "README:45,113-119",
+        "core_design": "README:6,11,30-32,52,59,66,73,80,84,91,101"
+      }
+    },
+    {
+      "repo": "cline/cline",
+      "short": "Cline",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "cline（GitHub owner；cline.bot）",
+      "models": [
+        "官方 provider 表：Anthropic（Claude Opus/Sonnet/Haiku）、OpenAI（GPT 系列）、Google（Gemini 系列）、OpenRouter 200+ 模型、Vercel AI Gateway、AWS Bedrock（Claude/Llama 等）、Azure/GCP Vertex、Cerebras/Groq（README:156-163）；宣称不锁定单一供应商（README:152）"
+      ],
+      "core_design": "开源编码 agent，跑在 IDE、终端和桌面（README:8）：CLI（交互 chat 或 CI/CD 全 headless）、Desktop App、VS Code 扩展、JetBrains 插件、SDK（同引擎造自己的 agent：自定义工具/多 agent 团队/connectors/定时自动化）五入口（README:44-107）；Plan and Act 双模式（README:142）；Rules 与 Skills（README:146）；跨项目改代码 + 跑 bash（README:134-138）；plugins/MCP server 扩展（README:167）；Multi-Agent Teams（README:187）；Scheduled Agents（README:195）；接 Slack/Telegram/Discord 等 IM（README:206-215）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner cline",
+        "models": "README:152,156-163",
+        "core_design": "README:8,44-107,134-146,167,187,195,206-215"
+      }
+    },
+    {
+      "repo": "aaif-goose/goose",
+      "short": "Goose",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "Agentic AI Foundation（AAIF）——goose 隶属 Linux Foundation 下的 AAIF（README:25）",
+      "models": [
+        "85+ providers：Anthropic、OpenAI、Gemini、OpenRouter、Amazon Bedrock 等（README:47）",
+        "本地模型直接进程内加载，不需要 Ollama 或独立推理服务（README:34,47）"
+      ],
+      "core_design": "两层：oi-kit = 可复用 Rust agent 组件，goose = 用 oi-kit 构建的完整 agent（desktop/CLI 或做你自己的 agent 底座）（README:23）；组合式 runtime：state machine + operations + tools + model providers + context management，接口/策略/存储归你的应用（README:29）；从持久化会话恢复、由 state machine 决定下一步（README:32）；core runtime 可跑原生应用/服务器/WebAssembly（README:33）；Rust 暴露完整 runtime，Python/Kotlin 绑定目前只覆盖 provider/streaming/compaction、oi-kit 处于 alpha（README:36）；goose 通用 agent：编码/研究/写作/自动化/数据分析，MCP 接工具数据（README:45）；可经 ACP 在其上建自己的 app（goose Desktop 即如此）（README:59-67）；Custom Distributions 预配 provider/品牌自建发行版（README:79）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:25",
+        "models": "README:34,47",
+        "core_design": "README:23,29-36,45,59-67,79"
+      }
+    },
+    {
+      "repo": "ruvnet/ruflo",
+      "short": "Ruflo",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "ruvnet（GitHub owner；ruOS 控制台 ruos.cognitum.one README:38）",
+      "models": "?（README 只点名宿主 agent——Claude Code 与 Codex（README:12），未点名 LLM 供应商）",
+      "core_design": "agent meta-harness for Claude Code and Codex——给现成编码 agent 加编排层（README:12）：npx ruflo init 往项目注入 agents/hooks/memory/MCP server，Claude Code 下次启动自动接管（README:60）；两条安装路径差异大：Claude Code Plugin（零项目文件、按 plugin 给 slash commands/skills）vs CLI init（完整 loop：98 agents、60+ commands、30 skills、MCP server、hooks、daemon）（README:75-79）；Codex 等其他 MCP client 直接挂 `ruflo mcp start`（README:60,96）；swarm 编排：多 agent 评审/写测试/总结（README:57）；Mission Control 控制台：监控 workflow/agent/模型/token/成本，Claude 反过来可操作控制台、带权限档位（README:145-158）；独立 TUI 不依赖 Claude Code（README:98）；ruOS Desktop 云控制台入口（README:34-38）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner ruvnet; README:38",
+        "models": "README:12 只点宿主 agent 未点 LLM",
+        "core_design": "README:12,34-38,57,60,75-79,96-98,145-158"
+      }
+    },
+    {
+      "repo": "herdrdev/herdr",
+      "short": "Herdr",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "herdrdev（GitHub owner；herdr.dev）",
+      "models": "?（它不接 LLM——README 只点名它承载的 agent：claude code、codex、cursor、opencode、grok 等（README:35），未点名模型供应商）",
+      "core_design": "coding agent 的终端运行时——\"the runtime your coding agents live on\"（README:29）：tmux 式多路复用但 agent-aware；多机一窗：本机与 ssh 机器并存、统一 agent 列表、各自独立重连（README:32）；每个 pane 标 working/blocked/idle，agent 停下等人回答会主动提醒（README:33）；agent-native：agent 经 CLI 与 socket API 操作 herdr——开 pane、互相发 prompt、等另一个 agent 真正阻塞（README:34）；不包装不替代你已有的 agent、只拥有它们的终端（README:35）；键盘（tmux prefix）与鼠标同等一等公民（README:36）；plugins 市场（README:37）；单个 Rust 二进制、无 Electron，跑在你现有终端里（README:38）；ctrl+b q detach、herdr 重连（README:56）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner herdrdev",
+        "models": "README:35 只点 agent 未点模型",
+        "core_design": "README:29,32-38,56"
+      }
+    },
+    {
+      "repo": "kilo-org/kilocode",
+      "short": "Kilo Code",
+      "kind": "coding",
+      "language": "TypeScript",
+      "origin": "kilo-org（GitHub owner；kilo.ai）",
+      "models": "?（README 未点名供应商）",
+      "core_design": "Kilo agentic engineering 平台：VS Code 扩展 + CLI + JetBrains 插件三入口（README:35-77）；Kilo CLI 是 OpenCode 的 fork、为 Kilo 平台增强（README:164）；终端与浏览器控制：跑命令、自动化网页（README:131）；Kilo Marketplace 安装 agents/skills/MCP servers/plugins 扩展能力（README:132）；Autonomous Mode 进 CI/CD（README:135）；CLI 多通道安装：npm/pnpm/bun/curl/brew/AUR + GitHub Releases 二进制（含 x64-baseline 老 CPU 兼容与 musl 静态构建）（README:48-66,100-112）；⚠ README 顶部：main 分支不再收新特性、新功能 PR 一律进 v2（README:1-3）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner kilo-org",
+        "models": "README 未点名",
+        "core_design": "README:1-3,35-77,100-112,131-135,164"
+      }
+    },
+    {
+      "repo": "codewhale-hq/Codewhale",
+      "short": "Codewhale",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "codewhale-hq（GitHub owner；codewhale.net）",
+      "models": [
+        "50+ 内置 provider 与本地模型：Anthropic、OpenAI、DeepSeek（默认 deepseek-flash/V4.1 Flash）、Google、Mistral、Moonshot、OpenRouter、xAI、任意 OpenAI 兼容端点，本地经 Ollama/vLLM/SGLang（README:92-96）",
+        "会话截图自注：step-5 on StepFun（README:30）；无凭据时自动探本地 Ollama（README:77-78）"
+      ],
+      "core_design": "Rust 写的开源编码 agent：桌面 app 或终端、任意模型、一个任务拆给多个 agent、agent 每一行代码都可读（README:8）；Desktop 自带引擎、不依赖终端版、不加 PATH 命令（README:38-42）；安装：脚本装校验和验证的 codewhale/codew、Windows winget、npm 包包装同一发布二进制、cargo 源码构建（README:47-56）；/provider F3 选 provider 贴 key 选模型、/model 会话中切换与路由（README:76-77,96）；session audit 记录改动文件/命令/web 与 MCP 调用/sub-agent（README:100）；Sub-agents、Fleets、workflows 多轮目标编排（README:104-107）；permissions/sandboxing/privacy 独立章节（README:140）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner codewhale-hq",
+        "models": "README:30,77-78,92-96",
+        "core_design": "README:8,38-42,47-56,76-77,96,100,104-107,140"
+      }
+    },
+    {
+      "repo": "tinyhumansai/openhuman",
+      "short": "OpenHuman",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "tinyhumansai（GitHub owner；tinyhumans.gitbook.io/openhuman）",
+      "models": "?（README:252 只说与 Claude Code/Codex/OpenClaw/Hermes 同样的 BYOK models，未点名供应商）",
+      "core_design": "宣称最快最省的开源 agent harness：一台 $10 VPS 跑 500+ agent（README:4）；面向人 = 桌面 app、面向开发者 = Rust 库（README:5）；省的原因：harness 不给每个 agent 开重进程、不每次重发大 prompt——约 8× 少内存/CPU（README:76,112）；自带深度记忆：每轮前按 token 预算挑出相关内容带引用交给模型，开箱可用、换 memory engine 只改设置（README:187-189）；即时浏览器与桌面控制：真浏览器 + Jev 从屏幕按钮直接选点击（不用截图），付款动作前必停（README:201-203）；自报基准：中位耗时一半以内、2.6× 少 token、峰值内存 68MB（7.7× 少）、全程 $0.05（README:235,244-246）；功能面与 Claude Code/Codex/OpenClaw/Hermes 同型：agent loop+工具+MCP+skills+BYOK+memory，桌面/终端/headless 服务器三形态（README:252）；上线一周连续九天 GitHub trending 第一（README:48）；早期 beta（README:50）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner tinyhumansai",
+        "models": "README:252 未点名",
+        "core_design": "README:4-5,48-50,76,112,187-189,201-203,235,244-246,252"
+      }
+    },
+    {
+      "repo": "openinterpreter/openinterpreter",
+      "short": "Open Interpreter",
+      "kind": "coding",
+      "language": "Rust",
+      "origin": "openinterpreter（GitHub owner；openinterpreter.com）",
+      "models": [
+        "任意所选 OpenAI 兼容 provider 走 Chat Completions（README:112）；TUI 内 /model 切 provider 与模型（README:111）",
+        "README 头条：用 Rust 重实现 Kimi 官方推荐的 Kimi Code harness 以榨取 Kimi K3 性能（README:16-18）"
+      ],
+      "core_design": "OpenAI Codex 的 fork，主打模拟各家 agent harness 以在低成本模型上拿最好性能（README:47）；/harness 热切：native、claude-code、claude-code-bare、kimi-cli、qwen-code、deepseek-tui 等（README:49-61）；ACP 兼容：编辑器/客户端配 `interpreter acp` 即接入（README:68-70）；Codex 兼容：保留 OpenAI Codex SDK、一行改动换用它，说同一 Codex exec 协议、自带兼容性测试脚本（README:72-80）；portable by default：只靠 MCP/ACP/Codex exec 协议，产品数据独立存放（README:87-95）；Computer Use：自带 QA skill 让任意模型操作测试界面——经 agent-browser 驱动真浏览器、经 trycua 测原生应用（README:104-106）；支持 exec/MCP/skills/hooks/permissions/AGENTS.md（README:119）",
+      "evidence": {
+        "language": "GitHub API language（GitHub API 现标 Rust，早期版本为 Python）",
+        "origin": "GitHub owner openinterpreter",
+        "models": "README:16-18,111-112",
+        "core_design": "README:47,49-61,68-70,72-80,87-95,104-106,119"
+      }
+    },
+    {
+      "repo": "AntonOsika/gpt-engineer",
+      "short": "gpt-engineer",
+      "kind": "coding",
+      "language": "Python",
+      "origin": "AntonOsika / gpt-engineer-org（GitHub owner；关系至商业版 gptengineer.app README:84）",
+      "models": [
+        "默认支持 OpenAI 模型（OpenAI API 或 Azure OpenAI API）及 Anthropic 模型（README:105）",
+        "custom model 文档支持 local model、azure 等（README:46-47）；上手配 OPENAI_API_KEY（README:42-45）"
+      ],
+      "core_design": "自称 \"The OG code generation experimentation platform\"——自然语言描述软件、看 AI 写并执行代码、再让 AI 改进（README:10,17-20）；README 顶部即指路后继：托管服务去 gptengineer.app、要 hackable CLI 去 aider（README:12-14）；Pre-prompts 预置角色（README:92）、Vision 输入（README:97）、benchmark custom agents（README:68）、开源/本地/替代模型支持（README:103）；Docker 与浏览器内运行（README:51-53）；定位实验平台而非产品，维护性让位于 aider（README:14）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner AntonOsika; README:84",
+        "models": "README:42-47,105",
+        "core_design": "README:10,12-14,17-20,51-53,68,92,97,103"
+      }
+    },
+    {
+      "repo": "yoheinakajima/babyagi",
+      "short": "BabyAGI",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Yohei Nakajima（GitHub owner yoheinakajima；README:5 自称 built by Yohei）",
+      "models": [
+        "OpenAI：函数元数据 key_dependencies=[\"openai_api_key\"]（README:93）、示例 add_key_wrapper('openai_api_key', os.environ['OPENAI_API_KEY'])（README:138,215,232）"
+      ],
+      "core_design": "自构建（self-building）自主 agent 实验框架（README:11）：2023-03 引入 task planning 的初代 BabyAGI 已归档到 babyagi_archive（README:4）；README 顶部自警：由从未当过开发者的人构建、只为分享想法与讨论、非生产用（README:7）；核心抽象 = 注册带元数据的函数：函数间依赖图 + 可加载的 function pack（README:64-75,122）；secret/依赖经 key wrapper 统一管理（README:137-138）；triggers 自动工作流减少人工介入、但要防递归执行与依赖冲突（README:169）；localhost:8080/dashboard 可视化依赖图（README:55,177）；预载函数集（README:188）；self-building 回路：code_writing_functions 里的 process_user_input 让 agent 写自己的函数（README:202-206）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner yoheinakajima; README:5",
+        "models": "README:93,138,215,232",
+        "core_design": "README:4-7,11,64-75,122,137-138,169,177,188,202-206"
+      }
+    },
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "short": "AutoGPT",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "Significant Gravitas（GitHub owner Significant-Gravitas；agpt.co / platform.agpt.co）",
+      "models": "?（对照表只说 Hosted Platform 模型内置 Built in、自托管 Bring your own model credentials or a local model（README:139），未点名供应商）",
+      "core_design": "从初代自主 agent 进化成 \"Your team of AI Experts\" 平台（README:7）：Otto · Head of AI 负责跨专家协调、把成果交回给你（README:24,58）；预置专家：SEO 内容 Maria、客户拓展 Max、行政助理 Frankie，各带角色、可用你的指令/context/skills/连接应用塑形（README:54-61）；一次对话派合适专家接活、持续汇报（README:52）；要更多控制：visual builder 连 block/分支逻辑/查执行（README:147-149）、workflow marketplace（README:150）、API + MCP server 从自己代码或编码 agent 里跑 workflow（README:152）；Hosted vs 自托管对照：模型接入/成本/数据归属（README:136-142）；老的 AutoGPT Classic 另列一节保留（README:175）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Significant-Gravitas",
+        "models": "README:136-142 未点名",
+        "core_design": "README:7,24,52,54-61,136-142,147-152,175"
+      }
+    },
+    {
+      "repo": "reworkd/AgentGPT",
+      "short": "AgentGPT",
+      "kind": "lowcode",
+      "language": "TypeScript",
+      "origin": "reworkd（GitHub owner；agentgpt.reworkd.ai README:31）",
+      "models": [
+        "OpenAI：前置要求明确要一个 OpenAI API key（README:53）；setup CLI 写入 .env 的 API Keys（README:40）"
+      ],
+      "core_design": "浏览器里组装/配置/部署自主 AI agent（README:5）：给 AI 起名、指定任意目标，它循环\"想任务→执行→从结果学习\"逼近目标（README:24-26）；官方在线 demo 站点（README:31）；自带自动 setup CLI 一条龙：.env+凭据、MySQL 数据库、FastAPI 后端、Next.js 前端（README:39-43）；依赖 Docker + Node + Git（README:50-52）；起好后 localhost:3000 使用（README:77）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner reworkd; README:31",
+        "models": "README:40,53",
+        "core_design": "README:5,24-26,31,39-43,50-52,77"
+      }
+    },
+    {
+      "repo": "HKUDS/nanobot",
+      "short": "nanobot",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "HKUDS（GitHub owner HKUDS；nanobot.wiki）",
+      "models": [
+        "Settings→Models 预置：OpenRouter、Anthropic、OpenAI、Gemini、DeepSeek、Codex/Copilot OAuth、本地 Ollama/vLLM/LM Studio（README:125）",
+        "前置要求：cloud provider、OAuth 订阅或本地模型服务器三选一（README:54）"
+      ],
+      "core_design": "HKUDS 出品的轻量个人 agent：curl 脚本/pip/uv/源码四种安装，打包安装内置 WebUI+TUI、无需前端构建（README:52-104）；WebUI 加 model preset 即用（README:125）；TUI 与 WebUI 共享同一 gateway 与历史；nanobot agent -m 单发 CLI；服务器跑 gateway + 本地 ssh 接入的远程用法（README:132-146）；文档面：Providers & Models、MCP Presets & Apps、Image Generation、Memory & Dream、Scheduled Tasks & Triggers（README:165-166）；README 跟 main、installer 装最新 stable（README:57）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner HKUDS",
+        "models": "README:54,125",
+        "core_design": "README:52-57,104,125,132-146,165-166"
+      }
+    },
+    {
+      "repo": "zhayujie/CowAgent",
+      "short": "CowAgent",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "zhayujie（GitHub owner；docs.cowagent.ai）",
+      "models": [
+        "主流供应商全家桶：DeepSeek、Claude、OpenAI、Gemini、Qwen、GLM、Kimi、MiniMax、Doubao 等，web 控制台一键换（README:59,149-160）",
+        "chat/vision/图像生成/ASR/TTS/embedding 六类能力可各路由到不同供应商（README:145）",
+        "Custom：本地模型/第三方代理（README:162）；CowAgent 网关一 key 用多家（README:160）"
+      ],
+      "core_design": "开源个人 agent：主动规划任务、用 tools/skills/MCP，靠长期记忆+知识库+self-evolution 逐渐了解你（README:20）；multi-model/multi-channel/multi-agent，轻量可扩展，24/7 跑在电脑或服务器（README:22）；三层记忆：context→daily→core + 自动 Deep Dream 蒸馏 + 关键词/向量混合检索（README:52）；知识自动整理成 Markdown wiki + 可视化知识图谱持续演化（README:53）；Self-Evolution：自动复盘对话以改进 skills、跟进未完成任务、巩固记忆与知识（README:54）；Skill Hub/GitHub/ClawHub 一键装 skills、自然语言造 skills（README:55）；内置文件/终端/浏览器/调度器/记忆检索/网搜等 10+ 工具 + 原生 MCP（README:56）；渠道：Web/微信/飞书/钉钉/企微/QQ/公众号/Telegram/Slack（README:57）；多 agent 团队：各带角色/模型/skills/知识、共享会话协作（README:51,135）；iOS/Android/HarmonyOS app 公测（README:61）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner zhayujie",
+        "models": "README:59,145,149-162",
+        "core_design": "README:20,22,51-57,61,135"
+      }
+    },
+    {
+      "repo": "agentscope-ai/QwenPaw",
+      "short": "QwenPaw",
+      "kind": "orchestrate",
+      "language": "Python",
+      "origin": "agentscope-ai（GitHub owner；qwenpaw.agentscope.io，AgentScope 生态）",
+      "models": [
+        "自带 QwenPaw-Flash 系列（2B/4B/9B/35B-A3B/27B）为 agent 任务训练，内置 QwenPaw Local runtime 无凭据无云依赖（README:37）",
+        "另支持 Ollama、LM Studio 与 14+ cloud providers（README:37）；per-Agent model routing（README:71）"
+      ],
+      "core_design": "个人 AI 助理：本地或云部署、数据留在本机、无第三方托管无数据上传（README:32,43）；安全内建：kernel 级 Sandbox + Tool Guard + File Guard + Skill Scanner + Access Policy，危险命令执行前拦截（README:38）；多 agent 并行：独立 agent 各带记忆/skills、运行期 sub-agents、ACP 跨系统编排（README:39）；统一文件 workspace：浏览/预览/编辑/diff/上传下载（README:40）；Skills（调度/文档/浏览器/新闻）+ plugin 架构与市场 + MCP 组合成定制 workflow（README:41）；渠道全覆盖：钉钉/飞书/微信/Discord/Telegram/iMessage/QQ + Console/TUI/桌面 app（README:42）；六种部署：pip/脚本/Docker/阿里云 ECS/AgentScope Platform/ModelScope（README:97-270）；自托管多用户 QwenPaw Hub（README:73）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner agentscope-ai",
+        "models": "README:37,71",
+        "core_design": "README:32,38-43,73,97-270"
+      }
+    },
+    {
+      "repo": "browser-use/browser-use",
+      "short": "Browser Use",
+      "kind": "browser",
+      "language": "Python",
+      "origin": "browser-use（GitHub owner；browser-use.com / cloud.browser-use.com）",
+      "models": [
+        "Runs on any LLM，本地或 Browser Use Cloud（README:44）",
+        "默认 model `bu-4.0` 走 Browser Use gateway，一个凭据同时覆盖模型与云浏览器（README:138）",
+        "内置 ChatOpenAI（示例 gpt-6-luna）/ChatAnthropic/ChatGoogle，任意 Pydantic AI model 串如 groq:llama-3.3-70b-versatile（README:162,175）"
+      ],
+      "core_design": "宣称 stealth browser infrastructure for AI agents：Stealth Bench V2 97.6%、BrowserArena #1 91%（README:42）；1.0 架构极简：\"The model, a REPL and CDP. That's the whole agent\"——模型写 Python cell，REPL 经 CDP 在真 Chrome 执行回传，finish(result) 收尾（README:46-56）；agent 层构建在 Pydantic AI 上、对 raw CDP + browser-harness 助手编程（README:111）；三条路径：Fully Hosted Cloud / CLI（把安装 prompt 贴进 Claude Code/Codex/Hermes/OpenClaw）/ Python 库（README:81-83,99-111）；`browser-use --mcp` 把同一套 Python 作单个 browser_exec 工具走 MCP（README:105）；secrets：sensitive_data 按域注入、模型经 type_secret 输入、输出/检查点里替换成 <secret:>（README:180）；自带 Browser Use Benchmark v2（README:192）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner browser-use",
+        "models": "README:44,138,162,175",
+        "core_design": "README:42,46-56,81-83,99-111,105,180,192"
+      }
+    },
+    {
+      "repo": "browserbase/stagehand",
+      "short": "Stagehand",
+      "kind": "browser",
+      "language": "TypeScript",
+      "origin": "Browserbase（GitHub owner browserbase；可跑在 Browserbase 云上 README:337）",
+      "models": [
+        "示例 model \"openai/gpt-5.4-mini\"（README:61,118）",
+        "Browserbase Model Gateway：无需配模型、按动作选最便宜模型；cache=True 相同调用直接回放不花 token（README:361-362）"
+      ],
+      "core_design": "browser agents 的 SDK（README:12）：像人一样用浏览器——登录一次会话保持，cookies 存 ./browser-data 下次开局已登录（README:49-58）；三原语：observe() 返回真实 selector 使凭据不经模型（README:125）、act() 网站改版表单后自愈（README:131）、extract() 按 schema 校验出结构化数据（README:135）；TS 与 Python 双 SDK（README:54,99）；自部署或 Run it on Browserbase 云浏览器（README:337）；Hosted MCP：不装任何东西直接用浏览器工具（README:395）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner browserbase; README:337",
+        "models": "README:61,118,361-362",
+        "core_design": "README:12,49-58,99,125,131,135,337,361-362,395"
+      }
+    },
+    {
+      "repo": "Skyvern-AI/skyvern",
+      "short": "Skyvern",
+      "kind": "browser",
+      "language": "Python",
+      "origin": "Skyvern-AI（GitHub owner；skyvern.com / app.skyvern.com README:62）",
+      "models": [
+        "官方 provider 表：OpenAI（GPT-5.5/5.4/5/GPT-4.1/o3/o4-mini）、Anthropic（Claude 4.7/4.6/4.5 系）、Azure OpenAI、AWS Bedrock、Gemini（3.1 Pro/3 Flash/2.5）、OpenRouter、经 liteLLM 的任意 OpenAI 兼容端点（README:569-576）；.env 配 LLM 凭据（README:104）"
+      ],
+      "core_design": "用 LLM + 计算机视觉自动化浏览器工作流（README:13）；不写 DOM/XPath 定制脚本——靠 Vision LLM 看页面映射到动作：没见过的网站无需定制代码可用、布局改版免疫、一个 workflow 套用到大量网站（README:32-50）；2.0 = swarm of agents 理解网站并规划执行，WebVoyager 85.8% 的技术报告（README:39,51）；SDK 定位 = Playwright 扩展：自然语言操作元素/抽数据，传统 selector 失败自动 AI fallback（README:135-184）；page.agent.run_workflow 跑预建 workflow（README:163）；形态：Skyvern Cloud / 本地 UI+Server（pip 或 Docker Compose）/ 接管你已登录的现有 Chrome（README:59-104,278-287）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Skyvern-AI; README:62",
+        "models": "README:104,569-576",
+        "core_design": "README:13,32-51,104,135-163,184,278-287"
+      }
+    },
+    {
+      "repo": "jackwener/OpenCLI",
+      "short": "OpenCLI",
+      "kind": "computer",
+      "language": "JavaScript",
+      "origin": "jackwener（GitHub owner；README:19,25 含 NiuProxy/Thordata 赞助）",
+      "models": "?（本身不接 LLM——README 只说给 Claude Code/Cursor 等 agent 装 opencli-browser skill 后代其操作网页（README:34），未点名模型供应商）",
+      "core_design": "把任意网站变成人类与 agent 都能用的确定性 CLI 界面，也可对你的已登录 Chrome 跑 Browser Use（README:3-4）；三种自动化：内置站点 adapters（Bilibili/知乎/小红书/Reddit/HackerNews/Twitter/X 等）（README:33）、agent 经 opencli-browser skill 在你的登录浏览器里 navigate/click/fill/extract（README:34）、opencli-adapter-author skill 从侦察到字段解码到 adapter test 端到端写新 adapter（README:35,221）；连接方式：Browser Bridge 扩展（Chrome/Edge/Brave/Arc/Chromium）+ 本地 daemon 按需自启（README:72,84）；agent command contract：默认 JSON——成功 {ok:true,data}、失败 {ok:false,error:{code,message,hint}} + 非零退出码（README:40-43）；多步 browser session 跨调用保持、显式 close（README:147）；附带 Web→Markdown、browser-login keepalive、doctor 诊断（README:67,127）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner jackwener",
+        "models": "README:34 只点 agent 未点模型",
+        "core_design": "README:3-4,33-35,40-43,67,72,84,127,147,221"
+      }
+    },
+    {
+      "repo": "Core-Mate/OpenGUI",
+      "short": "OpenGUI",
+      "kind": "computer",
+      "language": "HTML",
+      "origin": "Core-Mate（GitHub owner；core-mate.com README:53）",
+      "models": "?（README:162 只说 GUI 执行需带图像输入 + tool calling 的模型、DSH 默认用当前会话模型可配视觉模型兜底，未点名供应商）",
+      "core_design": "Android 移动端 GUI agent 框架：帮 AI agent 在真机上看懂并操作 app 界面（README:23,27）；主打 plugin 化挂在 WorkBuddy 或 DeepSeek Harness（DSH）上用：装 plugin、连手机、说任务，不必部署完整后端（README:31-32,43）；靠真实截图理解 app：开 app/点击/滑动/输入/返回/跨屏多步操作（README:37-39）；app 测试：验功能与 workflow、记录问题带复现步骤和截图并总结（README:40）；WorkBuddy 工作台可视化：看手机屏/任务步骤/报告、可接管可停止（README:42）；完整栈自部署：repo 根开 Claude Code/Codex/OpenCode 部署，server 目录跑 CLI：do 返回 executionId 异步、status/cancel 管任务（README:164-186）；REST API + skill 支持 Codex/Claude Code 远程控制与 Discord（README:191）；商业配套 CoreMate：官方托管/更新的 Android 云手机集群上并行跑社媒运营（README:47-51）",
+      "evidence": {
+        "language": "GitHub API language（GitHub API 现标 HTML，主体另有 Node/Android 代码）",
+        "origin": "GitHub owner Core-Mate; README:53",
+        "models": "README:162 未点名",
+        "core_design": "README:23,27,31-32,37-43,47-51,162,164-191"
+      }
+    },
+    {
+      "repo": "mem0ai/mem0",
+      "short": "Mem0",
+      "kind": "memory",
+      "language": "Python",
+      "origin": "Mem0（GitHub owner mem0ai；app.mem0.ai / docs.mem0.ai）",
+      "models": [
+        "默认 LLM 是 OpenAI 的 gpt-6-luna，支持多种 LLM（见 Supported LLMs 文档）（README:197）；用法示例直接用 OpenAI client（README:204-218）"
+      ],
+      "core_design": "agent 的通用记忆层：User/Session/Agent 多层状态持久保留 + 自适应个性化（README:79）；2026-04 新记忆算法（README:48）：单遍 ADD-only 抽取——一次 LLM call、无 UPDATE/DELETE、记忆只累积不覆盖（README:58）；agent 确认过的动作事实一等公民入库（README:59）；实体抽取+embedding+跨记忆链接助检索（README:60）；semantic+BM25+entity 多信号并行打分融合（README:61）；Temporal Reasoning：对当前状态/过往事件/未来计划排对日期实例（README:62）；自报基准：LoCoMo 71.4→92.5、LongMemEval 94.4、BEAM 1M 64.1，评测框架开源可复现（README:50-52,64,68-69）；agent 自助注册：mem0 init --agent 五秒拿可用 key、主人可后认领账号且记忆保留（README:92-108）；三形态：pip/npm 库、docker compose 一键自托管 server、云平台（README:113-153）；Agent Skills 集成（README:173）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner mem0ai",
+        "models": "README:197,204-218",
+        "core_design": "README:48,50-52,58-62,64,68-69,79,92-108,113-153,173"
+      }
+    },
+    {
+      "repo": "getzep/graphiti",
+      "short": "Graphiti",
+      "kind": "memory",
+      "language": "Python",
+      "origin": "Zep / getzep（GitHub owner getzep；getzep.com；配套托管平台 Zep README:79-87）",
+      "models": [
+        "前置：OpenAI、Anthropic、Google Gemini 或任意 OpenAI 兼容 provider 的凭据（README:167）",
+        "可选 extras：graphiti-core[anthropic] / [google-genai]，Groq 走 OpenAIGenericClient base_url 不需 extra（README:246-257）；Anthropic/Gemini 之外还支持 Groq、DeepSeek、Together 等（README:281）",
+        "Azure OpenAI：LLM 推理与 embedding 都走 Azure 的 OpenAI v1 兼容层（README:447-458）"
+      ],
+      "core_design": "给 AI agent 构建 temporal context graph 的框架：区别于静态知识图谱——事实带有效期窗口、追踪随时间变化、保留到源数据的 provenance、支持 prescribed + learned 两种 ontology（README:37-39,63）；持续把交互/企业数据/外部信息增量并入图，不需整图重算、支持精确历史查询（README:41-44）；hybrid retrieval = semantic embedding + BM25 + graph traversal，低延迟（README:50,133）；vs GraphRAG：静态文档摘要 vs 动态演化时间图（README:144-149）；与 Zep 分工：Graphiti = 开源自建框架 BYO 图库，Zep = 托管平台（自家 Konig 图数据库、sub-200ms 检索、dashboard/CLI/多语言 SDK）（README:89-108）；图后端可选 FalkorDB / Amazon Neptune / Relate / 默认 ':memory:'（README:196-239）；论文 Zep: A Temporal Knowledge Graph Architecture（README:92）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner getzep; README:79-87",
+        "models": "README:167,246-257,281,447-458",
+        "core_design": "README:37-44,50,63,89-108,133,144-149,196-239,92"
+      }
+    },
+    {
+      "repo": "topoteretes/cognee",
+      "short": "Cognee",
+      "kind": "memory",
+      "language": "Python",
+      "origin": "topoteretes（GitHub owner；docs.cognee.ai）",
+      "models": [
+        "默认 OpenAI：.env 里 LLM_API_KEY（README:90-93）",
+        "任意 provider：Anthropic、Gemini、Azure OpenAI、AWS Bedrock、Ollama、OpenRouter 及 OpenAI 兼容端点（README:98）",
+        "无凭据也行：小本地模型纯 CPU 免费跑（装 gliner extra）（README:45,147）"
+      ],
+      "core_design": "免费开源 AI memory platform：给 agent 跨会话持久长期记忆，把文档/代码/对话变成可检索复用的自部署 knowledge graph（README:42）；三类用法：Company Brain 共享记忆（决策连回讨论与实现）、跨 run 保留项目上下文与教训、按自定义 data model + ontology  grounding 领域实体关系（README:72-74）；记忆 API：cognee.remember() 永久入图（跑 add+cognify+improve）、带 session_id 先写快速 session memory 后台同步入图、查询 auto-routing 自动选策略（README:111-122）；CLI：cognee-cli remember/recall/forget、-ui 起本地 UI（README:138-143）；pipeline = Store（文档/对话/代码/数据库记录/agent 工作所得）→ Process（文本抽实体关系+可检索 chunk、代码抽符号依赖图，每 dataset 一份永久记忆）（README:177-178）；整套 memory layer 可只靠 Postgres 跑（README:274）；背后研究：Graph-free Retrieval with Graph-Modified Embeddings、Optimizing the Interface Between Knowledge Graphs and LLMs（README:67-68）；自带 benchmarks（README:282）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner topoteretes",
+        "models": "README:45,90-98,147",
+        "core_design": "README:42,67-68,72-74,111-122,138-143,177-178,274,282"
+      }
+    },
+    {
+      "repo": "hindsightai/hindsight",
+      "short": "Hindsight",
+      "kind": "memory",
+      "language": "Python",
+      "origin": "hindsightai（GitHub owner；hindsight.ai/oss；论文 arxiv 2512.12818 README:5）",
+      "models": [
+        "25+ LLM providers 经 HINDSIGHT_API_LLM_PROVIDER：hosted（openai、anthropic、gemini、groq、bedrock、vertexai、minimax、deepseek、atlas、meta 等）、纯本地（ollama、lmstudio、llamacpp）、任意 OpenAI 兼容端点、网关 litellm/litellmrouter（README:84）",
+        "已有订阅免凭据：openai-codex（ChatGPT Plus/Pro）、claude-code（Claude Pro/Max）、cursor、github-copilot（README:84）",
+        "LiteLLM wrapper 之下覆盖 100+ models（README:222,235）"
+      ],
+      "core_design": "agent memory system：重点是让 agent 随时间 learning 而非只 recall 对话史（README:24）；三操作 retain / recall / reflect + memory types、observations、mental models & pages、decision models 核心概念（README:37）；自称消除 RAG 与 knowledge graph 的短板、长期记忆任务 SOTA，benchmark 由 Virginia Tech Sanghani 中心等第三方复现、per-model 精度/延迟/成本持续发布在 benchmarks.hindsight.ai（README:28,50,52）；部署全家桶：Docker、外部 PostgreSQL、pip bare metal、Helm/K8s、Managed 托管、Python embedded 无 server（README:68-192）；接入最省事 = LLM Wrapper 两行：wrap_openai()/wrap_anthropic() 换掉 client，每次调用自动存取记忆，bank/预算/fact types 可按 call 用 hindsight_* kwargs 覆盖（README:209-235）；框架集成表：LangGraph/LlamaIndex/CrewAI/Pydantic AI/OpenAI Agents SDK/Google ADK/Agno/Strands/AutoGen/Vercel AI SDK/Haystack（README:246）；MCP server + npx skills 给 Claude Code/Cursor 装文档 skill（README:36,58-62）；自称财富 500 强生产使用（README:54）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner hindsightai; README:5",
+        "models": "README:84,222,235",
+        "core_design": "README:24,28,36-37,50-54,58-62,68-192,209-235,246"
+      }
+    },
+    {
+      "repo": "assafelovic/gpt-researcher",
+      "short": "GPT-Researcher",
+      "kind": "research",
+      "language": "Python",
+      "origin": "assafelovic（GitHub owner；docs.gptr.dev）",
+      "models": [
+        "OPENAI_API_KEY 上手（README:115）；OPENAI_BASE_URL 接任意 OpenAI 兼容 API（本地模型、其他 provider）（README:126-129）",
+        "报告内 AI 配图用 Google Gemini（Nano Banana），默认 models/gemini-2.5-flash-image（README:81,201-207）；可选 LangChain tracing（README:122-123）"
+      ],
+      "core_design": "自称首个面向 web 与本地研究的开源 deep research agent（README:25）；使命：用 AI 给个人与组织提供准确、无偏、有事实依据的信息（README:29）；架构 = planner + execution agents + publisher：planner 生成研究问题、execution 逐题收集、publisher 汇总成报告（README:59）；五步：按 query 建任务 agent → 生成 collectively 客观的问题集 → crawler agent 逐题抓取 → 每资源摘要+来源追踪 → 过滤聚合出终报（README:66-70）；可作 Claude Skill 安装（npx skills add assafelovic/gpt-researcher）直接扩展 Claude 深度研究（README:49-55）；MCP client：RETRIEVER=tavily,mcp 混合 web+MCP，从 GitHub repo/数据库/自定义 API 研究（README:165-178）；Deep Research：递归树状探索、深入子题保持广度（README:221）；全程保持 memory 与 context（README:87）；pip 包 / 独立运行多形态（README:143）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner assafelovic",
+        "models": "README:81,115,122-129,201-207",
+        "core_design": "README:25,29,49-55,59,66-70,87,143,165-178,221"
+      }
+    },
+    {
+      "repo": "bytedance/deer-flow",
+      "short": "DeerFlow",
+      "kind": "research",
+      "language": "Python",
+      "origin": "字节跳动（GitHub owner bytedance；deerflow.tech）",
+      "models": [
+        "model-agnostic：任何实现 OpenAI 兼容 API 的 LLM 都能跑；推荐长上下文（100k+）、带 reasoning、多模态、强 tool-use 的模型（README:142-147）",
+        "文档专章：DeepSeek web search / thinking mode / 引用摘录（README:113）；BytePlus Agent Plan 一 key 通吃 LLM + Seedream 图像幻灯 + Seedance 2.5 视频（商业配套 README:30-31）"
+      ],
+      "core_design": "DeerFlow 2.0 = 开源 super agent harness：编排 sub-agents、memory、sandboxes，靠可扩展 skills 做几乎任何事（README:10）；2.0 是 ground-up 重写、与 v1 零共享代码，老 Deep Research 框架在 1.x 分支继续维护（README:15）；2026-02-28 发 2.0 后登顶 GitHub Trending #1（README:8）；从 Deep Research 长成大工具：社区拿它做数据管线/slide deck/dashboard/内容自动化（README:96）；姊妹项目 LLM Space：桌面端原型 agent 想法、逐 harness step 检视、回放失败、benchmark（README:26）；集成 BytePlus 自研 InfoQuest 智能搜索+抓取工具集（README:36）；一行 prompt 让 Claude Code/Codex/Cursor/Windsurf 按 Install.md 自动装机（README:48-54）；make setup 交互向导约 2 分钟写 config.yaml+.env（README:61）；sandbox 提供方：boxd 机器、BytePlus veFaaS 云沙箱（SigV4 控制面 + TOS 挂载）（README:117-118）；Skills & Tools 含 Claude Code 集成、MCP、sub-agents 任务委派 + SQLite checkpoint、长期记忆 + OpenViking memory backend、RAGFlow 私有知识检索（README:119-127）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner bytedance",
+        "models": "README:30-31,113,142-147",
+        "core_design": "README:8,10,15,26,36,48-54,61,96,117-127"
+      }
+    },
+    {
+      "repo": "MiroMindAI/MiroFlow",
+      "short": "MiroFlow",
+      "kind": "research",
+      "language": "Python",
+      "origin": "MiroMind AI（GitHub owner MiroMindAI；demo 站 dr.miromind.ai README:21）",
+      "models": [
+        "上手配 OPENROUTER_API_KEY（README:83）",
+        "Supported Models：GPT、Claude、Gemini、Qwen 等（README:129）"
+      ],
+      "core_design": "开源 research agent 框架（2025-08-08 v0.1 完全开源 README:60）；生态：MiroThinker = 原生支持 tool-assisted reasoning 的开源 agent（README:34）、MiroVerse = 147k 条支持 research agent 训练的开源数据（README:35）；战报：v0.3 把 GPT-5 未来事件预测准确率提升 11%、登顶 FutureX 未来预测基准 #1（README:56-57）；v0.2 多个 agentic 基准 SoTA：HLE 27.2% / HLE-Text-Only 29.5% / BrowserComp-EN 33.2% / BrowserComp-ZH 47.1（README:58）；GAIA Validation Trace 公开 73.94% pass@1（README:59）；基准表直接对比 OpenAI/Gemini Deep Research、DeepSeek v3.1 等（README:147-155）；宣称 FutureX/GAIA/HLE/xBench-DeepSearch/BrowserComp 多基准 #1 可复现 SoTA（README:121）；Python ≥3.12、5 分钟上手（README:66-68）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner MiroMindAI; README:21",
+        "models": "README:83,129",
+        "core_design": "README:21,34-35,56-60,66-68,121,147-155"
+      }
+    },
+    {
+      "repo": "bytedance/UI-TARS",
+      "short": "UI-TARS",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "字节跳动 Seed（seed-tars.com；论文 arXiv:2501.12326）",
+      "models": [
+        "本体即 GUI 原生模型：UI-TARS-1.5 开源在 HF ByteDance-Seed/UI-TARS-1.5-7B（README:9,22）",
+        "UI-TARS-2「All In One」：GUI/Game/Code/Tool 一体（README:21）",
+        "built upon a powerful vision-language model（README:27）；Qwen2.5-VL 绝对坐标 grounding（README:18,73）"
+      ],
+      "core_design": "GUI 原生代理：VLM 上接 RL 推理，think-before-action（README:27-29）；三套 prompt 模板 COMPUTER_USE/MOBILE_USE/GROUNDING（README:88-115）；action parser 把模型输出转 pyautogui 代码（README:64-81）；OSWorld 42.5 / Android World 64.2 / ScreenSpot-V2 94.2 等 SOTA（README:123-136）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner bytedance; README:9 seed-tars.com; README:10 arxiv 2501.12326",
+        "models": "README:9,18,21-22,27,73",
+        "core_design": "README:27-29,64-81,88-115,123-136"
+      }
+    },
+    {
+      "repo": "bytedance/UI-TARS-desktop",
+      "short": "UI-TARS Desktop",
+      "kind": "computer",
+      "language": "TypeScript",
+      "origin": "字节跳动（agent-tars.com；TARS 系列）",
+      "models": [
+        "桌面 GUI 代理由 UI-TARS + Seed-1.5-VL/1.6 系列模型驱动（README:243,248）",
+        "Agent TARS CLI 可换模型：--model doubao-1-5-thinking-vision-pro-250428 / claude-3-7-sonnet-latest（README:157-158）",
+        "v0.1.0 接入 UI-TARS-1.5 模型（README:77）"
+      ],
+      "core_design": "TARS 全栈双子项目：Agent TARS 通用多模态代理栈（CLI+Web UI、MCP 工具、headful/headless、hybrid browser agent GUI/DOM、Event Stream 上下文协议、MCP kernel；README:13,33-37,95-97,140-143）+ UI-TARS Desktop 原生 GUI 代理（本地/远程 computer & browser operators，自然语言+截图识别+鼠标键盘，Win/Mac/Browser、完全本地；README:40-45,269-274）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner bytedance; README:9 agent-tars.com",
+        "models": "README:77,157-158,243,248",
+        "core_design": "README:13,33-37,40-45,95-97,140-143,269-274"
+      }
+    },
+    {
+      "repo": "X-PLUG/MobileAgent",
+      "short": "Mobile-Agent",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "阿里通义实验室（Tongyi Lab, Alibaba Group）",
+      "models": [
+        "GUI-Owl-1.5 系列：基于 Qwen3-VL，2B/4B/8B/32B/235B Instruct&Thinking 全开源（README:49）",
+        "GUI-Owl-7B/32B、UI-S1-7B、ToolCUA 开源权重（README:32-35,45,54,56）",
+        "托管 API gui-plus-2026-02-26（百炼平台，README:25）"
+      ],
+      "core_design": "手机/PC GUI 代理家族谱系：v1 单智能体视觉感知 → v2 多智能体手机 → Mobile-Agent-E 自进化 → PC-Agent → v3 跨平台多智能体（planning/progress/reflection/memory 四模块，README:58,83-90）；UI-S1 semi-online RL（README:85）；GUI-Critic-R1 操作前纠错（README:86）；OSWorld-MCP 评测（README:51）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:10 Tongyi Lab, Alibaba Group",
+        "models": "README:25,32-35,45,49,54,56",
+        "core_design": "README:51,58,83-90"
+      }
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "short": "LeRobot",
+      "kind": "robot",
+      "language": "Python",
+      "origin": "Hugging Face（LeRobot team）",
+      "models": [
+        "实现 SoTA policy：IL ACT/Diffusion/VQ-BeT、RL HIL-SERL/TDMPC（README:109-110）",
+        "VLA：Pi0/Pi0Fast/Pi0.5、GR00T N1.7、SmolVLA、XVLA 等（README:111）；世界模型 VLA-JEPA 等与 reward models（README:112-113）"
+      ],
+      "core_design": "真实机器人学习全家桶（PyTorch）：硬件无关统一 Robot 接口，从 SO-100 机械臂到人形（README:20,48）；LeRobotDataset 标准格式 Parquet+MP4 挂 HF Hub 流式加载（README:22,71-74）；lerobot-train/eval/rollout 脚本一条命令（README:101-105,137）；policy/robot 插件按 lerobot_policy_ 等包名前缀自动发现（README:123,154）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:216 LeRobot team at Hugging Face",
+        "models": "README:109-113",
+        "core_design": "README:20,22,48,71-74,101-105,123,137,154"
+      }
+    },
+    {
+      "repo": "Physical-Intelligence/openpi",
+      "short": "openpi",
+      "kind": "robot",
+      "language": "Python",
+      "origin": "Physical Intelligence 团队",
+      "models": [
+        "π₀（flow VLA）、π₀-FAST（自回归 VLA + FAST action tokenizer）、π₀.₅（knowledge insulation）（README:6-8）",
+        "base ckpt 预训练 10k+ 小时机器人数据（README:10,62）；DROID/ALOHA/LIBERO 微调专家 ckpt 开箱推理（README:73-81）"
+      ],
+      "core_design": "开源机器人模型+工具包（README:3）：数据转 LeRobotDataset 后 config 驱动微调（README:52,127-149）；policy server :8000 + websocket 远程推理，把模型 GPU 与机器人环境分离（README:116,167-179）；JAX 原生 + PyTorch 双实现（README:16,192）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "README:3 Physical Intelligence team",
+        "models": "README:6-10,62,73-81",
+        "core_design": "README:3,52,116,127-149,167-179,192"
+      }
+    },
+    {
+      "repo": "walidboulanouar/freefall",
+      "short": "freefall",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "个人开发者 walidboulanouar（自称 OpenAI Skydive 头号开源替代）",
+      "models": [
+        "模型无关：vendor:model 单串选 OpenAI/Anthropic/Gemini/OpenRouter/Ollama/LM Studio/vLLM，也可借 ChatGPT 计划的 Codex CLI 免密钥（README:114）",
+        "Realtime/computer-use 模型：OpenAI Realtime / Gemini Live / Gemini Computer Use（README:122）；本地 Whisper STT（README:117,171）"
+      ],
+      "core_design": "语音+屏幕代理：屏幕变更流+语音实时转写喂 planner（每行一条命令、写完即执行），快决策模型只管「为我？完成？有风险？」小判定，每行过 safety gate 再到执行器动鼠标键盘（README:21,83-100,120-121）；Dry-run/Background/Drive/Guide 四模式（README:112）；freefall mcp 让 Claude Code/Codex/Cursor 共用同一安全门看屏操作（README:125）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner walidboulanouar; README:15 #1 open-source alternative to OpenAI Skydive",
+        "models": "README:114,117,122,171",
+        "core_design": "README:21,83-100,112,120-121,125"
+      }
+    },
+    {
+      "repo": "Anil-matcha/open-skydive",
+      "short": "open-skydive",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "个人开发者 Anil-matcha",
+      "models": [
+        "模型无关：openai/anthropic/gemini/openrouter/deepseek 密钥，本地 ollama/lmstudio/vllm，或 ChatGPT/Claude 订阅借 Codex / Claude Code CLI 免 API key（README:13,37-43）"
+      ],
+      "core_design": "语音+屏幕 agent：变更门控降采样截图流+请求喂 planner，每行命令写完即执行、先过 safety gate 再本地执行器（README:66-73）；Dry-run/Background/Drive 三模式+Guide 只讲不动（README:58-64）；scroll/open 等直白请求完全绕开模型本地执行（README:73）；openskydive mcp 供其它代理调用（README:55）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Anil-matcha",
+        "models": "README:13,37-43",
+        "core_design": "README:55,58-64,66-73"
+      }
+    },
+    {
+      "repo": "saadkamal/opensky",
+      "short": "OpenSky",
+      "kind": "computer",
+      "language": "JavaScript",
+      "origin": "个人开发者 saadkamal（自称 OpenAI Skydive 最佳开源替代）",
+      "models": [
+        "ChatGPT（经 Codex 登录）/ Gemini Live 屏幕语音直播 / OpenAI Realtime / OpenRouter / 本地 Ollama+Whisper 离线（README:7,132）",
+        "MiniCPM Live 本地实时模型，屏幕语音不出机器（README:80,167-168）"
+      ],
+      "core_design": "免费桌面语音/文本代理，macOS/Windows/Linux 三平台开应用、指按钮、点击、滚动、打字（README:7）；先在活动窗口 accessibility tree 本地定位目标，命中可不发截图给模型（README:84）；show numbers 给控件编号点选、workflow 保存重放（README:86,88）；内置命令本地 ~ms 级免模型（README:40,121）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner saadkamal; README:5 best open-source alternative to OpenAI Skydive",
+        "models": "README:7,80,132,167-168",
+        "core_design": "README:7,40,84,86,88,121"
+      }
+    },
+    {
+      "repo": "lymvista/DeskDive",
+      "short": "DeskDive",
+      "kind": "computer",
+      "language": "Rust",
+      "origin": "lymvista（个人开发者）",
+      "models": [
+        "任意模型：DeepSeek deepseek-chat / Gemini 4 Live / Ollama / OpenAI 兼容 API（README:51,142-146）",
+        "本地 GPU 指针模型 Dexter-1-0.8B + 决策模型 VLX-Decide-1.0-2B（RTX 4090 实测，README:147,233-234）"
+      ],
+      "core_design": "16.3MB Rust 单二进制 Skydive 替代、无 Electron：1080p 捕获 5.74ms、真实点击/急停 10-15ms 实测（README:11,49）；capture→planner/router→safety gate→本地执行器四步环，planner 换后端只改 TOML（README:197-201）；deskdive mcp stdio JSON-RPC 直连 Claude Code/Codex/Cursor/OpenCode，六个 MCP 工具（README:151-175）；物理鼠标接管暂停、双 Esc 急停、破坏性点击锁本地 Confirm（README:178-183）；语音或文本询问窗口/UI 错误/填表（README:53）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner lymvista",
+        "models": "README:51,142-147,233-234",
+        "core_design": "README:11,49,151-175,178-183,197-201"
+      }
+    },
+    {
+      "repo": "web-casa/divemakeup",
+      "short": "Divemakeup",
+      "kind": "computer",
+      "language": "Go",
+      "origin": "web-casa（站点 dive.makeup，自称从零 clean-room 重写）",
+      "models": [
+        "4-Tier BYOK Realtime：Qwen Omni / Gemini Live / OpenAI gpt-realtime-2.1 / Doubao / Custom（README:56）",
+        "L1 Decision / L2 Grounding / L3 Planner 可接本地 llama-server / Ollama / LM Studio / Lemonade / oMLX（README:56）"
+      ],
+      "core_design": "100% Go + MyGo 原生 GPU 渲染、约 30MB、不依赖 Electron（README:55）；L2 定位走 accessibility/UIA + SoM+VLM（README:56）；M1 只读默认、写操作显式 opt-in（README:58）；MCP 2.0 stdio+SSE、Observe-First 守卫、<15ms 抢占停止、LIFO ActionJournal 撤销（README:59）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner web-casa; README:50 clean-room from scratch；站点 dive.makeup",
+        "models": "README:56",
+        "core_design": "README:55,56,58,59"
+      }
+    },
+    {
+      "repo": "milind-soni/tiptour-macos",
+      "short": "TipTour",
+      "kind": "computer",
+      "language": "Swift",
+      "origin": "个人开发者 milind-soni",
+      "models": [
+        "JEV jev-latest（经 TypeSafe / OpenRouter typesafe/jev-1.14）/ ChatGPT 计划经 Codex CLI（README:28-29）",
+        "口语回答走 GPT-Realtime-2.1 / Gemini 4 Live（自带密钥）（README:35）",
+        "本地 ASR：Whisper Tiny / Parakeet v3 / Whisper Large v3 Turbo（README:31,42）"
+      ],
+      "core_design": "macOS 开源 Skydive 平替：⌃⌥ 说话→指针下扫描屏幕、Core ML YOLO + Apple OCR 本地检测、只发 transcript+标签给服务、一次一个动作（README:3,26,31）；音频与屏幕图像不出 Mac（README:31）；内嵌 trycua CUA Rust driver 0.76.3（README:61）；Auto-click 关 = 只指不点、desktop actions 总开关（README:53）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner milind-soni",
+        "models": "README:28-29,31,35,42",
+        "core_design": "README:3,26,31,53,61"
+      }
+    },
+    {
+      "repo": "icodehq/icode-dive",
+      "short": "icode-dive",
+      "kind": "computer",
+      "language": "Go",
+      "origin": "icodehq",
+      "models": [
+        "realtime 层对比 Qwen-Omni-Realtime / Gemini 4 Live / Doubao-Seed-Realtime-1.0 对 gpt-realtime-2.1（README:52-60）"
+      ],
+      "core_design": "语音优先跨平台 computer-use harness，Orb 桥接 13 个 coding agent：Claude Code / Codex / Gemini CLI / Cursor / Copilot / Windsurf / Cline / Amp / Qwen Code / Goose / OpenCode / Pi（README:11-13）；Electron UI 壳 + Go sidecar 走 JSON-RPC 2.0/NDJSON stdio（README:357,375）；管线 realtime→model→tool→policy(dry-run/review/auto)→execute→observe、16 个桌面工具（README:384-390）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner icodehq",
+        "models": "README:52-60",
+        "core_design": "README:11-13,357,375,384-390"
+      }
+    },
+    {
+      "repo": "MiG-NJU/MiniSkydive",
+      "short": "MiniSkydive",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "南京大学 MiG-NJU 实验室",
+      "models": [
+        "任意 OpenAI 兼容 HTTP VLM / OpenAI Realtime / Gemini Live 方言按配置切换（README:121-127）",
+        "内置端侧 SenseVoice-Small int8 ASR（README:158）",
+        "与 Freefall、Open-Skydive 共用 DeepSeek-V4.1-Flash 评测骨干（README:70）"
+      ],
+      "core_design": "Skydive 风格桌面代理，macOS/Windows/Linux/Android 四平台 + MCP / SKILL.md 插件（README:4,12）；全双工「听完前先动手」：快动作模型 + 深规划分层（README:47-51）；Computer Memory 按时间范围回看（README:47-51）；自建 Skydive-Arena 13 任务基准，另评 OSWorld-Verified / OmniInteract（README:70）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub org MiG-NJU（Nanjing University）",
+        "models": "README:70,121-127,158",
+        "core_design": "README:4,12,47-51,70"
+      }
+    },
+    {
+      "repo": "Valen-Team/open-skydive",
+      "short": "open-skydive (Valen)",
+      "kind": "computer",
+      "language": "JavaScript",
+      "origin": "Valen-Team（与 Anil-matcha/open-skydive 同名不同项目）",
+      "models": [
+        "OpenAI gpt-6.1-terra 默认 / DeepSeek deepseek-flash / Gemini Vision gemini-helium / Claude claude-sonnet-4-5 / OpenRouter / NVIDIA NIM 预设（README:88,90-92）",
+        "OpenAI Realtime gpt-realtime / Gemini Live gemini-live-1 / ChatGPT 经 Codex CLI / 本地 Ollama·LM Studio（README:89,94,96,95）",
+        "本地 ASR：Sherpa-ONNX Zipformer 134MB 中英包，可选 198MB Whisper Base + Silero VAD 多语包（README:33）"
+      ],
+      "core_design": "蓝色虚拟指针瞄准 + 证据核验式审批：Smart 低风险自动 / Dual 独立复核截图 / Single 手审，删除付款发布永远要确认（README:16,34-35）；Esc 打断、双 Esc 退出控制、移动鼠标接管（README:36）；零依赖 stdio MCP 接 Claude Code / Codex / Cursor / OpenCode，skydive_act 默认 dry-run（README:173,188）；后台浏览器只读白名单域（README:97）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub owner Valen-Team",
+        "models": "README:33,88-97",
+        "core_design": "README:16,34-36,97,173,188"
+      }
+    },
+    {
+      "repo": "EschatiaLabs/localdive",
+      "short": "localdive",
+      "kind": "computer",
+      "language": "Python",
+      "origin": "EschatiaLabs（站点 localdive.info）",
+      "models": [
+        "决策模型：Deem-4B（英）/ Karar-4B（土）/ Wähler-4B（德）/ 常规 Qwen，默认跑在 Ollama、读首 token logprobs（README:110,273）",
+        "ASR/TTS：sherpa-onnx + Moonshine 听、Kokoro / Piper 说、可选 VoxCPM 声音克隆（README:271）",
+        "可选 language model 写回答；旧 tool-call 规划环 --planner llm 保留（README:274,280）"
+      ],
+      "core_design": "完全本地免费开源 Skydive 平替：决策模型单向前向给带标签动作列表打分、按首答案 token 概率定夺，低于 act_min_confidence 就转而问人（README:11-12,278）；四段管线 语音/决策/语言/grounding，accessibility 元素盒给目标、Deixis 视觉兜底、动作后查屏幕变更再进下一轮（README:267,276,278）；常驻托盘持续听、像 Skydive（README:185）；本地 MCP server + Hermes Agent 插件把屏幕/输入/语音工具给其它代理（README:236-237,296）",
+      "evidence": {
+        "language": "GitHub API language",
+        "origin": "GitHub org EschatiaLabs; README:11 #1 fully local open source alternative to OpenAI Skydive",
+        "models": "README:110,271,273-274,280",
+        "core_design": "README:11-12,185,236-237,267,276,278,296"
+      }
+    }
+  ]
 }
