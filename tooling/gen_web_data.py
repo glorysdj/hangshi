@@ -45,6 +45,9 @@ FAM_NAME = {
  'tongyi':'Alibaba (Tongyi)','lodestones':'Chroma (Lodestones)','alpha-vllm':'Alpha-VLLM',
  'jd':'JD (JoyAI)','fireredteam':'FireRed (XHS)','guoyww':'AnimateDiff (guoyww)',
  'lllyasviel':'FramePack (lllyasviel)',
+ # 2026-12-22 入库波新家族（liquid/meituan/lightricks/zyphra 复用已有）
+ 'ideogram':'Ideogram','sensenova':'SenseNova (SenseTime)','ifm':'IFM (MBZUAI)',
+ 'vast':'VAST-AI','tokenaii':'TokenAI','gradium':'Gradium',
 }
 # Official marketed sizes for models whose gallery/manifest label omits them (B units).
 KNOWN_SIZE_B = {

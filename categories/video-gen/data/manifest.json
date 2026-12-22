@@ -433,5 +433,50 @@
    "likes": 135,
    "src": "hf"
   }
+ },
+ {
+  "key": "ltx-2-3",
+  "label": "LTX-2.3 (21B)",
+  "family": "lightricks",
+  "path": "models/lightricks/ltx-2-3",
+  "figure": null,
+  "config": null,
+  "date": "2026-03-04",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 1425123,
+   "likes": 2069,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "pan2",
+  "label": "PAN 2 (29B)",
+  "family": "ifm",
+  "path": "models/ifm/pan2",
+  "figure": null,
+  "config": "https://hf-mirror.com/IFM/PAN2/resolve/main/transformer/config.json",
+  "date": "2026-10-07",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 565,
+   "likes": 221,
+   "src": "hf"
+  }
+ },
+ {
+  "key": "longcat-video",
+  "label": "LongCat-Video (13.6B)",
+  "family": "meituan",
+  "path": "models/meituan/longcat-video",
+  "figure": null,
+  "config": "https://hf-mirror.com/meituan-longcat/LongCat-Video/resolve/main/dit/config.json",
+  "date": "2025-10-24",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 8835,
+   "likes": 619,
+   "src": "hf"
+  }
  }
 ]

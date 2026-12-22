@@ -73,5 +73,20 @@
    "likes": 1818,
    "src": "hf"
   }
+ },
+ {
+  "key": "triposg",
+  "label": "TripoSG (1.4B)",
+  "family": "vast",
+  "path": "models/vast/triposg",
+  "figure": null,
+  "config": null,
+  "date": "2025-03-24",
+  "dateSource": "hf",
+  "stats": {
+   "downloads30d": 20392,
+   "likes": 163,
+   "src": "hf"
+  }
  }
 ]
