@@ -46,5 +46,6 @@ https 页可 fetch），所以在线上页开着、本机服务起好时，点�
 - 数据文件只重新生成，不 git commit/push；是否提交由 glorysdj 决定。
 - 作业一次只跑一个（running 时再触发返回 already）。
 - 需要网络（HF/GitHub，走 ~/.bashrc 的代理）。可选 `REFRESH_KEY` 环境变量：设置后
-  dispatch 必须带一致 key（前端自动带 `window.__RF_KEY`）。默认只绑 127.0.0.1。
+  dispatch 必须带一致 key（前端自动带 `window.__RF_KEY`）。默认绑 `0.0.0.0:8021`
+  （同网段设备开 `http://<本机IP>:8021/` 即可；暴露面大建议配 key，`--host 127.0.0.1` 可收回本机）。
 - charts 链实测约 2–15 分钟（视 HF 限流）；HF 429 属单模型级容错，与 CI 相同。

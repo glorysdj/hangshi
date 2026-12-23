@@ -18,7 +18,7 @@ critical 步骤失败 -> 作业 failed，optional 步骤（continue-on-error）�
 本服务只重新生成数据文件，不做 git commit/push（提交与否由 glorysdj 决定）。
 
 可选环境变量 REFRESH_KEY：设置后 /local/refresh 必须带一致的 key（前端自动带 window.__RF_KEY）。
-默认只绑 127.0.0.1，本机使用无需 key。
+默认绑 0.0.0.0:8021（同网段设备可访问 http://<本机IP>:8021/；公网/公司网暴露建议配 key）。
 """
 import argparse
 import json
@@ -190,7 +190,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description="hangshi 本地刷新服务")
-    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--host", default="0.0.0.0")  # 局域网可访问；只想本机用加 --host 127.0.0.1
     ap.add_argument("--port", type=int, default=8021)
     a = ap.parse_args()
     LOGDIR.mkdir(parents=True, exist_ok=True)
