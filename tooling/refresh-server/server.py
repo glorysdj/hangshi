@@ -67,6 +67,7 @@ def run_job(module):
     job = {
         "status": "running", "module": module, "started_at": now(), "finished_at": None,
         "current": 0, "total": len(chain), "log": str(log), "errors": [],
+        "steps": [{"script": pathlib.Path(s).stem, "state": "pending"} for s, _ in chain],
     }
     with LOCK:
         JOB = job
@@ -76,6 +77,7 @@ def run_job(module):
         failed = False
         for i, (script, optional) in enumerate(chain):
             job["current"] = i
+            job["steps"][i]["state"] = "running"
             lf.write(f"\n$ python3 -I {script}\n")
             lf.flush()
             try:
@@ -87,6 +89,7 @@ def run_job(module):
                 lf.write(f"(timeout after {STEP_TIMEOUT}s)\n")
             lf.write(f"(exit {rc})\n")
             lf.flush()
+            job["steps"][i]["state"] = "done" if rc == 0 else "failed"
             if rc != 0:
                 job["errors"].append({"script": script, "exit": rc, "optional": optional})
                 if not optional:
@@ -123,6 +126,8 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.split("?")[0] == "/local/status":
             with LOCK:
                 j = dict(JOB) if JOB else {"status": "idle"}
+                if "steps" in j:
+                    j["steps"] = [dict(s) for s in j["steps"]]
             j["service"] = "hangshi-refresh-local"
             j["ok"] = True
             return self._json(j)
