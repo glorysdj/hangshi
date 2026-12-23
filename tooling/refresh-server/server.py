@@ -2,10 +2,10 @@
 """hangshi 本地刷新服务：静态托管 web/ + 前端「⚡ 拉取新数据」按钮触发的更新端点。
 
 用法（在任意目录均可，脚本自己定位仓库根）：
-    python3 tooling/refresh-server/server.py                # 默认 127.0.0.1:8090
+    python3 tooling/refresh-server/server.py                # 默认 127.0.0.1:8021（glorysdj 站点惯用端口）
     python3 tooling/refresh-server/server.py --port 8090 --host 127.0.0.1
 
-然后浏览器打开 http://127.0.0.1:8090/ —— 页面启动时会探测 /local/status，
+然后浏览器打开 http://127.0.0.1:8021/ —— 页面启动时会探测 /local/status，
 探测到本服务后，各 tab 的「⚡ 拉取新数据」直接触发本机脚本链（不走 GitHub Actions），
 跑完自动只刷新该按钮所在模块。
 
@@ -114,14 +114,33 @@ class Handler(SimpleHTTPRequestHandler):
         if str(code).startswith(("4", "5")):
             super().log_message(fmt, *args)
 
+    def _cors(self):
+        # 允许线上 Pages（https）页面跨源连本机 8090：浏览器把 127.0.0.1/localhost
+        # 视为可信源，https 页 fetch http://127.0.0.1 不属混合内容；跨源只需 CORS。
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
     def _json(self, obj, status=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._cors()
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        if self.path.split("?")[0] in ("/local/status", "/local/refresh"):
+            self.send_response(204)
+            self._cors()
+            # Chrome 从公网页访问本机端点要求 Private-Network 预检放行
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        return self._json({"error": "unknown endpoint"}, 405)
 
     def do_GET(self):
         if self.path.split("?")[0] == "/local/status":
@@ -168,7 +187,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description="hangshi 本地刷新服务")
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--port", type=int, default=8021)
     a = ap.parse_args()
     LOGDIR.mkdir(parents=True, exist_ok=True)
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
