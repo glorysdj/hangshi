@@ -32,8 +32,9 @@ nohup python3 tooling/refresh-server/server.py --port 8090 \
 
 ## 端点
 
-- `GET /local/status` → `{status: idle|running|completed|failed, module, current, total, steps:[{script,state}], errors, log}`
-  （steps.state: pending|running|done|failed —— 前端按钮按步显示「更新中 N/7·script」并推进进度条）
+- `GET /local/status` → `{status: idle|running|completed|failed, module, current, total, steps:[{script,label,state}], errors, log}`
+  （steps.state: pending|running|done|failed；steps.label 为中文步骤名（抓取画廊/补热度统计…），
+  前端按钮按步显示「更新中 N/7·中文步骤名」并推进进度条）
 - `POST /local/refresh {"module":"charts"}` → 启动作业；已在跑返回 `already:true`
 - 作业日志：`tooling/refresh-server/logs/refresh-*.log`
 
