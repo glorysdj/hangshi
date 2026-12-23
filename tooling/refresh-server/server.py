@@ -36,8 +36,10 @@ LOGDIR = HERE / "logs"
 STEP_TIMEOUT = 1800  # 单步上限 30 分钟
 
 # module -> [ [script, optional?, 中文步骤名] ... ]，与 workflow 步骤对齐
+# script 可为路径或 [路径, 参数...]
 CHAINS = {
     "charts": [
+        [["tooling/discover_new.py", "--apply"], False, "发现新模型"],
         ["tooling/scrape_gallery.py", False, "抓取画廊"],
         ["tooling/update_configs.py", False, "更新上游配置"],
         ["tooling/fill_dates.py",     False, "发布日期"],
@@ -67,7 +69,8 @@ def run_job(module):
     job = {
         "status": "running", "module": module, "started_at": now(), "finished_at": None,
         "current": 0, "total": len(chain), "log": str(log), "errors": [],
-        "steps": [{"script": pathlib.Path(s).stem, "label": label, "state": "pending"}
+        "steps": [{"script": pathlib.Path(s[0] if isinstance(s, list) else s).stem,
+                   "label": label, "state": "pending"}
                   for s, _, label in chain],
     }
     with LOCK:
@@ -79,10 +82,11 @@ def run_job(module):
         for i, (script, optional, _label) in enumerate(chain):
             job["current"] = i
             job["steps"][i]["state"] = "running"
-            lf.write(f"\n$ python3 -I {script}\n")
+            cmd = ["python3", "-I"] + (script if isinstance(script, list) else [script])
+            lf.write(f"\n$ {' '.join(cmd)}\n")
             lf.flush()
             try:
-                r = subprocess.run(["python3", "-I", script], cwd=ROOT, env=os.environ,
+                r = subprocess.run(cmd, cwd=ROOT, env=os.environ,
                                    stdout=lf, stderr=subprocess.STDOUT, timeout=STEP_TIMEOUT)
                 rc = r.returncode
             except subprocess.TimeoutExpired:

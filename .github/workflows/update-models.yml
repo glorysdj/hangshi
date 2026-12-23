@@ -1,6 +1,8 @@
 name: update-models
-# Daily refresh: gallery entries + upstream configs + perf scores auto-committed;
-# org-watch candidates reported in the run summary (never auto-added).
+# Daily refresh: org-watch discovers new HF/ModelScope models (gate: org allow-list +
+# SKIP regex + >=20 likes) and applies them to the manifest; gallery entries +
+# upstream configs + perf scores auto-committed; remaining (below-gate) candidates
+# reported in the run summary for human review.
 on:
   schedule:
     - cron: '30 3 * * *'   # daily 03:30 UTC (Beijing ~11:30)
@@ -16,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Discover new models (org-watch HF+ModelScope, apply)
+        run: python3 -I tooling/discover_new.py --apply
       - name: Scrape gallery (new models/figures)
         run: python3 -I tooling/scrape_gallery.py
       - name: Update configs on change
