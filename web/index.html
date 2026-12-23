@@ -4230,6 +4230,12 @@ window.__initAna();
   // 未配置时按钮只提示「后台未配置」，页面其余功能不受影响。
   const RF_BACKEND = (window.__RF_BACKEND||'').replace(/\/+$/,'');
   const RF_KEY = window.__RF_KEY||'';
+  // 本地模式：同源起 tooling/refresh-server/server.py 时自动启用——
+  // 「⚡ 拉取新数据」直接触发本机脚本链（POST /local/refresh），轮询 /local/status，跑完只刷新本模块。
+  // 线上 Pages 探测不到 /local/status，自动走上面的 Cloudflare Worker 方案，两边零配置。
+  let localMode = false;
+  fetch('/local/status',{cache:'no-store'}).then(r=>r.ok?r.json():null)
+    .then(j=>{ if(j && j.service==='hangshi-refresh-local') localMode = true; }).catch(()=>{});
   const flOn = {};
   const sleep = ms => new Promise(r=>setTimeout(r,ms));
   async function lmOf(u){ try{ const r=await fetch(u,{method:'HEAD',cache:'no-store'});
@@ -4240,9 +4246,39 @@ window.__initAna();
     const bar = barOf(btn);
     const set = (msg,frac)=>{ btn.textContent=msg; if(bar) bar.style.width=Math.round((frac||0)*100)+'%'; };
     if(flOn[key]) return;
-    if(!RF_BACKEND || !RF_KEY){ set('✗ 后台未配置',0);
+    if(!localMode && (!RF_BACKEND || !RF_KEY)){ set('✗ 后台未配置',0);
       setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; },2500); return; }
     flOn[key]=true; btn.disabled=true;
+    if(localMode){
+      try{
+        set('触发本地更新…',.05);
+        let d={};
+        try{ d = await fetch('/local/refresh',{method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({module:key,key:RF_KEY})}).then(r=>r.json()); }catch(e){}
+        if(!d.ok){ set('✗ 触发失败，点此重试',0);
+          setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; },2500); return; }
+        const t0=Date.now(), LIMIT=30*60e3;
+        set(d.already?'本机正在更新，等待…':'✓ 已启动，本机生成中…',.08);
+        while(Date.now()-t0<LIMIT){
+          await sleep(10e3);
+          const mins=(Date.now()-t0)/6e4;
+          const st=await fetch('/local/status',{cache:'no-store'}).then(r=>r.json()).catch(()=>({}));
+          if(st.status==='completed'){
+            set('✓ 新数据已生成，刷新本模块…',.95);
+            await doRefresh(key);
+            set('⚡ 完成 ✓',1);
+            setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; if(bar) bar.style.width='0'; },2500);
+            return;
+          }
+          if(st.status==='failed'){ set('✗ 本机更新失败，见服务日志',0);
+            setTimeout(()=>{ btn.textContent='⚡ 拉取新数据'; if(bar) bar.style.width='0'; },4000); return; }
+          set(`本机生成中（已 ${mins.toFixed(1)} 分钟）…`, Math.min(.88,.08+mins/12*.8));
+        }
+        set('✗ 等了 30 分钟没等到，看服务日志',0);
+      } finally { flOn[key]=false; btn.disabled=false; }
+      return;
+    }
     try{
       const old = await lmOf('data/models.json');
       const pre = await fetch(RF_BACKEND+'/status').then(r=>r.json()).catch(()=>({}));
