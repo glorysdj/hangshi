@@ -1,0 +1,52 @@
+{
+  "num_views": 8,
+  "max_classes": 8,
+  "encoder": {
+    "size": "large"
+  },
+  "base_models": {
+    "lm": {
+      "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "revision": "dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f",
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "dropout": 0.0,
+        "target_modules": [
+          "down_proj",
+          "in_proj",
+          "k_proj",
+          "o_proj",
+          "q_proj",
+          "up_proj",
+          "v_proj"
+        ],
+        "merged": true
+      }
+    },
+    "encoder": {
+      "repo_id": "nvidia/Kumo-Tabular",
+      "revision": "3c3e10bbdb590ace29e7026847f92db3c603096d",
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "target_modules": [
+          "models.classification.icl_block.layers.*.attn.out_lin",
+          "models.classification.icl_block.layers.*.attn.qkv_lin",
+          "models.classification.icl_block.layers.*.mlp.*",
+          "models.classification.row_embedding.col_blocks.*.inducing_block.attn.out_lin",
+          "models.classification.row_embedding.col_blocks.*.inducing_block.attn.qkv_lin",
+          "models.classification.row_embedding.col_blocks.*.inducing_block.mlp.*",
+          "models.classification.row_embedding.col_blocks.*.output_block.attn.out_lin",
+          "models.classification.row_embedding.col_blocks.*.output_block.attn.qkv_lin",
+          "models.classification.row_embedding.col_blocks.*.output_block.mlp.*",
+          "models.classification.row_embedding.row_blocks.*.attn.out_lin",
+          "models.classification.row_embedding.row_blocks.*.attn.qkv_lin",
+          "models.classification.row_embedding.row_blocks.*.mlp.*"
+        ],
+        "merged": true
+      }
+    }
+  },
+  "transformers_version": "5.15.0"
+}

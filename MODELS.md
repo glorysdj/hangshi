@@ -109,7 +109,7 @@
 
 家族数量：nvidia×3, qwen×2, whisper×2, cohere×1, crisper×1, funaudio×1, glm×1, meta×1, microsoft×1, mistral×1
 
-## category: text-gen（199）
+## category: text-gen（212）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -129,6 +129,7 @@
 | Ling 3.2 Flash (560B-A25B) | ant | `models/ant/ling-3-2-flash` | ✓ |
 | LingSante 3.1 Air VL (124B-A5.5B) | ant | `models/ant/lingsante-3-1-air-vl` | ✓ |
 | LingSante 3.1 Flash (560B-A25B) | ant | `models/ant/lingsante-3-1-flash` | ✓ |
+| LingSante-Pulse-1.0 | ant | `models/ant/lingsante-pulse-1-0` | ✓ |
 | Arcee AI Trinity Large (400B) | arcee | `models/arcee/arcee-ai-trinity-large-400b` | ✓ |
 | BTL-3 (27B) | badtheorylabs | `models/badtheorylabs/btl-3-27b` | ✓ |
 | ERNIE 5.5 Flash Base (280B) | baidu | `models/baidu/ernie-5-5-flash-base` | ✓ |
@@ -159,6 +160,9 @@
 | Gemma 4 (31B) | gemma | `models/gemma/gemma-4-31b` | ✓ |
 | Gemma 4 (E2B) | gemma | `models/gemma/gemma-4-e2b` | ✓ |
 | Gemma 4 (E4B) | gemma | `models/gemma/gemma-4-e4b` | ✓ |
+| cellgemma-e4b | gemma | `models/gemma/cellgemma-e4b` | ✓ |
+| medgemma-2-26B-A4B-it | gemma | `models/gemma/medgemma-2-26b-a4b-it` | ✓ |
+| medgemma-2-E4B-it | gemma | `models/gemma/medgemma-2-e4b-it` | ✓ |
 | GigaChat 4 (708B-A41B) | gigachat | `models/gigachat/gigachat-4-708b-a41b` | ✓ |
 | GLM-4-9B | glm | `models/glm/glm-4-9b` | ✓ |
 | GLM-4.5 | glm | `models/glm/glm-4-5` | ✓ |
@@ -241,6 +245,8 @@
 | Mixtral-8x22B v0.1 | mistral | `models/mistral/mixtral-8x22b` | ✓ |
 | Mixtral-8x7B v0.1 | mistral | `models/mistral/mixtral-8x7b` | ✓ |
 | Mixtral-8x7B-Instruct v0.1 | mistral | `models/mistral/mixtral-8x7b-instruct` | ✓ |
+| NemoChonk-Flash-422B-A24B-Preview | mistralai | `models/mistralai/nemochonk-flash-422b-a24b-preview` | — |
+| NemoChonk-Nano-95B-A7B-Preview | mistralai | `models/mistralai/nemochonk-nano-95b-a7b-preview` | — |
 | Motif 3 Beta (314B) | motif | `models/motif/motif-3-beta` | ✓ |
 | Naive-N0.5-Flash (309B) | naiveai | `models/naiveai/naive-n0-5-flash-309b` | ✓ |
 | Nanbeige 4.1 (3B) | nanbeige | `models/nanbeige/nanbeige-4-1-3b` | ✓ |
@@ -248,6 +254,7 @@
 | Nanbeige 4.3 (33B) | nanbeige | `models/nanbeige/nanbeige-4-3-33b` | ✓ |
 | Nous Research Arete (27B) | nous | `models/nous/nous-research-arete-27b` | ✓ |
 | Dory1.0 (4B) | nvidia | `models/nvidia/dory1-0-4b` | ✓ |
+| Kumo-Labs-Tabular-Language-Predictor | nvidia | `models/nvidia/kumo-labs-tabular-language-predictor` | ✓ |
 | Nemotron 3 Nano (4B) | nvidia | `models/nvidia/nemotron-3-nano-4b` | ✓ |
 | Nemotron 3 Super (120B-A12B) | nvidia | `models/nvidia/nemotron-3-super-120b-a12b` | ✓ |
 | Nemotron 3 Ultra (550B-A55B) | nvidia | `models/nvidia/nemotron-3-ultra-550b-a55b` | ✓ |
@@ -297,6 +304,12 @@
 | Hunyuan 1.8B-Instruct | tencent | `models/tencent/hunyuan-1-8b` | ✓ |
 | Hunyuan 4B-Instruct | tencent | `models/tencent/hunyuan-4b` | ✓ |
 | Hunyuan 7B-Instruct | tencent | `models/tencent/hunyuan-7b` | ✓ |
+| Hy-MT3-1.8B | tencent | `models/tencent/hy-mt3-1-8b` | ✓ |
+| Hy-MT3-30B-A3B | tencent | `models/tencent/hy-mt3-30b-a3b` | ✓ |
+| Hy-MT3-7B | tencent | `models/tencent/hy-mt3-7b` | ✓ |
+| Hy-Memory-30B-A3B | tencent | `models/tencent/hy-memory-30b-a3b` | ✓ |
+| Hy4 | tencent | `models/tencent/hy4` | ✓ |
+| Hy4-base | tencent | `models/tencent/hy4-base` | ✓ |
 | Tencent Hy3-preview (295B-A21B) | tencent | `models/tencent/tencent-hy3-preview-295b-a21b` | ✓ |
 | Tencent Hy4 (770B-A49B) | tencent | `models/tencent/tencent-hy4-770b-a49b` | ✓ |
 | Tencent Hy4-flash (220B-A12B) | tencent | `models/tencent/tencent-hy4-flash-220b-a12b` | ✓ |
@@ -313,7 +326,7 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, glm×9, ant×8, minimax×8, nvidia×8, tencent×8, gemma×6, ai2×5, xiaomi×5, cohere×4, liquid×4, meta×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, mistral×14, tencent×14, llama×13, deepseek×11, kimi×11, minicpm×11, ant×9, gemma×9, glm×9, nvidia×9, minimax×8, ai2×5, xiaomi×5, cohere×4, liquid×4, meta×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, mistralai×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
 
 ## category: tts（23）
 
