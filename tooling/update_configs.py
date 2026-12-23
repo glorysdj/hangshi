@@ -28,8 +28,7 @@ def check(entry: dict) -> str:
         return f"SKIP {entry['key']} (no upstream link)"
     d = CAT / entry.get("path", f"models/{entry['key']}")
     cfg = d / "config.json"
-    if not cfg.exists():
-        return f"MISS {entry['key']} (never fetched, see config-fetch-error.txt)"
+    first = not cfg.exists()  # 新入库模型：首次抓取建档
     candidates = [entry["config"]]
     if "hf-mirror.com" in entry["config"]:
         candidates.append(entry["config"].replace(
@@ -43,11 +42,13 @@ def check(entry: dict) -> str:
         except Exception as e:  # noqa: BLE001
             errors.append(f"{url} {e!r}")
             continue
-        local = cfg.read_bytes()
-        if hashlib.sha256(local).hexdigest() == hashlib.sha256(body).hexdigest():
-            return f"OK   {entry['key']}"
+        if not first:
+            local = cfg.read_bytes()
+            if hashlib.sha256(local).hexdigest() == hashlib.sha256(body).hexdigest():
+                return f"OK   {entry['key']}"
+        d.mkdir(parents=True, exist_ok=True)
         cfg.write_bytes(body)
-        return f"UPD  {entry['key']} <- {url}"
+        return f"{'NEW' if first else 'UPD'}  {entry['key']} <- {url}"
     return f"FAIL {entry['key']}: {' | '.join(errors)}"
 
 

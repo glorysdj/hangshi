@@ -28,7 +28,7 @@ https 页可 fetch），所以在线上页开着、本机服务起好时，点�
 
 | module | 链 |
 |--------|----|
-| charts（谱系图） | scrape_gallery → update_configs → fill_dates → fill_stats → gen_models_md → gen_web_data → fetch_perf(容错) |
+| charts（谱系图） | discover_new --apply（发现新模型：盯 30 个 org 在 HF+ModelScope 的新发布，过关的自动写进 manifest）→ scrape_gallery → update_configs → fill_dates → fill_stats → gen_models_md → gen_web_data → fetch_perf(容错) |
 | frames（推理框架图） | gen_frames_data（需 `GITHUB_TOKEN` 环境变量） |
 | agents（Agent 框架图） | gen_agent_data（需 `GITHUB_TOKEN`） |
 | ana（框架分析） | gen_frame_analysis（需 `GITHUB_TOKEN`） |
@@ -36,8 +36,8 @@ https 页可 fetch），所以在线上页开着、本机服务起好时，点�
 ## 端点
 
 - `GET /local/status` → `{status: idle|running|completed|failed, module, current, total, steps:[{script,label,state}], errors, log}`
-  （steps.state: pending|running|done|failed；steps.label 为中文步骤名（抓取画廊/补热度统计…），
-  前端按钮按步显示「更新中 N/7·中文步骤名」并推进进度条）
+  （steps.state: pending|running|done|failed；steps.label 为中文步骤名（发现新模型/抓取画廊/热度统计…），
+  前端按钮按步显示「更新中 N/8·中文步骤名」并推进进度条）
 - `POST /local/refresh {"module":"charts"}` → 启动作业；已在跑返回 `already:true`
 - 作业日志：`tooling/refresh-server/logs/refresh-*.log`
 
