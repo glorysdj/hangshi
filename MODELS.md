@@ -2,7 +2,7 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: 3d-gen（5）
+## category: 3d-gen（6）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -11,8 +11,9 @@
 | SF3D (1B) | stability | `models/stability/stable-fast-3d` | — |
 | Hunyuan3D-2 (1.1B) | tencent | `models/tencent/hunyuan3d-2` | — |
 | Hunyuan3D-2mini (0.6B) | tencent | `models/tencent/hunyuan3d-2mini` | — |
+| TripoSG (1.4B) | vast | `models/vast/triposg` | — |
 
-家族数量：microsoft×2, tencent×2, stability×1
+家族数量：microsoft×2, tencent×2, stability×1, vast×1
 
 ## category: image-edit（11）
 
@@ -32,7 +33,7 @@
 
 家族数量：blackforest×2, qwen×2, bytedance×1, fireredteam×1, hidream×1, jd×1, omnigen×1, pix2pix×1, stepfun×1
 
-## category: image-gen（28）
+## category: image-gen（30）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -49,6 +50,7 @@
 | CogView4-6B (6B) | cog | `models/cog/cogview4-6b` | ✓ |
 | GLM-Image (17B) | cog | `models/cog/glm-image` | ✓ |
 | HiDream-I1-Full (17B) | hidream | `models/hidream/hidream-i1-full` | ✓ |
+| Ideogram 4.6 dev (9.3B) | ideogram | `models/ideogram/ideogram-4-6-dev` | — |
 | Chroma1-HD (8.9B) | lodestones | `models/lodestones/chroma1-hd` | ✓ |
 | LongCat-Image (6B) | meituan | `models/meituan/longcat-image` | ✓ |
 | MiniMax-H3-Image (33.1B) | minimax | `models/minimax/minimax-h3-image` | ✓ |
@@ -57,6 +59,7 @@
 | Qwen-Image (20B) | qwen | `models/qwen/qwen-image` | ✓ |
 | Qwen-Image-2.1 (7.1B) | qwen | `models/qwen/qwen-image-2-1` | ✓ |
 | Qwen-Image-2512 (20B) | qwen | `models/qwen/qwen-image-2512` | ✓ |
+| SenseNova-U1.6 (17.5B) | sensenova | `models/sensenova/sensenova-u1-6` | ✓ |
 | SD3-Medium (2B) | stability | `models/stability/sd3-medium` | — |
 | SD3.5-Large (8B) | stability | `models/stability/sd3-5-large` | — |
 | SDXL Base 1.0 (2.6B) | stability | `models/stability/sdxl-base-1-0` | ✓ |
@@ -65,9 +68,9 @@
 | HunyuanImage-3.0-Instruct (80B-A13B) | tencent | `models/tencent/hunyuan-image-3-0` | ✓ |
 | Z-Image-Turbo (6.15B) | tongyi | `models/tongyi/z-image-turbo` | ✓ |
 
-家族数量：blackforest×6, qwen×3, stability×3, tencent×3, baidu×2, cog×2, alpha-vllm×1, baai×1, hidream×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, tongyi×1
+家族数量：blackforest×6, qwen×3, stability×3, tencent×3, baidu×2, cog×2, alpha-vllm×1, baai×1, hidream×1, ideogram×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, sensenova×1, tongyi×1
 
-## category: omni（9）
+## category: omni（11）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -75,13 +78,15 @@
 | GLM-4-Voice (9.5B) | glm | `models/glm/glm-4-voice-9b` | ✓ |
 | Kimi-Audio-7B-Instruct (9.8B) | kimi | `models/kimi/kimi-audio-7b-instruct` | ✓ |
 | Moshi (7.7B) | kyutai | `models/kyutai/moshi` | — |
+| LFM3 Audio (2B) | liquid | `models/liquid/lfm3-audio-2b` | ✓ |
+| LFM3 Omni (2.2B) | liquid | `models/liquid/lfm3-omni-2b` | ✓ |
 | MiniCPM-o 2.6 (8.7B) | minicpm | `models/minicpm/minicpm-o-2_6` | ✓ |
 | MiniCPM-o 4.5 (9.4B) | minicpm | `models/minicpm/minicpm-o-4_5` | ✓ |
 | Qwen2.5-Omni-3B (5.5B) | qwen | `models/qwen/qwen2.5-omni-3b` | ✓ |
 | Qwen2.5-Omni-7B (10.7B) | qwen | `models/qwen/qwen2.5-omni-7b` | ✓ |
 | Qwen3-Omni-30B-A3B (35.3B) | qwen | `models/qwen/qwen3-omni-30b-a3b` | ✓ |
 
-家族数量：qwen×3, minicpm×2, baichuan×1, glm×1, kimi×1, kyutai×1
+家族数量：qwen×3, liquid×2, minicpm×2, baichuan×1, glm×1, kimi×1, kyutai×1
 
 ## category: stt（14）
 
@@ -310,7 +315,7 @@
 
 家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, glm×9, ant×8, minimax×8, nvidia×8, tencent×8, gemma×6, ai2×5, xiaomi×5, cohere×4, liquid×4, meta×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, infix×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, jetbrains×1, marin×1, misc×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
 
-## category: tts（20）
+## category: tts（23）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -321,10 +326,11 @@
 | Fish Speech S2-Pro (4.56B) | fishaudio | `models/fishaudio/fish-s2-pro` | ✓ |
 | CosyVoice2-0.5B (0.5B) | funaudio | `models/funaudio/cosyvoice2-0.5b` | — |
 | Fun-CosyVoice3-0.5B (0.5B) | funaudio | `models/funaudio/fun-cosyvoice3-0.5b` | ✓ |
+| Phonon (0.04B) | gradium | `models/gradium/phonon-31m-en` | ✓ |
 | OmniVoice (0.61B) | k2fsa | `models/k2fsa/omnivoice` | ✓ |
 | Kokoro-82M (0.08B) | kokoro | `models/kokoro/kokoro-82m` | ✓ |
-| LongCat-AudioDiT2 AR (2.5B) | longcat | `models/longcat/longcat-audiodit2-ar` | ✓ |
-| LongCat-AudioDiT2 NAR (3.5B) | longcat | `models/longcat/longcat-audiodit2-nar` | ✓ |
+| LongCat-AudioDiT2 AR (2.5B) | meituan | `models/meituan/longcat-audiodit2-ar` | ✓ |
+| LongCat-AudioDiT2 NAR (3.5B) | meituan | `models/meituan/longcat-audiodit2-nar` | ✓ |
 | VibeVoice (2.7B) | microsoft | `models/microsoft/vibevoice-1.5b` | ✓ |
 | VibeVoice-Realtime (1.02B) | microsoft | `models/microsoft/vibevoice-realtime-0.5b` | ✓ |
 | MOSS-TTS (8.49B) | moss | `models/moss/moss-tts-v1.5` | ✓ |
@@ -333,11 +339,13 @@
 | VoxCPM2 (2.29B) | openbmb | `models/openbmb/voxcpm2` | ✓ |
 | Qwen3-TTS-0.6B-Base (0.91B) | qwen | `models/qwen/qwen3-tts-0.6b-base` | ✓ |
 | Qwen3-TTS-1.7B-CustomVoice (1.92B) | qwen | `models/qwen/qwen3-tts-1.7b-customvoice` | ✓ |
+| Replica-Harf (0.6B) | tokenaii | `models/tokenaii/replica-harf-eg` | ✓ |
 | Zonos-v0.1 (1.62B) | zyphra | `models/zyphra/zonos-v0.1` | ✓ |
+| Zonos3 Mini (0.9B) | zyphra | `models/zyphra/zonos3-mini` | ✓ |
 
-家族数量：fishaudio×2, funaudio×2, longcat×2, microsoft×2, openbmb×2, qwen×2, bosonai×1, chatterbox×1, f5-tts×1, k2fsa×1, kokoro×1, moss×1, narilabs×1, zyphra×1
+家族数量：fishaudio×2, funaudio×2, meituan×2, microsoft×2, openbmb×2, qwen×2, zyphra×2, bosonai×1, chatterbox×1, f5-tts×1, gradium×1, k2fsa×1, kokoro×1, moss×1, narilabs×1, tokenaii×1
 
-## category: video-gen（29）
+## category: video-gen（32）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -346,10 +354,13 @@
 | CogVideoX1.5-5B (5B) | cog | `models/cog/cogvideox1-5-5b` | ✓ |
 | AnimateDiff v1.5 (0.45B) | guoyww | `models/guoyww/animatediff-v1-5` | ✓ |
 | Open-Sora-v2 (11B) | hpcai | `models/hpcai/open-sora-v2` | — |
+| PAN 2 (29B) | ifm | `models/ifm/pan2` | ✓ |
 | LTX-2 (19B) | lightricks | `models/lightricks/ltx-2` | ✓ |
+| LTX-2.3 (21B) | lightricks | `models/lightricks/ltx-2-3` | — |
 | LTX-2.5 (19B) | lightricks | `models/lightricks/ltx-2-5` | — |
 | LTX-Video (2B) | lightricks | `models/lightricks/ltx-video` | ✓ |
 | FramePack I2V-HY (12.9B) | lllyasviel | `models/lllyasviel/framepack-i2v-hy` | ✓ |
+| LongCat-Video (13.6B) | meituan | `models/meituan/longcat-video` | ✓ |
 | MiniMax-H3 (33B) | minimax | `models/minimax/minimax-h3` | ✓ |
 | Cosmos-Predict2-14B (14B) | nvidia | `models/nvidia/cosmos-predict2-14b-v2w` | — |
 | Cosmos-Predict2-2B (2B) | nvidia | `models/nvidia/cosmos-predict2-2b-v2w` | — |
@@ -371,7 +382,7 @@
 | Wan2.2-T2V (28.6B-A14B) | wan | `models/wan/wan2-2-t2v-a14b` | ✓ |
 | Wan2.2-TI2V-5B (5B) | wan | `models/wan/wan2-2-ti2v-5b` | ✓ |
 
-家族数量：wan×10, nvidia×4, cog×3, lightricks×3, tencent×2, guoyww×1, hpcai×1, lllyasviel×1, minimax×1, rhymes×1, stability×1, stepfun×1
+家族数量：wan×10, lightricks×4, nvidia×4, cog×3, tencent×2, guoyww×1, hpcai×1, ifm×1, lllyasviel×1, meituan×1, minimax×1, rhymes×1, stability×1, stepfun×1
 
 ## category: video-upscale（3）
 
