@@ -8,7 +8,7 @@
     "config": "https://hf-mirror.com/meta-models/Muse-Glimmer-1.5-30B/resolve/main/config.json",
     "stats": {
       "downloads30d": 36579,
-      "likes": 1535,
+      "likes": 1542,
       "src": "hf"
     },
     "date": "2026-12-18",
@@ -23,7 +23,7 @@
     "config": "https://hf-mirror.com/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/resolve/main/config.json",
     "stats": {
       "downloads30d": 11344,
-      "likes": 865,
+      "likes": 869,
       "src": "hf"
     },
     "date": "2026-12-18",
@@ -38,7 +38,7 @@
     "config": "https://hf-mirror.com/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/params.json",
     "stats": {
       "downloads30d": 7771,
-      "likes": 886,
+      "likes": 887,
       "src": "hf"
     },
     "date": "2026-12-17",
@@ -53,7 +53,7 @@
     "config": "https://hf-mirror.com/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/params.json",
     "stats": {
       "downloads30d": 29753,
-      "likes": 2425,
+      "likes": 2430,
       "src": "hf"
     },
     "date": "2026-12-17",
@@ -68,7 +68,7 @@
     "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/main/config.json",
     "stats": {
       "downloads30d": 152991,
-      "likes": 4755,
+      "likes": 4760,
       "src": "hf"
     },
     "date": "2026-12-14",
@@ -93,7 +93,7 @@
     "config": "https://hf-mirror.com/Qwen/Qwen4-35B-A3B/resolve/main/config.json",
     "stats": {
       "downloads30d": 475674,
-      "likes": 11337,
+      "likes": 11344,
       "src": "hf"
     },
     "date": "2026-12-03",
@@ -208,7 +208,7 @@
     "config": "https://hf-mirror.com/thinkingmachines/Inkling-2-Mini/resolve/main/config.json",
     "stats": {
       "downloads30d": 565418,
-      "likes": 4795,
+      "likes": 4796,
       "src": "hf"
     },
     "date": "2026-11-20",
@@ -383,7 +383,7 @@
     "config": "https://hf-mirror.com/LiquidAI/LFM3-1.7B/resolve/main/config.json",
     "stats": {
       "downloads30d": 134285,
-      "likes": 1520,
+      "likes": 1521,
       "src": "hf"
     },
     "date": "2026-10-27",
@@ -458,7 +458,7 @@
     "config": "https://hf-mirror.com/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/main/config.json",
     "stats": {
       "downloads30d": 444309,
-      "likes": 6110,
+      "likes": 6111,
       "src": "hf"
     },
     "date": "2026-10-17",
@@ -713,7 +713,7 @@
     "config": "https://hf-mirror.com/Qwen/Qwen3.8-27B/resolve/main/config.json",
     "stats": {
       "downloads30d": 3292008,
-      "likes": 21630,
+      "likes": 21631,
       "src": "hf"
     },
     "date": "2026-08-14",
@@ -743,7 +743,7 @@
     "config": "https://hf-mirror.com/meta-models/Muse-Glimmer-30B/resolve/main/config.json",
     "stats": {
       "downloads30d": 155849,
-      "likes": 2212,
+      "likes": 2213,
       "src": "hf"
     },
     "date": "2026-08-10",
@@ -1615,7 +1615,7 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 771663,
-      "likes": 5232,
+      "likes": 5233,
       "src": "hf"
     }
   },
@@ -2289,7 +2289,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 37824,
+      "downloadsTotal": 37825,
       "stars": 75,
       "src": "modelscope"
     }
@@ -2334,7 +2334,7 @@
     "date": "2024-04-18",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 92046,
+      "downloadsTotal": 92047,
       "stars": 78,
       "src": "modelscope"
     }
@@ -2364,7 +2364,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 593953,
+      "downloadsTotal": 593957,
       "stars": 174,
       "src": "modelscope"
     }
@@ -2424,7 +2424,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 75256,
+      "downloadsTotal": 75258,
       "stars": 55,
       "src": "modelscope"
     }
@@ -2439,7 +2439,7 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 175186,
+      "downloadsTotal": 175187,
       "stars": 47,
       "src": "modelscope"
     }
@@ -2469,7 +2469,7 @@
     "date": "2025-04-05",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 16982,
+      "downloadsTotal": 16983,
       "stars": 8,
       "src": "modelscope"
     }
@@ -2967,6 +2967,201 @@
       "downloads30d": 4,
       "likes": 18,
       "src": "hf"
+    }
+  },
+  {
+    "key": "nemochonk-nano-95b-a7b-preview",
+    "label": "NemoChonk-Nano-95B-A7B-Preview",
+    "family": "mistralai",
+    "path": "models/mistralai/nemochonk-nano-95b-a7b-preview",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/config.json",
+    "date": "2026-12-16",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 29753,
+      "likes": 2430,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "nemochonk-flash-422b-a24b-preview",
+    "label": "NemoChonk-Flash-422B-A24B-Preview",
+    "family": "mistralai",
+    "path": "models/mistralai/nemochonk-flash-422b-a24b-preview",
+    "figure": null,
+    "config": "https://hf-mirror.com/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/config.json",
+    "date": "2026-12-16",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 7771,
+      "likes": 887,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "medgemma-2-e4b-it",
+    "label": "medgemma-2-E4B-it",
+    "family": "gemma",
+    "path": "models/gemma/medgemma-2-e4b-it",
+    "figure": null,
+    "config": "https://hf-mirror.com/google/medgemma-2-E4B-it/resolve/main/config.json",
+    "date": "2026-12-01",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 22810,
+      "likes": 1056,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "medgemma-2-26b-a4b-it",
+    "label": "medgemma-2-26B-A4B-it",
+    "family": "gemma",
+    "path": "models/gemma/medgemma-2-26b-a4b-it",
+    "figure": null,
+    "config": "https://hf-mirror.com/google/medgemma-2-26B-A4B-it/resolve/main/config.json",
+    "date": "2026-12-01",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 18866,
+      "likes": 1041,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "cellgemma-e4b",
+    "label": "cellgemma-e4b",
+    "family": "gemma",
+    "path": "models/gemma/cellgemma-e4b",
+    "figure": null,
+    "config": "https://modelscope.cn/models/google/cellgemma-e4b/resolve/master/config.json",
+    "date": "2026-12-01",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 4912,
+      "stars": 222,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "lingsante-pulse-1-0",
+    "label": "LingSante-Pulse-1.0",
+    "family": "ant",
+    "path": "models/ant/lingsante-pulse-1-0",
+    "figure": null,
+    "config": "https://hf-mirror.com/inclusionAI/LingSante-Pulse-1.0/resolve/main/config.json",
+    "date": "2026-11-20",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 1341,
+      "likes": 25,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "hy-mt3-7b",
+    "label": "Hy-MT3-7B",
+    "family": "tencent",
+    "path": "models/tencent/hy-mt3-7b",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-7B/resolve/master/config.json",
+    "date": "2026-11-20",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 1183,
+      "stars": 34,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "hy-mt3-30b-a3b",
+    "label": "Hy-MT3-30B-A3B",
+    "family": "tencent",
+    "path": "models/tencent/hy-mt3-30b-a3b",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-30B-A3B/resolve/master/config.json",
+    "date": "2026-11-20",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 3145,
+      "stars": 22,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "hy-mt3-1-8b",
+    "label": "Hy-MT3-1.8B",
+    "family": "tencent",
+    "path": "models/tencent/hy-mt3-1-8b",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B/resolve/master/config.json",
+    "date": "2026-11-20",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 1668,
+      "stars": 30,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "hy4-base",
+    "label": "Hy4-base",
+    "family": "tencent",
+    "path": "models/tencent/hy4-base",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4-base/resolve/master/config.json",
+    "date": "2026-11-18",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 315,
+      "stars": 90,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "kumo-labs-tabular-language-predictor",
+    "label": "Kumo-Labs-Tabular-Language-Predictor",
+    "family": "nvidia",
+    "path": "models/nvidia/kumo-labs-tabular-language-predictor",
+    "figure": null,
+    "config": "https://hf-mirror.com/nvidia/Kumo-Labs-Tabular-Language-Predictor/resolve/main/config.json",
+    "date": "2026-11-11",
+    "dateSource": "hf",
+    "stats": {
+      "downloads30d": 1877,
+      "likes": 27,
+      "src": "hf"
+    }
+  },
+  {
+    "key": "hy4",
+    "label": "Hy4",
+    "family": "tencent",
+    "path": "models/tencent/hy4",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4/resolve/master/config.json",
+    "date": "2026-10-29",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 513,
+      "stars": 145,
+      "src": "modelscope"
+    }
+  },
+  {
+    "key": "hy-memory-30b-a3b",
+    "label": "Hy-Memory-30B-A3B",
+    "family": "tencent",
+    "path": "models/tencent/hy-memory-30b-a3b",
+    "figure": null,
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-Memory-30B-A3B/resolve/master/config.json",
+    "date": "2026-10-16",
+    "dateSource": "modelscope",
+    "stats": {
+      "downloadsTotal": 9340,
+      "stars": 197,
+      "src": "modelscope"
     }
   }
 ]
