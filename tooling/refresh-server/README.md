@@ -6,20 +6,23 @@ Pages 上的 ⚡ 按钮走 Cloudflare Worker→GitHub Actions（见 ../refresh-w
 ## 启动 / 停止
 
 ```sh
-# 启动（默认 127.0.0.1:8090，静态托管 web/ + 刷新端点）
+# 启动（默认 127.0.0.1:8021，静态托管 web/ + 刷新端点）
 python3 tooling/refresh-server/server.py
 
 # 后台启动示例
 mkdir -p tooling/refresh-server/logs
-nohup python3 tooling/refresh-server/server.py --port 8090 \
+nohup python3 tooling/refresh-server/server.py \
   >> tooling/refresh-server/logs/server.log 2>&1 &
 
 # 停止：kill 对应 pid（或 pkill -f refresh-server/server.py）
 ```
 
-浏览器打开 <http://127.0.0.1:8090/> ——页面探测到 `/local/status` 后自动进入本地模式，
-各 tab 的「⚡ 拉取新数据」直接触发本机脚本，跑完只刷新本模块。
-线上 Pages 探测不到该端点，自动回退 Worker 方案，两边零配置。
+浏览器打开 <http://127.0.0.1:8021/> ——页面探测到 `/local/status` 后自动进入本地模式，
+各 tab 的「更新」直接触发本机脚本，跑完只刷新本模块。
+**Pages 页面也自动连本机**：前端按 同源 → `127.0.0.1/localhost` 的 `8090`、`8021` 顺序探测
+（服务端对 `/local/*` 开 CORS + Private-Network 预检放行；浏览器视 127.0.0.1 为可信源，
+https 页可 fetch），所以在线上页开着、本机服务起好时，点「更新」同样走本机链。
+全都探测不到（本机没起服务）才回退 Worker 方案，两边零配置。
 
 ## 模块 → 脚本链（与 update-models.yml 对齐）
 
