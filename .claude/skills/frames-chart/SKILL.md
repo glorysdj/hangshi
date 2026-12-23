@@ -5,14 +5,14 @@ description: 行什「推理框架图」tab（Tab 3，开源推理框架 GitHub 
 
 # 行什 · 推理框架图（frames-chart）
 
-Tab 3 = GitHub stars × 时间折线，拆三张 SVG（**≥10k ⭐ 每 20k 一档 / 2k–10k ⭐ 每 1k 一档 / <2k ⭐ 每 500 一档**——<2k 单独一张是 glorysdj 2026-12-15 全景扫描后定的；一档基础高 `HB=58`；`yscale()` 里按可见系列数自动拉高 `stepH=max(HB,(n×17+12)/档数)`——线尾标注避让是 17px/条，系列一多（66 仓全景时小图 54 条）58/档装不下，必须保证净高 ≥ n×17。**<1k ⭐ 小仓上小图有门槛**（glorysdj 2026-12-15）：只画「与 Intel/Arc 有关」(`INTEL_ARC` 人工集合) 或「近30天涨星≥100」(`FAST30`，`g30()` 从 history 算) 的；≥1k 照旧全画、手动系列照画；被挡的小仓不上图例、只留在表格。294 仓全景下小图 51 条线（挡掉 187 条）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**宽度动态：`segT=segQ=max(200,(hangshiAvail()−L−R)/7)`，与谱系图同一公式**（Tab 3 `L=50, R=270`，Tab 1 `L=170, R=30`，两边 L+R 不同但保底总宽同 1720 → 六图永远同宽，见已知坑 6），图例点击过滤、线尾直接标注（`R=270` = 右侧纵坐标刻度列 ~40 + "名字+当前 ⭐"列，标注 x 钉死在 `L+spanX+56`——曲线收在"今天"不在右缘，跟端点走会撞刻度列）、表格视图带四栏元数据。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
+Tab 3 = GitHub stars × 时间折线，拆三张 SVG（**≥10k ⭐ 每 20k 一档 / 2k–10k ⭐ 每 1k 一档 / <2k ⭐ 每 500 一档**——<2k 单独一张是 glorysdj 2026-12-15 全景扫描后定的；一档基础高 `HB=58`；`yscale()` 里按可见系列数自动拉高 `stepH=max(HB,(n×17+12)/档数)`——线尾标注避让是 17px/条，系列一多（66 仓全景时小图 54 条）58/档装不下，必须保证净高 ≥ n×17。**<1k ⭐ 小仓上小图有门槛**（glorysdj 2026-12-15）：只画「与 Intel/Arc 有关」(`INTEL_ARC` 人工集合) 或「近30天涨星≥100」(`FAST30`，`g30()` 从 history 算) 的；≥1k 照旧全画、手动系列照画；被挡的小仓不上图例、只留在表格。294 仓全景下小图 51 条线（挡掉 187 条）。x 轴与谱系图共用坐标结构（2023–25 按年、2026 按季度），**宽度动态：`segT=segQ=max(200,(hangshiAvail()−L−R)/7)`，与谱系图同一公式**（Tab 3 `L=50, R=270`，Tab 1 `L=170, R=30`，两边 L+R 不同但保底总宽同 1720 → 六图永远同宽，见已知坑 6），图例点击过滤、线尾直接标注（`R=270` = 右侧纵坐标刻度列 ~40 + "名字+当前 ⭐"列，标注 x 钉死在 `L+spanX+56`——曲线收在"今天"不在右缘，跟端点走会撞刻度列）、表格视图带四栏元数据。**第四张总览气泡图 `chart-frames-ov`**（glorysdj 2026-12-23 要求"类似谱系图"）：纵轴 = frames_meta 的 kind 带（类别中文标签，带内每仓一行按名称，未分类/手动系列垫底），x = 创建日（复用同一 setSeg/L=50/R=270 几何 → 七图同宽），圆半径 = `4+11×(log10(stars+10)−1)/4`（**对数缩放**——glorysdj "点都太小了"：√/正比在 1→100k+ 跨度下小仓只剩 2px，不许退回纯比例），hover 复用 `#ftip`：简介=desc→退 meta 核心设计首句→?，内嵌 sparkline 画 history。`drawOv()` 挂在 `drawAll()` 尾部、`setHl` 带 `ovHl(i)`、init 换空 svg 列表含它、监听用 `svg.__ovWire` 只挂一次。页面代码：`web/index.html` Tab 3 IIFE（`~line 2164`）。
 
 ## 数据管线
 
 ```
 tooling/gen_frames_data.py（REPOS 名单 + gh api + star-history + Wayback）
         ▼
-web/data/frames.json      {generated, by, source, repos:[{repo,short,url,stars,created,history:[[date,stars],…]·}]}
+web/data/frames.json      {generated, by, source, repos:[{repo,short,url,stars,created,desc,history:[[date,stars],…]·}]}  ← desc=GitHub description（2026-12-23 加，总览图 hover 简介用）
 web/data/frames_meta.json {generated, source, meta:[{repo,short,kind,hardware[],origin,models[],core_design,evidence}]}  ← 人工采集
         ▼ 每日 CI update-models.yml（continue-on-error，auto commit）；pages.yml 部署 web/
 ```
