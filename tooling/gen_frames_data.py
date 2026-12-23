@@ -333,7 +333,7 @@ def repo_meta(repo):
     r = subprocess.run([GH, "api", f"repos/{repo}"],
                        capture_output=True, text=True, check=True)
     m = json.loads(r.stdout)
-    return m["html_url"], int(m["stargazers_count"]), m["created_at"][:10]
+    return m["html_url"], int(m["stargazers_count"]), m["created_at"][:10], (m.get("description") or "")
 
 
 def get_svg(repo, retries=4):
@@ -627,11 +627,11 @@ def main():
         c = cache.get(r)
         if c and c.get("history") and c["history"][-1][0] == today:
             repos.append({"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
-                          "created": c["created"], "history": c["history"]})
+                          "created": c["created"], "history": c["history"], "desc": c.get("desc", "")})
             print(f'{r}: cached {len(c["history"])} pts, {c["stars"]:,} stars')
             continue
         try:
-            url, stars, created = repo_meta(r)
+            url, stars, created, desc = repo_meta(r)
             wb = None if os.environ.get("WAYBACK", "1") == "0" else wayback_points(r)
             if wb:
                 print(f"  wayback: {len(wb)} exact snapshot pts")
@@ -642,7 +642,7 @@ def main():
             print(f"  SKIP {r}: {e}", file=sys.stderr)
             continue
         repos.append({"repo": r, "short": short, "url": url, "stars": stars,
-                      "created": created, "history": hist})
+                      "created": created, "history": hist, "desc": desc})
         print(f'{r}: {len(hist)} pts, {stars:,} stars, created {created}')
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
