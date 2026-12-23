@@ -4274,11 +4274,11 @@ window.__initAna();
           }
           if(st.status==='failed'){ set('✗ 后台更新失败，见服务日志',0);
             setTimeout(()=>{ btn.textContent='更新'; if(bar) bar.style.width='0'; },4000); return; }
-          // 链路进度：完成步数/总步数 + 当前脚本名，链条占条的前半段（重绘占后一半）
+          // 链路进度：完成步数/总步数 + 当前步骤中文名，链条占条的前半段（重绘占后一半）
           const steps = st.steps||[], tot = st.total||steps.length||1;
           const doneN = steps.filter(s=>s.state==='done').length;
           const cur = steps.find(s=>s.state==='running') || steps.find(s=>s.state==='pending');
-          set(`更新中 ${doneN}/${tot}·${cur?cur.script:'收尾'}（${mins.toFixed(1)}m）`, .05+doneN/tot*.4);
+          set(`更新中 ${doneN}/${tot}·${cur?(cur.label||cur.script):'收尾'}（${mins.toFixed(1)}m）`, .05+doneN/tot*.4);
         }
         set('✗ 等了 30 分钟没等到，看服务日志',0);
       } finally { flOn[key]=false; btn.disabled=false; }

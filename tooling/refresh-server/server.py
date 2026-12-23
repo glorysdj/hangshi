@@ -35,20 +35,20 @@ WEB = ROOT / "web"
 LOGDIR = HERE / "logs"
 STEP_TIMEOUT = 1800  # 单步上限 30 分钟
 
-# module -> [ [script, optional?] ... ]，与 workflow 步骤对齐
+# module -> [ [script, optional?, 中文步骤名] ... ]，与 workflow 步骤对齐
 CHAINS = {
     "charts": [
-        ["tooling/scrape_gallery.py", False],
-        ["tooling/update_configs.py", False],
-        ["tooling/fill_dates.py", False],
-        ["tooling/fill_stats.py", False],
-        ["tooling/gen_models_md.py", False],
-        ["tooling/gen_web_data.py", False],
-        ["tooling/fetch_perf.py", True],
+        ["tooling/scrape_gallery.py", False, "抓取画廊"],
+        ["tooling/update_configs.py", False, "更新上游配置"],
+        ["tooling/fill_dates.py",     False, "补发布日期"],
+        ["tooling/fill_stats.py",     False, "补热度统计"],
+        ["tooling/gen_models_md.py",  False, "重建清单"],
+        ["tooling/gen_web_data.py",   False, "重建前端数据"],
+        ["tooling/fetch_perf.py",     True,  "拉性能分"],
     ],
-    "frames": [["tooling/gen_frames_data.py", False]],
-    "agents": [["tooling/gen_agent_data.py", False]],
-    "ana":    [["tooling/gen_frame_analysis.py", False]],
+    "frames": [["tooling/gen_frames_data.py",     False, "刷新框架星史"]],
+    "agents": [["tooling/gen_agent_data.py",      False, "刷新Agent星史"]],
+    "ana":    [["tooling/gen_frame_analysis.py",  False, "刷新框架分析"]],
 }
 
 LOCK = threading.Lock()
@@ -67,7 +67,8 @@ def run_job(module):
     job = {
         "status": "running", "module": module, "started_at": now(), "finished_at": None,
         "current": 0, "total": len(chain), "log": str(log), "errors": [],
-        "steps": [{"script": pathlib.Path(s).stem, "state": "pending"} for s, _ in chain],
+        "steps": [{"script": pathlib.Path(s).stem, "label": label, "state": "pending"}
+                  for s, _, label in chain],
     }
     with LOCK:
         JOB = job
@@ -75,7 +76,7 @@ def run_job(module):
         lf.write(f"# refresh job module={module} started={job['started_at']}\n")
         lf.flush()
         failed = False
-        for i, (script, optional) in enumerate(chain):
+        for i, (script, optional, _label) in enumerate(chain):
             job["current"] = i
             job["steps"][i]["state"] = "running"
             lf.write(f"\n$ python3 -I {script}\n")
