@@ -40,8 +40,8 @@ CHAINS = {
     "charts": [
         ["tooling/scrape_gallery.py", False, "抓取画廊"],
         ["tooling/update_configs.py", False, "更新上游配置"],
-        ["tooling/fill_dates.py",     False, "补发布日期"],
-        ["tooling/fill_stats.py",     False, "补热度统计"],
+        ["tooling/fill_dates.py",     False, "发布日期"],
+        ["tooling/fill_stats.py",     False, "热度统计"],
         ["tooling/gen_models_md.py",  False, "重建清单"],
         ["tooling/gen_web_data.py",   False, "重建前端数据"],
         ["tooling/fetch_perf.py",     True,  "拉性能分"],
