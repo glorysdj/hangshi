@@ -126,6 +126,8 @@ def main() -> None:
             if o:
                 e["family"] = o["family"]
                 e["path"] = o["path"]
+                if "stats" in o:
+                    e["stats"] = o["stats"]  # 保住旧热度统计，fill_stats 429 时不丢历史
         gallery_keys = {e["key"] for e in entries}
         entries += [e for e in old if e["key"] not in gallery_keys]
     mfp.write_text(json.dumps(entries, indent=2, ensure_ascii=False))
