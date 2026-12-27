@@ -3068,21 +3068,6 @@
     }
   },
   {
-    "key": "lingsante-pulse-1-0",
-    "label": "LingSante-Pulse-1.0",
-    "family": "ant",
-    "path": "models/ant/lingsante-pulse-1-0",
-    "figure": null,
-    "config": "https://hf-mirror.com/inclusionAI/LingSante-Pulse-1.0/resolve/main/config.json",
-    "date": "2026-11-20",
-    "dateSource": "hf",
-    "stats": {
-      "downloads30d": 1341,
-      "likes": 25,
-      "src": "hf"
-    }
-  },
-  {
     "key": "hy-mt3-7b",
     "label": "Hy-MT3-7B",
     "family": "tencent",
@@ -3186,16 +3171,6 @@
       "stars": 226,
       "src": "modelscope"
     }
-  },
-  {
-    "key": "lingsante-pulse-refineicl-2",
-    "label": "LingSante-Pulse-RefineICL-2",
-    "family": "ant",
-    "path": "models/ant/lingsante-pulse-refineicl-2",
-    "figure": null,
-    "config": "https://hf-mirror.com/inclusionAI/LingSante-Pulse-RefineICL-2/resolve/main/config.json",
-    "date": "2026-12-22",
-    "dateSource": "hf"
   },
   {
     "key": "agent-venus-35ba3b",
