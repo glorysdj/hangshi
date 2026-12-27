@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>行什 hangshi · 谱系图</title>
+<link rel="stylesheet" href="css/site.css">
+<script>
+// 「更新」按钮线上回退用的后台中转（Cloudflare Worker），部署步骤见 tooling/refresh-worker/README.md。
+// 本机同源起 tooling/refresh-server/server.py 时自动走本机模式，无需这两项。
+// 两项留空且无本机服务时，「更新」按钮只显示「后台未配置」，页面其余功能不受影响。
+window.__RF_BACKEND = window.__RF_BACKEND || '';   // 例：'https://hangshi-refresh.<子域>.workers.dev'
+window.__RF_KEY = window.__RF_KEY || '';           // 与 Worker Secret SHARED_KEY 一致（前端明文，只防乱枪扫描）
+</script>
+</head>
+<body class="viz-root">
+<h1><a class="backhome" href="index.html" title="返回行什主页">← 主页</a><img class="sitelogo" src="logo.png" alt="行什">
+  <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
+  <span class="tagline">开源模型架构谱系 · text-generation / omni-gen</span></h1>
+<div class="sub" id="meta"></div>
+<div class="tabs">
+  <a class="on" href="lineage.html">谱系图</a><a href="forward.html">模型图</a><a href="frames.html">推理框架图</a><a href="agents.html">Agent 框架图</a><a href="analysis.html">框架分析</a>
+</div>
+<div class="genline" id="genline"></div>
+<div class="rf-line"><button class="mod-rf" id="fl-charts" title="后台重新生成数据（脚本链约 2–15 分钟），完成后自动重绘本模块">更新</button><span class="rf-prog"><i></i></span></div>
+<div class="legend">
+  <span><span class="mark dot"></span>模型（MoE 以名字 -A激活参数 区分）</span>
+  <span><span class="mark dot" style="outline:1.3px dashed var(--text-secondary);outline-offset:1.5px"></span>config 缺失（家族色不变 · 虚线描边）</span>
+  <span id="shape-legend" style="display:none">形状（点选显隐） · </span>
+  <span>颜色 = 家族品牌色（取自官方 logo）</span>
+  <span><span class="mark dot" style="width:15px;height:15px;box-shadow:0 0 0 2px var(--surface-1),0 0 0 3.5px var(--text-secondary)"></span><span id="hl-legend">高亮 = 每家族最新几款（2026+）</span></span>
+  <span class="modes" id="catbtns">
+    <button id="c-text" class="on">文本生成</button><button id="c-omni">Omni 生成</button>
+  </span>
+  <span class="modes">
+    <button id="m-date" class="on">按发布时间</button><button id="m-pop">按热度</button>
+  </span>
+</div>
+<h2 class="cap t-time">时间谱 · 横轴 = 发布时间（2023–2025 按年，2026 按季度）· 图示面积 ∝ 总参数量 · 色系 = 家族品牌色（四图一致）</h2>
+<div id="chartwrap2"><svg id="chart-time"></svg></div>
+<h2 class="cap t-size" id="cap-size">尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 家族品牌色（四图一致）</h2>
+<div id="chartwrap"><svg id="chart"></svg></div>
+<h2 class="cap t-score" id="cap-score">性能谱 · 纵轴 = llm-stats 综合 Elo（general 类别，mu ± 95% CI）· 横轴 = 发布时间 · 图示面积 ∝ 总参数量 · 色系 = 暖金琥珀（家族色映射入窗）</h2>
+<div id="chartwrap3"><svg id="chart-score"></svg></div>
+<h2 class="cap t-aa" id="cap-aa">AA 性能谱 · 加载中…</h2>
+<div id="chartwrap4"><svg id="chart-aa"></svg></div>
+<div id="tip"></div>
+<details><summary>表格视图（全部模型）</summary><div id="table"></div></details>
+<div id="refresh-toast">🆕 有新数据上线 —— 点击更新</div>
+<script src="js/lineage.js"></script>
+<script src="js/refresh.js"></script>
+</body>
+</html>
