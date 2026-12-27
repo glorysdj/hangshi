@@ -45,6 +45,11 @@ SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eag
                   r'|lingsante'
                   # Hy-MT：腾讯混元翻译特化系列（glorysdj 2026-12-27：翻译系列不收）
                   r'|hy-mt'
+                  # 非主流模型线大扫除（glorysdj 2026-12-27："非主流text-gen模型线都不收到text-gen里"）：
+                  # 医疗/生物 medgemma/cellgemma；表格/光流/记忆/agent 特化 kumo/foundationflow/hy-memory/agent-venus/dr-tulu/dory；
+                  # 实验·玩梗·微调衍生 intellect/ember/nemochonk/btl-/caveling/sage-ncp
+                  r'|medgemma|cellgemma|kumo-|foundationflow|hy-memory|agent-venus|dr-tulu|[-.]dory'
+                  r'|intellect-\d|ember-1|nemochonk|btl-|caveling|sage-ncp'
                   r'|(?:^|[-\d_])vl(?:[-\d_]|$)', re.I)
 MULTIMODAL_SKIP = re.compile(r'^minicpm-(v|o)|^glm-4\.[15]v|vision|image', re.I)
 
