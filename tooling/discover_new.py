@@ -43,6 +43,8 @@ SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eag
                   # LingSante：蚂蚁医疗特化系列（3.1-flash/air-VL 医疗 LLM、Pulse 是 ECG 编码器），
                   # 医疗特化的一律不收（glorysdj 2026-12-27）
                   r'|lingsante'
+                  # Hy-MT：腾讯混元翻译特化系列（glorysdj 2026-12-27：翻译系列不收）
+                  r'|hy-mt'
                   r'|(?:^|[-\d_])vl(?:[-\d_]|$)', re.I)
 MULTIMODAL_SKIP = re.compile(r'^minicpm-(v|o)|^glm-4\.[15]v|vision|image', re.I)
 

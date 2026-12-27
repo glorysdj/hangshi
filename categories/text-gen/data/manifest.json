@@ -3038,51 +3038,6 @@
     }
   },
   {
-    "key": "hy-mt3-7b",
-    "label": "Hy-MT3-7B",
-    "family": "tencent",
-    "path": "models/tencent/hy-mt3-7b",
-    "figure": null,
-    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-7B/resolve/master/config.json",
-    "date": "2026-11-20",
-    "dateSource": "modelscope",
-    "stats": {
-      "downloadsTotal": 1246,
-      "stars": 38,
-      "src": "modelscope"
-    }
-  },
-  {
-    "key": "hy-mt3-30b-a3b",
-    "label": "Hy-MT3-30B-A3B",
-    "family": "tencent",
-    "path": "models/tencent/hy-mt3-30b-a3b",
-    "figure": null,
-    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-30B-A3B/resolve/master/config.json",
-    "date": "2026-11-20",
-    "dateSource": "modelscope",
-    "stats": {
-      "downloadsTotal": 3165,
-      "stars": 24,
-      "src": "modelscope"
-    }
-  },
-  {
-    "key": "hy-mt3-1-8b",
-    "label": "Hy-MT3-1.8B",
-    "family": "tencent",
-    "path": "models/tencent/hy-mt3-1-8b",
-    "figure": null,
-    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT3-1.8B/resolve/master/config.json",
-    "date": "2026-11-20",
-    "dateSource": "modelscope",
-    "stats": {
-      "downloadsTotal": 1834,
-      "stars": 32,
-      "src": "modelscope"
-    }
-  },
-  {
     "key": "hy4-base",
     "label": "Hy4-base",
     "family": "tencent",
