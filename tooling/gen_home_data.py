@@ -11,7 +11,8 @@ that is what made the full load ~2.8MB). One entry per repo/model:
   hot   热度（model=HF likes，frame/agent=GitHub stars）
   desc  简介（截断 120 字符，可空）
   url   可跳转链接（frame/agent=GitHub；model=站内模块页）
-  仅 model：size 参数量 B（totalB，可空）、family/fam 家族 slug/显示名、
+  仅 model：size 参数量 B（totalB，可空）、act MoE 活跃参数 B（activeB，可空）、
+  family/fam 家族 slug/显示名、
   color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）、
   cfg 有 config.json（谱系图时间谱同款：缺 config 的圈用虚线描边）
 
@@ -65,6 +66,7 @@ def main() -> None:
             "desc": None,
             "url": None,
             "size": m.get("totalB"),
+            "act": m.get("activeB"),
             "family": fam,
             "fam": m.get("familyName") or fam,
             "color": fam_color(brands, fam),

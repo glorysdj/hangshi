@@ -118,7 +118,14 @@
     const t0=new Date(now); t0.setMonth(t0.getMonth()-3);   // 主页固定只看近 3 个月（glorysdj 2026-12-27）
     const t1=+now+864e5*3;
     // 模型带数据：照搬谱系图时间谱——只显示钉选家族（TOP_TXT），Other 带模型不出（glorysdj 2026-12-27）
-    const shortN=e=>(e.name||'').replace(/\s*\([^)]*\)\s*$/,'')||e.name;           // 去 "(235B-A22B)" 尺寸尾
+    // 模型名带参数量（glorysdj 2026-12-27）：名字已含 "(560B-A25B)" 类尾缀就原样保留，否则按 size/act 补 "(NB-AxB)"
+    const numB=v=>v>=1000?(+(v/1000).toFixed(2))+'T':(+(v.toFixed(2)))+'B';
+    const shortN=e=>{
+      const raw=(e.name||'').trim();
+      if(/\(\s*[\d.]+\s*[TB]/i.test(raw)||/\d(\.\d+)?B/i.test(raw)) return raw;
+      if(!e.size) return raw;
+      return raw+` (${numB(e.size)}${e.act?'-A'+numB(e.act):''})`;
+    };
     const models=HOME.items.filter(e=>e.t==='model'&&e.band==='text-gen'
       &&TOP_TXT.has(e.family)&&+new Date(e.date)>=t0);
     const famLatest={};
