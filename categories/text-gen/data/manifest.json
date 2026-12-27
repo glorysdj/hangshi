@@ -675,21 +675,6 @@
     "dateSource": "gallery"
   },
   {
-    "key": "vibethinker-3b",
-    "label": "VibeThinker-3B (3B)",
-    "family": "weibo",
-    "path": "models/weibo/vibethinker-3b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/vibethinker-3b.webp",
-    "config": "https://huggingface.co/WeiboAI/VibeThinker-3B/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 2708,
-      "likes": 857,
-      "src": "hf"
-    },
-    "date": "2026-06-15",
-    "dateSource": "gallery"
-  },
-  {
     "key": "kimi-k2-7-code",
     "label": "Kimi K2.7 Code (1T)",
     "family": "kimi",
@@ -2781,21 +2766,6 @@
     "stats": {
       "downloads30d": 9437,
       "likes": 419,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "flung-8b",
-    "label": "FLUNG (9B)",
-    "figure": null,
-    "config": "https://hf-mirror.com/black-forest-labs/flung-8b/resolve/main/config.json",
-    "family": "blackforest",
-    "path": "models/blackforest/flung-8b",
-    "date": "2026-12-04",
-    "dateSource": "hf-created",
-    "stats": {
-      "downloads30d": 9178,
-      "likes": 630,
       "src": "hf"
     }
   },

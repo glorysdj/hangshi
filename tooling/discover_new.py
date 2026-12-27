@@ -50,6 +50,8 @@ SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eag
                   # 实验·玩梗·微调衍生 intellect/ember/nemochonk/btl-/caveling/sage-ncp
                   r'|medgemma|cellgemma|kumo-|foundationflow|hy-memory|agent-venus|dr-tulu|[-.]dory'
                   r'|intellect-\d|ember-1|nemochonk|btl-|caveling|sage-ncp'
+                  # 边界两条主人拍板也摘：flung（BFL 实验线）、vibethinker（Qwen2 微调衍生）；diffusion-gemma 保留（2026-12-27）
+                  r'|flung|vibethinker'
                   r'|(?:^|[-\d_])vl(?:[-\d_]|$)', re.I)
 MULTIMODAL_SKIP = re.compile(r'^minicpm-(v|o)|^glm-4\.[15]v|vision|image', re.I)
 
