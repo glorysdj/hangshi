@@ -1703,36 +1703,6 @@
     }
   },
   {
-    "key": "lingsante-3-1-flash",
-    "label": "LingSante 3.1 Flash (560B-A25B)",
-    "family": "ant",
-    "path": "models/ant/lingsante-3-1-flash",
-    "figure": null,
-    "config": "https://hf-mirror.com/inclusionAI/LingSante-3.1-flash/resolve/main/config.json",
-    "date": "2026-11-19",
-    "dateSource": "hf",
-    "stats": {
-      "downloads30d": 6510,
-      "likes": 232,
-      "src": "hf"
-    }
-  },
-  {
-    "key": "lingsante-3-1-air-vl",
-    "label": "LingSante 3.1 Air VL (124B-A5.5B)",
-    "family": "ant",
-    "path": "models/ant/lingsante-3-1-air-vl",
-    "figure": null,
-    "config": "https://hf-mirror.com/inclusionAI/LingSante-3.1-air-VL/resolve/main/config.json",
-    "date": "2026-11-19",
-    "dateSource": "hf",
-    "stats": {
-      "downloads30d": 9509,
-      "likes": 142,
-      "src": "hf"
-    }
-  },
-  {
     "key": "hunyuan-0-5b",
     "label": "Hunyuan 0.5B-Instruct",
     "family": "tencent",
