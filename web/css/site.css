@@ -10,6 +10,8 @@
     --dense: #257de0; --moe: #f47230; --dim: #b3b3b3;
     /* forward 解剖行色：计算式=accent · 矩阵流=row-sh · 权重/FLOPs=row-fl · 注释=secondary */
     --row-sh: #1e40af; --row-fl: #8a6d1d; --row-fp: #a84a12;
+    /* 模型标注"特别火"（HF 赞≥1500）红字（glorysdj 2026-12-27） */
+    --hot-red: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
@@ -22,6 +24,7 @@
       --accent: #46a396; --gold: #c9a24a;
       --dense: #338ced; --moe: #e76624; --dim: #4d555c;
       --row-sh: #7cb0ef; --row-fl: #d9b45c; --row-fp: #e08a4c;
+      --hot-red: #f28b82;
     }
   }
   * { box-sizing: border-box; }
@@ -68,8 +71,11 @@
   .catlab { fill: var(--text-primary); font-size:12px; font-weight:700; letter-spacing:.06em; }
   .caten  { fill: var(--text-secondary); font-size:10px; }
   .famc { fill: var(--text-secondary); font-size:10px; }
-  .hllab { fill: var(--text-primary); font-size:11px; font-weight:400; }
+  /* 模型标注字体颜色统一 secondary（glorysdj 2026-12-27：不区分 Flash）；
+     家族最新一代只靠 11px 字号区分；.fire = 特别火（赞≥1500）红字 */
+  .hllab { fill: var(--text-secondary); font-size:11px; font-weight:400; }
   .modelab { fill: var(--text-secondary); font-size:9.5px; }
+  .hllab.fire, .modelab.fire { fill: var(--hot-red); }
   .flab  { fill: var(--text-primary); font-size:12.5px; font-weight:700; }
   .flab2 { fill: var(--text-secondary); font-size:11px; font-variant-numeric: tabular-nums; }
   .frchip { display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:12.5px;

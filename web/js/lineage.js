@@ -58,16 +58,22 @@ function marker(r,x,y,rad,attrs){
 // label painter: only parameter tokens ("230B", "1T", "A10B") are bold;
 // names, dashes and tokens like "8x22B" stay plain; no backgrounds anywhere
 const SIZE_TOK = /(?<![a-zA-Z0-9])(A?\d+(?:\.\d+)?[BT])/;
+// 特别火判定（glorysdj 2026-12-27："根据点赞数将特别火的用红色字体显示"）：
+// HF 赞 ≥1500 → 标注红字（.fire 类，site.css --hot-red）；其余模型字体颜色统一。
+// 阈值与主页 index.html 手工同步。
+const FIRE_LIKES = 1500;
 // pinned-family highlighted labels get a yellow chip behind the text;
 // the chip is sized by measuring the rendered text, so it hugs the glyphs
-function addLabel(svg, name, x, y, anchor, hl, chip){
-  const t = el('text',{x, y, 'text-anchor':anchor, class: hl ? 'hllab' : 'modelab'});
+// （绿 Flash chip 已按 glorysdj 2026-12-27 撤掉——"不需要区分flash了"）
+function addLabel(svg, name, x, y, anchor, hl, chip, fire){
+  const t = el('text',{x, y, 'text-anchor':anchor,
+    class: (hl ? 'hllab' : 'modelab') + (fire ? ' fire' : '')});
   name.split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
     const s = el('tspan', i%2 ? {'font-weight':'700'} : {});
     s.textContent = p; t.appendChild(s);
   });
   if(chip){
-    t.setAttribute('fill','#1f1a10');
+    // 字色一律走 .hllab/.modelab(.fire) 类（演示属性 fill 会被类规则覆盖，原先 #1f1a10 从未生效）
     svg.appendChild(t);
     const w = t.getComputedTextLength();
     const x0 = anchor==='start' ? x : x-w;
@@ -193,10 +199,8 @@ Promise.all([
   const famTop = f => pinAll || TOP.has(f);
   const CATCN = cat==='omni' ? 'Omni 生成' : '';
   const inTop = r => famTop(r.family);
-  const NOW6M = new Date(Date.now()-183*864e5).toISOString().slice(0,10);
-  // chip codes: 0 none, 1 yellow (pinned-family highlight), 2 green ("Flash" models released within 6 months)
-  const chipOf = r => /flash/i.test(r.label) && (r.date||'')>=NOW6M ? 2
-                    : (r.hl && inTop(r)) ? 1 : 0;
+  // chip codes: 1 yellow (pinned-family highlight)；绿 Flash chip 已撤（glorysdj 2026-12-27）
+  const chipOf = r => (r.hl && inTop(r)) ? 1 : 0;
   // pinned families get own rows (newest first); everything else shares one
   // "Other" band 8 rows tall, labels prefixed "Family/"
   const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
@@ -537,7 +541,8 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip);
+          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip,
+                   !!(r.stats && (r.stats.likes||0) >= FIRE_LIKES));
     }));
 
   // table view (built once, from the size-axis pass)
@@ -594,7 +599,8 @@ Promise.all([
         if(len>20) svg.appendChild(el('line',{x1:p.x+vdx/len*(p.mr+4), y1:p.y+vdy/len*(p.mr+4),
           x2:tx-vdx/len*3, y2:ty-vdy/len*3,
           stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
-        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip);
+        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip,
+                 !!(r.stats&&(r.stats.likes||0)>=FIRE_LIKES));
       });
   }
 

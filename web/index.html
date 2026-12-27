@@ -33,7 +33,7 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 大字深色=家族最新一代 · 绿字=Flash 新款）
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 大字=家族最新一代 · 红字=特别火（HF 赞≥1500））
   · 框架 = 泳道气泡（圆大小=⭐）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
@@ -139,6 +139,7 @@
       return s;
     };
     const SIZE_TOK=/(?<![a-zA-Z0-9])(A?\d+(?:\.\d+)?[BT])/;   // 标注里只有参数 token 加粗（同谱系图 addLabel）
+    const FIRE=1500;                                          // 特别火阈值（同 lineage.js FIRE_LIKES，手工同步）
     const models=HOME.items.filter(e=>e.t==='model'&&e.band==='text-gen'
       &&TOP_TXT.has(e.family)&&+new Date(e.date)>=t0);
     const famLatest={};
@@ -244,13 +245,14 @@
         const tx=best.anchor==='start'?x0:x1, ty=(y0+y1)/2, vdx=tx-e.dx, vdy=ty-e.dy, len=Math.hypot(vdx,vdy);
         if(len>20) svg.appendChild(el('line',{x1:e.dx+vdx/len*(e.mr+4),y1:e.dy+vdy/len*(e.mr+4),
           x2:tx-vdx/len*3,y2:ty-vdy/len*3,stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
-        const fl=/flash/i.test(e.name);                             // 谱系图同款：最新代=11px 深色、普通=9.5px 浅色、名字里参数 token 加粗；Flash 绿字
+        // 谱系图同款：名字里参数 token 加粗；字体颜色统一（不区分 Flash，glorysdj 2026-12-27），
+        // 家族最新一代只靠 11px 字号区分；特别火（赞≥FIRE）红字
         const t=el('text',{x:best.x,y:best.y,'text-anchor':best.anchor});
         name.split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
           const sp=el('tspan',i%2?{'font-weight':'700'}:{});
           sp.textContent=p; t.appendChild(sp);
         });
-        t.setAttribute('fill',fl?'#3f9d5c':e.hl?'var(--text-primary)':'var(--text-secondary)');
+        t.setAttribute('fill',(e.hot||0)>=FIRE?'var(--hot-red)':'var(--text-secondary)');
         t.setAttribute('font-size',e.hl?'11':'9.5');
         svg.appendChild(t);
       }
