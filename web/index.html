@@ -33,7 +33,7 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 大字=家族最新一代 · 红字=特别火（HF 赞≥1500））
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 大字=家族最新一代 · 红字🔥=特别火（HF 赞≥1500））
   · 框架 = 泳道气泡（圆大小=⭐）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
@@ -218,7 +218,8 @@
       const placedRects=[], rightEdge=W-MR;
       const marks=models.map(e=>({x:e.dx,y:e.dy,mr:e.mr,self:e}));
       for(const e of [...models].sort((a,b)=>(b.hl?1:0)-(a.hl?1:0)||b.date.localeCompare(a.date))){
-        const name=shortN(e), w=name.length*(e.hl?6.8:5.7)+5;
+        const fire=(e.hot||0)>=FIRE;                                  // 特别火：红字 + 名字前 🔥（glorysdj 2026-12-27）
+        const name=shortN(e), w=name.length*(e.hl?6.8:5.7)+5+(fire?14:0);  // 14 ≈ "🔥 " 的渲染宽
         const rowTop=T+famIdx(e.family)*ROW;
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
@@ -248,11 +249,11 @@
         // 谱系图同款：名字里参数 token 加粗；字体颜色统一（不区分 Flash，glorysdj 2026-12-27），
         // 家族最新一代只靠 11px 字号区分；特别火（赞≥FIRE）红字
         const t=el('text',{x:best.x,y:best.y,'text-anchor':best.anchor});
-        name.split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
+        (fire?'🔥 '+name:name).split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
           const sp=el('tspan',i%2?{'font-weight':'700'}:{});
           sp.textContent=p; t.appendChild(sp);
         });
-        t.setAttribute('fill',(e.hot||0)>=FIRE?'var(--hot-red)':'var(--text-secondary)');
+        t.setAttribute('fill',fire?'var(--hot-red)':'var(--text-secondary)');
         t.setAttribute('font-size',e.hl?'11':'9.5');
         svg.appendChild(t);
       }

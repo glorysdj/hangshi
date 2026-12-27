@@ -68,6 +68,7 @@ const FIRE_LIKES = 1500;
 function addLabel(svg, name, x, y, anchor, hl, chip, fire){
   const t = el('text',{x, y, 'text-anchor':anchor,
     class: (hl ? 'hllab' : 'modelab') + (fire ? ' fire' : '')});
+  if(fire) name = '🔥 ' + name;   // 特别火：名字前 🔥（glorysdj 2026-12-27）
   name.split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
     const s = el('tspan', i%2 ? {'font-weight':'700'} : {});
     s.textContent = p; t.appendChild(s);
@@ -449,7 +450,8 @@ Promise.all([
           const dy = r.dy, dx = r.dx;
           const band = fams[fi]==='other';
           const chip = chipOf(r);
-          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (chip?6:0);
+          const fire = !!(r.stats && (r.stats.likes||0) >= FIRE_LIKES);
+          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (chip?6:0) + (fire?14:0);  // 14 ≈ "🔥 " 渲染宽
           // candidates ordered by distance from the dot: right first, then left, then up/down
           // the Other band searches a much wider field (it is 8 rows tall)
           const oyL = band ? [0,-13,13,-26,26,-39,39,-52,52,-65,65] : [0,-13,13,-26,26];
@@ -541,8 +543,7 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip,
-                   !!(r.stats && (r.stats.likes||0) >= FIRE_LIKES));
+          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip, fire);
     }));
 
   // table view (built once, from the size-axis pass)
@@ -565,7 +566,8 @@ Promise.all([
                             (b.self.date||'').localeCompare(a.self.date||''))
       .forEach(p=>{
         const r=p.self, name=fullName(r), chip=chipOf(r);
-        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(chip?6:0);
+        const fire=!!(r.stats&&(r.stats.likes||0)>=FIRE_LIKES);
+        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(chip?6:0)+(fire?14:0);
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
           for(const oy of [0,-13,13,-26,26,-39,39,-52,52])
@@ -599,8 +601,7 @@ Promise.all([
         if(len>20) svg.appendChild(el('line',{x1:p.x+vdx/len*(p.mr+4), y1:p.y+vdy/len*(p.mr+4),
           x2:tx-vdx/len*3, y2:ty-vdy/len*3,
           stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
-        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip,
-                 !!(r.stats&&(r.stats.likes||0)>=FIRE_LIKES));
+        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip,fire);
       });
   }
 
