@@ -33,11 +33,8 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 只 text-gen、按 family 分区（other 家族不展示；圆大小=参数量 · 颜色=家族色 · 名字完整标在点上方）
-  · 框架 = 泳道气泡（圆大小=⭐）
-  <span class="winbtn">行高
-    <button data-h="24">紧</button><button data-h="30" class="on">中</button><button data-h="38">松</button>
-  </span></h2>
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注）
+  · 框架 = 泳道气泡（圆大小=⭐）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
   <a href="lineage.html"><b><i style="background:#3f7fc1"></i>谱系图</b>
@@ -87,11 +84,16 @@
     {t:'frame', name:'推理框架',   c:'#3f9d5c', page:'frames.html'},
     {t:'agent', name:'Agent 框架', c:'#6f5fc4', page:'agents.html'},
   ];
+  // 谱系图时间谱的钉选家族（与 web/js/lineage.js TOP_TXT 保持一致）；其余家族=Other 带，主页不出
+  const TOP_TXT=new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
+    'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
+    'openai','llama','thinkingmachines','minicpm']);
+  let BRANDS={};
+  try{ BRANDS=await fetch('logos/brands.json',{cache:'no-store'}).then(r=>r.json()); }catch(e){}
   const tip=document.getElementById('htip');
   const wrap=document.getElementById('ovwrap');
   const svg=document.getElementById('chart-home');
   const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'k':String(v??0);
-  let lineH=30;
 
   function showTip(e,ev,title){
     const cat=CATS.find(x=>x[0]===e.band);
@@ -108,30 +110,22 @@
   svg.addEventListener('mousemove',ev=>{ if(tip.style.display==='block') move(ev); });
   const link=e=>ev=>{ tip.style.display='none'; location.href=e; };
 
-  // 标签按宽度截断：中文按字宽、拉丁按窄宽估，超预算加 …
-  function fitW(s,max){
-    let w=0,i=0;
-    for(const ch of s){ w+=ch.charCodeAt(0)>0x2e7f?11:5.6; if(w>max) return {s:s.slice(0,i)+'…',w:max}; i++; }
-    return {s,w};
-  }
-
-  let MLC=126;
   function render(){
     tip.style.display='none';
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    const W=Math.max(560, wrap.clientWidth-16), MR=14;
+    const W=Math.max(720, wrap.clientWidth-16), ML=170, MR=30;   // 与谱系图时间谱同款左缘/右缘
     const now=new Date(HOME.generated||Date.now());
     const t0=new Date(now); t0.setMonth(t0.getMonth()-3);   // 主页固定只看近 3 个月（glorysdj 2026-12-27）
     const t1=+now+864e5*3;
-    // 模型带数据（先算，家族名宽决定左缘）：只 text-gen、other/misc 家族不出、每 family 一个分区
+    // 模型带数据：照搬谱系图时间谱——只显示钉选家族（TOP_TXT），Other 带模型不出（glorysdj 2026-12-27）
     const shortN=e=>(e.name||'').replace(/\s*\([^)]*\)\s*$/,'')||e.name;           // 去 "(235B-A22B)" 尺寸尾
     const models=HOME.items.filter(e=>e.t==='model'&&e.band==='text-gen'
-      &&e.family!=='misc'&&e.family!=='other'&&+new Date(e.date)>=t0);
-    const byFam=new Map();
-    for(const e of models)(byFam.get(e.family)||byFam.set(e.family,[]).get(e.family)).push(e);
-    const fams=[...byFam.entries()].sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:1));  // 条目多的家族在前
-    let famW=0; for(const [,l] of fams) famW=Math.max(famW, fitW(`${l[0].fam||l[0].family} ${l.length}`,1e9).w);
-    const ML=Math.max(MLC, famW+16);                       // 家族名完整显示 → 左缘撑开
+      &&TOP_TXT.has(e.family)&&+new Date(e.date)>=t0);
+    const famLatest={};
+    for(const e of models) if((e.date||'')>(famLatest[e.family]||'')) famLatest[e.family]=e.date;
+    const fams=[...new Set(models.map(e=>e.family))]
+      .sort((a,b)=>(famLatest[b]||'').localeCompare(famLatest[a]||'')||a.localeCompare(b));  // 家族最新在前（同谱系图）
+    const FAMNM={}; for(const e of models) FAMNM[e.family]=e.fam||e.family;
     const X=d=>ML+(W-ML-MR)*(d-t0)/(t1-t0);
     // 月份刻度
     let ticks=[];
@@ -141,39 +135,107 @@
     }
     let y=8, H=8;
 
-    // ---- 模型带：每 family 一个分区行，名字完整显示（glorysdj 2026-12-27 口径）----
-    let alt=0;
-    for(const [fam,list] of fams){
-      list.sort((a,b)=>a.date<b.date?-1:1);                                        // 按日期从左到右
-      const color=list[0].color||'#3f7fc1';
-      svg.appendChild(el('rect',{x:2,y,width:W-4,height:lineH,rx:4,fill:color,opacity:alt%2?0.10:0.05}));
-      const hd=el('text',{x:10,y:y+lineH/2+4});                                    // 家族名+计数在左缘
-      hd.setAttribute('fill',color); hd.setAttribute('font-size','11.5'); hd.setAttribute('font-weight','700');
-      hd.textContent=`${list[0].fam||fam} ${list.length}`;             // 家族名完整
-      svg.appendChild(hd);
-      const rMax=(lineH-14)/2;
-      const occ=[];
-      for(const e of list){
-        const r=Math.min(rMax, 2+5*Math.log10(Math.max(e.size||0.01,0.01))/4.9);   // 尺寸对数、受行高封顶
-        const {s,w}=fitW(shortN(e),1e9);                                           // 模型名完整显示、不截断
-        let x=Math.max(X(+new Date(e.date)), ML+4+w/2);                            // 名字不压左缘家族名
-        if(occ.length) x=Math.max(x, occ[occ.length-1][1]+4+w/2);                  // 名字相挤→向右顺延推，不截不丢
-        x=Math.min(x, W-MR-w/2);                                                   // 不越右界
-        occ.push([x-w/2-2,x+w/2+2]);
-        const cy=y+lineH-2-r;
-        const t=el('text',{x,y:cy-r-4,'text-anchor':'middle'});
-        t.setAttribute('fill','var(--text-secondary)'); t.setAttribute('font-size','9.5');
-        t.textContent=s;
-        svg.appendChild(t);
-        const cir=el('circle',{cx:x,cy,r,
-          fill:color,opacity:0.9,stroke:'var(--surface-1)','stroke-width':1,style:'cursor:pointer'});
-        cir.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
-        cir.addEventListener('mouseleave',()=>{tip.style.display='none';});
-        cir.addEventListener('click',link('lineage.html'));
-        svg.appendChild(cir);
+    // ---- 模型带：照搬谱系图「时间谱」画法（glorysdj 2026-12-27 口径）----
+    // 钉选家族各一行（ROW=44、家族最新在前）、左缘 logo+家族名(完整)+计数、行交替底色、
+    // 圆大小=√参数量、家族最新一代打外环加粗、缺 config 虚线描边、3 泳道避让、全员标注+牵引线
+    const T=34, BOT=44, ROW=44;
+    models.forEach(e=>e.hl=false);                                   // 家族最新一代=hl（同谱系图最新代逻辑）
+    const byF0={}; models.forEach(e=>(byF0[e.family]??=[]).push(e));
+    for(const list of Object.values(byF0)){
+      const latest=list.map(e=>e.date).sort().pop();
+      const genStart=new Date(new Date(latest).getTime()-45*864e5).toISOString().slice(0,10);
+      const cand0=list.filter(e=>e.date>=genStart).sort((a,b)=>b.date.localeCompare(a.date));
+      const acc=[];
+      for(const e of cand0){
+        if(acc.length>=6) break;
+        const dup=acc.find(a=>Math.abs((a.size||0)-(e.size||0))/Math.max(a.size||1,e.size||1)<0.30);
+        if(dup){ if(e.date>dup.date){ dup.hl=false; acc[acc.indexOf(dup)]=e; e.hl=true; } continue; }
+        acc.push(e); e.hl=true;
       }
-      y+=lineH; alt++;
     }
+    const szf=e=>Math.min(2.2,Math.max(0.5,Math.sqrt(Math.min(e.size||0.01,3000))/Math.sqrt(300)));  // √参数量缩放（同谱系图）
+    const famIdx=f=>fams.indexOf(f);
+    { // 家族行内 3 泳道避让（贪心挑上一标记最远的泳道）
+      for(const list of Object.values(byF0)){
+        const yi=famIdx(list[0].family);
+        const xs=new Map(list.map(e=>[e,X(+new Date(e.date))]));
+        list.sort((a,b)=>xs.get(a)-xs.get(b));
+        const lastX=Array(3).fill(-99), lastF=Array(3).fill(0);
+        for(const e of list){
+          const x=xs.get(e), f=szf(e);
+          e.mr=f*(e.hl?7.5:6);
+          let lv=0,best=-1e9;
+          for(let k=0;k<3;k++){ const gap=x-lastX[k]-(f+lastF[k])*9; if(gap>best){best=gap;lv=k;} }
+          lastX[lv]=x; lastF[lv]=f;
+          e.dx=x; e.dy=T+yi*ROW+ROW/2+(lv-1)*11;
+        }
+      }
+    }
+    fams.forEach((fam,i)=>{                                         // 家族行：交替底色 + logo + 家族名 + 计数
+      const yc=T+i*ROW+ROW/2;
+      if(i%2===0) svg.appendChild(el('rect',{x:ML-6,y:T+i*ROW+1,width:W-ML-MR+12,height:ROW-2,fill:'var(--grid)',opacity:0.35}));
+      const b=BRANDS[fam];
+      if(b&&b.logo) svg.appendChild(el('image',{href:'logos/'+b.logo,x:ML-32,y:yc-8,width:16,height:16}));
+      const ft=el('text',{x:b&&b.logo?ML-40:ML-14,y:yc+4,'text-anchor':'end'});
+      ft.setAttribute('fill','var(--text-primary)'); ft.setAttribute('font-size','12.5'); ft.setAttribute('font-weight','700');
+      ft.textContent=FAMNM[fam]||fam;
+      svg.appendChild(ft);
+      const c=el('text',{x:10,y:yc+4});
+      c.setAttribute('fill','var(--text-secondary)'); c.setAttribute('font-size','11');
+      c.textContent=models.filter(e=>e.family===fam).length;
+      svg.appendChild(c);
+    });
+    for(const e of [...models].sort((a,b)=>((a.hl?2:1)-(b.hl?2:1))||a.date.localeCompare(b.date))){  // 标记：hl 最后画在上层
+      if(e.hl) svg.appendChild(el('circle',{cx:e.dx,cy:e.dy,r:12*szf(e),fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
+      const m=el('circle',{cx:e.dx,cy:e.dy,r:e.mr,fill:e.color||'#3f7fc1',stroke:'var(--surface-1)','stroke-width':2,style:'cursor:pointer'});
+      if(e.cfg===false){ m.setAttribute('stroke','var(--text-secondary)'); m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
+      m.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
+      m.addEventListener('mouseleave',()=>{tip.style.display='none';});
+      m.addEventListener('click',link('lineage.html'));
+      svg.appendChild(m);
+    }
+    { // 全员标注（谱系图同款贪心放置）：hl 先放（粗体）、再普通新→旧；标签彼此避让、优先不压点，牵引线
+      const placedRects=[], rightEdge=W-MR;
+      const marks=models.map(e=>({x:e.dx,y:e.dy,mr:e.mr,self:e}));
+      for(const e of [...models].sort((a,b)=>(b.hl?1:0)-(a.hl?1:0)||b.date.localeCompare(a.date))){
+        const name=shortN(e), w=name.length*(e.hl?6.8:5.7)+5;
+        const rowTop=T+famIdx(e.family)*ROW;
+        const cand=[];
+        for(const [sx,anchor] of [[10,'start'],[-10,'end']])
+          for(const oy of [0,-13,13,-26,26])
+            for(const step of [0,20,45,75])
+              cand.push({x:e.dx+sx+(sx>0?step:-step), y:e.dy+oy+3.5, anchor, d:Math.abs(sx+step)+Math.abs(oy)});
+        cand.sort((a,b)=>a.d-b.d);
+        const hh=e.hl?[9,3]:[7.5,2.5];
+        const rectOf=c=>c.anchor==='start'?[c.x,c.y-hh[0],c.x+w,c.y+hh[1]]:[c.x-w,c.y-hh[0],c.x,c.y+hh[1]];
+        const fits=c=>{ const[x0,y0,x1,y1]=rectOf(c);
+          if(x1>rightEdge+14||x0<ML-60) return false;
+          if(y0<rowTop-4||y1>rowTop+ROW+6) return false;
+          return !placedRects.some(q=>q[2]>x0-4&&q[0]<x1+4&&q[3]>y0-2&&q[1]<y1+2); };
+        const marksClear=c=>{ const[x0,y0,x1,y1]=rectOf(c);
+          return !marks.some(mm=>mm.self!==e&&mm.x+mm.mr+2>x0-4&&mm.x-mm.mr-2<x1+4&&mm.y+mm.mr+2>y0-2&&mm.y-mm.mr-2<y1+2); };
+        let best=cand.find(c=>fits(c)&&marksClear(c))||cand.find(fits);
+        if(!best){                                                   // 挤不下：hl 必画（强制左右），普通标签让位
+          if(!e.hl) continue;
+          best=[{x:e.dx+10,y:e.dy+3.5,anchor:'start'},{x:e.dx-10,y:e.dy+3.5,anchor:'end'}]
+               .find(c=>c.anchor==='start'?c.x+w<=rightEdge+14:c.x-w>=ML-60)
+            ||{x:e.dx+10,y:e.dy+3.5,anchor:'start'};
+        }
+        const[x0,y0,x1,y1]=rectOf(best); placedRects.push([x0,y0,x1,y1]);
+        const tx=best.anchor==='start'?x0:x1, ty=(y0+y1)/2, vdx=tx-e.dx, vdy=ty-e.dy, len=Math.hypot(vdx,vdy);
+        if(len>20) svg.appendChild(el('line',{x1:e.dx+vdx/len*(e.mr+4),y1:e.dy+vdy/len*(e.mr+4),
+          x2:tx-vdx/len*3,y2:ty-vdy/len*3,stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
+        const chip=/flash/i.test(e.name)?2:(e.hl?1:0);               // chip：绿=Flash 新款 · 黄=家族最新一代
+        if(chip) svg.appendChild(el('circle',{cx:best.anchor==='start'?x0-6:x1+6,cy:ty,r:2.6,fill:chip===2?'#3f9d5c':'#d9a514'}));
+        const t=el('text',{x:best.x,y:best.y,'text-anchor':best.anchor});
+        t.setAttribute('fill',e.hl?'var(--text-primary)':'var(--text-secondary)');
+        t.setAttribute('font-size',e.hl?'11.5':'10.5');
+        if(e.hl) t.setAttribute('font-weight','700');
+        t.textContent=name;
+        svg.appendChild(t);
+      }
+    }
+    y=T+fams.length*ROW+18;
 
     // ---- frame / agent 泳道气泡带 ----
     const laneH=28;
@@ -223,10 +285,6 @@
     svg.setAttribute('height',H+26);
     svg.setAttribute('viewBox',`0 0 ${W} ${H+26}`);
   }
-  document.querySelectorAll('.winbtn button[data-h]').forEach(b=>{
-    b.onclick=()=>{ document.querySelectorAll('.winbtn button[data-h]').forEach(x=>x.classList.remove('on'));
-                    b.classList.add('on'); lineH=+b.dataset.h; render(); };
-  });
   let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(render,250);});
   render();
 })();

@@ -12,7 +12,8 @@ that is what made the full load ~2.8MB). One entry per repo/model:
   desc  简介（截断 120 字符，可空）
   url   可跳转链接（frame/agent=GitHub；model=站内模块页）
   仅 model：size 参数量 B（totalB，可空）、family/fam 家族 slug/显示名、
-  color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）
+  color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）、
+  cfg 有 config.json（谱系图时间谱同款：缺 config 的圈用虚线描边）
 
 Run after gen_web_data / gen_frames_data / gen_agent_data:
   python3 -I tooling/gen_home_data.py
@@ -67,6 +68,7 @@ def main() -> None:
             "family": fam,
             "fam": m.get("familyName") or fam,
             "color": fam_color(brands, fam),
+            "cfg": bool(m.get("hasConfig")),
         })
     for src, t in (("frames", "frame"), ("agents", "agent")):
         for r in json.loads((DATA / f"{src}.json").read_text())["repos"]:
