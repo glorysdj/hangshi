@@ -33,7 +33,7 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 只 text-gen、按 family 分区（other 家族不展示；圆大小=参数量 · 颜色=家族色 · 名字标在点上方）
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 只 text-gen、按 family 分区（other 家族不展示；圆大小=参数量 · 颜色=家族色 · 名字完整标在点上方）
   · 框架 = 泳道气泡（圆大小=⭐）
   <span class="winbtn">行高
     <button data-h="24">紧</button><button data-h="30" class="on">中</button><button data-h="38">松</button>
@@ -119,10 +119,19 @@
   function render(){
     tip.style.display='none';
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    const W=Math.max(560, wrap.clientWidth-16), ML=MLC, MR=14;
+    const W=Math.max(560, wrap.clientWidth-16), MR=14;
     const now=new Date(HOME.generated||Date.now());
     const t0=new Date(now); t0.setMonth(t0.getMonth()-3);   // 主页固定只看近 3 个月（glorysdj 2026-12-27）
     const t1=+now+864e5*3;
+    // 模型带数据（先算，家族名宽决定左缘）：只 text-gen、other/misc 家族不出、每 family 一个分区
+    const shortN=e=>(e.name||'').replace(/\s*\([^)]*\)\s*$/,'')||e.name;           // 去 "(235B-A22B)" 尺寸尾
+    const models=HOME.items.filter(e=>e.t==='model'&&e.band==='text-gen'
+      &&e.family!=='misc'&&e.family!=='other'&&+new Date(e.date)>=t0);
+    const byFam=new Map();
+    for(const e of models)(byFam.get(e.family)||byFam.set(e.family,[]).get(e.family)).push(e);
+    const fams=[...byFam.entries()].sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:1));  // 条目多的家族在前
+    let famW=0; for(const [,l] of fams) famW=Math.max(famW, fitW(`${l[0].fam||l[0].family} ${l.length}`,1e9).w);
+    const ML=Math.max(MLC, famW+16);                       // 家族名完整显示 → 左缘撑开
     const X=d=>ML+(W-ML-MR)*(d-t0)/(t1-t0);
     // 月份刻度
     let ticks=[];
@@ -132,13 +141,7 @@
     }
     let y=8, H=8;
 
-    // ---- 模型带：只留 text-gen、other/misc 家族不出、每 family 一个分区行（glorysdj 2026-12-27 口径）----
-    const shortN=e=>(e.name||'').replace(/\s*\([^)]*\)\s*$/,'')||e.name;           // 去 "(235B-A22B)" 尺寸尾
-    const models=HOME.items.filter(e=>e.t==='model'&&e.band==='text-gen'
-      &&e.family!=='misc'&&e.family!=='other'&&+new Date(e.date)>=t0);
-    const byFam=new Map();
-    for(const e of models)(byFam.get(e.family)||byFam.set(e.family,[]).get(e.family)).push(e);
-    const fams=[...byFam.entries()].sort((a,b)=>b[1].length-a[1].length||(a[0]<b[0]?-1:1));  // 条目多的家族在前
+    // ---- 模型带：每 family 一个分区行，名字完整显示（glorysdj 2026-12-27 口径）----
     let alt=0;
     for(const [fam,list] of fams){
       list.sort((a,b)=>a.date<b.date?-1:1);                                        // 按日期从左到右
@@ -146,23 +149,22 @@
       svg.appendChild(el('rect',{x:2,y,width:W-4,height:lineH,rx:4,fill:color,opacity:alt%2?0.10:0.05}));
       const hd=el('text',{x:10,y:y+lineH/2+4});                                    // 家族名+计数在左缘
       hd.setAttribute('fill',color); hd.setAttribute('font-size','11.5'); hd.setAttribute('font-weight','700');
-      hd.textContent=fitW(`${list[0].fam||fam} ${list.length}`,ML-20).s;
+      hd.textContent=`${list[0].fam||fam} ${list.length}`;             // 家族名完整
       svg.appendChild(hd);
       const rMax=(lineH-14)/2;
       const occ=[];
       for(const e of list){
-        const x=Math.max(ML+6,X(+new Date(e.date)));
         const r=Math.min(rMax, 2+5*Math.log10(Math.max(e.size||0.01,0.01))/4.9);   // 尺寸对数、受行高封顶
-        const {s,w}=fitW(shortN(e),48);
-        const put=!occ.some(([a,b])=>x-w/2-3<b&&a<x+w/2+3);                        // 名字重叠→只画点，hover 显全名
+        const {s,w}=fitW(shortN(e),1e9);                                           // 模型名完整显示、不截断
+        let x=Math.max(X(+new Date(e.date)), ML+4+w/2);                            // 名字不压左缘家族名
+        if(occ.length) x=Math.max(x, occ[occ.length-1][1]+4+w/2);                  // 名字相挤→向右顺延推，不截不丢
+        x=Math.min(x, W-MR-w/2);                                                   // 不越右界
         occ.push([x-w/2-2,x+w/2+2]);
         const cy=y+lineH-2-r;
-        if(put){
-          const t=el('text',{x,y:cy-r-4,'text-anchor':'middle'});
-          t.setAttribute('fill','var(--text-secondary)'); t.setAttribute('font-size','9.5');
-          t.textContent=s;
-          svg.appendChild(t);
-        }
+        const t=el('text',{x,y:cy-r-4,'text-anchor':'middle'});
+        t.setAttribute('fill','var(--text-secondary)'); t.setAttribute('font-size','9.5');
+        t.textContent=s;
+        svg.appendChild(t);
         const cir=el('circle',{cx:x,cy,r,
           fill:color,opacity:0.9,stroke:'var(--surface-1)','stroke-width':1,style:'cursor:pointer'});
         cir.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
