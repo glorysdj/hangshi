@@ -33,14 +33,10 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱 —— 模型 = task 类别一行一个（圆大小=参数量 · 颜色=家族色 · 左侧标 family/model）
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 每 task 类别一行、text-gen 占 3 行（圆大小=参数量 · 颜色=家族色 · 名字标在点上方）
   · 框架 = 泳道气泡（圆大小=⭐）
-  <span class="winbtn">
-    <button data-w="3" class="on">近 3 个月</button><button data-w="6">近半年</button>
-    <button data-w="12">近一年</button><button data-w="0">全部</button>
-  </span>
   <span class="winbtn">行高
-    <button data-h="14">紧</button><button data-h="17" class="on">中</button><button data-h="22">松</button>
+    <button data-h="24">紧</button><button data-h="30" class="on">中</button><button data-h="38">松</button>
   </span></h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
@@ -95,7 +91,7 @@
   const wrap=document.getElementById('ovwrap');
   const svg=document.getElementById('chart-home');
   const fmtN=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?(v/1e3).toFixed(1)+'k':String(v??0);
-  let win=3, rowH=17;
+  let lineH=30;
 
   function showTip(e,ev,title){
     const cat=CATS.find(x=>x[0]===e.band);
@@ -112,67 +108,75 @@
   svg.addEventListener('mousemove',ev=>{ if(tip.style.display==='block') move(ev); });
   const link=e=>ev=>{ tip.style.display='none'; location.href=e; };
 
-  // 标签截断：中文按字宽、拉丁按窄宽估，超列宽加 …
-  const MAXW=()=>MLC-26;
-  function fitLabel(s){
+  // 标签按宽度截断：中文按字宽、拉丁按窄宽估，超预算加 …
+  function fitW(s,max){
     let w=0,i=0;
-    for(const ch of s){ w+=ch.charCodeAt(0)>0x2e7f?11:5.6; i++; if(w>MAXW()) return s.slice(0,i)+'…'; }
-    return s;
+    for(const ch of s){ w+=ch.charCodeAt(0)>0x2e7f?11:5.6; if(w>max) return {s:s.slice(0,i)+'…',w:max}; i++; }
+    return {s,w};
   }
 
-  let MLC=236;
+  let MLC=126;
   function render(){
     tip.style.display='none';
     while(svg.firstChild) svg.removeChild(svg.firstChild);
     const W=Math.max(560, wrap.clientWidth-16), ML=MLC, MR=14;
     const now=new Date(HOME.generated||Date.now());
-    let t0;
-    if(win){ const d=new Date(now); d.setMonth(d.getMonth()-win); t0=+d; }
-    else t0=Math.min(...HOME.items.map(e=>+new Date(e.date)));
+    const t0=new Date(now); t0.setMonth(t0.getMonth()-3);   // 主页固定只看近 3 个月（glorysdj 2026-12-27）
     const t1=+now+864e5*3;
     const X=d=>ML+(W-ML-MR)*(d-t0)/(t1-t0);
     // 月份刻度
     let ticks=[];
     {
       const d=new Date(t0); d.setDate(1); d.setMonth(d.getMonth()+1);
-      const spanM=(t1-t0)/2629800000;                      // 窗口跨多少月
-      const stepM=(W/spanM)>150?1:(spanM>30?12:3);         // 每月够宽→月刻度；跨几年→年刻度； else 季度
-      while(+d<t1){ if(+d>=t0) ticks.push(new Date(d)); d.setMonth(d.getMonth()+stepM); }
+      while(+d<t1){ if(+d>=t0) ticks.push(new Date(d)); d.setMonth(d.getMonth()+1); }   // 3 个月窗口→按月刻度
     }
     let y=8, H=8;
 
-    // ---- 模型带：task 类别分组、每模型一行（glorysdj 2026-12-27：纵轴 task、大小=参数、色=家族、标 family/model）----
+    // ---- 模型带：每 task 类别一行、text-gen 可占多行，名字标在点上方（glorysdj 2026-12-27 口径）----
     const models=HOME.items.filter(e=>e.t==='model'&&+new Date(e.date)>=t0);
     let alt=0;
-    for(const [c,cn] of CATS){
-      const list=models.filter(e=>e.band===c).sort((a,b)=>a.date<b.date?1:-1);   // 最新在前
+    for(const [cat,cn] of CATS){
+      const list=models.filter(e=>e.band===cat).sort((a,b)=>a.date<b.date?-1:1);   // 按日期从左到右
       if(!list.length) continue;
-      svg.appendChild(el('rect',{x:2,y:20,width:W-4,height:list.length*rowH,rx:4,fill:'#3f7fc1',opacity:alt%2?0.075:0.035}));
+      const shortN=e=>(e.name||'').replace(/\s*\([^)]*\)\s*$/,'')||e.name;         // 去 "(235B-A22B)" 尺寸尾
+      const budget=54;                                    // 每个名字标签占位宽（px）
+      const lines=cat==='text-gen'?3:1;                   // text-gen 固定 3 行（glorysdj 口径）
+      svg.appendChild(el('rect',{x:2,y,width:W-4,height:20+lines*lineH+6,rx:4,fill:'#3f7fc1',opacity:alt%2?0.075:0.035}));
       const hd=el('text',{x:14,y:y+14});
       hd.setAttribute('fill','#3f7fc1'); hd.setAttribute('font-size','12.5'); hd.setAttribute('font-weight','700');
-      hd.textContent=`${cn} ${c}`;
+      hd.textContent=`${cn} ${cat}`;
       svg.appendChild(hd);
-      const hc=el('text',{x:14+cn.length*13+String(c).length*6.5+24,y:y+14});
+      const hc=el('text',{x:14+cn.length*13+cat.length*6.5+24,y:y+14});
       hc.setAttribute('fill','var(--text-secondary)'); hc.setAttribute('font-size','11');
-      hc.textContent=`${list.length} 个`;
+      hc.textContent=`${list.length} 个${lines>1?` · ${lines} 行`:''}`;
       svg.appendChild(hc);
       y+=20;
+      const rMax=(lineH-16)/2;
+      const occ=Array.from({length:lines},()=>[]);        // 各行已占的名字区间
       for(const e of list){
-        const yc=y+rowH/2;
-        const lab=el('text',{x:14,y:yc+3.5});
-        lab.setAttribute('fill','var(--text-primary)'); lab.setAttribute('font-size','10.5');
-        lab.textContent=fitLabel(`${e.fam||e.family} · ${e.name}`);
-        svg.appendChild(lab);
-        const r=Math.min(rowH/2-1, 2+5*Math.log10(Math.max(e.size||0.01,0.01))/4.9);   // 0.01B→2px、700B→7px，受行高封顶
-        const c=el('circle',{cx:Math.max(ML+2,X(+new Date(e.date))),cy:yc,r,
+        const x=Math.max(ML+6,X(+new Date(e.date)));
+        const r=Math.min(rMax, 2+5*Math.log10(Math.max(e.size||0.01,0.01))/4.9);   // 尺寸对数、受行高封顶
+        const {s,w}=fitW(`${e.fam||e.family}·${shortN(e)}`,budget-4);
+        let ln=-1, put=true;
+        for(let i=0;i<lines;i++)
+          if(!occ[i].some(([a,b])=>x-w/2-3<b&&a<x+w/2+3)){ ln=i; break; }
+        if(ln<0){ ln=lines-1; put=false; }                // 名字挤不下：点照画，hover 显全名
+        occ[ln].push([x-w/2-2,x+w/2+2]);
+        const cy=y+ln*lineH+lineH-2-r;
+        if(put){
+          const t=el('text',{x,y:cy-r-4,'text-anchor':'middle'});
+          t.setAttribute('fill','var(--text-secondary)'); t.setAttribute('font-size','9.5');
+          t.textContent=s;
+          svg.appendChild(t);
+        }
+        const cir=el('circle',{cx:x,cy,r,
           fill:e.color||'#3f7fc1',opacity:0.9,stroke:'var(--surface-1)','stroke-width':1,style:'cursor:pointer'});
-        c.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
-        c.addEventListener('mouseleave',()=>{tip.style.display='none';});
-        c.addEventListener('click',link('lineage.html'));
-        svg.appendChild(c);
-        y+=rowH;
+        cir.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
+        cir.addEventListener('mouseleave',()=>{tip.style.display='none';});
+        cir.addEventListener('click',link('lineage.html'));
+        svg.appendChild(cir);
       }
-      y+=6; alt++;
+      y+=lines*lineH+6; alt++;
     }
 
     // ---- frame / agent 泳道气泡带 ----
@@ -196,7 +200,7 @@
       svg.appendChild(lab);
       const cnt=el('text',{x:14,y:y+40});
       cnt.setAttribute('fill','var(--text-secondary)'); cnt.setAttribute('font-size','11.5');
-      cnt.textContent=`${items.length} 个${skipped?` · 挤不下省略 ${skipped}（切窄窗看细节）`:''}`;
+      cnt.textContent=`${items.length} 个${skipped?` · 挤不下省略 ${skipped}`:''}`;
       svg.appendChild(cnt);
       for(const e of items){
         if(e.__y==null) continue;
@@ -217,19 +221,15 @@
       svg.appendChild(el('line',{x1:x,y1:6,x2:x,y2:H-4,stroke:'var(--grid)','stroke-width':1}));
       const t=el('text',{x,y:H+14,'text-anchor':'middle'});
       t.setAttribute('fill','var(--text-secondary)'); t.setAttribute('font-size','11');
-      t.textContent=win<=6?`${d.getMonth()+1}月`:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+      t.textContent=`${d.getMonth()+1}月`;
       svg.appendChild(t);
     }
     svg.setAttribute('height',H+26);
     svg.setAttribute('viewBox',`0 0 ${W} ${H+26}`);
   }
-  document.querySelectorAll('.winbtn button[data-w]').forEach(b=>{
-    b.onclick=()=>{ document.querySelectorAll('.winbtn button[data-w]').forEach(x=>x.classList.remove('on'));
-                    b.classList.add('on'); win=+b.dataset.w; render(); };
-  });
   document.querySelectorAll('.winbtn button[data-h]').forEach(b=>{
     b.onclick=()=>{ document.querySelectorAll('.winbtn button[data-h]').forEach(x=>x.classList.remove('on'));
-                    b.classList.add('on'); rowH=+b.dataset.h; render(); };
+                    b.classList.add('on'); lineH=+b.dataset.h; render(); };
   });
   let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(render,250);});
   render();
