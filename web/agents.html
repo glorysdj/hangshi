@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>行什 hangshi · Agent 框架图</title>
+<link rel="stylesheet" href="css/site.css">
+<script>
+// 「更新」按钮线上回退用的后台中转（Cloudflare Worker），部署步骤见 tooling/refresh-worker/README.md。
+// 本机同源起 tooling/refresh-server/server.py 时自动走本机模式，无需这两项。
+// 两项留空且无本机服务时，「更新」按钮只显示「后台未配置」，页面其余功能不受影响。
+window.__RF_BACKEND = window.__RF_BACKEND || '';   // 例：'https://hangshi-refresh.<子域>.workers.dev'
+window.__RF_KEY = window.__RF_KEY || '';           // 与 Worker Secret SHARED_KEY 一致（前端明文，只防乱枪扫描）
+</script>
+</head>
+<body class="viz-root">
+<h1><a class="backhome" href="index.html" title="返回行什主页">← 主页</a><img class="sitelogo" src="logo.png" alt="行什">
+  <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
+  <span class="tagline">开源 Agent 框架 / harness · GitHub stars × 时间</span></h1>
+
+<div class="tabs">
+  <a href="lineage.html">谱系图</a><a href="forward.html">模型图</a><a href="frames.html">推理框架图</a><a class="on" href="agents.html">Agent 框架图</a><a href="analysis.html">框架分析</a>
+</div>
+  <div class="genline" id="genline-agents"></div>
+  <div class="rf-line"><button class="mod-rf" id="fl-agents" title="后台重新生成数据（脚本链约 2–15 分钟），完成后自动重绘本模块">更新</button><span class="rf-prog"><i></i></span></div>
+  <h2 class="cap">Agent 框架谱 · 横轴 = 时间（2023–2025 按年，2026 按季度，坐标同谱系图）· 纵轴 = GitHub stars · 拆三张图：≥100k ⭐ 每 50k 一档，20k–100k ⭐ 每 10k 一档，&lt;20k ⭐ 每 2k 一档 · 形状 = 用法类别（点形状条整类开关）· 开源 agent 框架 / harness star 增长</h2>
+  <div class="legend" id="ag-shapebar"></div>
+  <div class="legend" id="ag-legend"></div>
+  <div class="fr-addrow">
+    <input id="ag-inp" placeholder="加入 Agent 框架：owner/repo 或 GitHub 仓库 URL" spellcheck="false">
+    <button id="ag-addbtn">验证并上图</button>
+    <span id="ag-msg" class="frmsg"></span>
+  </div>
+  <div class="framewrap">
+    <h3 class="frsub pin">≥100k ⭐ · 每 50k 一档</h3>
+    <svg id="chart-agents-big"></svg>
+    <h3 class="frsub pin">20k–100k ⭐ · 每 10k 一档</h3>
+    <svg id="chart-agents-mid"></svg>
+    <h3 class="frsub pin">&lt;20k ⭐ · 每 2k 一档</h3>
+    <svg id="chart-agents-small"></svg>
+  </div>
+  <div id="atip"></div>
+  <details open><summary>Agent 框架表格 · 当前 ⭐ · 语言 · 来源 · 兼容模型 · 核心设计</summary><div id="atable"></div></details>
+  <details open><summary>Insights · 当前流行思路（105 仓明文命中统计）· 值得关注的 Agent 框架（近 30 天涨星）</summary><div id="ainsight"></div></details>
+<div id="refresh-toast">🆕 有新数据上线 —— 点击更新</div>
+<script src="js/common.js"></script>
+<script src="js/agents.js"></script>
+<script>
+(async()=>{
+  const bj=d=>d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+  try{
+    const lm=(await fetch('data/agents.json',{method:'HEAD',cache:'no-store'})).headers.get('last-modified');
+    const d=lm?new Date(lm):null;
+    const el=document.getElementById('genline-agents'); if(!el) return;
+    el.innerHTML=d?('最后更新 <b>'+bj(d)+'</b>（Pages 部署时间）'+((Date.now()-d)/36e5>30?` <span class="late">（${((Date.now()-d)/864e5).toFixed(0)} 天没刷）</span>`:'')):'最后更新 <b>?</b>';
+  }catch(e){}
+})();
+</script>
+<script src="js/refresh.js"></script>
+</body>
+</html>

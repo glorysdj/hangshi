@@ -47,10 +47,14 @@ CHAINS = {
         ["tooling/gen_models_md.py",  False, "重建清单"],
         ["tooling/gen_web_data.py",   False, "重建前端数据"],
         ["tooling/fetch_perf.py",     True,  "拉性能分"],
+        ["tooling/gen_home_data.py",  False, "刷新主页总览"],
     ],
-    "frames": [["tooling/gen_frames_data.py",     False, "刷新框架星史"]],
-    "agents": [["tooling/gen_agent_data.py",      False, "刷新Agent星史"]],
-    "ana":    [["tooling/gen_frame_analysis.py",  False, "刷新框架分析"]],
+    "frames": [["tooling/gen_frames_data.py",     False, "刷新框架星史"],
+               ["tooling/gen_home_data.py",       False, "刷新主页总览"]],
+    "agents": [["tooling/gen_agent_data.py",      False, "刷新Agent星史"],
+               ["tooling/gen_home_data.py",       False, "刷新主页总览"]],
+    "ana":    [["tooling/gen_frame_analysis.py",  False, "刷新框架分析"],
+               ["tooling/gen_home_data.py",       False, "刷新主页总览"]],
 }
 
 LOCK = threading.Lock()
