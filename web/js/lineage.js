@@ -63,7 +63,7 @@ const SIZE_TOK = /(?<![a-zA-Z0-9])(A?\d+(?:\.\d+)?[BT])/;
 // 阈值与主页 index.html 手工同步。
 const FIRE_LIKES = 1500;
 // 标注一律裸文字（chip 全撤：绿 Flash chip 2026-12-27 先撤，黄 highlight chip 同日
-// 按 glorysdj "黄色highlight也可以去掉" 撤）；状态只靠字号与红字🔥表达
+// 按 glorysdj "黄色highlight也可以去掉" 撤）；颜色字号全统一，只剩红字🔥区分
 function addLabel(svg, name, x, y, anchor, hl, fire){
   const t = el('text',{x, y, 'text-anchor':anchor,
     class: (hl ? 'hllab' : 'modelab') + (fire ? ' fire' : '')});
@@ -440,7 +440,7 @@ Promise.all([
           const dy = r.dy, dx = r.dx;
           const band = fams[fi]==='other';
           const fire = !!(r.stats && (r.stats.likes||0) >= FIRE_LIKES);
-          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (fire?14:0);  // 14 ≈ "🔥 " 渲染宽
+          const w = name.length*5.7 + 5 + (fire?14:0);  // 统一 9.5px 字号；14 ≈ "🔥 " 渲染宽
           // candidates ordered by distance from the dot: right first, then left, then up/down
           // the Other band searches a much wider field (it is 8 rows tall)
           const oyL = band ? [0,-13,13,-26,26,-39,39,-52,52,-65,65] : [0,-13,13,-26,26];
@@ -452,7 +452,7 @@ Promise.all([
                 cand.push({x: dx + sx + (sx>0? step : -step), y: dy + oy + 3.5,
                            anchor, d: Math.abs(sx+ (sx>0?step:-step)) + Math.abs(oy)});
           cand.sort((a,b)=>a.d-b.d);
-          const hh = r.hl ? [9,3] : [7.5,2.5];
+          const hh = [7.5,2.5];   // 字号统一后标注包围盒统一
           const rectOf = c => c.anchor==='end'
             ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
           const fits = c => {                       // in-bounds & clear of other labels
@@ -546,7 +546,7 @@ Promise.all([
   }  // end drawAxis
 
   // 全员标注放置器（性能谱/AA 谱共用；时间/尺寸谱有自己的带行版）：
-  // glorysdj 2026-12-12 要求图上尽量都显示模型名。hl 点先占位（11px 大字），
+  // glorysdj 2026-12-12 要求图上尽量都显示模型名。hl 点先占位（只画序优先），
   // 其余按新→旧排队；标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），
   // 全撞才放弃——只有普通标签会被放弃，hl 必画。
   function placeLabels(svg, pts, X0, X1, Y0, Y1){
@@ -556,7 +556,7 @@ Promise.all([
       .forEach(p=>{
         const r=p.self, name=fullName(r);
         const fire=!!(r.stats&&(r.stats.likes||0)>=FIRE_LIKES);
-        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(fire?14:0);
+        const w=name.length*5.7+5+(fire?14:0);   // 统一 9.5px 字号
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
           for(const oy of [0,-13,13,-26,26,-39,39,-52,52])
@@ -564,7 +564,7 @@ Promise.all([
               cand.push({x:p.x+sx+(sx>0?step:-step), y:p.y+oy+3.5, anchor,
                          d:Math.abs(sx+step)+Math.abs(oy)});
         cand.sort((a,b)=>a.d-b.d);
-        const hh = r.hl ? [9,3] : [7.5,2.5];
+        const hh = [7.5,2.5];   // 字号统一后标注包围盒统一
         const rectOf = c => c.anchor==='end'
           ? [c.x-w, c.y-hh[0], c.x, c.y+hh[1]] : [c.x, c.y-hh[0], c.x+w, c.y+hh[1]];
         const fits = c => {

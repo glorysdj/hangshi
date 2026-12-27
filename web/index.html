@@ -33,7 +33,7 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 大字=家族最新一代 · 红字🔥=特别火（HF 赞≥1500））
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 字体全统一 · 红字🔥=特别火（HF 赞≥1500））
   · 框架 = 泳道气泡（圆大小=⭐）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
@@ -219,7 +219,7 @@
       const marks=models.map(e=>({x:e.dx,y:e.dy,mr:e.mr,self:e}));
       for(const e of [...models].sort((a,b)=>(b.hl?1:0)-(a.hl?1:0)||b.date.localeCompare(a.date))){
         const fire=(e.hot||0)>=FIRE;                                  // 特别火：红字 + 名字前 🔥（glorysdj 2026-12-27）
-        const name=shortN(e), w=name.length*(e.hl?6.8:5.7)+5+(fire?14:0);  // 14 ≈ "🔥 " 的渲染宽
+        const name=shortN(e), w=name.length*5.7+5+(fire?14:0);  // 统一 9.5px 字号；14 ≈ "🔥 " 的渲染宽
         const rowTop=T+famIdx(e.family)*ROW;
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
@@ -227,7 +227,7 @@
             for(const step of [0,20,45,75])
               cand.push({x:e.dx+sx+(sx>0?step:-step), y:e.dy+oy+3.5, anchor, d:Math.abs(sx+step)+Math.abs(oy)});
         cand.sort((a,b)=>a.d-b.d);
-        const hh=e.hl?[9,3]:[7.5,2.5];
+        const hh=[7.5,2.5];   // 字号统一后包围盒统一
         const rectOf=c=>c.anchor==='start'?[c.x,c.y-hh[0],c.x+w,c.y+hh[1]]:[c.x-w,c.y-hh[0],c.x,c.y+hh[1]];
         const fits=c=>{ const[x0,y0,x1,y1]=rectOf(c);
           if(x1>rightEdge+14||x0<ML-60) return false;
@@ -246,15 +246,15 @@
         const tx=best.anchor==='start'?x0:x1, ty=(y0+y1)/2, vdx=tx-e.dx, vdy=ty-e.dy, len=Math.hypot(vdx,vdy);
         if(len>20) svg.appendChild(el('line',{x1:e.dx+vdx/len*(e.mr+4),y1:e.dy+vdy/len*(e.mr+4),
           x2:tx-vdx/len*3,y2:ty-vdy/len*3,stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
-        // 谱系图同款：名字里参数 token 加粗；字体颜色统一（不区分 Flash，glorysdj 2026-12-27），
-        // 家族最新一代只靠 11px 字号区分；特别火（赞≥FIRE）红字
+        // 谱系图同款：名字里参数 token 加粗；字体颜色、字号全统一（glorysdj 2026-12-27：
+        // 不区分 Flash、不区分最新一代）；唯一区分只剩特别火（赞≥FIRE）红字🔥
         const t=el('text',{x:best.x,y:best.y,'text-anchor':best.anchor});
         (fire?'🔥 '+name:name).split(new RegExp(SIZE_TOK.source)).forEach((p,i)=>{
           const sp=el('tspan',i%2?{'font-weight':'700'}:{});
           sp.textContent=p; t.appendChild(sp);
         });
         t.setAttribute('fill',fire?'var(--hot-red)':'var(--text-secondary)');
-        t.setAttribute('font-size',e.hl?'11':'9.5');
+        t.setAttribute('font-size','9.5');
         svg.appendChild(t);
       }
     }
