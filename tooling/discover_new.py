@@ -40,6 +40,8 @@ SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eag
                   r'|lidstral|video|avatar|image|singvl|lemondecider|invoker|zoomgain|duo-|lbs-'
                   r'|cosmos|dream|audio|speech|lidar|diarization|simulmt|world'
                   r'|bf16|\d+gb|gmr|gnm|glr|molmoweb|solospec|specter'
+                  # LingSante-Pulse：蚂蚁的生理信号（ECG）时序编码器，pipeline=feature-extraction，非 LLM（glorysdj 2026-12-27）
+                  r'|lingsante-pulse'
                   r'|(?:^|[-\d_])vl(?:[-\d_]|$)', re.I)
 MULTIMODAL_SKIP = re.compile(r'^minicpm-(v|o)|^glm-4\.[15]v|vision|image', re.I)
 

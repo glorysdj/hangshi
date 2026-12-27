@@ -194,6 +194,11 @@ def main():
             if not moe and cfg_moe(d / 'config.json'):
                 moe = True  # config declares experts even if the label omits -A
             actApprox = False
+            if total is None:
+                # label/known 都没有总量：config 结构估算顶上（glorysdj 2026-12-27：Hy4.1-flash 类无参数）
+                est_t, _ = cfg_sizes(d / 'config.json')
+                if est_t:
+                    total, actApprox = est_t, True
             if moe and active is None and total is not None:
                 est_t, est_a = cfg_sizes(d / 'config.json')
                 if est_a and est_t and 0.5 * total < est_t < 2.5 * total:
