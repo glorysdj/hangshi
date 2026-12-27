@@ -30,9 +30,11 @@ def check(entry: dict) -> str:
     cfg = d / "config.json"
     first = not cfg.exists()  # 新入库模型：首次抓取建档
     candidates = [entry["config"]]
-    if "hf-mirror.com" in entry["config"]:
+    if "hf-mirror.com" in entry["config"] or "huggingface.co" in entry["config"]:
         candidates.append(entry["config"].replace(
             "https://hf-mirror.com/", "https://modelscope.cn/models/"
+        ).replace(
+            "https://huggingface.co/", "https://modelscope.cn/models/"
         ).replace("/resolve/main/", "/resolve/master/"))
     errors = []
     for url in candidates:
@@ -54,7 +56,7 @@ def check(entry: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=10)
     args = ap.parse_args()
     ents = json.loads((CAT / "data" / "manifest.json").read_text())
     results = []

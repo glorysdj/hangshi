@@ -4,7 +4,7 @@
 Source: https://sebastianraschka.com/llm-architecture-gallery/
 For every model card, download:
   - full-size architecture figure (webp)  -> models/<key>/architecture.webp
-  - official config.json (via hf-mirror)  -> models/<key>/config.json
+  - official config.json (via HF 直连)    -> models/<key>/config.json
 and write data/manifest.json with the index.
 
 Figures are (c) Sebastian Raschka / Ahead of AI — used here for personal study.
@@ -37,33 +37,38 @@ def fetch(url: str, timeout: int = 90) -> bytes:
 
 
 def parse(page: str) -> list[dict]:
-    """One entry per gallery card: key, label, figure url, HF config url."""
-    starts = [
-        (m.start(), m.group(1))
-        for m in re.finditer(r'data-compare-card-url="#card-([^"]+)"', page)
+    """One entry per gallery card: key, label, figure url, HF config url.
+    改版（2026-12-27 实测）：旧 data-compare-card-url 锚点已消失；
+    改为按 data-zoom-src 图按钮切块，key 取图文件名（与旧 #card- id 一致），
+    config 链接取卡体内第一个 HF blob 链接。"""
+    marks = [
+        m for m in re.finditer(
+            r'data-zoom-src="(/llm-architecture-gallery/images/architectures/([^"/]+)\.webp)"',
+            page)
+        if 'thumbnails/' not in m.group(1)
     ]
     entries = []
-    for i, (pos, key) in enumerate(starts):
-        end = starts[i + 1][0] if i + 1 < len(starts) else len(page)
-        block = page[pos:end]
-        fig = re.search(r'data-zoom-src="(/llm-architecture-gallery/images/architectures/[^"]+)"', block)
-        if not fig:
-            continue
-        title = re.search(r'data-zoom-title="([^"]+)"', block)
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(page)
+        block = page[m.start():end]
+        key = m.group(2)
+        tag_end = page.find('>', m.end())
+        tag = page[max(0, m.start() - 300):tag_end]  # zoom-title 在同一 button 标签里
+        title = re.search(r'data-zoom-title="([^"]+)"', tag)
         cfg = re.search(r'href="(https://huggingface\.co/[^"]*?/blob/[^"]+\.json)"', block)
         hf_cfg = None
         if cfg:
-            # .../blob/... -> hf-mirror resolve URL
-            m = re.match(r'https://huggingface\.co/([^"]+)/blob/(main|master)/(.+)', cfg.group(1))
-            if m:
-                hf_cfg = f"https://hf-mirror.com/{m.group(1)}/resolve/main/{m.group(3)}"
+            # .../blob/... -> HF resolve URL
+            mm = re.match(r'https://huggingface\.co/([^"]+)/blob/(main|master)/(.+)', cfg.group(1))
+            if mm:
+                hf_cfg = f"https://huggingface.co/{mm.group(1)}/resolve/main/{mm.group(3)}"
         fam = families.family(key)
         entries.append({
             "key": key,
             "label": title.group(1) if title else key,
             "family": fam,
             "path": f"models/{fam}/{key}",
-            "figure": BASE + fig.group(1),
+            "figure": BASE + m.group(1),
             "config": hf_cfg,
         })
     return entries
@@ -80,9 +85,9 @@ def download(entry: dict) -> str:
     if entry["config"]:
         cfg_path = d / "config.json"
         if not cfg_path.exists() or cfg_path.stat().st_size == 0:
-            # hf-mirror first, then ModelScope (same org/name, master branch)
+            # HF 直连 first, then ModelScope (same org/name, master branch)
             ms = entry["config"].replace(
-                "https://hf-mirror.com/", "https://modelscope.cn/models/"
+                "https://huggingface.co/", "https://modelscope.cn/models/"
             ).replace("/resolve/main/", "/resolve/master/")
             errors = []
             for url in (entry["config"], ms):
@@ -108,7 +113,14 @@ def main() -> None:
     if args.page:
         page = pathlib.Path(args.page).read_text()
     else:
-        page = fetch(GALLERY).decode("utf-8")
+        for attempt in range(3):  # 大页偶发分块中断（11-27 实测 hf-mirror 超时崩链），重试兜底
+            try:
+                page = fetch(GALLERY).decode("utf-8")
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 2:
+                    raise
+                print(f"gallery fetch retry {attempt + 1}/3: {e!r}", file=sys.stderr)
         cache = ROOT / ".cache"
         cache.mkdir(exist_ok=True)
         (cache / "gallery.html").write_text(page)

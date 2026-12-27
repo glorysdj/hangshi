@@ -11,6 +11,7 @@ review the printed ADD lines in the job log.
 Run: python3 -I tooling/discover_new.py [--apply] [--min-likes 20] [--since 2026-10-01]
 """
 import argparse
+import concurrent.futures as cf
 import json
 import pathlib
 import re
@@ -32,7 +33,8 @@ ORGS = [
  'meta-llama', 'salute-dev', 'ZhipuAI', 'Xiaomi', 'ERNIE', 'OpenCSG',
 ]
 SKIP = re.compile(r'gguf|awq|gptq|fp8|int4|int8|mlx|mxfp4|nvfp4|dspark|-demo|eagle|lora'
-                  r'|merged|retry|abliterated|exl|bench|draft|tokenizer|probe|singprobe'
+                  r'|merge|retry|abliterated|exl|bench|draft|tokenizer|probe|singprobe'
+                  # merge：衍生 merge 系列（Uni-Merge 等）不收（glorysdj 2026-12-27）
                   r'|nemo-guard|embed|rerank|asr|tts|ocr|guard|ubtree|distill'
                   r'|bio|proteina|rfd|robot|dlss|kimodo|soma|timestral|transcribe|realtime'
                   r'|lidstral|video|avatar|image|singvl|lemondecider|invoker|zoomgain|duo-|lbs-'
@@ -65,13 +67,28 @@ for r in ours:
 have_norms = {n for n, _ in have}
 
 
+# 版本 token：名字里的版本数字（Hy4 vs Hy4.1、Ling 3.1 vs 3.3、MiniCPM2 vs 5）。
+# 排除 30B/A2.5B 尺寸尾巴与 FP4/INT4 类量化后缀。difflib 会把只差版本号的
+# 真新版本（Hy4-flash↔Hy4.1-flash 0.97、Ling 3.1↔3.3 0.91）误判为同模型——
+# glorysdj 2026-12-27：版本号不一样就不能被拦截。
+_QUANT = re.compile(r'(?:nv)?fp\d+|int\d+|awq|gptq|gguf|bnb', re.I)
+_VERS = re.compile(r'(?<!\d)\d+(?:\.\d+)?(?!\d)(?!\.\d)(?![bkmt])')
+def vers(s):
+    s = re.sub(r'\s*\([^)]*\)\s*', ' ', (s or '').lower())
+    return set(_VERS.findall(_QUANT.sub(' ', s)))
+
 def dupe(name):
     """已有同模型不同命名 → 返回旧 label；否则 None。
-    规则：norm 互含（原有） + 抹尺寸后互含 + 相似度>=0.85（Pulse vs Flash 0.79 不误伤）。"""
+    规则：norm 互含（原有） + 抹尺寸后互含 + 相似度>=0.85（Pulse vs Flash 0.79 不误伤）。
+    全局版本守卫（glorysdj 2026-12-27：版本号不一样就不能被拦截）：候选与旧条目的
+    版本 token 集合（4.1 vs 4、3.3 vs 3.1）只要不同，任何规则都不判重。"""
     import difflib
     n = norm(name)
     s = strip_sizes(n)
+    v = vers(name)
     for h, lab in have:
+        if vers(lab) != v:
+            continue
         if len(n) > 4 and len(h) > 4 and (n in h or h in n):
             return lab
         hs = strip_sizes(h)
@@ -91,13 +108,20 @@ def curl_json(url):
         return []
 
 
+def fetch_many(urls, workers=10):
+    """org 列表并发拉取（curl 子进程天然独立连接，走环境里的 https_proxy 直连 HF）。"""
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        return list(ex.map(curl_json, urls))
+
+
 def keyify(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 
 def hf_candidates(seen_names):
-    for org in ORGS:
-        ms = curl_json(f'https://hf-mirror.com/api/models?author={org}&limit=100')
+    listing = fetch_many([f'https://huggingface.co/api/models?author={org}&limit=100'
+                          for org in ORGS])
+    for org, ms in zip(ORGS, listing):
         if not isinstance(ms, list):
             continue
         for m in ms:
@@ -117,11 +141,16 @@ def hf_candidates(seen_names):
 
 
 def ms_candidates(seen_names):
-    # ModelScope openapi：org 名与 HF 多半同名；无结果直接跳过
+    # ModelScope openapi：org 名与 HF 多半同名；无结果直接跳过。分页并发预拉。
+    pairs = [(org, page) for org in ORGS for page in (1, 2)]
+    listing = fetch_many([f'https://modelscope.cn/openapi/v1/models'
+                          f'?owner={org}&page_size=50&page_number={page}'
+                          for org, page in pairs])
+    by_org = {}
+    for (org, _page), d in zip(pairs, listing):
+        by_org.setdefault(org, []).append(d)
     for org in ORGS:
-        for page in (1, 2):
-            d = curl_json(f'https://modelscope.cn/openapi/v1/models'
-                          f'?owner={org}&page_size=50&page_number={page}')
+        for d in by_org.get(org, []):
             ms = (d.get('data') or {}).get('models') if isinstance(d, dict) else None
             if not ms:
                 break
@@ -182,7 +211,7 @@ def main():
         fam = families.family(key)
         if fam == 'misc':
             fam = mid.split('/', 1)[0].lower()  # 未收录家族落到 org 名，不挤 misc
-        cfg = (f'https://hf-mirror.com/{mid}/resolve/main/config.json' if src == 'hf'
+        cfg = (f'https://huggingface.co/{mid}/resolve/main/config.json' if src == 'hf'
                else f'https://modelscope.cn/models/{mid}/resolve/master/config.json')
         ents.append({'key': key, 'label': name, 'family': fam,
                      'path': f'models/{fam}/{key}', 'figure': None, 'config': cfg,

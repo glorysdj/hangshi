@@ -24,10 +24,10 @@ def stats_for(entry):
     url = entry.get('config')
     if not url:
         return entry['key'], None
-    m = re.match(r'https://hf-mirror\.com/([^/]+/[^/]+)/resolve/', url)
+    m = re.match(r'https://(?:hf-mirror\.com|huggingface\.co)/([^/]+/[^/]+)/resolve/', url)
     if m:
         try:
-            d = get_json(f'https://hf-mirror.com/api/models/{m.group(1)}')
+            d = get_json(f'https://huggingface.co/api/models/{m.group(1)}')
             return entry['key'], {'downloads30d': d.get('downloads'),
                                   'likes': d.get('likes'), 'src': 'hf'}
         except Exception as e:  # noqa: BLE001
@@ -45,7 +45,7 @@ def stats_for(entry):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--workers', type=int, default=10)
     args = ap.parse_args()
     mf = CAT / 'data' / 'manifest.json'
     ents = json.loads(mf.read_text())
