@@ -62,10 +62,9 @@ const SIZE_TOK = /(?<![a-zA-Z0-9])(A?\d+(?:\.\d+)?[BT])/;
 // HF 赞 ≥1500 → 标注红字（.fire 类，site.css --hot-red）；其余模型字体颜色统一。
 // 阈值与主页 index.html 手工同步。
 const FIRE_LIKES = 1500;
-// pinned-family highlighted labels get a yellow chip behind the text;
-// the chip is sized by measuring the rendered text, so it hugs the glyphs
-// （绿 Flash chip 已按 glorysdj 2026-12-27 撤掉——"不需要区分flash了"）
-function addLabel(svg, name, x, y, anchor, hl, chip, fire){
+// 标注一律裸文字（chip 全撤：绿 Flash chip 2026-12-27 先撤，黄 highlight chip 同日
+// 按 glorysdj "黄色highlight也可以去掉" 撤）；状态只靠字号与红字🔥表达
+function addLabel(svg, name, x, y, anchor, hl, fire){
   const t = el('text',{x, y, 'text-anchor':anchor,
     class: (hl ? 'hllab' : 'modelab') + (fire ? ' fire' : '')});
   if(fire) name = '🔥 ' + name;   // 特别火：名字前 🔥（glorysdj 2026-12-27）
@@ -73,14 +72,7 @@ function addLabel(svg, name, x, y, anchor, hl, chip, fire){
     const s = el('tspan', i%2 ? {'font-weight':'700'} : {});
     s.textContent = p; t.appendChild(s);
   });
-  if(chip){
-    // 字色一律走 .hllab/.modelab(.fire) 类（演示属性 fill 会被类规则覆盖，原先 #1f1a10 从未生效）
-    svg.appendChild(t);
-    const w = t.getComputedTextLength();
-    const x0 = anchor==='start' ? x : x-w;
-    svg.insertBefore(el('rect',{x:x0-2, y:y-9, width:w+4, height:12, rx:3,
-      fill: chip===2 ? '#a6d96a' : '#f2c94c'}), t);
-  } else svg.appendChild(t);
+  svg.appendChild(t);
 }
 
 function xpos(v, x0, seg, ticks=TICKS){
@@ -200,8 +192,6 @@ Promise.all([
   const famTop = f => pinAll || TOP.has(f);
   const CATCN = cat==='omni' ? 'Omni 生成' : '';
   const inTop = r => famTop(r.family);
-  // chip codes: 1 yellow (pinned-family highlight)；绿 Flash chip 已撤（glorysdj 2026-12-27）
-  const chipOf = r => (r.hl && inTop(r)) ? 1 : 0;
   // pinned families get own rows (newest first); everything else shares one
   // "Other" band 8 rows tall, labels prefixed "Family/"
   const topFams = [...new Set(placed.filter(inTop).map(r=>r.family))]
@@ -433,7 +423,7 @@ Promise.all([
   });
 
   // direct labels (drawn last, above everything): canonical names via dispName()
-  // every model gets a label: highlights first (chip+bold), then plain small ones
+  // every model gets a label: highlights first (11px), then plain small ones
   const placedRects = [];   // label boxes claimed so far
   const rightEdge = L + span;
   // 全局两遍贪心：先放全部 hl（新→旧），再放全部普通标签（新→旧）。
@@ -449,9 +439,8 @@ Promise.all([
     const marks = marksOf(fi);
           const dy = r.dy, dx = r.dx;
           const band = fams[fi]==='other';
-          const chip = chipOf(r);
           const fire = !!(r.stats && (r.stats.likes||0) >= FIRE_LIKES);
-          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (chip?6:0) + (fire?14:0);  // 14 ≈ "🔥 " 渲染宽
+          const w = (r.hl ? name.length*6.8 + 8 : name.length*5.7 + 5) + (fire?14:0);  // 14 ≈ "🔥 " 渲染宽
           // candidates ordered by distance from the dot: right first, then left, then up/down
           // the Other band searches a much wider field (it is 8 rows tall)
           const oyL = band ? [0,-13,13,-26,26,-39,39,-52,52,-65,65] : [0,-13,13,-26,26];
@@ -543,7 +532,7 @@ Promise.all([
               x2: tx - vdx/len*3,  y2: ty - vdy/len*3,
               stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
           }
-          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, chip, fire);
+          addLabel(svg, name, best.x, best.y, best.anchor, r.hl, fire);
     }));
 
   // table view (built once, from the size-axis pass)
@@ -557,7 +546,7 @@ Promise.all([
   }  // end drawAxis
 
   // 全员标注放置器（性能谱/AA 谱共用；时间/尺寸谱有自己的带行版）：
-  // glorysdj 2026-12-12 要求图上尽量都显示模型名。hl 点先占位（粗体+chip），
+  // glorysdj 2026-12-12 要求图上尽量都显示模型名。hl 点先占位（11px 大字），
   // 其余按新→旧排队；标签彼此绝不重叠，第一遍躲开其它点，躲不开也画（显示优先），
   // 全撞才放弃——只有普通标签会被放弃，hl 必画。
   function placeLabels(svg, pts, X0, X1, Y0, Y1){
@@ -565,9 +554,9 @@ Promise.all([
     pts.slice().sort((a,b)=>(b.self.hl?1:0)-(a.self.hl?1:0) ||
                             (b.self.date||'').localeCompare(a.self.date||''))
       .forEach(p=>{
-        const r=p.self, name=fullName(r), chip=chipOf(r);
+        const r=p.self, name=fullName(r);
         const fire=!!(r.stats&&(r.stats.likes||0)>=FIRE_LIKES);
-        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(chip?6:0)+(fire?14:0);
+        const w=(r.hl ? name.length*6.8+8 : name.length*5.7+5)+(fire?14:0);
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
           for(const oy of [0,-13,13,-26,26,-39,39,-52,52])
@@ -601,7 +590,7 @@ Promise.all([
         if(len>20) svg.appendChild(el('line',{x1:p.x+vdx/len*(p.mr+4), y1:p.y+vdy/len*(p.mr+4),
           x2:tx-vdx/len*3, y2:ty-vdy/len*3,
           stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':.5}));
-        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,chip,fire);
+        addLabel(svg,name,best.x,best.y,best.anchor,r.hl,fire);
       });
   }
 
