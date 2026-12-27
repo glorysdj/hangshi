@@ -33,7 +33,7 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
-<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注）
+<h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字加粗=家族最新一代 · 绿字=Flash 新款）
   · 框架 = 泳道气泡（圆大小=⭐）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <div class="homecards">
@@ -186,7 +186,6 @@
       svg.appendChild(c);
     });
     for(const e of [...models].sort((a,b)=>((a.hl?2:1)-(b.hl?2:1))||a.date.localeCompare(b.date))){  // 标记：hl 最后画在上层
-      if(e.hl) svg.appendChild(el('circle',{cx:e.dx,cy:e.dy,r:12*szf(e),fill:'none',stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
       const m=el('circle',{cx:e.dx,cy:e.dy,r:e.mr,fill:e.color||'#3f7fc1',stroke:'var(--surface-1)','stroke-width':2,style:'cursor:pointer'});
       if(e.cfg===false){ m.setAttribute('stroke','var(--text-secondary)'); m.setAttribute('stroke-width','1.4'); m.setAttribute('stroke-dasharray','2.6 2.2'); }
       m.addEventListener('mouseenter',ev=>showTip(e,ev,`${e.fam||e.family} · ${e.name}`));
@@ -198,7 +197,7 @@
       const placedRects=[], rightEdge=W-MR;
       const marks=models.map(e=>({x:e.dx,y:e.dy,mr:e.mr,self:e}));
       for(const e of [...models].sort((a,b)=>(b.hl?1:0)-(a.hl?1:0)||b.date.localeCompare(a.date))){
-        const name=shortN(e), w=name.length*(e.hl?6.8:5.7)+5;
+        const name=shortN(e), w=name.length*(e.hl||/flash/i.test(e.name)?6.8:5.7)+5;
         const rowTop=T+famIdx(e.family)*ROW;
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
@@ -225,12 +224,11 @@
         const tx=best.anchor==='start'?x0:x1, ty=(y0+y1)/2, vdx=tx-e.dx, vdy=ty-e.dy, len=Math.hypot(vdx,vdy);
         if(len>20) svg.appendChild(el('line',{x1:e.dx+vdx/len*(e.mr+4),y1:e.dy+vdy/len*(e.mr+4),
           x2:tx-vdx/len*3,y2:ty-vdy/len*3,stroke:'var(--text-secondary)','stroke-width':1,'stroke-opacity':0.5}));
-        const chip=/flash/i.test(e.name)?2:(e.hl?1:0);               // chip：绿=Flash 新款 · 黄=家族最新一代
-        if(chip) svg.appendChild(el('circle',{cx:best.anchor==='start'?x0-6:x1+6,cy:ty,r:2.6,fill:chip===2?'#3f9d5c':'#d9a514'}));
+        const fl=/flash/i.test(e.name);                             // 状态不用小点：家族最新代=名字加粗、Flash 新款=绿字加粗（glorysdj 2026-12-27）
         const t=el('text',{x:best.x,y:best.y,'text-anchor':best.anchor});
-        t.setAttribute('fill',e.hl?'var(--text-primary)':'var(--text-secondary)');
+        t.setAttribute('fill',fl?'#3f9d5c':e.hl?'var(--text-primary)':'var(--text-secondary)');
         t.setAttribute('font-size',e.hl?'11.5':'10.5');
-        if(e.hl) t.setAttribute('font-weight','700');
+        if(e.hl||fl) t.setAttribute('font-weight','700');
         t.textContent=name;
         svg.appendChild(t);
       }
