@@ -16,7 +16,7 @@ function hangshiAvail(){
 }
 const TICKS = [0,1,7,14,32,100,300,500,1000,2000,3000];
 // omni（图像/视频/3D/编辑）都在 0.6B–80B，0→3T 刻度全挤在左缘；换同 10 档的分段刻度（glorysdj 2026-12-16）
-const TICKS_IMG = [0,1,2,4,6,9,14,22,35,55,90];
+const TICKS_IMG = [0,1,2,4,6,9,14,22,35,55,110];  // 90→110：Ming-flash-omni 2.0 整仓 104.3B 超旧上限（12-28）
 const SVGNS = 'http://www.w3.org/2000/svg';
 const el = (t,a={}) => { const n=document.createElementNS(SVGNS,t);
   for(const k in a) n.setAttribute(k,a[k]); return n; };
@@ -290,7 +290,7 @@ Promise.all([
     : r => xTimeAt(r, L);
   if(axis==='size') document.getElementById('cap-size').textContent =
     cat==='text-gen' ? '尺寸谱 · 横轴 = 总参数（0B→3T 等距刻度）· 色系 = 家族品牌色（四图一致）'
-                     : `尺寸谱 · 横轴 = 总参数（0B→90B 分段刻度 · ${CATCN}模型）· 色系 = 家族品牌色（四图一致）`;
+                     : `尺寸谱 · 横轴 = 总参数（0B→${TICKS_IMG[TICKS_IMG.length-1]}B 分段刻度 · ${CATCN}模型）· 色系 = 家族品牌色（四图一致）`;
   // gridlines + ticks
   const ticks = axis==='size'
     ? TK.map((t,i)=>({x:L+seg*i, lab: t>=1000? (t/1000)+'T' : t+'B'}))
@@ -371,7 +371,7 @@ Promise.all([
   // away, taking each mark's actual radius into account (time axis varies)
   const szfOf = r => axis==='time'
     ? Math.min(2.2, Math.max(0.5, Math.sqrt(Math.min(r.totalB,TK[TK.length-1]))/Math.sqrt(TK[TK.length-1]/10)))
-    : 1;   // 分母随类别尺寸轴走: 文本 3000/10=300, 图像视频 90/10=9
+    : 1;   // 分母随类别尺寸轴走: 文本 3000/10=300, 图像视频 110/10=11
   const byFam={};
   placed.forEach(r=>{ (byFam[bandKey(r)]??=[]).push(r); });   // omni：复合键，同家族跨类别各自分组
   const laneAssign = (list, band)=>{

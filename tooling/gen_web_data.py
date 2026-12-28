@@ -39,6 +39,9 @@ FAM_NAME = {
  'chatterbox':'Chatterbox','f5-tts':'F5-TTS','openbmb':'OpenBMB','fishaudio':'Fish Audio',
  'bosonai':'Boson AI','zyphra':'Zyphra','k2fsa':'k2-fsa','narilabs':'Nari Labs',
  'moss':'OpenMOSS',
+ # 2026-12-28 omni 九榜扫描波新家族
+ 'krea':'Krea','kittenml':'KittenML','vieneu':'VieNeu','supertone':'Supertone',
+ 'direct3d':'Direct3D',
  # omni（全模态）类别的家族（2026-12-16 新增；qwen/minicpm/kimi/glm 复用已有）
  'kyutai':'Kyutai','baichuan':'Baichuan',
  # 图像/视频/编辑刷新波新增家族（2026-12-16；tencent/blackforest/baidu/wan/lightricks/qwen 复用已有）

@@ -2,10 +2,11 @@
 
 按 category / 家族分组，✓=config.json 已存。由 tooling/gen_models_md.py 生成。
 
-## category: 3d-gen（6）
+## category: 3d-gen（7）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
+| Direct3D-V3 (1.2B) | direct3d | `models/direct3d/direct3d-v3` | — |
 | TRELLIS (1.6B) | microsoft | `models/microsoft/trellis` | ✓ |
 | TRELLIS.2 (4B) | microsoft | `models/microsoft/trellis-2` | ✓ |
 | SF3D (1B) | stability | `models/stability/stable-fast-3d` | — |
@@ -13,7 +14,7 @@
 | Hunyuan3D-2mini (0.6B) | tencent | `models/tencent/hunyuan3d-2mini` | — |
 | TripoSG (1.4B) | vast | `models/vast/triposg` | — |
 
-家族数量：microsoft×2, tencent×2, stability×1, vast×1
+家族数量：microsoft×2, tencent×2, direct3d×1, stability×1, vast×1
 
 ## category: image-edit（11）
 
@@ -33,7 +34,7 @@
 
 家族数量：blackforest×2, qwen×2, bytedance×1, fireredteam×1, hidream×1, jd×1, omnigen×1, pix2pix×1, stepfun×1
 
-## category: image-gen（30）
+## category: image-gen（31）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -51,6 +52,7 @@
 | GLM-Image (17B) | cog | `models/cog/glm-image` | ✓ |
 | HiDream-I1-Full (17B) | hidream | `models/hidream/hidream-i1-full` | ✓ |
 | Ideogram 4.6 dev (9.3B) | ideogram | `models/ideogram/ideogram-4-6-dev` | — |
+| Krea 2 (12.8B) | krea | `models/krea/krea-2` | — |
 | Chroma1-HD (8.9B) | lodestones | `models/lodestones/chroma1-hd` | ✓ |
 | LongCat-Image (6B) | meituan | `models/meituan/longcat-image` | ✓ |
 | MiniMax-H3-Image (33.1B) | minimax | `models/minimax/minimax-h3-image` | ✓ |
@@ -68,12 +70,13 @@
 | HunyuanImage-3.0-Instruct (80B-A13B) | tencent | `models/tencent/hunyuan-image-3-0` | ✓ |
 | Z-Image-Turbo (6.15B) | tongyi | `models/tongyi/z-image-turbo` | ✓ |
 
-家族数量：blackforest×6, qwen×3, stability×3, tencent×3, baidu×2, cog×2, alpha-vllm×1, baai×1, hidream×1, ideogram×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, sensenova×1, tongyi×1
+家族数量：blackforest×6, qwen×3, stability×3, tencent×3, baidu×2, cog×2, alpha-vllm×1, baai×1, hidream×1, ideogram×1, krea×1, lodestones×1, meituan×1, minimax×1, nvidia×1, pixart×1, sensenova×1, tongyi×1
 
-## category: omni（11）
+## category: omni（12）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
+| Ming-Flash-Omni 2.0 (104.3B-A6B) | ant | `models/ant/ming-flash-omni-2-0` | ✓ |
 | Baichuan-Omni-1.5 (11B) | baichuan | `models/baichuan/baichuan-omni-1d5` | ✓ |
 | GLM-4-Voice (9.5B) | glm | `models/glm/glm-4-voice-9b` | ✓ |
 | Kimi-Audio-7B-Instruct (9.8B) | kimi | `models/kimi/kimi-audio-7b-instruct` | ✓ |
@@ -86,12 +89,14 @@
 | Qwen2.5-Omni-7B (10.7B) | qwen | `models/qwen/qwen2.5-omni-7b` | ✓ |
 | Qwen3-Omni-30B-A3B (35.3B) | qwen | `models/qwen/qwen3-omni-30b-a3b` | ✓ |
 
-家族数量：qwen×3, liquid×2, minicpm×2, baichuan×1, glm×1, kimi×1, kyutai×1
+家族数量：qwen×3, liquid×2, minicpm×2, ant×1, baichuan×1, glm×1, kimi×1, kyutai×1
 
-## category: stt（14）
+## category: stt（16）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
+| Higgs Audio v3 STT (8.9B) | bosonai | `models/bosonai/higgs-audio-v3-8b-stt` | ✓ |
+| Higgs Audio v3 STT Small (2.7B) | bosonai | `models/bosonai/higgs-audio-v3-stt` | ✓ |
 | Cohere Transcribe Arabic (2.07B) | cohere | `models/cohere/cohere-transcribe-arabic` | ✓ |
 | CrisperWhisper 2.0 (1.54B) | crisper | `models/crisper/crisperwhisper2-large` | ✓ |
 | Fun-ASR-MLT-Nano (0.8B) | funaudio | `models/funaudio/fun-asr-mlt-nano-2512` | — |
@@ -107,13 +112,12 @@
 | Whisper large-v3 (1.54B) | whisper | `models/whisper/whisper-large-v3` | ✓ |
 | Whisper large-v3-turbo (0.81B) | whisper | `models/whisper/whisper-large-v3-turbo` | ✓ |
 
-家族数量：nvidia×3, qwen×2, whisper×2, cohere×1, crisper×1, funaudio×1, glm×1, meta×1, microsoft×1, mistral×1
+家族数量：nvidia×3, bosonai×2, qwen×2, whisper×2, cohere×1, crisper×1, funaudio×1, glm×1, meta×1, microsoft×1, mistral×1
 
-## category: text-gen（220）
+## category: text-gen（194）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
-| DR-Tulu2 (4B) | ai2 | `models/ai2/dr-tulu2-4b` | ✓ |
 | Molmo3 (4B) | ai2 | `models/ai2/molmo3-4b` | ✓ |
 | Molmo3 (8B) | ai2 | `models/ai2/molmo3-8b` | ✓ |
 | Olmicro (2.7B) | ai2 | `models/ai2/olmicro-2-7b` | ✓ |
@@ -128,16 +132,9 @@
 | Ling 3.2 Air (124B-A5.5B) | ant | `models/ant/ling-3-2-air` | ✓ |
 | Ling 3.2 Flash (560B-A25B) | ant | `models/ant/ling-3-2-flash` | ✓ |
 | Ling 3.3 Flash (560B) | ant | `models/ant/ling-3-3-flash` | ✓ |
-| LingSante 3.1 Air VL (124B-A5.5B) | ant | `models/ant/lingsante-3-1-air-vl` | ✓ |
-| LingSante 3.1 Flash (560B-A25B) | ant | `models/ant/lingsante-3-1-flash` | ✓ |
-| LingSante-Pulse-1.0 | ant | `models/ant/lingsante-pulse-1-0` | ✓ |
-| LingSante-Pulse-RefineICL-2 | ant | `models/ant/lingsante-pulse-refineicl-2` | — |
 | Arcee AI Trinity Large (400B) | arcee | `models/arcee/arcee-ai-trinity-large-400b` | ✓ |
-| BTL-3 (27B) | badtheorylabs | `models/badtheorylabs/btl-3-27b` | ✓ |
 | ERNIE 5.5 Flash Base (280B) | baidu | `models/baidu/ernie-5-5-flash-base` | ✓ |
 | ERNIE 5.5 Flash Preview (280B-A14B) | baidu | `models/baidu/ernie-5-5-flash-preview` | ✓ |
-| FLUNG (9B) | blackforest | `models/blackforest/flung-8b` | ✓ |
-| Caveling 2 Mini (~25B) | caveman | `models/caveman/caveling-2-mini` | ✓ |
 | Command A+ (218B-A25B) | cohere | `models/cohere/command-a-218b-a25b` | ✓ |
 | North Mini Code (30B-A3B) | cohere | `models/cohere/north-mini-code-30b-a3b` | ✓ |
 | Tiny Aya (3.35B) | cohere | `models/cohere/tiny-aya-3-35b` | ✓ |
@@ -162,9 +159,6 @@
 | Gemma 4 (31B) | gemma | `models/gemma/gemma-4-31b` | ✓ |
 | Gemma 4 (E2B) | gemma | `models/gemma/gemma-4-e2b` | ✓ |
 | Gemma 4 (E4B) | gemma | `models/gemma/gemma-4-e4b` | ✓ |
-| cellgemma-e4b | gemma | `models/gemma/cellgemma-e4b` | ✓ |
-| medgemma-2-26B-A4B-it | gemma | `models/gemma/medgemma-2-26b-a4b-it` | ✓ |
-| medgemma-2-E4B-it | gemma | `models/gemma/medgemma-2-e4b-it` | ✓ |
 | GigaChat 4 (708B-A41B) | gigachat | `models/gigachat/gigachat-4-708b-a41b` | ✓ |
 | GLM-4-9B | glm | `models/glm/glm-4-9b` | ✓ |
 | GLM-4.5 | glm | `models/glm/glm-4-5` | ✓ |
@@ -174,10 +168,8 @@
 | GLM-5.1 (744B) | glm | `models/glm/glm-5-1` | ✓ |
 | GLM-5.2 (744B) | glm | `models/glm/glm-5-2` | ✓ |
 | GLM-5.3-Flash (320B) | glm | `models/glm/glm-5-3-flash` | ✓ |
-| GLM-5.4 (744B) | glm | `models/glm/glm-5-4` | — |
+| GLM-5.4 (744B) | glm | `models/glm/glm-5-4` | ✓ |
 | Granite 4.1 (30B) | ibm | `models/ibm/granite-4-1-30b` | ✓ |
-| Agent-Venus-125BA6B | inclusionai | `models/inclusionai/agent-venus-125ba6b` | ✓ |
-| Agent-Venus-35BA3B | inclusionai | `models/inclusionai/agent-venus-35ba3b` | ✓ |
 | InfiX-V1 (209B-A14B) | infix | `models/infix/infix-v1-209b-a14b` | ✓ |
 | JetBrains Mellum2 Thinking (12B-A2.5B) | jetbrains | `models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b` | ✓ |
 | Kimi K2-Base | kimi | `models/kimi/kimi-k2-base` | ✓ |
@@ -233,9 +225,6 @@
 | MiniMax M4 (2.74T-A66B) | minimax | `models/minimax/minimax-m4-2-74t-a66b` | — |
 | MiniMax-M2.5 (230B) | minimax | `models/minimax/minimax-m2-5-230b` | ✓ |
 | MiniMax-Text-01 | minimax | `models/minimax/minimax-text-01` | ✓ |
-| Ember-1 (2.8T) | misc | `models/misc/ember-1` | ✓ |
-| INTELLECT-4 (284B) | misc | `models/misc/intellect-4` | ✓ |
-| Sage-NCP-Preview (9B) | misc | `models/misc/sage-ncp-preview-9b` | — |
 | Devstral-Small 2505 | mistral | `models/mistral/devstral-small-2505` | ✓ |
 | Ministral-8B-Instruct 2410 | mistral | `models/mistral/ministral-8b-instruct-2410` | ✓ |
 | Mistral 5 Flash Preview (422B-A24B) | mistral | `models/mistral/mistral-5-flash-preview-422b-a24b` | ✓ |
@@ -250,18 +239,13 @@
 | Mixtral-8x22B v0.1 | mistral | `models/mistral/mixtral-8x22b` | ✓ |
 | Mixtral-8x7B v0.1 | mistral | `models/mistral/mixtral-8x7b` | ✓ |
 | Mixtral-8x7B-Instruct v0.1 | mistral | `models/mistral/mixtral-8x7b-instruct` | ✓ |
-| NemoChonk-Flash-422B-A24B-Preview | mistralai | `models/mistralai/nemochonk-flash-422b-a24b-preview` | — |
-| NemoChonk-Nano-95B-A7B-Preview | mistralai | `models/mistralai/nemochonk-nano-95b-a7b-preview` | — |
 | Motif 3 Beta (314B) | motif | `models/motif/motif-3-beta` | ✓ |
 | Naive-N0.5-Flash (309B) | naiveai | `models/naiveai/naive-n0-5-flash-309b` | ✓ |
 | Nanbeige 4.1 (3B) | nanbeige | `models/nanbeige/nanbeige-4-1-3b` | ✓ |
 | Nanbeige 4.2 (3B) | nanbeige | `models/nanbeige/nanbeige-4-2-3b` | ✓ |
 | Nanbeige 4.3 (33B) | nanbeige | `models/nanbeige/nanbeige-4-3-33b` | ✓ |
+| Nanbeige 4.3 (3B) | nanbeige | `models/nanbeige/nanbeige-4-3-3b` | ✓ |
 | Nous Research Arete (27B) | nous | `models/nous/nous-research-arete-27b` | ✓ |
-| Dory1.0 (4B) | nvidia | `models/nvidia/dory1-0-4b` | ✓ |
-| Dory2.0 (4B) | nvidia | `models/nvidia/dory-2-0-4b` | — |
-| FoundationFlow | nvidia | `models/nvidia/foundationflow` | — |
-| Kumo-Labs-Tabular-Language-Predictor | nvidia | `models/nvidia/kumo-labs-tabular-language-predictor` | ✓ |
 | Nemotron 3 Nano (4B) | nvidia | `models/nvidia/nemotron-3-nano-4b` | ✓ |
 | Nemotron 3 Super (120B-A12B) | nvidia | `models/nvidia/nemotron-3-super-120b-a12b` | ✓ |
 | Nemotron 3 Ultra (550B-A55B) | nvidia | `models/nvidia/nemotron-3-ultra-550b-a55b` | ✓ |
@@ -311,22 +295,17 @@
 | Hunyuan 1.8B-Instruct | tencent | `models/tencent/hunyuan-1-8b` | ✓ |
 | Hunyuan 4B-Instruct | tencent | `models/tencent/hunyuan-4b` | ✓ |
 | Hunyuan 7B-Instruct | tencent | `models/tencent/hunyuan-7b` | ✓ |
-| Hy-MT3-1.8B | tencent | `models/tencent/hy-mt3-1-8b` | ✓ |
-| Hy-MT3-30B-A3B | tencent | `models/tencent/hy-mt3-30b-a3b` | ✓ |
-| Hy-MT3-7B | tencent | `models/tencent/hy-mt3-7b` | ✓ |
-| Hy-Memory-30B-A3B | tencent | `models/tencent/hy-memory-30b-a3b` | ✓ |
 | Hy4 | tencent | `models/tencent/hy4` | ✓ |
 | Hy4-base | tencent | `models/tencent/hy4-base` | ✓ |
-| Hy4.1-flash | tencent | `models/tencent/hy4-1-flash` | ✓ |
 | Tencent Hy3-preview (295B-A21B) | tencent | `models/tencent/tencent-hy3-preview-295b-a21b` | ✓ |
 | Tencent Hy4 (770B-A49B) | tencent | `models/tencent/tencent-hy4-770b-a49b` | ✓ |
 | Tencent Hy4-flash (220B-A12B) | tencent | `models/tencent/tencent-hy4-flash-220b-a12b` | ✓ |
 | Tencent Hy4-preview (770B-A49B) | tencent | `models/tencent/tencent-hy4-preview-770b-a49b` | ✓ |
+| Tencent Hy4.1-flash (220B-A12B) | tencent | `models/tencent/hy4-1-flash` | ✓ |
 | Inkling (975B) | thinkingmachines | `models/thinkingmachines/inkling` | ✓ |
 | Inkling 2 Mini (26.4B) | thinkingmachines | `models/thinkingmachines/inkling-2-mini` | ✓ |
 | Inkling 2 Small (594B) | thinkingmachines | `models/thinkingmachines/inkling-2-small` | ✓ |
 | Solar Open 2 (250B) | upstage | `models/upstage/solar-open-2` | ✓ |
-| VibeThinker-3B (3B) | weibo | `models/weibo/vibethinker-3b` | ✓ |
 | MiMo-7B-RL | xiaomi | `models/xiaomi/mimo-7b-rl` | ✓ |
 | Xiaomi MiMo-V2.5 (310B) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-5-310b` | ✓ |
 | Xiaomi MiMo-V2.5-Pro (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t` | ✓ |
@@ -334,9 +313,9 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, tencent×15, mistral×14, llama×13, ant×11, deepseek×11, kimi×11, minicpm×11, nvidia×11, gemma×9, glm×9, minimax×8, ai2×5, xiaomi×5, cohere×4, liquid×4, meta×3, misc×3, nanbeige×3, poolside×3, thinkingmachines×3, baidu×2, inclusionai×2, meituan×2, mistralai×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, badtheorylabs×1, blackforest×1, caveman×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, weibo×1, yandex×1
+家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, tencent×11, glm×9, minimax×8, ant×7, nvidia×7, gemma×6, xiaomi×5, ai2×4, cohere×4, liquid×4, nanbeige×4, meta×3, poolside×3, thinkingmachines×3, baidu×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, yandex×1
 
-## category: tts（23）
+## category: tts（27）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -349,6 +328,7 @@
 | Fun-CosyVoice3-0.5B (0.5B) | funaudio | `models/funaudio/fun-cosyvoice3-0.5b` | ✓ |
 | Phonon (0.04B) | gradium | `models/gradium/phonon-31m-en` | ✓ |
 | OmniVoice (0.61B) | k2fsa | `models/k2fsa/omnivoice` | ✓ |
+| KittenTTS 2 (1.7B) | kittenml | `models/kittenml/kitten-tts-2` | ✓ |
 | Kokoro-82M (0.08B) | kokoro | `models/kokoro/kokoro-82m` | ✓ |
 | LongCat-AudioDiT2 AR (2.5B) | meituan | `models/meituan/longcat-audiodit2-ar` | ✓ |
 | LongCat-AudioDiT2 NAR (3.5B) | meituan | `models/meituan/longcat-audiodit2-nar` | ✓ |
@@ -360,13 +340,16 @@
 | VoxCPM2 (2.29B) | openbmb | `models/openbmb/voxcpm2` | ✓ |
 | Qwen3-TTS-0.6B-Base (0.91B) | qwen | `models/qwen/qwen3-tts-0.6b-base` | ✓ |
 | Qwen3-TTS-1.7B-CustomVoice (1.92B) | qwen | `models/qwen/qwen3-tts-1.7b-customvoice` | ✓ |
+| Supertonic 3 (0.1B) | supertone | `models/supertone/supertonic-3` | — |
 | Replica-Harf (0.6B) | tokenaii | `models/tokenaii/replica-harf-eg` | ✓ |
+| VieNeu-TTS v3 Turbo (0.13B) | vieneu | `models/vieneu/vieneu-tts-v3-turbo` | ✓ |
 | Zonos-v0.1 (1.62B) | zyphra | `models/zyphra/zonos-v0.1` | ✓ |
 | Zonos3 Mini (0.9B) | zyphra | `models/zyphra/zonos3-mini` | ✓ |
+| Zonos3 Small (61.5B-A3.9B) | zyphra | `models/zyphra/zonos3-small` | ✓ |
 
-家族数量：fishaudio×2, funaudio×2, meituan×2, microsoft×2, openbmb×2, qwen×2, zyphra×2, bosonai×1, chatterbox×1, f5-tts×1, gradium×1, k2fsa×1, kokoro×1, moss×1, narilabs×1, tokenaii×1
+家族数量：zyphra×3, fishaudio×2, funaudio×2, meituan×2, microsoft×2, openbmb×2, qwen×2, bosonai×1, chatterbox×1, f5-tts×1, gradium×1, k2fsa×1, kittenml×1, kokoro×1, moss×1, narilabs×1, supertone×1, tokenaii×1, vieneu×1
 
-## category: video-gen（32）
+## category: video-gen（33）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -387,6 +370,7 @@
 | Cosmos-Predict2-2B (2B) | nvidia | `models/nvidia/cosmos-predict2-2b-v2w` | — |
 | Cosmos-Predict2.5-14B (14B) | nvidia | `models/nvidia/cosmos-predict2-5-14b` | — |
 | Cosmos-Predict2.5-2B (2B) | nvidia | `models/nvidia/cosmos-predict2-5-2b` | — |
+| SANA-Video 2.5 (16.9B) | nvidia | `models/nvidia/sana-video-2-5` | ✓ |
 | Allegro (2.8B) | rhymes | `models/rhymes/allegro` | ✓ |
 | SVD-XT (1.5B) | stability | `models/stability/svd-img2vid-xt` | ✓ |
 | Step-Video-T2V (30B) | stepfun | `models/stepfun/stepvideo-t2v` | ✓ |
@@ -403,7 +387,7 @@
 | Wan2.2-T2V (28.6B-A14B) | wan | `models/wan/wan2-2-t2v-a14b` | ✓ |
 | Wan2.2-TI2V-5B (5B) | wan | `models/wan/wan2-2-ti2v-5b` | ✓ |
 
-家族数量：wan×10, lightricks×4, nvidia×4, cog×3, tencent×2, guoyww×1, hpcai×1, ifm×1, lllyasviel×1, meituan×1, minimax×1, rhymes×1, stability×1, stepfun×1
+家族数量：wan×10, nvidia×5, lightricks×4, cog×3, tencent×2, guoyww×1, hpcai×1, ifm×1, lllyasviel×1, meituan×1, minimax×1, rhymes×1, stability×1, stepfun×1
 
 ## category: video-upscale（3）
 

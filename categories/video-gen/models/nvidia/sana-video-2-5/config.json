@@ -1,0 +1,17 @@
+{
+  "model": "SANA-Video 2.5",
+  "architecture": "SanaVideo25",
+  "parameters": 16917427648,
+  "checkpoints": {
+    "base": "checkpoints/SANA_Video_2.5.safetensors",
+    "fewstep": "checkpoints/SANA_Video_2.5_fewstep.safetensors"
+  },
+  "dtype": "bfloat16",
+  "text_encoder": "text_encoder",
+  "text_encoder_source": "Qwen/Qwen3-VL-4B-Instruct",
+  "video_vae": "Efficient-Large-Model/LTX-2.3-Diffusers/vae",
+  "audio_vae": "MiniMaxAI/MiniMax-H3/audio_vae",
+  "resolution": [768, 1344],
+  "fps": 24,
+  "code": "https://github.com/NVlabs/Sana"
+}

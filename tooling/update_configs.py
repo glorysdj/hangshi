@@ -10,6 +10,7 @@ import concurrent.futures as cf
 import hashlib
 import json
 import pathlib
+import time
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -17,10 +18,17 @@ CAT = ROOT / "categories" / "text-gen"
 UA = {"User-Agent": "Mozilla/5.0 (hangshi config-updater; personal use)"}
 
 
-def fetch(url: str, timeout: int = 60) -> bytes:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+def fetch(url: str, timeout: int = 60, attempts: int = 3) -> bytes:
+    # 本机代理偶发不完整证书链/EOF（2026-12-28 实测间歇 CERTIFICATE_VERIFY_FAILED），重试即过
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:
+            if i == attempts - 1:
+                raise
+            time.sleep(1 + 2 * i)
 
 
 def check(entry: dict) -> str:
