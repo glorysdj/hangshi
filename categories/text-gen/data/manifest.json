@@ -10,6 +10,21 @@
     "dateSource": "gallery"
   },
   {
+    "key": "hy4-1-flash",
+    "label": "Tencent Hy4.1-flash (220B-A12B)",
+    "family": "tencent",
+    "path": "models/tencent/hy4-1-flash",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-1-flash-220b-a12b.webp",
+    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash/resolve/master/config.json",
+    "stats": {
+      "downloadsTotal": 1610,
+      "stars": 276,
+      "src": "modelscope"
+    },
+    "date": "2026-12-22",
+    "dateSource": "modelscope"
+  },
+  {
     "key": "glm-5-4",
     "label": "GLM-5.4 (744B)",
     "family": "glm",
@@ -95,6 +110,16 @@
     "dateSource": "gallery"
   },
   {
+    "key": "minimax-m4-2-74t-a66b",
+    "label": "MiniMax M4 (2.74T-A66B)",
+    "family": "minimax",
+    "path": "models/minimax/minimax-m4-2-74t-a66b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m4.webp",
+    "config": null,
+    "date": "2026-12-03",
+    "dateSource": "gallery"
+  },
+  {
     "key": "qwen4-35b-a3b",
     "label": "Qwen4 (35B-A3B)",
     "family": "qwen",
@@ -134,6 +159,21 @@
     "stats": {
       "downloads30d": 80042,
       "likes": 3447,
+      "src": "hf"
+    },
+    "date": "2026-12-01",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "infix-v1-209b-a14b",
+    "label": "InfiX-V1 (209B-A14B)",
+    "family": "infix",
+    "path": "models/infix/infix-v1-209b-a14b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/infix-v1.webp",
+    "config": "https://huggingface.co/InfiX-ai/InfiX-V1-base/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 6640,
+      "likes": 1081,
       "src": "hf"
     },
     "date": "2026-12-01",
@@ -390,6 +430,36 @@
     "dateSource": "gallery"
   },
   {
+    "key": "minimax-m3-1-flash-428b",
+    "label": "MiniMax M3.1-Flash (428B)",
+    "family": "minimax",
+    "path": "models/minimax/minimax-m3-1-flash-428b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.1-flash.webp",
+    "config": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 63302,
+      "likes": 598,
+      "src": "hf"
+    },
+    "date": "2026-10-19",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "recursive-flint-40b-a2-5b",
+    "label": "Recursive Flint (40B-A2.5B)",
+    "family": "recursive",
+    "path": "models/recursive/recursive-flint-40b-a2-5b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
+    "config": "https://huggingface.co/RecursiveSI/flint/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 18285,
+      "likes": 1260,
+      "src": "hf"
+    },
+    "date": "2026-10-18",
+    "dateSource": "gallery"
+  },
+  {
     "key": "deepseek-v4-1-flash-1017",
     "label": "DeepSeek-V4.1-Flash-1017 (552B)",
     "family": "deepseek",
@@ -402,6 +472,36 @@
       "src": "hf"
     },
     "date": "2026-10-17",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "reflection-beam-501b",
+    "label": "Reflection Beam (501B)",
+    "family": "reflection",
+    "path": "models/reflection/reflection-beam-501b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/reflection-beam.webp",
+    "config": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 14126,
+      "likes": 353,
+      "src": "hf"
+    },
+    "date": "2026-10-16",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "muse-spark-open-816b-a42b",
+    "label": "Muse Spark Open (816B-A42B)",
+    "family": "meta",
+    "path": "models/meta/muse-spark-open-816b-a42b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-spark-open.webp",
+    "config": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 8941,
+      "likes": 783,
+      "src": "hf"
+    },
+    "date": "2026-10-15",
     "dateSource": "gallery"
   },
   {
@@ -435,6 +535,21 @@
     "dateSource": "gallery"
   },
   {
+    "key": "kolibri-1-78b",
+    "label": "Kolibri-1 (78B)",
+    "family": "alephalpha",
+    "path": "models/alephalpha/kolibri-1-78b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
+    "config": "https://huggingface.co/Aleph-Alpha/Kolibri-1/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 13002,
+      "likes": 981,
+      "src": "hf"
+    },
+    "date": "2026-10-03",
+    "dateSource": "gallery"
+  },
+  {
     "key": "naive-n0-5-flash-309b",
     "label": "Naive-N0.5-Flash (309B)",
     "family": "naiveai",
@@ -462,6 +577,96 @@
       "src": "hf"
     },
     "date": "2026-09-21",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "xiaomi-mimo-v2-6-flash-rl-309b",
+    "label": "Xiaomi MiMo-V2.6-Flash-RL (309B)",
+    "family": "xiaomi",
+    "path": "models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-flash.webp",
+    "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 45195,
+      "likes": 604,
+      "src": "hf"
+    },
+    "date": "2026-09-21",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "xiaomi-mimo-v2-6-pro-rl-1-02t",
+    "label": "Xiaomi MiMo-V2.6-Pro-RL (1.02T)",
+    "family": "xiaomi",
+    "path": "models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-pro.webp",
+    "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 34947,
+      "likes": 828,
+      "src": "hf"
+    },
+    "date": "2026-09-21",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "step-5-preview-600b",
+    "label": "Step-5 Preview (600B)",
+    "family": "stepfun",
+    "path": "models/stepfun/step-5-preview-600b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
+    "config": "https://huggingface.co/SHSLab/Step-5-Preview-BF16/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 121,
+      "likes": 17,
+      "src": "hf"
+    },
+    "date": "2026-09-20",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "tencent-hy4-preview-770b-a49b",
+    "label": "Tencent Hy4-preview (770B-A49B)",
+    "family": "tencent",
+    "path": "models/tencent/tencent-hy4-preview-770b-a49b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4.webp",
+    "config": "https://huggingface.co/tencent/Hy4-preview/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 7126,
+      "likes": 553,
+      "src": "hf"
+    },
+    "date": "2026-08-28",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "glm-5-3-flash",
+    "label": "GLM-5.3-Flash (320B)",
+    "family": "glm",
+    "path": "models/glm/glm-5-3-flash",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.3-flash.webp",
+    "config": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 2869599,
+      "likes": 3347,
+      "src": "hf"
+    },
+    "date": "2026-08-26",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "qwen3-8-flash-next-125b-a6b",
+    "label": "Qwen3.8-Flash-Next (125B-A6B)",
+    "family": "qwen",
+    "path": "models/qwen/qwen3-8-flash-next-125b-a6b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-flash-next.webp",
+    "config": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 217820,
+      "likes": 7550,
+      "src": "hf"
+    },
+    "date": "2026-08-26",
     "dateSource": "gallery"
   },
   {
@@ -660,6 +865,21 @@
     "dateSource": "gallery"
   },
   {
+    "key": "soofi-s-30b-a3b",
+    "label": "Soofi S (30B-A3B)",
+    "family": "soofi",
+    "path": "models/soofi/soofi-s-30b-a3b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/soofi.webp",
+    "config": "https://huggingface.co/Soofi-Project/Soofi-S-Base/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 43,
+      "likes": 114,
+      "src": "hf"
+    },
+    "date": "2026-07-10",
+    "dateSource": "gallery"
+  },
+  {
     "key": "laguna-xs-2-1",
     "label": "Laguna XS 2.1 (33B)",
     "family": "poolside",
@@ -675,6 +895,36 @@
     "dateSource": "gallery"
   },
   {
+    "key": "glm-5-2",
+    "label": "GLM-5.2 (744B)",
+    "family": "glm",
+    "path": "models/glm/glm-5-2",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
+    "config": "https://huggingface.co/zai-org/GLM-5.2/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 668687,
+      "likes": 5109,
+      "src": "hf"
+    },
+    "date": "2026-06-17",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "minimax-m3-428b",
+    "label": "MiniMax M3 (428B)",
+    "family": "minimax",
+    "path": "models/minimax/minimax-m3-428b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.webp",
+    "config": "https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 264195,
+      "likes": 1333,
+      "src": "hf"
+    },
+    "date": "2026-06-13",
+    "dateSource": "gallery"
+  },
+  {
     "key": "kimi-k2-7-code",
     "label": "Kimi K2.7 Code (1T)",
     "family": "kimi",
@@ -687,6 +937,21 @@
       "src": "hf"
     },
     "date": "2026-06-12",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "north-mini-code-30b-a3b",
+    "label": "North Mini Code (30B-A3B)",
+    "family": "cohere",
+    "path": "models/cohere/north-mini-code-30b-a3b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
+    "config": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 8383,
+      "likes": 598,
+      "src": "hf"
+    },
+    "date": "2026-06-05",
     "dateSource": "gallery"
   },
   {
@@ -717,6 +982,21 @@
       "src": "hf"
     },
     "date": "2026-06-03",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "jetbrains-mellum2-thinking-12b-a2-5b",
+    "label": "JetBrains Mellum2 Thinking (12B-A2.5B)",
+    "family": "jetbrains",
+    "path": "models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mellum2.webp",
+    "config": "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Thinking/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 3164,
+      "likes": 336,
+      "src": "hf"
+    },
+    "date": "2026-06-01",
     "dateSource": "gallery"
   },
   {
@@ -765,6 +1045,21 @@
     "dateSource": "gallery"
   },
   {
+    "key": "command-a-218b-a25b",
+    "label": "Command A+ (218B-A25B)",
+    "family": "cohere",
+    "path": "models/cohere/command-a-218b-a25b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/command-a-plus.webp",
+    "config": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-w4a4/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 1584,
+      "likes": 252,
+      "src": "hf"
+    },
+    "date": "2026-05-20",
+    "dateSource": "gallery"
+  },
+  {
     "key": "zaya1-8b",
     "label": "ZAYA1-8B (8.4B)",
     "family": "cohere",
@@ -777,6 +1072,36 @@
       "src": "hf"
     },
     "date": "2026-05-06",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "granite-4-1-30b",
+    "label": "Granite 4.1 (30B)",
+    "family": "ibm",
+    "path": "models/ibm/granite-4-1-30b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/granite-4.1.webp",
+    "config": "https://huggingface.co/ibm-granite/granite-4.1-30b/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 6535,
+      "likes": 149,
+      "src": "hf"
+    },
+    "date": "2026-04-29",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "laguna-xs-2",
+    "label": "Laguna XS.2 (33B)",
+    "family": "poolside",
+    "path": "models/poolside/laguna-xs-2",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
+    "config": "https://huggingface.co/poolside/Laguna-XS.2/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 14041,
+      "likes": 320,
+      "src": "hf"
+    },
+    "date": "2026-04-28",
     "dateSource": "gallery"
   },
   {
@@ -825,6 +1150,21 @@
     "dateSource": "gallery"
   },
   {
+    "key": "tencent-hy3-preview-295b-a21b",
+    "label": "Tencent Hy3-preview (295B-A21B)",
+    "family": "tencent",
+    "path": "models/tencent/tencent-hy3-preview-295b-a21b",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy3.webp",
+    "config": "https://huggingface.co/tencent/Hy3-preview/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 151676,
+      "likes": 313,
+      "src": "hf"
+    },
+    "date": "2026-04-23",
+    "dateSource": "gallery"
+  },
+  {
     "key": "qwen3-6-27b",
     "label": "Qwen3.6 (27B)",
     "family": "qwen",
@@ -849,6 +1189,21 @@
     "stats": {
       "downloads30d": 11143,
       "likes": 435,
+      "src": "hf"
+    },
+    "date": "2026-04-22",
+    "dateSource": "gallery"
+  },
+  {
+    "key": "xiaomi-mimo-v2-5-pro-1-02t",
+    "label": "Xiaomi MiMo-V2.5-Pro (1.02T)",
+    "family": "xiaomi",
+    "path": "models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t",
+    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
+    "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/resolve/main/config.json",
+    "stats": {
+      "downloads30d": 14972,
+      "likes": 772,
       "src": "hf"
     },
     "date": "2026-04-22",
@@ -1197,346 +1552,6 @@
       "src": "hf"
     },
     "date": "2026-01-27",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "minimax-m4-2-74t-a66b",
-    "label": "MiniMax M4 (2.74T-A66B)",
-    "family": "minimax",
-    "path": "models/minimax/minimax-m4-2-74t-a66b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m4.webp",
-    "config": null,
-    "date": "2026-12-03",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "infix-v1-209b-a14b",
-    "label": "InfiX-V1 (209B-A14B)",
-    "family": "infix",
-    "path": "models/infix/infix-v1-209b-a14b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/infix-v1.webp",
-    "config": "https://hf-mirror.com/InfiX-ai/InfiX-V1-base/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 6640,
-      "likes": 1081,
-      "src": "hf"
-    },
-    "date": "2026-12-01",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "minimax-m3-1-flash-428b",
-    "label": "MiniMax M3.1-Flash (428B)",
-    "family": "minimax",
-    "path": "models/minimax/minimax-m3-1-flash-428b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.1-flash.webp",
-    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3.1-Flash/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 63302,
-      "likes": 598,
-      "src": "hf"
-    },
-    "date": "2026-10-19",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "recursive-flint-40b-a2-5b",
-    "label": "Recursive Flint (40B-A2.5B)",
-    "family": "recursive",
-    "path": "models/recursive/recursive-flint-40b-a2-5b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
-    "config": "https://hf-mirror.com/RecursiveSI/flint/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 18285,
-      "likes": 1260,
-      "src": "hf"
-    },
-    "date": "2026-10-18",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "reflection-beam-501b",
-    "label": "Reflection Beam (501B)",
-    "family": "reflection",
-    "path": "models/reflection/reflection-beam-501b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/reflection-beam.webp",
-    "config": "https://hf-mirror.com/reflection/Beam-1.0-501B-A23B/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 14126,
-      "likes": 353,
-      "src": "hf"
-    },
-    "date": "2026-10-16",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "muse-spark-open-816b-a42b",
-    "label": "Muse Spark Open (816B-A42B)",
-    "family": "meta",
-    "path": "models/meta/muse-spark-open-816b-a42b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-spark-open.webp",
-    "config": "https://hf-mirror.com/meta-models/Muse-Spark-Open-816B-A42B/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 8941,
-      "likes": 783,
-      "src": "hf"
-    },
-    "date": "2026-10-15",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "kolibri-1-78b",
-    "label": "Kolibri-1 (78B)",
-    "family": "alephalpha",
-    "path": "models/alephalpha/kolibri-1-78b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
-    "config": "https://hf-mirror.com/Aleph-Alpha/Kolibri-1/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 13002,
-      "likes": 981,
-      "src": "hf"
-    },
-    "date": "2026-10-03",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "xiaomi-mimo-v2-6-flash-rl-309b",
-    "label": "Xiaomi MiMo-V2.6-Flash-RL (309B)",
-    "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-6-flash-rl-309b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-flash.webp",
-    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 45195,
-      "likes": 604,
-      "src": "hf"
-    },
-    "date": "2026-09-21",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "xiaomi-mimo-v2-6-pro-rl-1-02t",
-    "label": "Xiaomi MiMo-V2.6-Pro-RL (1.02T)",
-    "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-pro.webp",
-    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 34947,
-      "likes": 828,
-      "src": "hf"
-    },
-    "date": "2026-09-21",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "step-5-preview-600b",
-    "label": "Step-5 Preview (600B)",
-    "family": "stepfun",
-    "path": "models/stepfun/step-5-preview-600b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
-    "config": "https://hf-mirror.com/SHSLab/Step-5-Preview-BF16/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 121,
-      "likes": 17,
-      "src": "hf"
-    },
-    "date": "2026-09-20",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "tencent-hy4-preview-770b-a49b",
-    "label": "Tencent Hy4-preview (770B-A49B)",
-    "family": "tencent",
-    "path": "models/tencent/tencent-hy4-preview-770b-a49b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4.webp",
-    "config": "https://hf-mirror.com/tencent/Hy4-preview/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 7126,
-      "likes": 553,
-      "src": "hf"
-    },
-    "date": "2026-08-28",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "glm-5-3-flash",
-    "label": "GLM-5.3-Flash (320B)",
-    "family": "glm",
-    "path": "models/glm/glm-5-3-flash",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.3-flash.webp",
-    "config": "https://hf-mirror.com/zai-org/GLM-5.3-Flash/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 2869599,
-      "likes": 3347,
-      "src": "hf"
-    },
-    "date": "2026-08-26",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "qwen3-8-flash-next-125b-a6b",
-    "label": "Qwen3.8-Flash-Next (125B-A6B)",
-    "family": "qwen",
-    "path": "models/qwen/qwen3-8-flash-next-125b-a6b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-flash-next.webp",
-    "config": "https://hf-mirror.com/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 217820,
-      "likes": 7550,
-      "src": "hf"
-    },
-    "date": "2026-08-26",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "soofi-s-30b-a3b",
-    "label": "Soofi S (30B-A3B)",
-    "family": "soofi",
-    "path": "models/soofi/soofi-s-30b-a3b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/soofi.webp",
-    "config": "https://hf-mirror.com/Soofi-Project/Soofi-S-Base/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 43,
-      "likes": 114,
-      "src": "hf"
-    },
-    "date": "2026-07-10",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "glm-5-2",
-    "label": "GLM-5.2 (744B)",
-    "family": "glm",
-    "path": "models/glm/glm-5-2",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
-    "config": "https://hf-mirror.com/zai-org/GLM-5.2/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 668687,
-      "likes": 5109,
-      "src": "hf"
-    },
-    "date": "2026-06-17",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "minimax-m3-428b",
-    "label": "MiniMax M3 (428B)",
-    "family": "minimax",
-    "path": "models/minimax/minimax-m3-428b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.webp",
-    "config": "https://hf-mirror.com/MiniMaxAI/MiniMax-M3/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 264195,
-      "likes": 1333,
-      "src": "hf"
-    },
-    "date": "2026-06-13",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "north-mini-code-30b-a3b",
-    "label": "North Mini Code (30B-A3B)",
-    "family": "cohere",
-    "path": "models/cohere/north-mini-code-30b-a3b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
-    "config": "https://hf-mirror.com/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 8383,
-      "likes": 598,
-      "src": "hf"
-    },
-    "date": "2026-06-05",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "jetbrains-mellum2-thinking-12b-a2-5b",
-    "label": "JetBrains Mellum2 Thinking (12B-A2.5B)",
-    "family": "jetbrains",
-    "path": "models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mellum2.webp",
-    "config": "https://hf-mirror.com/JetBrains/Mellum2-12B-A2.5B-Thinking/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 3164,
-      "likes": 336,
-      "src": "hf"
-    },
-    "date": "2026-06-01",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "command-a-218b-a25b",
-    "label": "Command A+ (218B-A25B)",
-    "family": "cohere",
-    "path": "models/cohere/command-a-218b-a25b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/command-a-plus.webp",
-    "config": "https://hf-mirror.com/CohereLabs/command-a-plus-05-2026-w4a4/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 1584,
-      "likes": 252,
-      "src": "hf"
-    },
-    "date": "2026-05-20",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "granite-4-1-30b",
-    "label": "Granite 4.1 (30B)",
-    "family": "ibm",
-    "path": "models/ibm/granite-4-1-30b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/granite-4.1.webp",
-    "config": "https://hf-mirror.com/ibm-granite/granite-4.1-30b/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 6535,
-      "likes": 149,
-      "src": "hf"
-    },
-    "date": "2026-04-29",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "laguna-xs-2",
-    "label": "Laguna XS.2 (33B)",
-    "family": "poolside",
-    "path": "models/poolside/laguna-xs-2",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
-    "config": "https://hf-mirror.com/poolside/Laguna-XS.2/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 14041,
-      "likes": 320,
-      "src": "hf"
-    },
-    "date": "2026-04-28",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "tencent-hy3-preview-295b-a21b",
-    "label": "Tencent Hy3-preview (295B-A21B)",
-    "family": "tencent",
-    "path": "models/tencent/tencent-hy3-preview-295b-a21b",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy3.webp",
-    "config": "https://hf-mirror.com/tencent/Hy3-preview/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 151676,
-      "likes": 313,
-      "src": "hf"
-    },
-    "date": "2026-04-23",
-    "dateSource": "gallery"
-  },
-  {
-    "key": "xiaomi-mimo-v2-5-pro-1-02t",
-    "label": "Xiaomi MiMo-V2.5-Pro (1.02T)",
-    "family": "xiaomi",
-    "path": "models/xiaomi/xiaomi-mimo-v2-5-pro-1-02t",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
-    "config": "https://hf-mirror.com/XiaomiMiMo/MiMo-V2.5-Pro/resolve/main/config.json",
-    "stats": {
-      "downloads30d": 14972,
-      "likes": 772,
-      "src": "hf"
-    },
-    "date": "2026-04-22",
     "dateSource": "gallery"
   },
   {
@@ -2194,7 +2209,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 38525,
+      "downloadsTotal": 38758,
       "stars": 75,
       "src": "modelscope"
     }
@@ -2209,7 +2224,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 10283,
+      "downloadsTotal": 10292,
       "stars": 15,
       "src": "modelscope"
     }
@@ -2224,7 +2239,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 2938,
+      "downloadsTotal": 2948,
       "stars": 13,
       "src": "modelscope"
     }
@@ -2239,7 +2254,7 @@
     "date": "2024-04-18",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 92147,
+      "downloadsTotal": 92161,
       "stars": 79,
       "src": "modelscope"
     }
@@ -2254,7 +2269,7 @@
     "date": "2024-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 11205,
+      "downloadsTotal": 11206,
       "stars": 29,
       "src": "modelscope"
     }
@@ -2269,7 +2284,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 595610,
+      "downloadsTotal": 595964,
       "stars": 175,
       "src": "modelscope"
     }
@@ -2284,7 +2299,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 101602,
+      "downloadsTotal": 101604,
       "stars": 23,
       "src": "modelscope"
     }
@@ -2299,7 +2314,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 4517,
+      "downloadsTotal": 4518,
       "stars": 13,
       "src": "modelscope"
     }
@@ -2314,7 +2329,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 133545,
+      "downloadsTotal": 133592,
       "stars": 56,
       "src": "modelscope"
     }
@@ -2329,7 +2344,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 75564,
+      "downloadsTotal": 75639,
       "stars": 55,
       "src": "modelscope"
     }
@@ -2344,7 +2359,7 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 175235,
+      "downloadsTotal": 175251,
       "stars": 47,
       "src": "modelscope"
     }
@@ -2359,7 +2374,7 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 54358,
+      "downloadsTotal": 54362,
       "stars": 14,
       "src": "modelscope"
     }
@@ -2374,7 +2389,7 @@
     "date": "2025-04-05",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 16991,
+      "downloadsTotal": 16995,
       "stars": 8,
       "src": "modelscope"
     }
@@ -2839,8 +2854,8 @@
     "date": "2026-11-18",
     "dateSource": "modelscope",
     "stats": {
-      "downloadsTotal": 340,
-      "stars": 105,
+      "downloadsTotal": 341,
+      "stars": 107,
       "src": "modelscope"
     }
   },
@@ -2854,24 +2869,24 @@
     "date": "2026-10-29",
     "dateSource": "modelscope",
     "stats": {
-      "downloadsTotal": 575,
-      "stars": 161,
+      "downloadsTotal": 578,
+      "stars": 165,
       "src": "modelscope"
     }
   },
   {
-    "key": "hy4-1-flash",
-    "label": "Hy4.1-flash",
-    "family": "tencent",
-    "path": "models/tencent/hy4-1-flash",
-    "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-1-flash-220b-a12b.webp",
-    "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash/resolve/master/config.json",
-    "date": "2026-12-22",
-    "dateSource": "modelscope",
+    "key": "nanbeige-4-3-3b",
+    "label": "Nanbeige 4.3 (3B)",
+    "family": "nanbeige",
+    "path": "models/nanbeige/nanbeige-4-3-3b",
+    "figure": null,
+    "config": "https://huggingface.co/nanbeige/Nanbeige4.3-3B/resolve/main/config.json",
+    "date": "2026-12-08",
+    "dateSource": "hf",
     "stats": {
-      "downloadsTotal": 1519,
-      "stars": 223,
-      "src": "modelscope"
+      "downloads30d": 30255,
+      "likes": 1841,
+      "src": "hf"
     }
   }
 ]
