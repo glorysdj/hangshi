@@ -20,6 +20,18 @@
   .updbar a { font-size:12px; padding:4px 11px; border:1px solid var(--axis); border-radius:999px;
               background:var(--surface-1); color:var(--text-secondary); text-decoration:none; }
   .updbar a:hover { border-color:var(--accent); color:var(--accent); }
+  /* 更新汇报（data/updatelog.json 由 tooling/gen_update_log.py 每次更新链收尾追加；
+     404/空 → 整块隐藏；款式复用 #hotmeta 字号 + .hotcol 卡片描边 + .updbar 胶囊） */
+  .ul-entry { border:1px solid var(--axis); border-radius:10px; background:var(--surface-1);
+              padding:8px 12px; margin-bottom:8px; }
+  .ul-head { font-size:12.5px; color:var(--text-secondary); }
+  .ul-head b { color:var(--text-primary); }
+  .ul-mode { display:inline-block; margin-left:6px; font-size:11px; padding:1px 9px;
+             border:1px solid var(--axis); border-radius:999px; }
+  .ul-list { list-style:none; margin:5px 0 0; padding:0; }
+  .ul-list li { border-top:1px solid var(--grid); padding:3px 0; font-size:12.5px;
+                line-height:1.55; color:var(--text-secondary); }
+  .ul-list li:first-child { border-top:none; }
   #chart-home { width:100%; display:block; }
   .homecards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px; }
   .homecards a { display:block; text-decoration:none; border:1px solid var(--axis); border-radius:12px;
@@ -126,6 +138,35 @@
      title="gh workflow run update-models.yml -f mode=agents　Agent 框架链，约 1 小时">🟣 Agent 框架图</a>
   <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-hot.yml" target="_blank" rel="noopener"
      title="gh workflow run update-hot.yml　六源周热点简报，X 列由本机 timer 补">🔥 周热点</a>
+</div>
+<!-- 更新汇报：gen_update_log.py 每次更新链收尾自动生成（data/updatelog.json）；无数据则整块隐藏 -->
+<div id="updatelog" style="display:none">
+<h2 class="cap">🔄 更新汇报（自动生成）</h2>
+<div id="ul-list"></div>
+<script>
+// 更新汇报：fetch data/updatelog.json（gen_update_log.py 生成，只留最近 8 条）。
+// 404/坏数据/空列表 → 整块保持隐藏；成功 → 渲染最近 5 条：北京时间 + mode 徽章 + bullets。
+(async()=>{
+  const box=document.getElementById('updatelog'), list=document.getElementById('ul-list');
+  let LOG=null;
+  try{ const r=await fetch('data/updatelog.json',{cache:'no-store'}); if(r.ok) LOG=await r.json(); }catch(e){}
+  if(!Array.isArray(LOG)||!LOG.length) return;
+  box.style.display='';
+  const bj=t=>{ try{ return new Date(t).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}); }
+                catch(e){ return String(t); } };
+  for(const e of LOG.slice(0,5)){
+    const card=document.createElement('div'); card.className='ul-entry';
+    const head=document.createElement('div'); head.className='ul-head';
+    const b=document.createElement('b'); b.textContent=bj(e.time);
+    const m=document.createElement('span'); m.className='ul-mode'; m.textContent=e.mode||'—';
+    head.append(b,m); card.append(head);
+    const ul=document.createElement('ul'); ul.className='ul-list';
+    for(const s of (e.bullets||[])){ const li=document.createElement('li'); li.textContent=s; ul.append(li); }
+    if(ul.children.length) card.append(ul);
+    list.append(card);
+  }
+})();
+</script>
 </div>
 <h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
 <div id="hotmeta">加载中…</div>
