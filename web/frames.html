@@ -6,6 +6,36 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <title>行什 hangshi · 推理框架图</title>
 <link rel="stylesheet" href="css/site.css">
+<style>
+/* 近 90 天涨星榜（glorysdj 2026-12-31：替换原「总览」圆点图）· 每行一仓，条长 ∝ 90 天涨星 */
+.gainwrap { border:1px solid var(--ring); border-radius:10px; background:var(--surface-1);
+            padding:4px 12px 10px; margin-top:4px; }
+.fg-row { display:grid; grid-template-columns:minmax(200px,250px) minmax(80px,1fr);
+          gap:10px; align-items:center; padding:3px 4px; border-radius:6px; cursor:pointer; }
+.fg-row:hover { background:color-mix(in srgb, var(--accent) 7%, transparent); }
+.fg-row.hl { background:rgba(63,127,193,.14); }
+.fg-name { display:flex; align-items:center; gap:6px; min-width:0; font-size:12.5px; }
+.fg-name b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.fg-dot { width:10px; height:10px; border-radius:50%; flex:none; }
+.fg-badge { flex:none; font-size:11.5px; line-height:1; }
+.fg-meta { flex:none; color:var(--text-secondary); font-size:11px; white-space:nowrap; }
+.fg-track { position:relative; height:14px; border-radius:3px; background:var(--grid); }
+.fg-bar { position:absolute; left:0; top:0; bottom:0; border-radius:3px; min-width:2px; }
+.fg-gain { position:absolute; top:50%; transform:translateY(-50%);
+           font-size:12.5px; font-weight:700; white-space:nowrap; color:var(--text-primary); }
+.fg-gain.in { color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.45); transform:translate(-100%,-50%); }
+.fg-foot { display:flex; align-items:center; gap:14px; margin-top:8px; flex-wrap:wrap; }
+.fg-zero { font-size:12px; color:var(--text-secondary); }
+.fg-btn { font:inherit; font-size:12px; padding:4px 12px; border:1px solid var(--axis);
+          background:var(--surface-1); color:var(--text-secondary); border-radius:6px; cursor:pointer; }
+.fg-btn:hover { color:var(--text-primary); border-color:var(--text-secondary); }
+@keyframes fgflash { 0%,60% { background:rgba(200,155,60,.35); } 100% { background:transparent; } }
+#ftable tr.fg-flash td { animation:fgflash 1.4s ease-out; }
+@media (max-width:860px) {
+  .fg-meta { display:none; }
+  .fg-row { grid-template-columns:minmax(110px,160px) minmax(70px,1fr); gap:6px; }
+}
+</style>
 <script>
 // 「更新」按钮线上回退用的后台中转（Cloudflare Worker），部署步骤见 tooling/refresh-worker/README.md。
 // 本机同源起 tooling/refresh-server/server.py 时自动走本机模式，无需这两项。
@@ -38,8 +68,11 @@ window.__RF_KEY = window.__RF_KEY || '';           // 与 Worker Secret SHARED_K
     <svg id="chart-frames-mid"></svg>
     <h3 class="frsub pin">&lt;2k ⭐ · 每 500 一档 · 其中 &lt;1k 只画 Intel/Arc 相关或近30天涨星≥100</h3>
     <svg id="chart-frames-small"></svg>
-    <h3 class="frsub pin">总览 · 纵轴 = 框架类别（每仓一行、带内按名称） · x = 创建时间（同谱系图坐标） · 圆大小 = ⭐ 对数缩放（4–15px，跨 1→100k+ 纯比例小仓看不见） · hover = 简介 + star 趋势</h3>
-    <svg id="chart-frames-ov"></svg>
+  </div>
+  <h3 class="frsub" id="fg-cap"></h3>
+  <div class="gainwrap">
+    <div id="frames-gain"></div>
+    <div class="fg-foot" id="fg-foot"></div>
   </div>
   <div id="ftip"></div>
   <details open><summary>推理框架表格 · 当前 ⭐ · 硬件平台 · 来源 · 支持模型 · 核心设计</summary><div id="ftable"></div></details>
