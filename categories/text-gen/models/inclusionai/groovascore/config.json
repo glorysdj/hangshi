@@ -1,0 +1,21 @@
+{
+  "model_name": "GroovaScore",
+  "description": "Music aesthetic evaluation for human-created and AI-generated vocal and instrumental music. Select one checkpoint by source and form.",
+  "component_paths": {
+    "human_vocal": "human_vocal.safetensors",
+    "human_instrument": "human_instrument.safetensors",
+    "ai_vocal": "ai_vocal.safetensors",
+    "ai_instrument": "ai_instrument.safetensors"
+  },
+  "feature_extractor": {
+    "repo_id": "OpenMuQ/MuQ-large-msd-iter",
+    "sample_rate_hz": 24000,
+    "hidden_state_index": 6
+  },
+  "dimensions": {
+    "vocal": ["Melody", "Arrangement", "Singing", "Mixing", "Overall"],
+    "instrument": ["Melody", "Arrangement", "Mixing", "Overall"]
+  },
+  "score_range": [1, 5],
+  "toolkit": "https://github.com/inclusionAI/GroovaScore"
+}

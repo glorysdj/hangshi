@@ -1,5 +1,21 @@
 [
   {
+    "time": "2026-12-31T14:21:31+00:00",
+    "mode": "all",
+    "bullets": [
+      "模型条目 334→339",
+      "模型新增: ai2/olmicro-1-4b-base, inclusionai/groovamusic, inclusionai/groovascore, inclusionai/llada3-0-air-preview, inclusionai/llada3-0-live",
+      "模型 date 覆盖 334→339",
+      "模型 stats 覆盖 330→337",
+      "推理框架 总 stars 1,402,439→1,402,530（+91）",
+      "推理框架 涨星 Top5: Niko1221/Strata +85, bpx03/QEngine +5, ai-dynamo/dynamo +1",
+      "Agent 框架 总 stars 4,726,752→4,726,886（+134）",
+      "Agent 框架 涨星 Top5: bytedance/deer-flow +75, NousResearch/hermes-agent +38, ruvnet/ruflo +18, jackwener/OpenCLI +3",
+      "home 计数 model 334→339",
+      "home 新增: model:ai2/olmicro-1-4b-base, model:inclusionai/groovamusic, model:inclusionai/groovascore, model:inclusionai/llada3-0-air-preview, model:inclusionai/llada3-0-live"
+    ]
+  },
+  {
     "time": "2026-12-31T11:30:11+00:00",
     "mode": "home",
     "bullets": [

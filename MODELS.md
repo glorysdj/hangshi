@@ -114,7 +114,7 @@
 
 家族数量：nvidia×3, bosonai×2, qwen×2, whisper×2, cohere×1, crisper×1, funaudio×1, glm×1, meta×1, microsoft×1, mistral×1
 
-## category: text-gen（194）
+## category: text-gen（199）
 
 | 模型 | 家族 | 文件夹 | config |
 |---|---|---|---|
@@ -122,6 +122,7 @@
 | Molmo3 (8B) | ai2 | `models/ai2/molmo3-8b` | ✓ |
 | Olmicro (2.7B) | ai2 | `models/ai2/olmicro-2-7b` | ✓ |
 | Olmo Research Preview (72B-A4B) | ai2 | `models/ai2/olmo-research-preview-72b-a4b-base` | — |
+| olmicro-1.4b-base | ai2 | `models/ai2/olmicro-1-4b-base` | ✓ |
 | Kolibri-1 (78B) | alephalpha | `models/alephalpha/kolibri-1-78b` | ✓ |
 | Amazon Ergo (1.1T-A55B) | amazon | `models/amazon/amazon-ergo-1-1t-a55b` | ✓ |
 | Instella-MoE (16B-A3B) | amd | `models/amd/instella-moe-16b-a3b` | ✓ |
@@ -170,6 +171,10 @@
 | GLM-5.3-Flash (320B) | glm | `models/glm/glm-5-3-flash` | ✓ |
 | GLM-5.4 (744B) | glm | `models/glm/glm-5-4` | ✓ |
 | Granite 4.1 (30B) | ibm | `models/ibm/granite-4-1-30b` | ✓ |
+| GroovaMusic | inclusionai | `models/inclusionai/groovamusic` | ✓ |
+| GroovaScore | inclusionai | `models/inclusionai/groovascore` | ✓ |
+| LLaDA3.0-Air-Preview | inclusionai | `models/inclusionai/llada3-0-air-preview` | ✓ |
+| LLaDA3.0-Live | inclusionai | `models/inclusionai/llada3-0-live` | ✓ |
 | InfiX-V1 (209B-A14B) | infix | `models/infix/infix-v1-209b-a14b` | ✓ |
 | JetBrains Mellum2 Thinking (12B-A2.5B) | jetbrains | `models/jetbrains/jetbrains-mellum2-thinking-12b-a2-5b` | ✓ |
 | Kimi K2-Base | kimi | `models/kimi/kimi-k2-base` | ✓ |
@@ -313,7 +318,7 @@
 | Xiaomi MiMo-V2.6-Pro-RL (1.02T) | xiaomi | `models/xiaomi/xiaomi-mimo-v2-6-pro-rl-1-02t` | ✓ |
 | AliceAI-Foundation (80B-A3B-Base) | yandex | `models/yandex/aliceai-foundation-80b-a3b-base` | ✓ |
 
-家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, tencent×11, glm×9, minimax×8, ant×7, nvidia×7, gemma×6, xiaomi×5, ai2×4, cohere×4, liquid×4, nanbeige×4, meta×3, poolside×3, thinkingmachines×3, baidu×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, yandex×1
+家族数量：qwen×22, mistral×14, llama×13, deepseek×11, kimi×11, minicpm×11, tencent×11, glm×9, minimax×8, ant×7, nvidia×7, gemma×6, ai2×5, xiaomi×5, cohere×4, inclusionai×4, liquid×4, nanbeige×4, meta×3, poolside×3, thinkingmachines×3, baidu×2, meituan×2, openai×2, recursive×2, sarvam×2, stepfun×2, alephalpha×1, amazon×1, amd×1, arcee×1, datologyai×1, domyn×1, fdtn×1, gigachat×1, ibm×1, infix×1, jetbrains×1, marin×1, motif×1, naiveai×1, nous×1, openeurollm×1, ornith×1, ovhaimlm×1, reflection×1, soofi×1, upstage×1, yandex×1
 
 ## category: tts（27）
 

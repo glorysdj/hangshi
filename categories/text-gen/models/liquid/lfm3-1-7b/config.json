@@ -2,11 +2,6 @@
   "architectures": [
     "Lfm3ForCausalLM"
   ],
-  "auto_map": {
-    "AutoConfig": "configuration_lfm3.Lfm3Config",
-    "AutoModel": "modeling_lfm3.Lfm3Model",
-    "AutoModelForCausalLM": "modeling_lfm3.Lfm3ForCausalLM"
-  },
   "bos_token_id": 124894,
   "conv_L_cache": 7,
   "conv_bias": false,
@@ -52,7 +47,7 @@
     "full_attention": {
       "partial_rotary_factor": 0.5,
       "rope_theta": 1000000.0,
-      "rope_type": "default"
+      "rope_type": "proportional"
     },
     "sliding_attention": {
       "rope_theta": 10000,

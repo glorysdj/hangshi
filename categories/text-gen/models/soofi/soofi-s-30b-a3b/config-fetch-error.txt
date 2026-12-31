@@ -1,2 +1,2 @@
-https://huggingface.co/Soofi-Project/Soofi-S-Base/resolve/main/config.json -> URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)'))
+https://huggingface.co/Soofi-Project/Soofi-S-Base/resolve/main/config.json -> <HTTPError 401: 'Unauthorized'>
 https://modelscope.cn/models/Soofi-Project/Soofi-S-Base/resolve/master/config.json -> <HTTPError 404: 'Not Found'>
