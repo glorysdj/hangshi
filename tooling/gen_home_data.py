@@ -21,6 +21,11 @@ that is what made the full load ~2.8MB). One entry per repo/model:
           从其 history 现算：末点 stars − 约 N 天前最近一点的 stars，history
           不足窗口用最早点；trend 是否上过 GitHub Trend（仅源有该字段时写入，
           缺席时前端用近似口径「近 30 天涨星 ≥500」并在 caption 注明）
+  仅 frame：arc 属于「Arc 社区榜」显式成员清单（ARC_REPOS，glorysdj 2026-12-31：
+          主页涨星榜扩三 Tab 之一）。按仓库全名（大小写不敏感）匹配 frames.json
+          的 repo 字段；在库成员打 arc:true，清单里未进库的仓不打标——并入
+          frames.json 后重跑本脚本自动生效。「近一月新引擎」榜不加字段，
+          前端按 date（仓创建日）与 home.json generated（生成时刻）现算
 
 Run after gen_web_data / gen_frames_data / gen_agent_data:
   python3 -I tooling/gen_home_data.py
@@ -31,6 +36,24 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "web" / "data"
+
+# 「Arc 社区榜」显式成员清单（Intel Arc / Xe 生态的社区推理引擎；主页涨星榜三
+# Tab 之一，glorysdj 2026-12-31）。显式列成员、按仓库全名（大小写不敏感）匹配，
+# 不靠关键词猜——可逐行核对。在库成员在 home.json frame 条目上打 arc:true。
+# 注意：后 6 个（urakozz/intel-arc-inference-server 起）是小g item20 待并入的
+# 新仓——不在库的暂不打标，合并进 frames.json 后重跑本脚本自动生效。
+ARC_REPOS = [
+    "nxtlvlyt/b-line",
+    "SergiioB/xe-serve",
+    "Niluthon/Xenithium",
+    "urakozz/intel-arc-inference-server",
+    "marfrit/arcint",
+    "sybil-solutions/exl3xpu",
+    "Red-Weasel/machx-inference-engine",
+    "Jumbomuffin777/XeMaya",
+    "xigh/herbert-vk-q4",
+]
+ARC_KEYS = {r.lower() for r in ARC_REPOS}
 
 # 与 web/js/lineage.js 的 PALETTE/colorOf 完全一致（含 h*31 hash、#8a8a8a 占位跳过），
 # 保证主页总览与谱系图家族色跨页一致。
@@ -120,6 +143,8 @@ def main() -> None:
                         entry[k] = int(v) if isinstance(v, float) and v.is_integer() else v
                 if "trend" in r:
                     entry["trend"] = bool(r["trend"])
+                if r["repo"].lower() in ARC_KEYS:
+                    entry["arc"] = True
             items.append(entry)
 
     items.sort(key=lambda e: (e["date"], e["t"], e["key"]))
@@ -135,9 +160,16 @@ def main() -> None:
     }
     (DATA / "home.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     n = len((DATA / "home.json").read_text().encode())
+    frame_keys = {e["key"].lower() for e in items if e["t"] == "frame"}
+    hit = [r for r in ARC_REPOS if r.lower() in frame_keys]
+    miss = [r for r in ARC_REPOS if r.lower() not in frame_keys]
     print(f"home.json: {len(items)} entries "
           f"(model {out['counts']['model']}, frame {out['counts']['frame']}, "
           f"agent {out['counts']['agent']}), {n/1024:.0f} KiB")
+    print(f"arc 社区榜: {len(hit)}/{len(ARC_REPOS)} 在库已打标（{'/'.join(hit)}）"
+          if not miss else
+          f"arc 社区榜: {len(hit)}/{len(ARC_REPOS)} 在库已打标；未进库不打标（并入后自动生效）: "
+          f"{', '.join(miss)}")
 
 
 if __name__ == "__main__":
