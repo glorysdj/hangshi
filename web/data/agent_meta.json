@@ -1557,25 +1557,6 @@
       }
     },
     {
-      "repo": "bytedance/UI-TARS-desktop",
-      "short": "UI-TARS Desktop",
-      "kind": "computer",
-      "language": "TypeScript",
-      "origin": "字节跳动（agent-tars.com；TARS 系列）",
-      "models": [
-        "桌面 GUI 代理由 UI-TARS + Seed-1.5-VL/1.6 系列模型驱动（README:243,248）",
-        "Agent TARS CLI 可换模型：--model doubao-1-5-thinking-vision-pro-250428 / claude-3-7-sonnet-latest（README:157-158）",
-        "v0.1.0 接入 UI-TARS-1.5 模型（README:77）"
-      ],
-      "core_design": "TARS 全栈双子项目：Agent TARS 通用多模态代理栈（CLI+Web UI、MCP 工具、headful/headless、hybrid browser agent GUI/DOM、Event Stream 上下文协议、MCP kernel；README:13,33-37,95-97,140-143）+ UI-TARS Desktop 原生 GUI 代理（本地/远程 computer & browser operators，自然语言+截图识别+鼠标键盘，Win/Mac/Browser、完全本地；README:40-45,269-274）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner bytedance; README:9 agent-tars.com",
-        "models": "README:77,157-158,243,248",
-        "core_design": "README:13,33-37,40-45,95-97,140-143,269-274"
-      }
-    },
-    {
       "repo": "X-PLUG/MobileAgent",
       "short": "Mobile-Agent",
       "kind": "computer",
