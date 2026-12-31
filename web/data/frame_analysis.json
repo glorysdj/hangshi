@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T14:21:31+00:00",
+  "generated": "2026-12-31T14:36:31+00:00",
   "by": "GitHub Action",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
@@ -2902,6 +2902,14 @@
             "url": "https://github.com/yassinsolim/caldera/issues/69"
           },
           {
+            "kind": "pr",
+            "title": "perf(mistral5): add lossless Cauchy-Schwarz bit-plane lm_head verifier",
+            "date": "2026-12-31",
+            "heat": "0 👍 · 7 💬",
+            "topic": "?",
+            "url": "https://github.com/yassinsolim/caldera/pull/122"
+          },
+          {
             "kind": "issue",
             "title": "qwen4exp: image requests produce corrupted output when --max-context > 32768 (gfx1100)",
             "date": "2026-12-26",
@@ -2916,14 +2924,6 @@
             "heat": "0 👍 · 6 💬",
             "topic": "?",
             "url": "https://github.com/yassinsolim/caldera/pull/121"
-          },
-          {
-            "kind": "pr",
-            "title": "perf(mistral5): add lossless Cauchy-Schwarz bit-plane lm_head verifier",
-            "date": "2026-12-31",
-            "heat": "0 👍 · 6 💬",
-            "topic": "?",
-            "url": "https://github.com/yassinsolim/caldera/pull/122"
           },
           {
             "kind": "pr",
