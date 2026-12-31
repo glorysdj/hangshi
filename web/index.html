@@ -94,11 +94,12 @@
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
 <h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 字体全统一 · 红字🔥=特别火（HF 赞≥1500））
-  · 模型热度 = 近30日下载 / 热度 / 点赞三 Tab 榜（见下方条形图）
+  · 模型热度 = 文本生成 / omni生成两类别 × 近30日下载 / 热度 / 点赞三 Tab 榜（见下方条形图）
   · 推理框架 = 近三个月涨星榜（见下方横向条形图）· Agent 框架 = 近三个月涨星榜（见下方横向条形图）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <h3 class="fgcap" id="mh-cap"></h3>
 <div class="gainwrap">
+  <div class="fw-tabs" id="mh-band-tabs"></div>
   <div class="fw-tabs" id="mh-tabs"></div>
   <div id="models-heat"></div>
   <div class="fg-foot" id="mh-foot"></div>
@@ -537,30 +538,49 @@
   // 款式复用涨星榜 fg-*（条+高亮标签那套）：行首家族色点+模型名（小字=机构）、
   // 条长 ∝ 数值、条尾直接标注数值（下载/点赞 k/M 格式化，热度为原始分）、热度 Tab 前 5 挂 🔥；
   // hover 复用 #htip 显示 机构+模型名+三指标+HF 链接、点行 = 新标签页打开该模型 HF 页。
+  // 类别 Tab（glorysdj 2026-12-31 追加）：文本生成 | omni生成，按 home.json model 条目 band
+  // 字段过滤（text-gen / omni，其余类别不入本区块），叠加在三指标 Tab 之上、6 组合皆可看、
+  // 默认停文本生成；切换同为纯前端过滤重绘，不重新 fetch home.json。
+  // 🔥（热度视图）按类别内计算：omni 仅 12 仓、不足 5 个有热度分就有几个挂几个，不为凑数放行。
   const HMTOP=30;
   const HM_TREND_CAP=4000;   // HF trending list 端点覆盖深度（skip≤3000、每页1000；tooling/fill_stats.py 实测注释）
   const HM=[['dl30','近30日下载','近30日下载 Top '+HMTOP+'（HF downloads30d 口径，每日随模型谱系链刷新）'],
             ['trend','热度','HF trendingScore Top '+HMTOP+'（trending 榜前 '+HM_TREND_CAP+' 名内匹配到的才有）'],
             ['likes','点赞','HF 赞数 Top '+HMTOP+'（与总览时间谱红字🔥同一指标）']];
+  const HM_BANDS=[['text-gen','文本生成'],['omni','omni生成']];
   const hmHeat=(e,k)=>k==='dl30'?e.dl30:k==='trend'?e.trendScore:e.hot;
-  let mhTab='dl30', mhView=[];
+  let mhTab='dl30', mhBand='text-gen', mhView=[];
   const mhBox=document.getElementById('models-heat'), mhFoot=document.getElementById('mh-foot'),
-        mhCap=document.getElementById('mh-cap'), mhTbox=document.getElementById('mh-tabs');
+        mhCap=document.getElementById('mh-cap'), mhTbox=document.getElementById('mh-tabs'),
+        mhBandTbox=document.getElementById('mh-band-tabs');
   function drawModelsHeat(){
-    const models=HOME.items.filter(e=>e.t==='model');
+    const bandLab=(HM_BANDS.find(b=>b[0]===mhBand)||['',''])[1];
+    const models=HOME.items.filter(e=>e.t==='model'&&e.band===mhBand);   // 类别过滤：只列当前 band
     const hm=e=>hmHeat(e,mhTab);
     const pool=models.filter(e=>Number.isFinite(hm(e))&&hm(e)>0)
       .sort((a,b)=>hm(b)-hm(a)||String(a.name).localeCompare(String(b.name)));
     mhView=pool.slice(0,HMTOP);
-    if(!mhTbox.childElementCount){                      // Tab 条只建一次；切换=前端过滤重绘
-      const cnt={}; for(const [k] of HM) cnt[k]=models.filter(e=>Number.isFinite(hmHeat(e,k))&&hmHeat(e,k)>0).length;
-      mhTbox.innerHTML=HM.map(([id,lab,ttl])=>'<button data-tab="'+id+'" title="'+ttl+'">'+lab+'<i>'+cnt[id]+'</i></button>').join('');
+    if(!mhBandTbox.childElementCount){                   // 类别 Tab 条只建一次；切换=前端过滤重绘
+      const all=HOME.items.filter(e=>e.t==='model');
+      mhBandTbox.innerHTML=HM_BANDS.map(([id,lab])=>'<button data-band="'+id+'" title="'+
+        (id==='text-gen'?'本区块只收 band=text-gen 与 band=omni 两类模型；默认文本生成'
+                        :'band=omni 全量（数量少、榜自然短，不为凑数放行其它类别）')+'">'+
+        lab+'<i>'+all.filter(e=>e.band===id).length+'</i></button>').join('');
+      mhBandTbox.onclick=ev=>{ const b=ev.target.closest&&ev.target.closest('button[data-band]');
+        if(b&&b.dataset.band!==mhBand){ mhBand=b.dataset.band; drawModelsHeat(); } };
+    }
+    [...mhBandTbox.children].forEach(b=>b.classList.toggle('on',b.dataset.band===mhBand));
+    if(!mhTbox.childElementCount){                       // 指标 Tab 条只建一次；切换=前端过滤重绘
+      mhTbox.innerHTML=HM.map(([id,lab,ttl])=>'<button data-tab="'+id+'" title="'+ttl+'">'+lab+'<i></i></button>').join('');
       mhTbox.onclick=ev=>{ const b=ev.target.closest&&ev.target.closest('button[data-tab]');
         if(b&&b.dataset.tab!==mhTab){ mhTab=b.dataset.tab; drawModelsHeat(); } };
     }
-    [...mhTbox.children].forEach(b=>b.classList.toggle('on',b.dataset.tab===mhTab));
+    // 指标 Tab 上的计数随类别变：只数当前类别内该指标存在且 >0 的模型
+    const cnt={}; for(const [k] of HM) cnt[k]=models.filter(e=>Number.isFinite(hmHeat(e,k))&&hmHeat(e,k)>0).length;
+    [...mhTbox.children].forEach(b=>{ b.classList.toggle('on',b.dataset.tab===mhTab);
+      const ic=b.querySelector('i'); if(ic) ic.textContent=cnt[b.dataset.tab]; });
     const hmFmt=v=>mhTab==='trend'?String(Math.round(v)):fmtN(v);
-    const capTail='条长 ∝ 数值 · hover = 机构+模型名+HF 链接 · 点行 = 新窗口打开 HF 模型页';
+    const capTail='当前类别：'+bandLab+' · 条长 ∝ 数值 · hover = 机构+模型名+HF 链接 · 点行 = 新窗口打开 HF 模型页';
     if(mhTab==='trend')
       mhCap.innerHTML='模型热度榜（HF trendingScore）· 每日「Fill popularity stats」步从 HF trending list 端点分页匹配、'
         +'端点只覆盖前 '+HM_TREND_CAP+' 名——匹配不到的模型没有该字段、不上榜（不编造数值）· ModelScope 模型无此指标 · '
@@ -576,7 +596,7 @@
       const g=hm(e), w=Math.max(1.2,g/maxG*100), col=e.color||'#3f7fc1';
       return '<div class="fg-row" data-i="'+i+'">'
         +'<div class="fg-name"><span class="fg-dot" style="background:'+col+'"></span><b>'+esc(e.name)+'</b>'
-        +(mhTab==='trend'&&i<5?'<span class="fg-badge" title="HF trendingScore 前 5">🔥</span>':'')
+        +(mhTab==='trend'&&i<5?'<span class="fg-badge" title="本类别 HF trendingScore 前 5">🔥</span>':'')
         +'<span class="fg-meta">'+esc(e.hf?e.hf.split('/')[0]:(e.fam||''))+'</span></div>'
         +'<div class="fg-track"><span class="fg-bar" style="width:'+w.toFixed(2)+'%;background:'+col+'"></span>'
         +'<span class="fg-gain" data-w="'+w.toFixed(2)+'" style="left:calc('+w.toFixed(2)+'% + 5px)">'+hmFmt(g)+'</span></div>'
@@ -595,7 +615,7 @@
       // 口径与 Tab 按钮一致：只数该指标存在且 >0 的模型
       const cntN=k=>models.filter(e=>Number.isFinite(hmHeat(e,k))&&hmHeat(e,k)>0).length;
       const noTs=models.filter(e=>e.hf&&e.trendScore===undefined).length;
-      mhFoot.innerHTML='<span class="fg-zero">数据覆盖：近30日下载 '+cntN('dl30')+' · trendScore '+cntN('trend')
+      mhFoot.innerHTML='<span class="fg-zero">数据覆盖（'+bandLab+' '+models.length+' 仓）：近30日下载 '+cntN('dl30')+' · trendScore '+cntN('trend')
         +'（另有 '+noTs+' 个 HF 模型未进 trending 榜前 '+HM_TREND_CAP+' 名、无该字段）· 赞 '+cntN('likes')
         +' · ModelScope 模型无以上口径</span>';
     }
