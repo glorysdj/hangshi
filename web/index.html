@@ -13,6 +13,13 @@
                    background:var(--surface-1); color:var(--text-secondary); border-radius:999px; cursor:pointer; }
   .winbtn button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   #ovwrap { border:1px solid var(--axis); border-radius:10px; background:var(--surface-1); padding:8px; }
+  /* 更新模式按钮条（glorysdj 2026-12-31）：静态页不能代触发 workflow（需 repo 写权限，
+     token 绝不能嵌页），按钮 = 新标签页直达 GitHub Actions 的 Run workflow 表单；tooltip 给 gh 命令 */
+  .updbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:20px 0 4px;
+            font-size:12.5px; color:var(--text-secondary); }
+  .updbar a { font-size:12px; padding:4px 11px; border:1px solid var(--axis); border-radius:999px;
+              background:var(--surface-1); color:var(--text-secondary); text-decoration:none; }
+  .updbar a:hover { border-color:var(--accent); color:var(--accent); }
   #chart-home { width:100%; display:block; }
   .homecards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:22px; }
   .homecards a { display:block; text-decoration:none; border:1px solid var(--axis); border-radius:12px;
@@ -107,6 +114,18 @@
     <p id="cd-agents">开源 Agent 框架 / harness · stars × 时间 · 形状 = 用法类别</p></a>
   <a href="analysis.html"><b><i style="background:#c2579b"></i>框架分析</b>
     <p>roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?</p></a>
+</div>
+<div class="updbar">数据更新（点开 GitHub Actions → Run workflow 选模式；需 GitHub 登录 + repo 写权限）：
+  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
+     title="gh workflow run update-models.yml -f mode=home　只刷 home.json，分钟级">⚡ 首页快速</a>
+  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
+     title="gh workflow run update-models.yml -f mode=lineage　模型谱系链，几十分钟">🧬 模型谱系图</a>
+  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
+     title="gh workflow run update-models.yml -f mode=frames　推理框架链，1–2 小时">🟢 推理框架图</a>
+  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
+     title="gh workflow run update-models.yml -f mode=agents　Agent 框架链，约 1 小时">🟣 Agent 框架图</a>
+  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-hot.yml" target="_blank" rel="noopener"
+     title="gh workflow run update-hot.yml　六源周热点简报，X 列由本机 timer 补">🔥 周热点</a>
 </div>
 <h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
 <div id="hotmeta">加载中…</div>
