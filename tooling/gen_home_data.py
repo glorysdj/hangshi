@@ -15,12 +15,16 @@ that is what made the full load ~2.8MB). One entry per repo/model:
   family/fam 家族 slug/显示名、
   color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）、
   cfg 有 config.json（谱系图时间谱同款：缺 config 的圈用虚线描边）
-  仅 frame：delta30/delta90 近 30/90 天涨星（glorysdj 2026-12-31：主页总览
+  frame / agent：delta30/delta90 近 30/90 天涨星（glorysdj 2026-12-31：主页总览
           「近三个月推理框架涨星榜」直接读 home.json，主页运行时不加载
-          frames.json）——frames.json 已有该字段就直接写入，没有则由本脚本
+          frames.json；「近三个月 Agent 框架涨星榜」同款口径，也不加载
+          agents.json）——源 json 已有该字段就直接写入，没有则由本脚本
           从其 history 现算：末点 stars − 约 N 天前最近一点的 stars，history
           不足窗口用最早点；trend 是否上过 GitHub Trend（仅源有该字段时写入，
-          缺席时前端用近似口径「近 30 天涨星 ≥500」并在 caption 注明）
+          缺席时前端用近似口径「近 30 天涨星 ≥500」并在 caption 注明）。
+          agent 条目同此（glorysdj 2026-12-31 item24）：当前 agents.json 尚无
+          这些字段，由 history 现算全量回填（105/105）；日后 gen_agent_data.py
+          若回填 delta/trend，本脚本直接透传沿用
   仅 frame：arc 属于「Arc 社区榜」显式成员清单（ARC_REPOS，glorysdj 2026-12-31：
           主页涨星榜扩三 Tab 之一）。按仓库全名（大小写不敏感）匹配 frames.json
           的 repo 字段；在库成员打 arc:true，清单里未进库的仓不打标——并入
@@ -72,7 +76,7 @@ def fam_color(brands, f: str) -> str:
 
 
 def delta_from(hist, days: int):
-    """由 frames.json 的 history（["YYYY-MM-DD", stars] 升序）现算近 days 天涨星：
+    """由 frames/agents.json 的 history（["YYYY-MM-DD", stars] 升序）现算近 days 天涨星：
     末点 stars − 约 days 天前最近一点的 stars；history 不足窗口时最近点=最早点。
     history 少于 2 点或日期不可解析 → None（字段缺席）。"""
     pts = []
@@ -133,8 +137,9 @@ def main() -> None:
                 "desc": desc,
                 "url": r.get("url"),
             }
-            if t == "frame":
+            if t in ("frame", "agent"):
                 # 涨星字段（见 docstring）：数据侧已回填就直接用，没有由 history 现算。
+                # frame/agent 同口径：agents.json 若日后回填 delta/trend 也直接透传。
                 for win, k in ((30, "delta30"), (90, "delta90")):
                     v = r.get(k)
                     if not isinstance(v, (int, float)) or isinstance(v, bool):
@@ -143,8 +148,8 @@ def main() -> None:
                         entry[k] = int(v) if isinstance(v, float) and v.is_integer() else v
                 if "trend" in r:
                     entry["trend"] = bool(r["trend"])
-                if r["repo"].lower() in ARC_KEYS:
-                    entry["arc"] = True
+            if t == "frame" and r["repo"].lower() in ARC_KEYS:
+                entry["arc"] = True
             items.append(entry)
 
     items.sort(key=lambda e: (e["date"], e["t"], e["key"]))
@@ -170,6 +175,15 @@ def main() -> None:
           if not miss else
           f"arc 社区榜: {len(hit)}/{len(ARC_REPOS)} 在库已打标；未进库不打标（并入后自动生效）: "
           f"{', '.join(miss)}")
+    ag_items = [e for e in items if e["t"] == "agent"]
+    cov = sum(1 for e in ag_items
+              if isinstance(e.get("delta30"), (int, float))
+              and isinstance(e.get("delta90"), (int, float)))
+    src = sum(1 for r in json.loads((DATA / "agents.json").read_text())["repos"]
+              if isinstance(r.get("delta90"), (int, float)))
+    trend_n = sum(1 for e in ag_items if "trend" in e)
+    print(f"agent 涨星榜 delta 覆盖: {cov}/{len(ag_items)}"
+          f"（源已带 delta 字段 {src} 条、history 现算 {cov - src} 条；trend {trend_n} 条）")
 
 
 if __name__ == "__main__":
