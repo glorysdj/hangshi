@@ -1,6 +1,7 @@
 // 周热点简报（主页区块；data/hot.json 由 tooling/gen_hot_data.py 每周日 CI 生成）
 // 照 home.json 渲染模式：fetch no-store → 顶部生成时间/窗口/状态统计 → 六列各 ~10 条。
-// zh 翻译（glorysdj 2026-12-31）：有 it.zh 时中文为主行、英文原文做次行小字；无 zh 照旧。
+// zh 翻译（glorysdj 2026-12-31）：hn/ph/x_hot 有 zh 时中文主行、英文原文次行小字；
+// 有 it.desc 的条目（gh_trending/producthunt）主行=名称原样、次行小字=desc 的 zh（缺 zh 用原 desc）。
 (async()=>{
   const meta=document.getElementById('hotmeta'), grid=document.getElementById('hotgrid');
   if(!meta||!grid) return;
@@ -24,10 +25,13 @@
       +`<span style="font:inherit;font-size:10.5px;color:${st[1]}">${st[0]}${n?` · ${n} 条`:''}</span></h3>`;
     if(s.status==='ok'){
       inner+=`<p class="hn2">${esc(s.note)}</p><ol>`;
-      for(const it of (s.items||[]).slice(0,10))
-        inner+=`<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.zh||it.title)}</a>`
-          +(it.zh?`<span class="hz">${esc(it.title)}</span>`:'')
+      for(const it of (s.items||[]).slice(0,10)){
+        const head=it.desc?it.title:(it.zh||it.title);
+        const sub=it.desc?(it.zh||it.desc):(it.zh?it.title:'');
+        inner+=`<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(head)}</a>`
+          +(sub?`<span class="hz">${esc(sub)}</span>`:'')
           +`<span class="hm">${esc(it.meta)}${it.ts?` · ${esc(it.ts)}`:''}</span></li>`;
+      }
       inner+='</ol>';
     }else{
       inner+=`<p class="hnote">${esc(s.note)}</p>`;   // blocked / unavailable：灰显 note
