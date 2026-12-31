@@ -89,18 +89,36 @@ def vers(s):
     s = re.sub(r'\s*\([^)]*\)\s*', ' ', (s or '').lower())
     return set(_VERS.findall(_QUANT.sub(' ', s)))
 
+# 尺寸 token（7B / 15B / 2.5B / 1T / A52B 里的数字+单位）。glorysdj 2026-12-31：
+# 同基名、尺寸 token 不同 = 同仓多个模型目录（star/历史共享）→ 是不同模型，
+# 不能按重复拦（当前 skip 里 Molmo3-4B≈Molmo3(8B)、MiniCPM5-15B-A2.5B≈
+# MiniCPM5(1B)、olmicro-1.4b-base≈Olmicro(2.7B) 正是被误拦的）。
+# 保守边界：一方无尺寸 token 且基名相同 → 仍按重复（GLM-5.4≈GLM-5.4(744B)、
+# ERNIE-5.5-Flash-Base≈ERNIE 5.5 Flash Base(280B) 这类不能拿“尺寸缺失”放行；
+# Mistral-Large-4-1T-A52B vs Mistral Large 4 (1T) 尺寸有交集 → 同一模型仍重复）。
+_SIZE = re.compile(r'\d+(?:\.\d+)?[bkmt](?![a-z])')
+def sizes(s):
+    return set(_SIZE.findall((s or '').lower()))
+
 def dupe(name):
     """已有同模型不同命名 → 返回旧 label；否则 None。
     规则：norm 互含（原有） + 抹尺寸后互含 + 相似度>=0.85（Pulse vs Flash 0.79 不误伤）。
     全局版本守卫（glorysdj 2026-12-27：版本号不一样就不能被拦截）：候选与旧条目的
-    版本 token 集合（4.1 vs 4、3.3 vs 3.1）只要不同，任何规则都不判重。"""
+    版本 token 集合（4.1 vs 4、3.3 vs 3.1）只要不同，任何规则都不判重。
+    尺寸守卫（glorysdj 2026-12-31）：命中后两侧尺寸 token 都非空且无交集 →
+    同仓不同模型目录，不判重（入库目录名用候选全名、含尺寸）；任一侧无尺寸或
+    尺寸有交集 → 同模型，判重照常。"""
     import difflib
     n = norm(name)
     s = strip_sizes(n)
     v = vers(name)
+    cs = sizes(name)
     for h, lab in have:
         if vers(lab) != v:
             continue
+        es = sizes(lab)
+        if cs and es and not (cs & es):
+            continue  # 同仓多模型目录：尺寸不同 → 不同模型，放行入库
         if len(n) > 4 and len(h) > 4 and (n in h or h in n):
             return lab
         hs = strip_sizes(h)
