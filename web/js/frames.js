@@ -7,11 +7,11 @@
    当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
 window.__initFrames = async function(onStep){
 // 刷新 = 整块重跑：先换新空 svg（旧 hover 监听随旧节点一并废弃），再清空表/洞察容器
-['chart-frames-big','chart-frames-mid','chart-frames-small','chart-frames-ov'].forEach(id=>{
+['chart-frames-big','chart-frames-mid','chart-frames-small'].forEach(id=>{
   const o = document.getElementById(id); if(!o) return;
   const n = document.createElementNS('http://www.w3.org/2000/svg','svg'); n.id = id;
   o.parentNode.replaceChild(n, o); });
-['ftable','finsight'].forEach(id=>{ const e = document.getElementById(id); if(e) e.innerHTML=''; });
+['ftable','finsight','fg-cap','frames-gain','fg-foot'].forEach(id=>{ const e = document.getElementById(id); if(e) e.innerHTML=''; });
 const step = (msg,frac)=>{ if(onStep) onStep(msg,frac); };
 step('frames.json…',.1);
 const COL = ['#3f7fc1','#e08214','#6f5fc4','#d94f4f','#3f9d5c','#c9a227','#2fa39a',
@@ -473,20 +473,24 @@ const INTEL_ARC = new Set([
   "searchsavior/openarc","quazmoz/inferbridge","intel/inference-toolkit",
   "prabanta-dev/janas"]);
 const FAST30 = 100;   // 近30天涨星阈值：全景扫描后 <1k 仓 g30 rank20=108、rank21=92，100 正好卡"特别快"一档
-const g30 = r => r.stars - starsAt(r.history, D(r.history[r.history.length-1][0]) - 30*864e5);
+// d30/d90 口径：优先用 frames.json 的 delta30/delta90 字段（数据侧回填）；字段缺席时由 history 现算
+// —— 末点 stars − 约 30/90 天前那一点的 stars（history 不足窗口时自动退到最早点）。
+const lastT = r => D(r.history[r.history.length-1][0]);
+const g30 = r => Number.isFinite(r.delta30) ? r.delta30 : r.stars - starsAt(r.history, lastT(r) - 30*864e5);
+const g90 = r => Number.isFinite(r.delta90) ? r.delta90 : r.stars - starsAt(r.history, lastT(r) - 90*864e5);
 const smallKeep = r => r.stars >= 1000 || r.user
   || INTEL_ARC.has(r.repo.toLowerCase()) || g30(r) >= FAST30;
 const cBig = makeChart('chart-frames-big', 10000, Infinity, 20000);
 const cMid = makeChart('chart-frames-mid', 2000, 10000, 1000);
 const cSmall = makeChart('chart-frames-small', 0, 2000, 500, smallKeep);
-function drawAll(){ cBig.yscale(); cMid.yscale(); cSmall.yscale(); cBig.draw(); cMid.draw(); cSmall.draw(); drawOv(); }
+function drawAll(){ cBig.yscale(); cMid.yscale(); cSmall.yscale(); cBig.draw(); cMid.draw(); cSmall.draw(); drawGain(); }
 // 容器宽度变了 → 重算 seg 重画（防抖 200ms）。tab 隐藏时探针退回页面几何推导，切回来宽度也已对
 let rzT2; const rzH = ()=>{ clearTimeout(rzT2); rzT2=setTimeout(()=>{ setSeg(); drawAll(); },200); };
 if(window.__rzFoff) window.__rzFoff(); addEventListener('resize',rzH); window.__rzFoff = ()=>removeEventListener('resize',rzH);
 
 // ---- hover 联动：表格行 / chip / 线尾标签 → 三张图只突出这条曲线 ----
 function setHl(i){
-  cBig.setHl(i); cMid.setHl(i); cSmall.setHl(i); ovHl(i);
+  cBig.setHl(i); cMid.setHl(i); cSmall.setHl(i); gainHl(i);
   document.querySelectorAll('#tab-frames .frchip').forEach(b=>b.classList.toggle('hl', i!==null && b.dataset.i===String(i)));
   document.querySelectorAll('#ftable tr[data-i]').forEach(tr=>tr.classList.toggle('hl', i!==null && tr.dataset.i===String(i)));
 }
@@ -533,22 +537,23 @@ try {
   fm.meta.forEach(m=>{ FMETA[m.repo.toLowerCase()] = m; });
 } catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
 
-// ---- 总览气泡图（glorysdj 2026-12-23："横坐标照旧，纵坐标按照框架类别或者名称排列，图示大小跟star数目成正比，hover 展示简介和 star 趋势"）----
-// y = kind 带（frames_meta 类别；带内每仓一行、按名称排；未分类/手动系列固定垫底）；x 复用三图同一 setSeg 几何 → 六图同宽不变量自动成立。
-// 圆半径 = ⭐ 对数缩放 4–15px（glorysdj："点都太小了"——√ 比例在 1→100k+ 跨度下小仓看不见）；x = 创建日（与 yr0 ≥2023 钳一致，更早的钉左缘）。
-// hover 复用 #ftip：简介 = GitHub description（frames.json 新增 desc 字段）→ 退 frames_meta 核心设计第一句 → ?；内嵌 sparkline 画 history（±~0.3k 重建口径，与折线图一致）。
-let ovHlCur = null;
-function ovHl(i){ ovHlCur = i;
-  const s = document.getElementById('chart-frames-ov'); if(!s) return;
-  s.classList.toggle('hl-on', i!==null);
-  s.querySelectorAll('[data-s]').forEach(n=>n.classList.toggle('hl', i!==null && n.getAttribute('data-s')===String(i)));
+// ---- 近三个月涨星榜（glorysdj 2026-12-31：替换原「总览」圆点图）----
+// 每行一仓、按 90 天涨星（delta90）降序：行首 = short 名（沿用类别配色 COL[ci]，与三张折线同色），
+// 条长 ∝ delta90，条尾直接标注 +N（千分位，视觉主体），名后小字 = 当前 ⭐ 总数 · 近30天涨星。
+// 徽章：🆕 = 仓创建 ≤90 天（相对数据末日）；🔥 = 上过 GitHub Trend——数据有 trend 字段就用字段，
+// 缺席时用近似口径「近 30 天涨星 ≥500」（caption 注明近似）。
+// 范围 = 全部仓按 delta90 降序（含手动系列）；默认 Top 40 +「展开全部」；90 天涨星 ≤0 收成一行的「无增长」组。
+// hover 复用 #ftip（简介 + 迷你 star 趋势 sparkline，沿用原气泡图 tooltip 逻辑）；点行 → 滚到下方表格对应行。
+let gainOpen = false, gainHlCur = null;
+const TOPN = 40, FIRE30 = 500;
+const isNew90 = r => lastT(r) - D(r.created) <= 90*864e5;
+const HAS_TREND = repos.some(r => 'trend' in r);
+const trendOn = r => 'trend' in r ? !!r.trend : g30(r) >= FIRE30;
+function gainHl(i){ gainHlCur = i;
+  document.querySelectorAll('#frames-gain .fg-row').forEach(n=>
+    n.classList.toggle('hl', i!==null && n.dataset.i===String(i)));
 }
-function ovBand(r){
-  if(r.user) return '手动系列';
-  const m = FMETA[(r.repo||'').toLowerCase()];
-  return (m && KIND[m.kind]) ? KIND[m.kind] : '未分类';
-}
-function ovSpark(hist,color){
+function gainSpark(hist,color){
   const w=250, h=42, xs=hist.map(p=>D(p[0])), ys=hist.map(p=>p[1]);
   const x0=xs[0], x1=xs[xs.length-1]||x0+1, ym=Math.max(1,Math.max(...ys));
   const N=Math.max(2,Math.min(90,hist.length)), pts=[];
@@ -558,79 +563,85 @@ function ovSpark(hist,color){
     +'<polygon points="0,'+h+' '+pts.join(' ')+' '+w+','+h+'" fill="'+color+'" opacity=".14"/>'
     +'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.6"/></svg>';
 }
-function ovTip(i,ev){
+function gainTip(i,ev){
   const r = repos[i], m = FMETA[(r.repo||'').toLowerCase()], c = COL[r.ci%COL.length];
   const kind = r.user ? '手动系列' : (m && KIND[m.kind]) ? KIND[m.kind] : '未分类';
   let d = (r.desc||'').trim();
   if(!d && m){ const cd = Array.isArray(m.core_design)?m.core_design.join(' '):String(m.core_design||'');
     d = cd.split(/[。.！!]/)[0].trim(); }
   d = d ? esc(d.length>220 ? d.slice(0,220)+'…' : d) : '<span class="fq">?</span>';
-  const g = Math.round(g30(r));
+  const g = Math.round(g30(r)), g9 = Math.round(g90(r));
   tip.innerHTML = '<b>'+esc(r.short)+'</b> <a href="'+r.url+'" target="_blank">'+esc(r.repo)+'</a>'
     +'<div class="row"><span class="mark dot" style="width:10px;height:10px;background:'+c+'"></span>'
-    +kind+' · 创建 '+r.created+' · 当前 '+full(r.stars)+' ⭐ · 近30天 '+(g>=0?'+':'')+full(g)+'</div>'
-    +'<div class="row">'+d+'</div>'+ovSpark(r.history,c)
+    +kind+' · 创建 '+r.created+' · 当前 '+full(r.stars)+' ⭐ · 近30天 '+(g>=0?'+':'')+full(g)
+    +' · 近90天 '+(g9>=0?'+':'')+full(g9)+'</div>'
+    +'<div class="row">'+d+'</div>'+gainSpark(r.history,c)
     +'<div class="row">star 史：创建 → 现在（中间点 ≈ 重建口径，同折线图）</div>';
   tip.style.display='block';
   tip.style.left = Math.min(ev.clientX+14, innerWidth-320)+'px';
   tip.style.top = Math.min(ev.clientY+14, innerHeight-320)+'px';
 }
-function drawOv(){
-  const svg = document.getElementById('chart-frames-ov'); if(!svg) return;
-  svg.innerHTML='';
-  const ROWH=11, HDR=20, PAD=8;
-  const bands = new Map();
-  repos.forEach((r,i)=>{ const b=ovBand(r); if(!bands.has(b)) bands.set(b,[]); bands.get(b).push({r,i}); });
-  const isTail = b => b==='未分类'||b==='手动系列';
-  const order = [...bands.keys()].sort((a,b)=>(isTail(a)-isTail(b))||bands.get(b).length-bands.get(a).length);
-  order.forEach(b=>bands.get(b).sort((a2,b2)=>String(a2.r.short).localeCompare(String(b2.r.short))));
-  const plotH = order.length*HDR + repos.length*ROWH + PAD;
-  const W = L+spanX+R, H = T+plotH+BOT;
-  svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  xGrid(svg, plotH);
-  let yy = T;
-  order.forEach(b=>{
-    const list = bands.get(b);
-    svg.appendChild(el('rect',{x:L,y:yy,width:spanX+R,height:HDR-4,fill:'var(--grid)',opacity:.35}));
-    const kt = el('text',{x:L-8,y:yy+13,'text-anchor':'end',class:'tick','font-weight':'700'});
-    kt.textContent = b; svg.appendChild(kt);
-    const kn = el('text',{x:L+6,y:yy+13,class:'tick'});
-    kn.textContent = list.length+' 仓'; svg.appendChild(kn);
-    yy += HDR;
-    list.forEach(({r,i})=>{
-      const cy = yy+ROWH/2;
-      if(vis[i]){
-        const c = COL[r.ci%COL.length];
-        const cx = Math.max(L+1, x(D(r.created)));
-        // glorysdj 2026-12-23 "点都太小了"：纯 ∝/√ 缩放下 star 跨度 1→100k+ 会把小仓压成 2px 看不见，
-        // 改对数缩放：r = 4 + 11×(log10(stars+10)−1)/4 → 1⭐≈4px、1k⭐≈7.8、10k⭐≈9.5、100k⭐=15px
-        const rad = 4 + 11*Math.max(0, (Math.log10(r.stars+10)-1)/4);
-        svg.appendChild(el('circle',{cx:cx.toFixed(1),cy:cy.toFixed(1),r:rad.toFixed(2),fill:c,
-          'fill-opacity':.85,stroke:'var(--surface-1)','stroke-width':1,'data-s':i}));
-        const lb = el('text',{x:L+spanX+8,y:cy+3.5,class:'flab','font-size':'10px','data-s':i});
-        lb.textContent = r.short.length>24 ? r.short.slice(0,23)+'…' : r.short;
-        const tv = el('tspan',{class:'flab2',dx:3}); tv.textContent = lab(r.stars);
-        lb.appendChild(tv); svg.appendChild(lb);
+function drawGain(){
+  const box = document.getElementById('frames-gain'); if(!box) return;
+  const foot = document.getElementById('fg-foot'), cap = document.getElementById('fg-cap');
+  const all = repos.map((r,i)=>({r,i,g:Math.round(g90(r)),d30:Math.round(g30(r))}))
+    .sort((a,b)=>b.g-a.g || String(a.r.short).localeCompare(String(b.r.short)));
+  const grow = all.filter(o=>o.g>0), flat = all.length-grow.length;
+  const maxG = grow.length ? grow[0].g : 1;
+  if(cap) cap.innerHTML = '近三个月推理框架涨星榜 · 行 = 仓按 90 天涨星降序 · 条长 ∝ 90 天涨星（末点 − 约 90 天前；history 不足窗口用最早点）· '
+    + '涨星仓 '+grow.length+' 个，默认显示 Top '+TOPN+' · 🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'
+    + (HAS_TREND ? '（数据 trend 字段）' : '（近似口径：近 30 天涨星 ≥'+FIRE30+'，数据暂无 trend 字段）')
+    + ' · hover = 简介 + 迷你 star 趋势 · 点行 = 跳到下方表格对应行';
+  const view = gainOpen ? grow : grow.slice(0,TOPN);
+  box.innerHTML = view.map(o=>{
+    const c = COL[o.r.ci%COL.length];
+    const w = Math.max(1.2, o.g/maxG*100);   // 最小 1.2%：保证 Top 尾段小涨星也有可见条
+    return '<div class="fg-row" data-i="'+o.i+'">'
+      + '<div class="fg-name"><span class="fg-dot" style="background:'+c+'"></span><b>'+esc(o.r.short)+'</b>'
+      + (isNew90(o.r) ? '<span class="fg-badge" title="仓创建 ≤90 天（近三个月新出现）">🆕</span>' : '')
+      + (trendOn(o.r) ? '<span class="fg-badge" title="上过 GitHub Trend'+(HAS_TREND?'':'（近似：近 30 天涨星 ≥'+FIRE30+'）')+'">🔥</span>' : '')
+      + '<span class="fg-meta">⭐ '+full(o.r.stars)+' · 近30 '+(o.d30>=0?'+':'')+full(o.d30)+'</span></div>'
+      + '<div class="fg-track"><span class="fg-bar" style="width:'+w.toFixed(2)+'%;background:'+c+'"></span>'
+      + '<span class="fg-gain" data-w="'+w.toFixed(2)+'" style="left:calc('+w.toFixed(2)+'% + 5px)">+'+full(o.g)+'</span></div>'
+      + '</div>';
+  }).join('');
+  // 条尾 +N 防溢出：标签会探出条区右缘的（长条）改放条内末端右对齐（白字 + 阴影）
+  const tk = box.querySelector('.fg-track');
+  if(tk && tk.clientWidth > 0){
+    const tw = tk.clientWidth;
+    box.querySelectorAll('.fg-gain').forEach(lab=>{
+      const w = parseFloat(lab.dataset.w);
+      if(w + (lab.offsetWidth+6)/tw*100 > 100){
+        lab.classList.add('in'); lab.style.left = 'calc('+w+'% - 5px)';
       }
-      yy += ROWH;
     });
-    yy += 2;
-  });
-  svg.appendChild(el('line',{x1:L,y1:T,x2:L,y2:T+plotH,stroke:'var(--axis)'}));
-  svg.appendChild(el('line',{x1:L,y1:T+plotH,x2:L+spanX,y2:T+plotH,stroke:'var(--axis)'}));
-  if(!svg.__ovWire){ svg.__ovWire = 1;   // 监听只挂一次；重跑 init 换新 svg 节点，旧监听随旧节点废弃
-    svg.addEventListener('mouseover', ev=>{
-      const s = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-s');
-      if(s===null || s===undefined){ setHl(null); hide(); return; }
-      setHl(+s); ovTip(+s, ev);
-    });
-    svg.addEventListener('mousemove', ev=>{
-      if(tip.style.display==='block'){
-        tip.style.left = Math.min(ev.clientX+14, innerWidth-320)+'px';
-        tip.style.top = Math.min(ev.clientY+14, innerHeight-320)+'px'; } });
-    svg.addEventListener('mouseleave', ()=>{ setHl(null); hide(); });
   }
-  ovHl(ovHlCur);
+  if(foot){
+    foot.innerHTML = '<button class="fg-btn">'+(gainOpen ? '收起 · 只看 Top '+TOPN
+      : '展开全部涨星仓 · 共 '+grow.length+' 个（另有 '+flat+' 仓无增长）')+'</button>'
+      + (flat ? '<span class="fg-zero">'+flat+' 仓 90 天无增长（涨星 ≤0，含重建口径噪声负值）</span>' : '');
+    const btn = foot.querySelector('.fg-btn');
+    if(btn) btn.onclick = ()=>{ gainOpen = !gainOpen; drawGain(); };
+  }
+  // 行交互（on* 属性赋值：重跑 init/重绘不会叠挂监听）
+  box.onclick = ev=>{ const row = ev.target.closest && ev.target.closest('.fg-row');
+    if(row) fgJump(+row.dataset.i); };
+  box.onmouseover = ev=>{
+    const row = ev.target.closest && ev.target.closest('.fg-row');
+    if(!row){ setHl(null); hide(); return; }
+    setHl(+row.dataset.i); gainTip(+row.dataset.i, ev); };
+  box.onmousemove = ev=>{
+    if(tip.style.display==='block'){
+      tip.style.left = Math.min(ev.clientX+14, innerWidth-320)+'px';
+      tip.style.top = Math.min(ev.clientY+14, innerHeight-320)+'px'; } };
+  box.onmouseleave = ()=>{ setHl(null); hide(); };
+  gainHl(gainHlCur);
+}
+function fgJump(i){
+  const tr = document.querySelector('#ftable tr[data-i="'+i+'"]'); if(!tr) return;
+  const det = tr.closest('details'); if(det && !det.open) det.open = true;
+  tr.scrollIntoView({behavior:'smooth',block:'center'});
+  tr.classList.remove('fg-flash'); void tr.offsetWidth; tr.classList.add('fg-flash');
 }
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // ? 一律显式标出（README 未明文就不猜），数组里带 ? 的条目也标出
