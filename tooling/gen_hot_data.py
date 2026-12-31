@@ -8,18 +8,32 @@
   reddit       r/technology r/artificial r/programming 的 top.json?t=week，合并按分取 Top10
                （本机/数据中心 IP 常 403：UA+重试后仍失败则 status=blocked，不阻塞其它源）
   zhihu        知乎官方热榜 API 空响应不可用 → tophub.today 镜像，note 注明
-  x_hot        X 无免费公开接口 → status=unavailable，绝不造假数据
+  x_hot        无可用小号 cookie → status=unavailable 占位（历史文案，绝不造假）；
+               有 cookie（env HANGSHI_X_COOKIES 指向 JSON，或默认
+               ~/glorysdj/hangshi-x/x-cookies.json，需 auth_token+ct0 两值）时经
+               twikit 小号登录 search_tweet 采集近 7 天按赞+浏览 Top10；
+               twikit 缺失/采集异常 → 占位文案 + blocked note，同样不造假
 
 输出 {generated, window_days:7, sources:[...]}。
-本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理），CI 直连。
+本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理；twikit 走 httpx，
+显式 trust_env=True），CI 直连且无 cookie（行为与旧版完全一致）。
 
-  python3 -I tooling/gen_hot_data.py
+  python3 -I tooling/gen_hot_data.py                        # 全量（每周日 CI 用）
+  python3 -I tooling/gen_hot_data.py --x-patch [--dry-run]  # 只补丁远端 hot.json 的
+                                                            # x_hot 一条（gh api 读写
+                                                            # main，不写本地工作区）
 """
+import asyncio
+import base64
 import datetime
 import html as htmlmod
 import json
+import os
 import pathlib
 import re
+import shutil
+import subprocess
+import sys
 import time
 import xml.etree.ElementTree as ET
 
@@ -30,6 +44,16 @@ DATA = ROOT / "web" / "data"
 WINDOW_DAYS = 7
 TIMEOUT = 25
 UA = ("Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0")
+
+# x_hot 采集口径（cookie 只从 env/本机文件读，绝不写进 repo 或日志）
+X_COOKIE_DEFAULT = "/home/arda/glorysdj/hangshi-x/x-cookies.json"
+X_QUERY = "LLM OR AI OR 大模型"
+X_TARGET = 50   # 搜索翻页采集目标条数（twikit 单页上限 20，分页凑）
+X_TOP = 10      # 按 likes+views 排序后输出条数
+X_PLACEHOLDER_NOTE = ("X 无免费公开时间线接口（Nitter 实例全部失效，官方读取接口付费）；"
+                      "单条推文可经 api.fxtwitter.com 获取，不做批量造假")
+GH_REPO = "glorysdj/hangshi"
+HOT_PATH = "web/data/hot.json"
 
 
 def get(url: str, *, tries: int = 3, backoff: float = 4.0, headers: dict | None = None):
@@ -206,10 +230,126 @@ def src_zhihu(now: datetime.datetime) -> dict:
             "note": "数据经 tophub.today 镜像（知乎官方热榜 API 返回空，不可用）"}
 
 
+def load_x_cookies() -> tuple[str, str] | None:
+    """读 X 小号 cookie（auth_token+ct0）。缺失/任一为空 → None（走占位）。"""
+    path = os.environ.get("HANGSHI_X_COOKIES") or X_COOKIE_DEFAULT
+    try:
+        j = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    at = str(j.get("auth_token") or "").strip()
+    ct0 = str(j.get("ct0") or "").strip()
+    return (at, ct0) if at and ct0 else None
+
+
+def x_placeholder(why: str = "") -> dict:
+    """x_hot 兜底占位：文案与历史一致；why 非空时标 blocked 说明中断原因。"""
+    d = {"items": [], "status": "unavailable", "note": X_PLACEHOLDER_NOTE}
+    if why:
+        d["status"] = "blocked"
+        d["note"] = f"{X_PLACEHOLDER_NOTE}；本次 twikit 采集中断：{why[:200]}"
+    return d
+
+
+def import_twikit_client():
+    """导入 twikit.Client。python -I（isolated）屏蔽 user-site，兜底 addsitedir。"""
+    try:
+        from twikit import Client
+    except ImportError:
+        import site
+        cand = (pathlib.Path.home() / ".local" / "lib"
+                / f"python{sys.version_info[0]}.{sys.version_info[1]}" / "site-packages")
+        if cand.is_dir():
+            s = str(cand)
+            site.addsitedir(s)
+            # addsitedir 只把 user-site 追加到 sys.path 末尾；前置到最前，
+            # 与正常（非 -I）解析顺序一致，否则 conda 等老版 typing_extensions
+            # 会遮蔽 ~/.local 的新版，twikit 依赖链（httpx/anyio）会 ImportError
+            if s in sys.path:
+                sys.path.remove(s)
+            sys.path.insert(0, s)
+        from twikit import Client
+    return Client
+
+
+def _pick_proxy() -> str | None:
+    """本机同时配了大小写两个 Intel 代理且表现不同（913 对 httpx 不稳、911 通）：
+    逐个探测，选真正连得上 x.com 的；都没配则直连。"""
+    cands, seen = [], set()
+    for k in ("https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"):
+        v = os.environ.get(k, "").strip()
+        if v and v not in seen:
+            seen.add(v)
+            cands.append(v)
+    if not cands:
+        return None
+    import httpx
+    for p in cands:
+        try:
+            httpx.get("https://x.com/", proxy=p, timeout=12.0,
+                      headers={"User-Agent": UA})
+            return p
+        except Exception:
+            continue
+    return cands[0]  # 探测全挂也按环境首选试，失败由占位兜底
+
+
+async def _x_collect(at: str, ct0: str,
+                     now: datetime.datetime) -> list[dict]:
+    Client = import_twikit_client()
+    # fork(unclecode/twikit 2.3.3)底层 httpx；httpx 默认 5s 连接超时经代理偏紧，放宽 30s
+    client = Client("en-US", proxy=_pick_proxy(), trust_env=True, timeout=30.0)
+    client.set_cookies({"auth_token": at, "ct0": ct0})
+    cutoff = now - datetime.timedelta(days=WINDOW_DAYS)
+    res = await client.search_tweet(X_QUERY, "Latest", count=min(20, X_TARGET))
+    seen, rows = set(), []
+    for _page in range(3):  # 20/页 × 3 页 ≈ 60 条，去重后凑 X_TARGET
+        for t in res:
+            tid = getattr(t, "id", None)
+            if not tid or tid in seen:
+                continue
+            seen.add(tid)
+            pub = getattr(t, "created_at_datetime", None)
+            if pub is not None and pub.tzinfo is None:
+                pub = pub.replace(tzinfo=datetime.timezone.utc)
+            if pub is not None and pub < cutoff:
+                continue
+            title = clean(getattr(t, "text", "") or "")[:100]
+            if not title:
+                continue
+            likes = int(getattr(t, "favorite_count", 0) or 0)
+            views = int(getattr(t, "view_count", 0) or 0)
+            uname = getattr(getattr(t, "user", None), "screen_name", None) or "i"
+            bits = [f"♥ {likes:,}"]
+            if views:
+                bits.append(f"👁 {views:,}")
+            rows.append((likes + views, {
+                "title": title,
+                "url": f"https://x.com/{uname}/status/{tid}",
+                "meta": f"@{uname} · " + " · ".join(bits),
+                "ts": iso(pub) if pub else day(now),
+            }))
+        if len(rows) >= X_TARGET or not getattr(res, "next_cursor", None):
+            break
+        res = await res.next()
+    rows.sort(key=lambda r: r[0], reverse=True)
+    return [r[1] for r in rows[:X_TOP]]
+
+
 def src_x_hot(now: datetime.datetime) -> dict:
-    return {"items": [], "status": "unavailable",
-            "note": "X 无免费公开时间线接口（Nitter 实例全部失效，官方读取接口付费）；"
-                    "单条推文可经 api.fxtwitter.com 获取，不做批量造假"}
+    cookies = load_x_cookies()
+    if not cookies:
+        return x_placeholder()  # 无 cookie：与旧版占位输出逐字一致
+    at, ct0 = cookies
+    try:
+        items = asyncio.run(_x_collect(at, ct0, now))
+    except Exception as e:
+        return x_placeholder(f"{type(e).__name__}: {str(e)[:120]}")
+    if not items:
+        return x_placeholder("twikit 搜索窗口内无结果")
+    return {"items": items,
+            "note": (f"经 twikit 小号搜索采集（“{X_QUERY}”，"
+                     f"近 {WINDOW_DAYS} 天去重后按赞+浏览排序 Top{X_TOP}）")}
 
 
 SOURCES = [
@@ -222,7 +362,73 @@ SOURCES = [
 ]
 
 
+# ---- --x-patch：只经 gh api 补丁远端 main 的 x_hot，不写本地工作区 ----------
+
+def gh_cli() -> str:
+    return shutil.which("gh") or os.path.expanduser("~/glorysdj/bin/gh")
+
+
+def gh_api(args: list[str], body: dict | None = None) -> str:
+    cmd = [gh_cli(), "api"] + args
+    p = subprocess.run(cmd, capture_output=True, text=True,
+                       input=json.dumps(body) if body else None)
+    if p.returncode != 0:
+        raise RuntimeError(f"gh api {' '.join(args[:3])} 失败: "
+                           f"{(p.stderr or p.stdout).strip()[:300]}")
+    return p.stdout
+
+
+def x_patch(dry_run: bool) -> int:
+    now = datetime.datetime.now().astimezone()
+    try:
+        raw = gh_api([f"repos/{GH_REPO}/contents/{HOT_PATH}?ref=main"])
+        meta = json.loads(raw)
+        sha = meta["sha"]
+        data = json.loads(base64.b64decode(meta["content"]))
+    except Exception as e:
+        print(f"x-patch: 读取远端 {GH_REPO}@main {HOT_PATH} 失败："
+              f"{type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
+        return 1
+    srcs = data.get("sources") or []
+    idx = next((i for i, s in enumerate(srcs)
+                if s.get("key") == "x_hot"), None)
+
+    if not load_x_cookies():
+        print("x-patch: 无可用 cookie（HANGSHI_X_COOKIES/默认文件为空或无效），"
+              "安静退出，远端未改动")
+        return 0
+
+    col = src_x_hot(now)  # 内部已兜底占位，绝不造假
+    items = col.get("items") or []
+    status = col.get("status") or ("ok" if items else "blocked")
+    name = (srcs[idx].get("name") if idx is not None else "") or "X 热点"
+    new_entry = {"key": "x_hot", "name": name, "status": status,
+                 "note": col.get("note") or "", "items": items}
+    if idx is not None:
+        srcs[idx] = new_entry
+    else:
+        srcs.append(new_entry)
+    content = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    print(f"x-patch: x_hot → status={status}，{len(items)} 条")
+    if dry_run:
+        print("x-patch --dry-run: 跳过 PUT，远端未改动")
+        return 0
+    try:
+        gh_api(["-X", "PUT", f"repos/{GH_REPO}/contents/{HOT_PATH}", "--input", "-"],
+               body={"message": "auto: x_hot patch",
+                     "content": base64.b64encode(content.encode()).decode(),
+                     "sha": sha, "branch": "main"})
+    except Exception as e:
+        print(f"x-patch: PUT 失败：{type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
+        return 1
+    print(f"x-patch: 已 PUT {GH_REPO}@main {HOT_PATH}（auto: x_hot patch）")
+    return 0
+
+
 def main() -> None:
+    argv = sys.argv[1:]
+    if "--x-patch" in argv:
+        sys.exit(x_patch(dry_run="--dry-run" in argv))
     now = datetime.datetime.now().astimezone()
     sources = []
     for key, name, fn in SOURCES:
