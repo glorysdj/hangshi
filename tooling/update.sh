@@ -9,8 +9,9 @@
 # 注意：
 #   - 本机 frames/agents 需要 gh 已认证 + 代理直连国外源（gen_frame_analysis 走 gh api；
 #     star-history 偶发 403 时可 AGENTS_RESUME=1 / FRAMES_RESUME=1 再跑一遍补漏）。
-#   - 严禁 git add -A：主仓有大量未追踪的点开头 junk 目录，只按模式逐文件 add，
-#     categories/ 用 exclude pathspec 跳过点开头目录及其内容。
+#   - 严禁 git add -A：主仓 categories/text-gen/models/<org>/<model>/ 下有大量未追踪
+#     junk 目录（与管线新建的合法新模型目录无法按路径区分），只按模式逐文件 add；
+#     categories/ 只 add 已追踪文件的更新（git -u），新模型目录人工过目后手动 add。
 #   - python3 -I（隔离模式）会忽略 PYTHONUNBUFFERED，故加 -u 才有实时进度。
 set -euo pipefail
 
@@ -68,12 +69,16 @@ esac
 step gen_home_data.py
 
 add_categories() {
-  # 只 add categories/ 里管线产物，排除任何点开头 junk 目录及其内容
-  git add -- categories/ \
-    ':(exclude)categories/.*' \
-    ':(exclude)categories/.*/**' \
-    ':(exclude)categories/**/.*' \
-    ':(exclude)categories/**/.*/**'
+  # 只 add categories/ 里【已追踪】文件的更新（manifest/config/evidence 改动）。
+  # 绝不自动 add 未追踪新目录：主仓有 25 个 junk 未追踪模型目录
+  # （categories/text-gen/models/<org>/<model>/），与 discover_new --apply 新建的
+  # 合法目录同形、无法按路径区分（12-31 Ice Bear 修：原 exclude 只挡点开头目录，
+  # 挡不住这批）。新模型入库按 README 口径人工过目：核对后 git add 具体目录。
+  git add -u -- categories/
+  if git ls-files --others --exclude-standard --error-unmatch -- categories/ >/dev/null 2>&1; then
+    echo "!! categories/ 有未追踪新文件未入库（junk 或新模型，人工过目后 git add 具体路径）：" >&2
+    git ls-files --others --exclude-standard -- categories/ | head -10 | sed 's/^/   /' >&2
+  fi
 }
 
 case "$MODE" in

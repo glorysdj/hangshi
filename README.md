@@ -90,8 +90,8 @@ GitHub Actions（cron 03:30 UTC = 北京 ~11:30，常延迟几小时）：重抓
 |---|---|---|---|
 | home | dispatch `-f mode=home` / `tooling/update.sh home` | 只 `gen_home_data`（主页总览 `home.json`） | 分钟级 |
 | lineage | dispatch `mode=lineage` / `update.sh lineage` | `discover_new --apply` → `scrape_gallery` → `update_configs` → `fill_dates` → `fill_stats` → `gen_models_md` → `gen_web_data` → `fetch_perf`（+ org-watch 候选摘要） | 几十分钟 |
-| frames | dispatch `mode=frames` / `update.sh frames` | `gen_frames_data` → `gen_frame_analysis`（294 仓 star 历史 + 框架分析 auto 块） | 1–2 小时 |
-| agents | dispatch `mode=agents` / `update.sh agents` | `gen_agent_data`（105 仓 star 历史） | 约 1 小时 |
+| frames | dispatch `mode=frames` / `update.sh frames` | `gen_frames_data` → `gen_frame_analysis`（312 仓 star 历史 + 框架分析 auto 块） | 1–2 小时 |
+| agents | dispatch `mode=agents` / `update.sh agents` | `gen_agent_data`（104 仓 star 历史） | 约 1 小时 |
 | all | 每日 schedule（等价 all）/ dispatch `mode=all` | lineage + frames + agents 全链 | 数小时 |
 
 所有模式（含 home）末尾都跑 `gen_home_data` 收尾，总览数据恒与各 tab 一致。本机跑 frames/agents 需 gh 已认证 + 代理直连（star-history 偶发 403 用 `FRAMES_RESUME=1` / `AGENTS_RESUME=1` 再跑一遍补漏）。🐻‍❄️
