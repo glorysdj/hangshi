@@ -15,6 +15,12 @@ that is what made the full load ~2.8MB). One entry per repo/model:
   family/fam 家族 slug/显示名、
   color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）、
   cfg 有 config.json（谱系图时间谱同款：缺 config 的圈用虚线描边）
+  仅 frame：delta30/delta90 近 30/90 天涨星（glorysdj 2026-12-31：主页总览
+          「近三个月推理框架涨星榜」直接读 home.json，主页运行时不加载
+          frames.json）——frames.json 已有该字段就直接写入，没有则由本脚本
+          从其 history 现算：末点 stars − 约 N 天前最近一点的 stars，history
+          不足窗口用最早点；trend 是否上过 GitHub Trend（仅源有该字段时写入，
+          缺席时前端用近似口径「近 30 天涨星 ≥500」并在 caption 注明）
 
 Run after gen_web_data / gen_frames_data / gen_agent_data:
   python3 -I tooling/gen_home_data.py
@@ -40,6 +46,23 @@ def fam_color(brands, f: str) -> str:
     for ch in f:
         h = (h * 31 + ord(ch)) & 0xFFFFFFFF
     return PALETTE[h % len(PALETTE)]
+
+
+def delta_from(hist, days: int):
+    """由 frames.json 的 history（["YYYY-MM-DD", stars] 升序）现算近 days 天涨星：
+    末点 stars − 约 days 天前最近一点的 stars；history 不足窗口时最近点=最早点。
+    history 少于 2 点或日期不可解析 → None（字段缺席）。"""
+    pts = []
+    for p in hist or []:
+        try:
+            pts.append((datetime.date.fromisoformat(p[0]), p[1]))
+        except (ValueError, IndexError, TypeError):
+            continue
+    if len(pts) < 2:
+        return None
+    cutoff = pts[-1][0] - datetime.timedelta(days=days)
+    base = min(pts[:-1], key=lambda p: abs((p[0] - cutoff).days))
+    return pts[-1][1] - base[1]
 
 
 def main() -> None:
@@ -77,7 +100,7 @@ def main() -> None:
             if not r.get("created"):
                 continue
             desc = (r.get("desc") or "")[:120] or None
-            items.append({
+            entry = {
                 "t": t,
                 "key": r["repo"],
                 "name": r["short"],
@@ -86,7 +109,18 @@ def main() -> None:
                 "hot": r.get("stars"),
                 "desc": desc,
                 "url": r.get("url"),
-            })
+            }
+            if t == "frame":
+                # 涨星字段（见 docstring）：数据侧已回填就直接用，没有由 history 现算。
+                for win, k in ((30, "delta30"), (90, "delta90")):
+                    v = r.get(k)
+                    if not isinstance(v, (int, float)) or isinstance(v, bool):
+                        v = delta_from(r.get("history"), win)
+                    if v is not None:
+                        entry[k] = int(v) if isinstance(v, float) and v.is_integer() else v
+                if "trend" in r:
+                    entry["trend"] = bool(r["trend"])
+            items.append(entry)
 
     items.sort(key=lambda e: (e["date"], e["t"], e["key"]))
     now = datetime.datetime.now().astimezone()
