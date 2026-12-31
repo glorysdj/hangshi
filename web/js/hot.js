@@ -1,5 +1,6 @@
 // 周热点简报（主页区块；data/hot.json 由 tooling/gen_hot_data.py 每周日 CI 生成）
 // 照 home.json 渲染模式：fetch no-store → 顶部生成时间/窗口/状态统计 → 六列各 ~10 条。
+// zh 翻译（glorysdj 2026-12-31）：有 it.zh 时中文为主行、英文原文做次行小字；无 zh 照旧。
 (async()=>{
   const meta=document.getElementById('hotmeta'), grid=document.getElementById('hotgrid');
   if(!meta||!grid) return;
@@ -24,7 +25,8 @@
     if(s.status==='ok'){
       inner+=`<p class="hn2">${esc(s.note)}</p><ol>`;
       for(const it of (s.items||[]).slice(0,10))
-        inner+=`<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>`
+        inner+=`<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.zh||it.title)}</a>`
+          +(it.zh?`<span class="hz">${esc(it.title)}</span>`:'')
           +`<span class="hm">${esc(it.meta)}${it.ts?` · ${esc(it.ts)}`:''}</span></li>`;
       inner+='</ol>';
     }else{

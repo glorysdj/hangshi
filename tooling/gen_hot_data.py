@@ -14,11 +14,17 @@
                twikit 小号登录 search_tweet 采集近 7 天按赞+浏览 Top10；
                twikit 缺失/采集异常 → 占位文案 + blocked note，同样不造假
 
+zh 翻译（glorysdj 2026-12-31：简报全英文要中文）：每条非中文 item 生成 zh 字段
+（title 的中文翻译；x_hot 推文 title 同样译）。首选 Google gtx（非官方免费端点，
+CI runner 也可达），兜底 MyMemory；逐条串行、单请求 8s 超时、失败重试 1 次后换
+兜底，仍失败则该条缺 zh（其余字段不受影响）。含中文字符的标题（知乎等）直接跳过。
+
 输出 {generated, window_days:7, sources:[...]}。
 本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理；twikit 走 httpx，
 显式 trust_env=True），CI 直连且无 cookie（行为与旧版完全一致）。
 
   python3 -I tooling/gen_hot_data.py                        # 全量（每周日 CI 用）
+  python3 -I tooling/gen_hot_data.py --no-translate         # 调试：跳过 zh 翻译
   python3 -I tooling/gen_hot_data.py --x-patch [--dry-run]  # 只补丁远端 hot.json 的
                                                             # x_hot 一条（gh api 读写
                                                             # main，不写本地工作区）
@@ -43,6 +49,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "web" / "data"
 WINDOW_DAYS = 7
 TIMEOUT = 25
+TRANS_TIMEOUT = 8            # 翻译单请求超时（glorysdj 2026-12-31）
 UA = ("Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0")
 
 # x_hot 采集口径（cookie 只从 env/本机文件读，绝不写进 repo 或日志）
@@ -56,14 +63,15 @@ GH_REPO = "glorysdj/hangshi"
 HOT_PATH = "web/data/hot.json"
 
 
-def get(url: str, *, tries: int = 3, backoff: float = 4.0, headers: dict | None = None):
+def get(url: str, *, tries: int = 3, backoff: float = 4.0,
+        timeout: float = TIMEOUT, headers: dict | None = None):
     h = {"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9,zh-CN;q=0.8"}
     if headers:
         h.update(headers)
     last = "request failed"
     for i in range(tries):
         try:
-            r = requests.get(url, headers=h, timeout=TIMEOUT)
+            r = requests.get(url, headers=h, timeout=timeout)
             if r.status_code == 200:
                 return r
             last = f"HTTP {r.status_code}"
@@ -85,6 +93,73 @@ def iso(d: datetime.datetime) -> str:
 
 def day(d: datetime.datetime) -> str:
     return d.date().isoformat()
+
+
+# ---- zh 翻译（gtx 首选 / MyMemory 兜底；串行、8s、重试 1 次，失败缺 zh）------
+
+CJK_TOK = re.compile("[一-鿿]")   # CJK 统一表意文字基本平面 U+4E00–U+9FFF
+
+
+def is_cjk(s: str) -> bool:
+    return any("一" <= c <= "鿿" for c in s)
+
+
+GLOSS = [("LLMs", "大语言模型"), ("LLM", "大语言模型")]
+# gtx 会把 LLM 译成「法学硕士」（LL.M.），先把这类易错缩写原位替换成中文词，
+# 译文里 CJK 原样透传；只匹配独立词，不碰 LLaMA 等拼写。
+
+
+def pregloss(text: str) -> str:
+    for a, zh in GLOSS:
+        text = re.sub(rf"(?<![A-Za-z]){a}(?![A-Za-z])", zh, text)
+    return text
+
+
+def translate(text: str) -> str | None:
+    text = (text or "").strip()
+    if not text or is_cjk(text):        # 知乎等中文标题不用译
+        return None
+    last = "no result"
+    q = requests.utils.quote(pregloss(text))
+    for attempt in range(2):            # gtx 首试 + 失败重试 1 次
+        try:
+            r = get(f"https://translate.googleapis.com/translate_a/single"
+                    f"?client=gtx&sl=en&tl=zh-CN&dt=t&q={q}",
+                    tries=1, timeout=TRANS_TIMEOUT)
+            out = "".join(s[0] for s in (r.json()[0] or []) if s and s[0]).strip()
+            if CJK_TOK.search(out):     # 无中文=回显（BBB 式符号标题），算失败
+                return out
+            last = "gtx 返回原文（无中文）"
+            break                       # 回显重试也没意义，直接走兜底
+        except Exception as e:
+            last = f"gtx {type(e).__name__}"
+        time.sleep(0.8)
+    try:                                # 兜底 MyMemory
+        r = get("https://api.mymemory.translated.net/get"
+                f"?q={q}&langpair=en%7Czh-CN", tries=1, timeout=TRANS_TIMEOUT)
+        out = ((r.json().get("responseData") or {}).get("translatedText") or "").strip()
+        if CJK_TOK.search(out):
+            return out
+        last = "mymemory 返回原文（无中文）"
+    except Exception as e:
+        last = f"mymemory {type(e).__name__}"
+    print(f"  translate 缺 zh: {last} ← {text[:60]}", file=sys.stderr)
+    return None
+
+
+def translate_items(items: list[dict]) -> tuple[int, int]:
+    """给 items 补 zh 字段（title 直后）。返回 (补中数, 中文跳过数)。"""
+    done = skipped = 0
+    for it in items:
+        if is_cjk(it.get("title") or ""):
+            skipped += 1
+            continue
+        zh = translate(it["title"])
+        if zh:
+            it["zh"] = zh
+            done += 1
+        time.sleep(0.35)                # 逐条串行 + 小间隔，避免免费端点限流
+    return done, skipped
 
 
 # ---- sources ----------------------------------------------------------------
@@ -400,6 +475,9 @@ def x_patch(dry_run: bool) -> int:
 
     col = src_x_hot(now)  # 内部已兜底占位，绝不造假
     items = col.get("items") or []
+    if items and "--no-translate" not in sys.argv[1:]:
+        done, _ = translate_items(items)   # 推文 title 同样补 zh
+        print(f"x-patch: zh 翻译 {done}/{len(items)}")
     status = col.get("status") or ("ok" if items else "blocked")
     name = (srcs[idx].get("name") if idx is not None else "") or "X 热点"
     new_entry = {"key": "x_hot", "name": name, "status": status,
@@ -429,6 +507,7 @@ def main() -> None:
     argv = sys.argv[1:]
     if "--x-patch" in argv:
         sys.exit(x_patch(dry_run="--dry-run" in argv))
+    do_trans = "--no-translate" not in argv
     now = datetime.datetime.now().astimezone()
     sources = []
     for key, name, fn in SOURCES:
@@ -444,6 +523,16 @@ def main() -> None:
         sources.append({"key": key, "name": name, "status": status,
                         "note": r.get("note") or "", "items": items})
         print(f"{key:12s} {status:12s} {len(items):3d} 条  {r.get('note') or ''}")
+
+    if do_trans:
+        print("zh 翻译（gtx 首选 / MyMemory 兜底，串行 8s+重试 1 次）…")
+        for s in sources:
+            if s["items"]:
+                done, skipped = translate_items(s["items"])
+                extra = f"（跳过中文 {skipped}）" if skipped else ""
+                print(f"  {s['key']:12s} zh {done}/{len(s['items']) - skipped}{extra}")
+    else:
+        print("--no-translate：跳过 zh 翻译")
 
     out = {"generated": iso(now), "window_days": WINDOW_DAYS, "sources": sources}
     (DATA / "hot.json").write_text(
