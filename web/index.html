@@ -13,15 +13,8 @@
                    background:var(--surface-1); color:var(--text-secondary); border-radius:999px; cursor:pointer; }
   .winbtn button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   #ovwrap { border:1px solid var(--axis); border-radius:10px; background:var(--surface-1); padding:8px; }
-  /* 更新模式按钮条（glorysdj 2026-12-31）：静态页不能代触发 workflow（需 repo 写权限，
-     token 绝不能嵌页），按钮 = 新标签页直达 GitHub Actions 的 Run workflow 表单；tooltip 给 gh 命令 */
-  .updbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:20px 0 4px;
-            font-size:12.5px; color:var(--text-secondary); }
-  .updbar a { font-size:12px; padding:4px 11px; border:1px solid var(--axis); border-radius:999px;
-              background:var(--surface-1); color:var(--text-secondary); text-decoration:none; }
-  .updbar a:hover { border-color:var(--accent); color:var(--accent); }
   /* 更新汇报（data/updatelog.json 由 tooling/gen_update_log.py 每次更新链收尾追加；
-     404/空 → 整块隐藏；款式复用 #hotmeta 字号 + .hotcol 卡片描边 + .updbar 胶囊） */
+     404/空 → 整块隐藏；款式复用 #hotmeta 字号 + .hotcol 卡片描边 + 胶囊徽章） */
   .ul-entry { border:1px solid var(--axis); border-radius:10px; background:var(--surface-1);
               padding:8px 12px; margin-bottom:8px; }
   .ul-head { font-size:12.5px; color:var(--text-secondary); }
@@ -132,19 +125,7 @@
   <a href="agents.html"><b><i style="background:#6f5fc4"></i>Agent 框架图</b>
     <p id="cd-agents">开源 Agent 框架 / harness · stars × 时间 · 形状 = 用法类别</p></a>
   <a href="analysis.html"><b><i style="background:#c2579b"></i>框架分析</b>
-    <p>roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?</p></a>
-</div>
-<div class="updbar">数据更新（点开 GitHub Actions → Run workflow 选模式；需 GitHub 登录 + repo 写权限）：
-  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
-     title="gh workflow run update-models.yml -f mode=home　只刷 home.json，分钟级">⚡ 首页快速</a>
-  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
-     title="gh workflow run update-models.yml -f mode=lineage　模型谱系链，几十分钟">🧬 模型谱系图</a>
-  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
-     title="gh workflow run update-models.yml -f mode=frames　推理框架链，1–2 小时">🟢 推理框架图</a>
-  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-models.yml" target="_blank" rel="noopener"
-     title="gh workflow run update-models.yml -f mode=agents　Agent 框架链，约 1 小时">🟣 Agent 框架图</a>
-  <a href="https://github.com/glorysdj/hangshi/actions/workflows/update-hot.yml" target="_blank" rel="noopener"
-     title="gh workflow run update-hot.yml　六源周热点简报，X 列由本机 timer 补">🔥 周热点</a>
+    <p id="cd-analysis">roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?</p></a>
 </div>
 <!-- 更新汇报：gen_update_log.py 每次更新链收尾自动生成（data/updatelog.json）；无数据则整块隐藏 -->
 <div id="updatelog" style="display:none">
@@ -199,12 +180,25 @@
   const C=HOME.counts;
   meta.innerHTML=`<b>${HOME.items.length}</b> 个条目（模型 ${C.model} · 推理框架 ${C.frame} · Agent 框架 ${C.agent}）`
     +` · 数据生成 ${new Date(HOME.generated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}（北京）· 点圆圈进对应模块页`;
+  // 模块卡「更新时间」：取 updatelog.json 里覆盖该模块的最近一次链跑（glorysdj 2026-12-31：
+  // 更新时间要随每次更新走）。mode 覆盖口径：schedule/all=全链；lineage/frames/agents/home 各自；
+  // 框架分析步跑在 frames/all/schedule 链里。查不到条目就不显示，绝不编时间。
+  let LOG2=null; try{ const r=await fetch('data/updatelog.json',{cache:'no-store'}); if(r.ok) LOG2=await r.json(); }catch(e){}
+  const upd=modes=>{
+    const ts=(Array.isArray(LOG2)?LOG2:[]).filter(e=>modes.includes(e.mode))
+      .map(e=>Date.parse(e.time)).filter(t=>!isNaN(t));
+    if(!ts.length) return '';
+    const d=new Date(Math.max(...ts));
+    return ` · 更新 ${d.getMonth()+1}-${String(d.getDate()).padStart(2,'0')}`;
+  };
   document.getElementById('cd-lineage').textContent=
-    `模型架构谱系（${C.model} 模型）：时间谱 / 尺寸谱 / 性能谱 / AA 谱四图 + 表格视图`;
+    `模型架构谱系（${C.model} 模型）：时间谱 / 尺寸谱 / 性能谱 / AA 谱四图 + 表格视图${upd(['schedule','all','lineage'])}`;
   document.getElementById('cd-frames').textContent=
-    `开源推理框架（${C.frame} 仓）· GitHub stars × 时间 · 三档谱 + 总览 + 表格 + Insights`;
+    `开源推理框架（${C.frame} 仓）· GitHub stars × 时间 · 三档谱 + 总览 + 表格 + Insights${upd(['schedule','all','frames'])}`;
   document.getElementById('cd-agents').textContent=
-    `开源 Agent 框架 / harness（${C.agent} 仓）· stars × 时间 · 形状 = 用法类别`;
+    `开源 Agent 框架 / harness（${C.agent} 仓）· stars × 时间 · 形状 = 用法类别${upd(['schedule','all','agents'])}`;
+  document.getElementById('cd-analysis').textContent=
+    `roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?${upd(['schedule','all','frames'])}`;
 
   // 类别带序自上而下（同谱系图 CAT_UP 口径），text-gen 垫底；空类别不出带
   const CATS=[['world','世界模型'],['motion','运动生成'],['3d-gen','3D 生成'],['video-upscale','视频超分'],
