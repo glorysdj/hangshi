@@ -369,7 +369,7 @@
   // 条长 ∝ delta90、条尾直接标注 +N（千分位，视觉主体）、名后小字 = 当前 ⭐ · 近 30 天涨星。
   // 🆕 = 创建 ≤90 天（相对 home.json 生成时刻）；🔥 = trend 字段有就用，缺席走近似口径
   // 「近 30 天涨星 ≥500」（caption 注明）。全部 frame 条目按 delta90 降序出 Top 20，
-  // 涨星 ≤0 收成一行「N 仓 90 天无涨星」。hover 复用 #htip 展示明细、点行 → frames.html。
+  // 涨星 ≤0 收成一行「N 仓 90 天无涨星」。hover 复用 #htip 展示明细、点行 → 新标签页打开该仓 GitHub。
   // 三子榜 Tab（glorysdj 2026-12-31 扩，样式复用 site.css .fw-tabs，切换纯前端过滤不重新 fetch）：
   //   总榜=上述现状口径（Top 20）；Arc 社区=home.json arc:true 成员（数据侧 ARC_REPOS 显式清单，
   //   见 tooling/gen_home_data.py）按 delta90 降序全部显示不截 Top，无涨星（≤0）也列出（条长 0、标 +0）；
@@ -415,7 +415,7 @@
       capHtml='Arc 社区榜 · 显式成员清单口径（tooling/gen_home_data.py 的 ARC_REPOS，按仓全名核对、不靠关键词猜）· '
         +'清单 9 仓 · 数据在库 '+arcAll.length+' 仓（未进库的并入后自动出现）· '
         +'在库成员按 90 天涨星降序全部显示、不截 Top · 90 天无涨星（≤0）也列出：条长 0、标 +0（hover 看真实值）· '
-        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 进推理框架图';
+        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
       const z=arcAll.filter(o=>o.g<=0).length;
       footHtml=z?'<span class="fg-zero">其中 '+z+' 仓 90 天无涨星（涨星 ≤0，条长 0、标 +0）</span>':'';
     }else if(fgTab==='new'){
@@ -423,14 +423,14 @@
       capHtml='近一月新引擎 · 口径 = 仓创建日 date ≥ home.json 生成时刻往前 30 天（'+fgNewCut+' 起）· '
         +'共 '+newAll.length+' 仓'+(newAll.length>FGTOP?' · 按 90 天涨星降序显示 Top '+FGTOP:' · 按 90 天涨星降序全部显示')
         +' · 90 天无涨星（≤0）条长 0、标 +0（hover 看真实值）· '
-        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 进推理框架图';
+        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
       footHtml=newAll.length?'':'<span class="fg-zero">近一月无新出现的推理框架仓</span>';
     }else{
       rows=grow.slice(0,FGTOP);
       capHtml='近三个月推理框架涨星榜 · 行 = 仓按 90 天涨星降序（末点 stars − 约 90 天前最近点，history 不足窗口用最早点）· 条长 ∝ 90 天涨星 · '
         +'涨星仓 '+grow.length+' 个，显示 Top '+FGTOP
         +' · 🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE
-        +' · hover = 明细 · 点行 = 进推理框架图';
+        +' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
       footHtml=flat?'<span class="fg-zero">'+flat+' 仓 90 天无涨星（涨星 ≤0）</span>':'';
     }
     if(cap) cap.innerHTML=capHtml;
@@ -460,7 +460,9 @@
     }
     if(foot) foot.innerHTML=footHtml;
     // 行交互（on* 属性赋值：重绘不叠挂监听）
-    box.onclick=ev=>{ if(ev.target.closest&&ev.target.closest('.fg-row')) location.href='frames.html'; };
+    // glorysdj 2026-12-31：点行 = 新标签页打开该仓 GitHub（不再跳 frames.html）
+    box.onclick=ev=>{ const row=ev.target.closest&&ev.target.closest('.fg-row');
+      if(row){ const o=fgView[+row.dataset.i]; if(o&&o.e.url) window.open(o.e.url,'_blank','noopener'); } };
     box.onmouseover=ev=>{
       const row=ev.target.closest&&ev.target.closest('.fg-row');
       if(!row){ tip.style.display='none'; return; }
