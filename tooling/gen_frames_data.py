@@ -336,7 +336,6 @@ REPOS = {
     # 2026-12-31 追加(框架图 2.0):A 组 Arc 社区 XPU 引擎(6)+ B 组近月新发布引擎(13)
     "urakozz/intel-arc-inference-server": "Arc-Infer-Srv",
     "marfrit/arcint": "arcint",
-    "sybil-solutions/exl3xpu": "exl3xpu",
     "Red-Weasel/machx-inference-engine": "machx",
     "Jumbomuffin777/XeMaya": "XeMaya",
     "xigh/herbert-vk-q4": "herbert-vk-q4",
