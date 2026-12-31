@@ -26,8 +26,12 @@
     （选它的理由见 extend_history；star-history 重建尾是 ±0.3k 噪声且与已缓存
     中段噪声独立，拼缝跳变更大，故不取）。
   跳过网络：某仓 history 末点距今 ≤ FRAMES_STALE_DAYS 天（默认 3）→ 本轮该仓
-    完全不发网络请求，复用旧条目（末点/stars 允许陈旧 ≤3 天，周日全链节奏下
-    工作日 home-only 根本不跑本脚本，此窗口主要兜当周二次触发/续跑）。
+    完全不发网络请求，复用旧条目（日更链下末点通常 ≤1 天 → 大多数仓直接复用，
+    这正是日跑成本压到分钟级的主因）。
+  Trending 守卫（glorysdj 2026-12-31）：某仓近 STALE_DAYS 天上过 Trending → 即使
+    末点够新也不复用旧尾、强制走抓取——Trending 周正是真实尖峰期，跳过网络会把
+    尖峰摊平成假曲线、与 trend_days 字段自相矛盾。抓后仍只补尾窗（≈1 次 gh api，
+    不重画历史）。trend 本轮为空（TREND=0/存档失败）→ 无从判断，守卫不生效。
   退回全量：无 json（首跑）、FRAMES_FULL=1、旧条目 created 对不上、末点距今 >
     EXTEND_MAX_DAYS（30 天，太长线性摊平失真）→ 走原全量管线（行为=改造前）。
   旧 FRAMES_RESUME=1 语义并入增量默认（当日末点必在 ≤3 天窗口 → 复用，效果
@@ -40,6 +44,10 @@
   网络抓取用 ThreadPoolExecutor 并发（FRAMES_WORKERS，默认 6；runner 有
     GITHUB_TOKEN，额度 5000/h 够用），get_svg 403/429 退避逻辑不变；输出顺序 =
     REPOS 定义序（稳定，json diff 不因并行乱序产生噪音）。
+  path 字段（2026-12-31 新增，glorysdj 拍板）：每仓条目加 path = 主入库来源模型
+    目录的 HF 路径（models.json 按 org/name 匹配条目的 path，无对应模型 → 空串）。
+    映射由 tooling/build_path_map.py 可重跑生成并提交，CI 只读；Trending 未入库
+    候选步（tooling/trending_candidates.py）的在册判断 = repo ∪ path 两层。
 
 新 env：FRAMES_FULL=1（强制全链）· FRAMES_STALE_DAYS（跳过网络窗口天数，默认 3）·
         FRAMES_WORKERS（并发数，默认 6）；WAYBACK / TREND / TREND_DAYS /
@@ -380,6 +388,13 @@ REPOS = {
     "Iturainfra/qix": "qix",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "frames.json"
+# path 字段（2026-12-31 发现步配套）：每仓的「主入库来源模型目录 HF 路径」，
+# = models.json 按 org/name 匹配到的条目 path（没对应模型 → 空串）。映射由
+# tooling/build_path_map.py 生成提交（新仓入库/映射过期时重跑），CI 只读不查 HF。
+try:
+    PATH_MAP = json.loads((Path(__file__).resolve().parent / "path_map.json").read_text())
+except Exception:
+    PATH_MAP = {}
 STEP_DAYS = 2  # 采样步长
 TREND_REPO = "larsbijl/trending_archive"  # GitHub Trending 每日存档（2014-08 起，日更，分语言榜）
 TREND_DAYS = int(os.environ.get("TREND_DAYS", "90"))
@@ -666,6 +681,8 @@ def extend_history(hist, today, exact):
     end = date.fromisoformat(today)
     span = (end - ld).days
     hist2 = [list(p) for p in hist]  # 浅拷贝：不改 cache 里的旧条目
+    if hist2 and hist2[-1][0] == today:
+        hist2.pop()  # 同日重抓（近窗 Trending 守卫强制）→ 旧末点让位给新精确值
     d = ld
     while True:
         d += timedelta(days=STEP_DAYS)
@@ -819,6 +836,7 @@ def main():
         d30, d90 = deltas(c["history"])
         e = {"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
              "created": c["created"], "history": c["history"], "desc": c.get("desc", ""),
+             "path": PATH_MAP.get(r, ""),
              "delta30": d30, "delta90": d90}
         if trend:
             td = trend.get(r.lower(), [])
@@ -857,12 +875,14 @@ def main():
         d30, d90 = deltas(hist)
         e = {"repo": r, "short": short, "url": url, "stars": stars,
              "created": created, "history": hist, "desc": desc,
+             "path": PATH_MAP.get(r, ""),
              "delta30": d30, "delta90": d90}
         if trend:
             td = trend.get(r.lower(), [])
             e["trend_dates"], e["trend_days"] = td, len(td)
         return e, note
 
+    lo = (date.fromisoformat(today) - timedelta(days=STALE_DAYS)).isoformat()
     entries, todo = {}, []
     for r, short in REPOS.items():
         c = cache.get(r)
@@ -872,11 +892,14 @@ def main():
                 age = (date.fromisoformat(today) - date.fromisoformat(c["history"][-1][0])).days
             except Exception:
                 age = None
-        if age is not None and 0 <= age <= STALE_DAYS:
+        recent = [d for d in trend.get(r.lower(), []) if d >= lo]  # Trending 守卫依据
+        if age is not None and 0 <= age <= STALE_DAYS and not recent:
             entries[r] = reuse(r, short, c)
             print(f'{r}: 末点 {age} 天前（≤{STALE_DAYS}）→ 跳过网络直接复用'
                   f'（{len(c["history"])} pts, {c["stars"]:,} stars）')
         else:
+            if recent and age is not None and 0 <= age <= STALE_DAYS:
+                print(f"{r}: 近 {STALE_DAYS} 天上榜 Trending（{', '.join(recent)}）→ 守卫强制实抓")
             todo.append((r, short))
     if todo:
         with ThreadPoolExecutor(max_workers=max(1, min(WORKERS, len(todo)))) as ex:

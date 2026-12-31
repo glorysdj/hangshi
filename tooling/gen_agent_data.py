@@ -28,13 +28,19 @@
   默认增量：OUT 已有 agents.json 时复用旧文件每仓 history，只补末点之后的新增点
     （GitHub API 现值锚点 + 尾窗线性摊平，理由见 extend_history），不再全量重拉
     star-history/Wayback；某仓末点距今 ≤ AGENTS_STALE_DAYS 天（默认 3）→ 本轮该仓
-    完全不发网络请求。无 json（首跑）、AGENTS_FULL=1、created 对不上、末点距今 >
+    完全不发网络请求。Trending 守卫（glorysdj 2026-12-31）：近 STALE_DAYS 天上过
+    Trending 的仓即使末点够新也强制实抓（跳过网络会把尖峰摊平、与 trend_days 矛盾；
+    抓后仍只补尾窗）；trend 本轮为空（TREND=0/存档失败）时守卫无从判断、不生效。
+    无 json（首跑）、AGENTS_FULL=1、created 对不上、末点距今 >
     EXTEND_MAX_DAYS（30 天）→ 退回原全量管线（行为=改造前）。旧 AGENTS_RESUME=1
     语义并入增量默认（当日末点必在窗口内 → 复用），env 仍接受。
   trend 字段同步增量：json meta 新增 trend_cache={"through":…, "days":{…}}，
     每轮只抓未处理过的日档（详见 trend_map；本清单过滤、全量重拉补全近窗）。
   网络抓取 ThreadPoolExecutor 并发（AGENTS_WORKERS，默认 6），403/429 退避不变；
     输出顺序 = REPOS 定义序（稳定，json diff 无乱序噪音）。
+  path 字段（2026-12-31 新增，与 gen_frames_data 同款）：条目 path = 主入库来源
+    模型目录 HF 路径（models.json org/name 匹配，无则空串），tooling/path_map.json
+    由 build_path_map.py 生成；Trending 候选步在册判断 = repo ∪ path。
 
 新 env：AGENTS_FULL=1 · AGENTS_STALE_DAYS（默认 3）· AGENTS_WORKERS（默认 6）；
         WAYBACK / TREND / TREND_DAYS / AGENTS_RESUME 行为不变。
@@ -180,6 +186,12 @@ REPOS = {
     "EschatiaLabs/localdive": "localdive",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "agents.json"
+# path 字段（2026-12-31 发现步配套，gen_frames_data 同款）：主入库来源模型目录 HF 路径，
+# = models.json 按 org/name 匹配条目 path（无对应模型 → 空串）；build_path_map.py 生成。
+try:
+    PATH_MAP = json.loads((Path(__file__).resolve().parent / "path_map.json").read_text())
+except Exception:
+    PATH_MAP = {}
 STEP_DAYS = 2  # 采样步长
 TREND_REPO = "larsbijl/trending_archive"  # GitHub Trending 每日存档（2014-08 起，日更，分语言榜）
 TREND_DAYS = int(os.environ.get("TREND_DAYS", "90"))
@@ -468,6 +480,8 @@ def extend_history(hist, today, exact):
     end = date.fromisoformat(today)
     span = (end - ld).days
     hist2 = [list(p) for p in hist]  # 浅拷贝：不改 cache 里的旧条目
+    if hist2 and hist2[-1][0] == today:
+        hist2.pop()  # 同日重抓（近窗 Trending 守卫强制）→ 旧末点让位给新精确值
     d = ld
     while True:
         d += timedelta(days=STEP_DAYS)
@@ -627,6 +641,7 @@ def main():
                 desc = ""
         e = {"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
              "created": c["created"], "history": c["history"], "desc": desc,
+             "path": PATH_MAP.get(r, ""),
              "delta30": d30, "delta90": d90}
         if trend:
             td = trend.get(r.lower(), [])
@@ -665,12 +680,14 @@ def main():
         d30, d90 = deltas(hist)
         e = {"repo": r, "short": short, "url": url, "stars": stars,
              "created": created, "history": hist, "desc": desc,
+             "path": PATH_MAP.get(r, ""),
              "delta30": d30, "delta90": d90}
         if trend:
             td = trend.get(r.lower(), [])
             e["trend_dates"], e["trend_days"] = td, len(td)
         return e, note
 
+    lo = (date.fromisoformat(today) - timedelta(days=STALE_DAYS)).isoformat()
     entries, todo = {}, []
     for r, short in REPOS.items():
         c = cache.get(r)
@@ -680,11 +697,14 @@ def main():
                 age = (date.fromisoformat(today) - date.fromisoformat(c["history"][-1][0])).days
             except Exception:
                 age = None
-        if age is not None and 0 <= age <= STALE_DAYS:
+        recent = [d for d in trend.get(r.lower(), []) if d >= lo]  # Trending 守卫依据
+        if age is not None and 0 <= age <= STALE_DAYS and not recent:
             entries[r] = reuse(r, short, c)
             print(f'{r}: 末点 {age} 天前（≤{STALE_DAYS}）→ 跳过网络直接复用'
                   f'（{len(c["history"])} pts, {c["stars"]:,} stars）')
         else:
+            if recent and age is not None and 0 <= age <= STALE_DAYS:
+                print(f"{r}: 近 {STALE_DAYS} 天上榜 Trending（{', '.join(recent)}）→ 守卫强制实抓")
             todo.append((r, short))
     if todo:
         with ThreadPoolExecutor(max_workers=max(1, min(WORKERS, len(todo)))) as ex:
