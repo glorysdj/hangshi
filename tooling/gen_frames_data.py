@@ -9,9 +9,21 @@
      压掉抖动，再逐日采样重建；读数精度约 ±0.3k（舍入到 100）。页面上
      历史读数一律带 ~，当前值取 GitHub API 精确值。
 
+每仓增量/曝光字段（2026-12-31 框架图改造新增，只加字段、旧结构不动）：
+  delta30 / delta90：末点 stars − 约 30/90 天前的 stars。取 history 上
+    (末点日期−窗口) 的线性内插值（history 点约 2 天一个，窗口误差 ±2 天），
+    与页面旧 g30 同款口径；history 不足窗口时取最早点 [created, 0]，
+    即「建仓以来全涨」（新仓天然进榜）。中间点是重建口径，增量同为近似值。
+  trend_dates / trend_days：近 TREND_DAYS 天（默认 90）上过 GitHub Trending
+    的日期列表 / 次数。源 = GitHub 仓 larsbijl/trending_archive（2014-08 起
+    每日存档 github.com/trending 分语言榜单；Trend 本身无全语言榜，此口径即
+    官方榜单全集）。存档抓不到时整轮跳过这两个字段（前端按缺省容错），
+    TREND=0 可强制关闭抓取。
+
 用法：python3 -I tooling/gen_frames_data.py
 输出：web/data/frames.json
 """
+import base64
 import json, os, re, shutil, subprocess, sys, time, urllib.request
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
@@ -321,9 +333,33 @@ REPOS = {
     "InternLM/lmdeploy": "LMDeploy",
     "LostRuins/koboldcpp": "KoboldCpp",
     "GeeeekExplorer/nano-vllm": "nano-vllm",
+    # 2026-12-31 追加(框架图 2.0):A 组 Arc 社区 XPU 引擎(6)+ B 组近月新发布引擎(13)
+    "urakozz/intel-arc-inference-server": "Arc-Infer-Srv",
+    "marfrit/arcint": "arcint",
+    "sybil-solutions/exl3xpu": "exl3xpu",
+    "Red-Weasel/machx-inference-engine": "machx",
+    "Jumbomuffin777/XeMaya": "XeMaya",
+    "xigh/herbert-vk-q4": "herbert-vk-q4",
+    "erfanzar/inferrax": "inferrax",
+    "oy-ai/konyok": "konyok",
+    "ZackO2o/WenFeng": "WenFeng",
+    "ZackO2o/NaiZi": "NaiZi",
+    "dialectmaterial/extensa": "extensa",
+    "quanliew28/baremetal.llm": "baremetal.llm",
+    "alesha-pro/Tundra": "Tundra",
+    "AmaLS367/AmaFloat": "AmaFloat",
+    "yassinsolim/caldera": "caldera",
+    "chenwainuo/qwen4_fast": "qwen4_fast",
+    "siriwiz/wizza-engine": "wizza",
+    "Mechres/ocak": "ocak",
+    "Iturainfra/qix": "qix",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "frames.json"
 STEP_DAYS = 2  # 采样步长
+TREND_REPO = "larsbijl/trending_archive"  # GitHub Trending 每日存档（2014-08 起，日更，分语言榜）
+TREND_DAYS = int(os.environ.get("TREND_DAYS", "90"))
+# 存档行格式 = `* [owner/repo](https://github.com/owner/repo): 描述`；按 URL 取仓名最稳
+TREND_LINE = re.compile(r"\]\(https://github\.com/([A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-]+)/?\)")
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"])}
@@ -557,6 +593,69 @@ def wayback_points(repo):
     return pts or None
 
 
+def deltas(hist):
+    """(delta30, delta90) = 末点 stars − 约 30/90 天前的 star 值。
+    与页面 g30 同款：在 history 点上对 (末点日期−窗口) 线性内插
+    （history 点约 2 天一个 → 窗口误差 ±2 天）；窗口早于历史起点则取
+    最早点 [created, 0]，即「建仓以来全涨」。中间点为重建口径（±~0.3k），
+    增量同为近似值，前端展示按 ≈ 处理。"""
+    if not hist:
+        return 0, 0
+    d0 = date.fromisoformat(hist[0][0])
+    dn = date.fromisoformat(hist[-1][0])
+    last_s = hist[-1][1]
+
+    def stars_at(t):  # 线性内插；早于起点取起点值
+        if t <= d0:
+            return hist[0][1]
+        prev_d, prev_s = d0, hist[0][1]
+        for d0s, s in hist[1:]:
+            d = date.fromisoformat(d0s)
+            if d >= t:
+                if d == prev_d:
+                    return s
+                return prev_s + (t - prev_d).days / (d - prev_d).days * (s - prev_s)
+            prev_d, prev_s = d, s
+        return last_s  # 末点日期 = today，窗口日必小于它；兜底防退化
+
+    return (int(round(last_s - stars_at(dn - timedelta(days=30)))),
+            int(round(last_s - stars_at(dn - timedelta(days=90)))))
+
+
+def trend_map(today, days=TREND_DAYS):
+    """larsbijl/trending_archive → {repo_lower: [ISO 日期, ...]}：近 days 天上过
+    GitHub Trending（分语言榜）的仓与各日。1 次 trees API 列路径 + 仅窗口内
+    日档走 Contents（~days 次调用）。单档失败跳过；整体失败返回 {}，本轮不写
+    trend 字段（与 wayback 同款容错）。TREND=0 关闭。"""
+    if os.environ.get("TREND", "1") == "0" or days <= 0:
+        return {}
+    start = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    try:
+        r = subprocess.run([GH, "api", f"repos/{TREND_REPO}/git/trees/HEAD?recursive=1"],
+                           capture_output=True, text=True, check=True)
+        dated = []
+        for e in json.loads(r.stdout).get("tree", []):
+            if e.get("type") != "blob":
+                continue
+            m = re.search(r"(\d{4}-\d{2}-\d{2})\.md$", e["path"])  # 文件名=日期；自动跳过 *_short.md，兼容各年目录布局
+            if m and start <= m.group(1) <= today:
+                dated.append((m.group(1), e["path"]))
+        out = {}
+        for d, p in sorted(dated):
+            try:
+                c = subprocess.run([GH, "api", f"repos/{TREND_REPO}/contents/{p}"],
+                                   capture_output=True, text=True, check=True)
+                md = base64.b64decode(json.loads(c.stdout)["content"]).decode("utf-8", "replace")
+            except Exception:
+                continue  # 单档失败不拖垮整窗
+            for m in TREND_LINE.finditer(md):
+                out.setdefault(m.group(1).lower(), set()).add(d)  # 同日多语言榜重复上榜 → 去重
+        return {k: sorted(v) for k, v in out.items()}
+    except Exception as e:
+        print(f"  trend archive failed ({e}) → 本轮跳过 trend 字段", file=sys.stderr)
+        return {}
+
+
 def rebuild(svg, created, today, exact, wb=None):
     stars_of, px_of = parse_ticks(svg, created, today)
     buckets = {}
@@ -622,12 +721,21 @@ def main():
             cache = {e["repo"]: e for e in json.loads(OUT.read_text()).get("repos", [])}
         except Exception as e:
             print(f"  resume 读旧 frames.json 失败：{e}", file=sys.stderr)
+    trend = trend_map(today)  # GitHub Trending 近窗存档；失败 → {}，本轮不写 trend 字段
+    if trend:
+        print(f"trend archive: 近 {TREND_DAYS} 天 {len(trend)} 个仓上过 Trending")
     repos = []
     for r, short in REPOS.items():
         c = cache.get(r)
         if c and c.get("history") and c["history"][-1][0] == today:
-            repos.append({"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
-                          "created": c["created"], "history": c["history"], "desc": c.get("desc", "")})
+            d30, d90 = deltas(c["history"])
+            e = {"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
+                 "created": c["created"], "history": c["history"], "desc": c.get("desc", ""),
+                 "delta30": d30, "delta90": d90}
+            if trend:
+                td = trend.get(r.lower(), [])
+                e["trend_dates"], e["trend_days"] = td, len(td)
+            repos.append(e)
             print(f'{r}: cached {len(c["history"])} pts, {c["stars"]:,} stars')
             continue
         try:
@@ -641,16 +749,28 @@ def main():
         except Exception as e:
             print(f"  SKIP {r}: {e}", file=sys.stderr)
             continue
-        repos.append({"repo": r, "short": short, "url": url, "stars": stars,
-                      "created": created, "history": hist, "desc": desc})
+        d30, d90 = deltas(hist)
+        e = {"repo": r, "short": short, "url": url, "stars": stars,
+             "created": created, "history": hist, "desc": desc,
+             "delta30": d30, "delta90": d90}
+        if trend:
+            td = trend.get(r.lower(), [])
+            e["trend_dates"], e["trend_days"] = td, len(td)
+        repos.append(e)
         print(f'{r}: {len(hist)} pts, {stars:,} stars, created {created}')
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({
+    data = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "by": "GitHub Action" if os.environ.get("GITHUB_ACTIONS") else "Ice Bear",
         "source": "当前值/创建点 = GitHub API 精确；历史 = Wayback 快照精确读数为主，"
-                  "star-history.com SVG 重建补中间点（±~0.3k）",
-        "repos": repos}, ensure_ascii=False) + "\n")
+                  "star-history.com SVG 重建补中间点（±~0.3k）；"
+                  "delta30/delta90 = 末点 stars − history 内插的约 30/90 天前 stars"
+                  "（窗口 ±2 天；历史不足窗口时按建仓以来全涨）",
+        "repos": repos}
+    if trend:
+        data["trend_source"] = (f"trend_dates/trend_days = GitHub 仓 {TREND_REPO}"
+                                f"（github.com/trending 分语言榜每日存档，窗口 = 近 {TREND_DAYS} 天）")
+    OUT.write_text(json.dumps(data, ensure_ascii=False) + "\n")
     print(f"wrote {OUT}")
 
 
