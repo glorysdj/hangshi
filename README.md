@@ -82,6 +82,22 @@ sample · Qwen4-35B-A3B（4457×8608，点击查看原图）：🐻‍❄️
 
 GitHub Actions（cron 03:30 UTC = 北京 ~11:30，常延迟几小时）：重抓图库、比对上游 config、刷日期与热度、重生成数据、刷性能分、刷框架与 agent 框架 stars，自动提交；org 巡检（`tooling/discover_new.py`）的新模型候选只进 run 摘要，**人工过目才入库**。五个 tab 顶部各一行「最后更新（北京）+ 更新者」，超 30 小时没刷标醒目提示。🐻‍❄️
 
+## 更新模式（单模式刷）
+
+每日 schedule 走**全链（= all）**；也可只刷其中一段：GitHub Actions 页 `workflow_dispatch` 选 `mode`，或本机 `tooling/update.sh <mode>`（同链同模式，`--no-push` 只本地 commit）。例：`gh workflow run update-models.yml -f mode=home`。🐻‍❄️
+
+| 模式 | 触发 | 跑什么 | 耗时量级 |
+|---|---|---|---|
+| home | dispatch `-f mode=home` / `tooling/update.sh home` | 只 `gen_home_data`（主页总览 `home.json`） | 分钟级 |
+| lineage | dispatch `mode=lineage` / `update.sh lineage` | `discover_new --apply` → `scrape_gallery` → `update_configs` → `fill_dates` → `fill_stats` → `gen_models_md` → `gen_web_data` → `fetch_perf`（+ org-watch 候选摘要） | 几十分钟 |
+| frames | dispatch `mode=frames` / `update.sh frames` | `gen_frames_data` → `gen_frame_analysis`（294 仓 star 历史 + 框架分析 auto 块） | 1–2 小时 |
+| agents | dispatch `mode=agents` / `update.sh agents` | `gen_agent_data`（105 仓 star 历史） | 约 1 小时 |
+| all | 每日 schedule（等价 all）/ dispatch `mode=all` | lineage + frames + agents 全链 | 数小时 |
+
+所有模式（含 home）末尾都跑 `gen_home_data` 收尾，总览数据恒与各 tab 一致。本机跑 frames/agents 需 gh 已认证 + 代理直连（star-history 偶发 403 用 `FRAMES_RESUME=1` / `AGENTS_RESUME=1` 再跑一遍补漏）。🐻‍❄️
+
+周热点链是独立**第五模式**，不在上表 mode 内：`.github/workflows/update-hot.yml` 每周日 00:00 UTC + 本机 x_hot timer 每周日 10:00（北京），只刷 `web/data/hot.json`。🐻‍❄️
+
 ## 随 repo 的 skill
 
 | skill | 干什么 |
