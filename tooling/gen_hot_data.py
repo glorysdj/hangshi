@@ -14,10 +14,11 @@
                twikit 小号登录 search_tweet 采集近 7 天按赞+浏览 Top10；
                twikit 缺失/采集异常 → 占位文案 + blocked note，同样不造假
 
-zh 翻译（glorysdj 2026-12-31：简报全英文要中文）：每条非中文 item 生成 zh 字段
-（title 的中文翻译；x_hot 推文 title 同样译）。首选 Google gtx（非官方免费端点，
-CI runner 也可达），兜底 MyMemory；逐条串行、单请求 8s 超时、失败重试 1 次后换
-兜底，仍失败则该条缺 zh（其余字段不受影响）。含中文字符的标题（知乎等）直接跳过。
+zh 翻译（glorysdj 2026-12-31：简报全英文要中文）：每条非中文 item 生成 zh 字段。
+翻译目标：hn/x_hot 译 title；gh_trending/producthunt 译 desc（title=仓库/产品
+专有名词不译；无描述的条目自然缺 zh）。首选 Google gtx（非官方免费端点，CI runner 也可
+达），兜底 MyMemory；逐条串行、单请求 8s 超时、失败重试 1 次后换兜底，仍失败则
+该条缺 zh（其余字段不受影响）。含中文字符的标题/描述（知乎等）直接跳过。
 
 输出 {generated, window_days:7, sources:[...]}。
 本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理；twikit 走 httpx，
@@ -147,14 +148,16 @@ def translate(text: str) -> str | None:
     return None
 
 
-def translate_items(items: list[dict]) -> tuple[int, int]:
-    """给 items 补 zh 字段（title 直后）。返回 (补中数, 中文跳过数)。"""
+def translate_items(items: list[dict], use_desc: bool = False) -> tuple[int, int]:
+    """给 items 补 zh 字段。use_desc=True（gh_trending）时译 desc、title 不译
+    （title=仓库专有名词）；否则译 title。返回 (补中数, 跳过数=无目标或已是中文)。"""
     done = skipped = 0
     for it in items:
-        if is_cjk(it.get("title") or ""):
+        target = (it.get("desc") or "") if use_desc else (it.get("title") or "")
+        if not target or is_cjk(target):
             skipped += 1
             continue
-        zh = translate(it["title"])
+        zh = translate(target)
         if zh:
             it["zh"] = zh
             done += 1
@@ -206,14 +209,15 @@ def src_gh_trending(now: datetime.datetime) -> dict:
         if today:
             bits.append(f"+{today.group(1)} 今日")
         d = clean(desc.group(1)) if desc else ""
-        if d:
-            bits.append(d[:80])
-        items.append({
+        it = {
             "title": repo,
             "url": f"https://github.com{m.group(1)}",
             "meta": " · ".join(bits),
             "ts": day(now),
-        })
+        }
+        if d:
+            it["desc"] = d   # 描述全文；本源译 desc 不译 title（glorysdj 2026-12-31）
+        items.append(it)
     return {"items": items, "note": "GitHub Trending daily，全语言，含当日新增 star"}
 
 
@@ -239,13 +243,15 @@ def src_producthunt(now: datetime.datetime) -> dict:
         author = (e.findtext("a:author/a:name", "", ns) or "").strip()
         desc = re.sub(r"\s*(Discussion \| Link)\s*$", "",
                       clean(e.findtext("a:content", "", ns) or ""))[:90]
-        bits = ([f"by {author}"] if author else []) + ([desc] if desc else [])
-        rows.append((pub, {
+        it = {
             "title": title,
             "url": link,
-            "meta": " · ".join(bits),
+            "meta": (f"by {author}" if author else ""),
             "ts": iso(pub) if pub else "",
-        }))
+        }
+        if desc:
+            it["desc"] = desc  # 产品名是专有名词不译，译描述（glorysdj 2026-12-31 追加）
+        rows.append((pub, it))
     rows.sort(key=lambda r: r[0] or now, reverse=True)
     return {"items": [r[1] for r in rows[:10]],
             "note": f"Product Hunt Atom feed，近 {WINDOW_DAYS} 天"}
@@ -528,7 +534,8 @@ def main() -> None:
         print("zh 翻译（gtx 首选 / MyMemory 兜底，串行 8s+重试 1 次）…")
         for s in sources:
             if s["items"]:
-                done, skipped = translate_items(s["items"])
+                done, skipped = translate_items(
+                    s["items"], use_desc=(s["key"] in ("gh_trending", "producthunt")))
                 extra = f"（跳过中文 {skipped}）" if skipped else ""
                 print(f"  {s['key']:12s} zh {done}/{len(s['items']) - skipped}{extra}")
     else:
