@@ -1,0 +1,35 @@
+name: update-hot
+# Weekly hot brief (周热点简报): gen_hot_data.py pulls six sources (hn / gh_trending /
+# producthunt / reddit / zhihu via tophub mirror; x_hot stays a placeholder — X has no
+# free public timeline API, never fabricate) and commits web/data/hot.json. Per-source
+# failures degrade to status=blocked notes instead of failing the run.
+on:
+  schedule:
+    - cron: '0 0 * * 0'   # Sunday 00:00 UTC (Beijing ~08:00)
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install requests
+        run: pip install requests
+      - name: Generate weekly hot brief (周热点简报)
+        run: python3 -I tooling/gen_hot_data.py
+      - name: Commit if hot.json changed
+        run: |
+          git config user.name "hangshi-updater"
+          git config user.email "hangshi-updater@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- web/data/hot.json)" ]; then
+            git add web/data/hot.json
+            git commit -m "auto: weekly hot brief refresh (周热点简报)"
+            git push
+          else
+            echo "no changes"
+          fi
