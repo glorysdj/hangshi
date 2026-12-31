@@ -146,7 +146,12 @@ def main() -> None:
                         v = delta_from(r.get("history"), win)
                     if v is not None:
                         entry[k] = int(v) if isinstance(v, float) and v.is_integer() else v
-                if "trend" in r:
+                # 真实 Trend 徽章：源脚本（gen_frames_data/gen_agent_data）产出的是
+                # trend_dates(列表)/trend_days(次数)，兼容旧式 trend(bool)（12-31 修：
+                # 此前只认 trend 字段，真实徽章从未进 home.json、前端一直走近似口径）
+                if "trend_days" in r or "trend_dates" in r:
+                    entry["trend"] = bool(r.get("trend_days") or r.get("trend_dates"))
+                elif "trend" in r:
                     entry["trend"] = bool(r["trend"])
             if t == "frame" and r["repo"].lower() in ARC_KEYS:
                 entry["arc"] = True
