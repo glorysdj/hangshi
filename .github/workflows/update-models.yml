@@ -5,8 +5,24 @@ name: update-models
 # reported in the run summary for human review.
 on:
   schedule:
-    - cron: '30 3 * * *'   # daily 03:30 UTC (Beijing ~11:30)
+    - cron: '30 3 * * *'   # daily 03:30 UTC (Beijing ~11:30) — full chain (same as mode=all)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Update mode: home=home.json only · lineage=谱系链 · frames=推理框架图 · agents=Agent 框架图 · all=全链（默认）'
+        required: true
+        type: choice
+        options:
+          - home
+          - lineage
+          - frames
+          - agents
+          - all
+        default: all
+# Mode gating: steps carry `if: github.event_name == 'schedule' || inputs.mode == '<mode>'
+# || inputs.mode == 'all'` so the daily schedule keeps running the FULL chain exactly as
+# before; a dispatch run picks one chain only. gen_home_data (收尾) and the commit step
+# always run — every mode regenerates home.json. 本机对应物：tooling/update.sh（同链同模式）。
 
 jobs:
   update:
@@ -19,40 +35,53 @@ jobs:
         with:
           python-version: '3.12'
       - name: Discover new models (org-watch HF+ModelScope, apply)
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/discover_new.py --apply
       - name: Scrape gallery (new models/figures)
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/scrape_gallery.py
       - name: Update configs on change
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/update_configs.py
       - name: Fill release dates
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/fill_dates.py
       - name: Fill popularity stats
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/fill_stats.py
       - name: Regenerate inventory
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/gen_models_md.py
       - name: Regenerate web data
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/gen_web_data.py
       - name: Refresh llm-stats perf scores
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         continue-on-error: true
         run: python3 -I tooling/fetch_perf.py
       - name: Refresh framework star history (框架图 tab)
+        if: github.event_name == 'schedule' || inputs.mode == 'frames' || inputs.mode == 'all'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -I tooling/gen_frames_data.py
       - name: Refresh agent star history (Agent 框架图 tab)
+        if: github.event_name == 'schedule' || inputs.mode == 'agents' || inputs.mode == 'all'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -I tooling/gen_agent_data.py
       - name: Refresh framework analysis auto fields (框架分析 tab)
+        if: github.event_name == 'schedule' || inputs.mode == 'frames' || inputs.mode == 'all'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -I tooling/gen_frame_analysis.py
       - name: Regenerate home overview data (主页总览)
+        # 所有模式（home/lineage/frames/agents/all）都收尾跑，故不加 if:（恒运行）
         run: python3 -I tooling/gen_home_data.py
       - name: Org-watch for new models (summary only)
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         continue-on-error: true
         run: |
           echo '## New-model candidates (not yet in catalog)' >> "$GITHUB_STEP_SUMMARY"
