@@ -4,7 +4,14 @@ on:
   push:
     branches: [main]
     paths: ['web/**']
+  # workflow 用 GITHUB_TOKEN 推的 auto commit 不会触发 push 事件（GitHub 防递归）——
+  # 每日/每周更新链跑完后靠这个钩子部署最新 main（glorysdj 2026-12-31：更新时间要随每次更新走）
+  workflow_run:
+    workflows: ['update-models', 'update-hot']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+
 
 permissions:
   contents: read
