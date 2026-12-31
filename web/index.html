@@ -46,8 +46,9 @@
   .hotcol.dim { opacity:.6; }
   .hotcol .hnote { margin:0; padding-top:4px; font-size:12px; color:var(--text-secondary);
                    line-height:1.6; overflow-wrap:anywhere; }
-  /* 近三个月推理框架涨星榜（glorysdj 2026-12-31：替换总览里的推理框架泳道气泡带；
-     款式复用 7c658d1 的 fg-*，宿主换主页：统一框架绿、默认 Top 20、无展开按钮） */
+  /* 近三个月涨星榜两块（推理框架 + Agent 框架，glorysdj 2026-12-31：替换总览里的
+     推理框架/Agent 泳道气泡带；款式复用 7c658d1 的 fg-*，宿主换主页：各自家族绿/紫、
+     默认 Top 20、无展开按钮） */
   .fgcap { margin:14px 2px 6px; font-size:12px; color:var(--text-secondary); line-height:1.6; font-weight:400; }
   .gainwrap { border:1px solid var(--ring); border-radius:10px; background:var(--surface-1); padding:4px 12px 10px; }
   .fg-row { display:grid; grid-template-columns:minmax(200px,250px) minmax(80px,1fr);
@@ -81,13 +82,19 @@
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
 <h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 字体全统一 · 红字🔥=特别火（HF 赞≥1500））
-  · 推理框架 = 近三个月涨星榜（见下方横向条形图）· Agent 框架 = 泳道气泡（圆大小=⭐）</h2>
+  · 推理框架 = 近三个月涨星榜（见下方横向条形图）· Agent 框架 = 近三个月涨星榜（见下方横向条形图）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
 <h3 class="fgcap" id="fg-cap"></h3>
 <div class="gainwrap">
   <div class="fw-tabs" id="fg-tabs"></div>
   <div id="frames-gain"></div>
   <div class="fg-foot" id="fg-foot"></div>
+</div>
+<h3 class="fgcap" id="ag-cap"></h3>
+<div class="gainwrap">
+  <div class="fw-tabs" id="ag-tabs"></div>
+  <div id="agents-gain"></div>
+  <div class="fg-foot" id="ag-foot"></div>
 </div>
 <div class="homecards">
   <a href="lineage.html"><b><i style="background:#3f7fc1"></i>谱系图</b>
@@ -136,9 +143,8 @@
   const CATS=[['world','世界模型'],['motion','运动生成'],['3d-gen','3D 生成'],['video-upscale','视频超分'],
               ['video-gen','视频生成'],['image-edit','图像编辑'],['image-gen','图像生成'],
               ['music-gen','音乐生成'],['omni','全模态'],['tts','语音合成'],['stt','语音识别'],['text-gen','文本生成']];
-  const LANES=[   // 推理框架带已由「近三个月涨星榜」（drawGain）替换，泳道只剩 Agent 框架
-    {t:'agent', name:'Agent 框架', c:'#6f5fc4', page:'agents.html'},
-  ];
+  // frame/agent 泳道已全部撤下：推理框架带由「近三个月推理框架涨星榜」替换（PR#4/#6），
+  // Agent 带由「Agent 框架近三个月涨星榜」替换（glorysdj 2026-12-31 item24）——SVG 只剩模型带
   // 谱系图时间谱的钉选家族（与 web/js/lineage.js TOP_TXT 保持一致）；其余家族=Other 带，主页不出
   const TOP_TXT=new Set(['minimax','qwen','deepseek','glm','ant','tencent','kimi','xiaomi',
     'amazon','baidu','meituan','mistral','nanbeige','meta','nvidia','stepfun','gemma',
@@ -314,43 +320,7 @@
       }
     }
     y=T+fams.length*ROW+18;
-
-    // ---- frame / agent 泳道气泡带 ----
-    const laneH=28;
-    for(const B of LANES){
-      const items=HOME.items.filter(e=>e.t===B.t&&+new Date(e.date)>=t0).sort((a,b)=>a.date<b.date?-1:1);
-      const rows=[]; let skipped=0;
-      for(const e of items){
-        const x=X(+new Date(e.date)), r=e.hot!=null?4+11*Math.log10(Math.max(e.hot,1))/Math.log10(150000):4.2;
-        let placed=-1;
-        for(let i=0;i<rows.length;i++) if(x-r-2>rows[i]){ placed=i; break; }
-        if(placed<0){ if(rows.length<16){ placed=rows.length; } else { skipped++; continue; } }
-        rows[placed]=x+r+2;
-        e.__x=x; e.__y=y+30+placed*laneH+laneH/2; e.__r=r;
-      }
-      const hRows=Math.max(1,rows.length)*laneH;
-      svg.appendChild(el('rect',{x:2,y,width:W-4,height:26+hRows+10,rx:8,fill:B.c,opacity:0.07}));
-      const lab=el('text',{x:14,y:y+24});
-      lab.setAttribute('fill',B.c); lab.setAttribute('font-size','13.5'); lab.setAttribute('font-weight','700');
-      lab.textContent=B.name;
-      svg.appendChild(lab);
-      const cnt=el('text',{x:14,y:y+40});
-      cnt.setAttribute('fill','var(--text-secondary)'); cnt.setAttribute('font-size','11.5');
-      cnt.textContent=`${items.length} 个${skipped?` · 挤不下省略 ${skipped}`:''}`;
-      svg.appendChild(cnt);
-      for(const e of items){
-        if(e.__y==null) continue;
-        const c=el('circle',{cx:e.__x,cy:e.__y,r:e.__r,fill:B.c,opacity:0.82,
-          stroke:'var(--surface-1)','stroke-width':1.2,style:'cursor:pointer'});
-        c.addEventListener('mouseenter',ev=>showTip(e,ev));
-        c.addEventListener('mouseleave',()=>{tip.style.display='none';});
-        c.addEventListener('click',link(B.page));
-        svg.appendChild(c);
-        e.__y=null;
-      }
-      y+=26+hRows+18;
-    }
-    H=y;
+    H=y;   // frame/agent 泳道气泡带已全部由下方「近三个月涨星榜」榜块替换，SVG 只剩模型带
     // 时间轴（底部月份刻度，贯穿全高）
     for(const d of ticks){
       const x=X(+d);
@@ -363,120 +333,139 @@
     svg.setAttribute('height',H+26);
     svg.setAttribute('viewBox',`0 0 ${W} ${H+26}`);
   }
-  // ---- 近三个月推理框架涨星榜（glorysdj 2026-12-31：替换总览里的「推理框架」泳道气泡带）----
-  // 数据只来自 home.json frame 条目的 delta30/delta90/trend（tooling/gen_home_data.py 构建期回填，
-  // 主页运行时不加载 frames.json）。每行一仓：行首 short 名（框架家族绿 #3f9d5c，与原气泡带同色）、
-  // 条长 ∝ delta90、条尾直接标注 +N（千分位，视觉主体）、名后小字 = 当前 ⭐ · 近 30 天涨星。
+  // ---- 近三个月涨星榜：推理框架 + Agent 框架两个榜块（glorysdj 2026-12-31：替换总览里的
+  // 「推理框架」「Agent 框架」泳道气泡带；Agent 榜为 item24 同款 fg-* 款式、家族紫 #6f5fc4）----
+  // 数据只来自 home.json frame/agent 条目的 delta30/delta90/trend（tooling/gen_home_data.py 构建期回填，
+  // 主页运行时不加载 frames.json / agents.json）。每行一仓：行首 short 名（推理框架绿 #3f9d5c /
+  // Agent 框架紫 #6f5fc4，与原气泡带同色）、条长 ∝ delta90、条尾直接标注 +N（千分位，视觉主体）、
+  // 名后小字 = 当前 ⭐ · 近 30 天涨星。
   // 🆕 = 创建 ≤90 天（相对 home.json 生成时刻）；🔥 = trend 字段有就用，缺席走近似口径
-  // 「近 30 天涨星 ≥500」（caption 注明）。全部 frame 条目按 delta90 降序出 Top 20，
+  // 「近 30 天涨星 ≥500」（caption 注明）。全部条目按 delta90 降序出 Top 20，
   // 涨星 ≤0 收成一行「N 仓 90 天无涨星」。hover 复用 #htip 展示明细、点行 → 新标签页打开该仓 GitHub。
-  // 三子榜 Tab（glorysdj 2026-12-31 扩，样式复用 site.css .fw-tabs，切换纯前端过滤不重新 fetch）：
-  //   总榜=上述现状口径（Top 20）；Arc 社区=home.json arc:true 成员（数据侧 ARC_REPOS 显式清单，
-  //   见 tooling/gen_home_data.py）按 delta90 降序全部显示不截 Top，无涨星（≤0）也列出（条长 0、标 +0）；
-  //   近一月新引擎=date ≥ home.json generated 往前 30 天的 frame 按 delta90 降序 Top 20。
-  // caption 文案随 Tab 更新（口径跟着走），🔥 近似口径注明逻辑三 Tab 一致不变。
-  const FGTOP=20, FIRE30=500, FGCOL='#3f9d5c';
-  const FG_TABS=[['all','总榜'],['arc','Arc 社区'],['new','近一月新引擎']];
-  let fgTab='all';
+  // 子榜 Tab（样式复用 site.css .fw-tabs，切换纯前端过滤不重新 fetch，默认停总榜）：
+  //   推理框架榜 = 总榜 / Arc 社区 / 近一月新引擎（Arc 社区=home.json arc:true 成员，数据侧
+  //   ARC_REPOS 显式清单见 tooling/gen_home_data.py，按 delta90 降序全部显示不截 Top，
+  //   无涨星（≤0）也列出：条长 0、标 +0）；
+  //   Agent 框架榜 = 总榜 / 近一月新 Agent（无 Arc 社区 Tab）。
+  // caption 文案随 Tab 更新（口径跟着走），🔥 近似口径注明逻辑各 Tab 一致不变。
+  const FGTOP=20, FIRE30=500, FGCOL='#3f9d5c', AGCOL='#6f5fc4';
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmtF=v=>(v<0?'-':'')+Math.abs(Math.round(v)).toLocaleString('en-US');
   const fgNow=new Date(HOME.generated||Date.now());
   const fgT0=new Date(fgNow); fgT0.setMonth(fgT0.getMonth()-3);
-  const fgNew30=new Date(fgNow); fgNew30.setDate(fgNew30.getDate()-30);   // 近一月新引擎窗口下界
+  const fgNew30=new Date(fgNow); fgNew30.setDate(fgNew30.getDate()-30);   // 近一月新条目窗口下界
   const pad2=n=>String(n).padStart(2,'0');
   const fgNewCut=fgNew30.getFullYear()+'-'+pad2(fgNew30.getMonth()+1)+'-'+pad2(fgNew30.getDate());
-  const FGTREND=HOME.items.some(e=>e.t==='frame'&&'trend' in e);
-  const FIRENOTE=FGTREND?'（数据 trend 字段）':'（近似口径：近 30 天涨星 ≥'+FIRE30+'，数据暂无 trend 字段）';
-  const FG_TTITLE={all:'全部推理框架仓按 90 天涨星降序 Top '+FGTOP+'（小字 = 90 天有涨星的仓数）',
-    arc:'Arc 社区显式成员清单（tooling/gen_home_data.py ARC_REPOS）里已进库的仓（小字 = 在库成员数）',
-    new:'仓创建日 date 在 home.json 生成时刻往前 30 天内的 frame（小字 = 近一月新仓数）'};
-  let fgView=[];
-  function drawGain(){
-    const box=document.getElementById('frames-gain'); if(!box) return;
-    const foot=document.getElementById('fg-foot'), cap=document.getElementById('fg-cap');
-    const tbox=document.getElementById('fg-tabs');
-    const all=HOME.items.filter(e=>e.t==='frame')
-      .map(e=>({e,g:Number.isFinite(e.delta90)?e.delta90:0,d30:Number.isFinite(e.delta30)?e.delta30:0}))
-      .sort((a,b)=>b.g-a.g||String(a.e.name).localeCompare(String(b.e.name)));
-    const grow=all.filter(o=>o.g>0), flat=all.length-grow.length;
-    const arcAll=all.filter(o=>o.e.arc===true);            // 已按 delta90 降序
-    const newAll=all.filter(o=>(o.e.date||'')>=fgNewCut);  // 近一月新出现，已按 delta90 降序
-    if(tbox&&!tbox.childElementCount){                     // Tab 条只建一次；切换=前端过滤重绘
-      const cnt={all:grow.length,arc:arcAll.length,new:newAll.length};
-      tbox.innerHTML=FG_TABS.map(([id,lab])=>'<button data-tab="'+id+'" title="'+FG_TTITLE[id]
-        +'">'+lab+'<i>'+cnt[id]+'</i></button>').join('');
-      tbox.onclick=ev=>{ const b=ev.target.closest&&ev.target.closest('button[data-tab]');
-        if(b&&b.dataset.tab!==fgTab){ fgTab=b.dataset.tab; drawGain(); } };
+  function gainChart(cfg){
+    // 涨星榜块工厂。cfg：t 条目类型 · col 家族色 · hasArc 有无 Arc 社区 Tab（仅推理框架榜）·
+    // capId/tabsId/boxId/footId 节点 id · tabs/titles Tab 定义与 hover 口径说明 ·
+    // allTitle/newTitle 各 Tab caption 首段 · emptyNew 近月榜空态文案。
+    const box=document.getElementById(cfg.boxId); if(!box) return ()=>{};
+    const foot=document.getElementById(cfg.footId), cap=document.getElementById(cfg.capId);
+    const tbox=document.getElementById(cfg.tabsId);
+    let tab='all', view=[];
+    const TRENDIN=HOME.items.some(e=>e.t===cfg.t&&'trend' in e);
+    const FIRENOTE=TRENDIN?'（数据 trend 字段）':'（近似口径：近 30 天涨星 ≥'+FIRE30+'，数据暂无 trend 字段）';
+    function draw(){
+      const all=HOME.items.filter(e=>e.t===cfg.t)
+        .map(e=>({e,g:Number.isFinite(e.delta90)?e.delta90:0,d30:Number.isFinite(e.delta30)?e.delta30:0}))
+        .sort((a,b)=>b.g-a.g||String(a.e.name).localeCompare(String(b.e.name)));
+      const grow=all.filter(o=>o.g>0), flat=all.length-grow.length;
+      const arcAll=cfg.hasArc?all.filter(o=>o.e.arc===true):[];  // 已按 delta90 降序
+      const newAll=all.filter(o=>(o.e.date||'')>=fgNewCut);      // 近一月新出现，已按 delta90 降序
+      if(tbox&&!tbox.childElementCount){                     // Tab 条只建一次；切换=前端过滤重绘
+        const cnt={all:grow.length,arc:arcAll.length,new:newAll.length};
+        tbox.innerHTML=cfg.tabs.map(([id,lab])=>'<button data-tab="'+id+'" title="'+cfg.titles[id]
+          +'">'+lab+'<i>'+cnt[id]+'</i></button>').join('');
+        tbox.onclick=ev=>{ const b=ev.target.closest&&ev.target.closest('button[data-tab]');
+          if(b&&b.dataset.tab!==tab){ tab=b.dataset.tab; draw(); } };
+      }
+      if(tbox) [...tbox.children].forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+      let rows,capHtml,footHtml;
+      if(cfg.hasArc&&tab==='arc'){
+        rows=arcAll;
+        capHtml='Arc 社区榜 · 显式成员清单口径（tooling/gen_home_data.py 的 ARC_REPOS，按仓全名核对、不靠关键词猜）· '
+          +'清单 9 仓 · 数据在库 '+arcAll.length+' 仓（未进库的并入后自动出现）· '
+          +'在库成员按 90 天涨星降序全部显示、不截 Top · 90 天无涨星（≤0）也列出：条长 0、标 +0（hover 看真实值）· '
+          +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
+        const z=arcAll.filter(o=>o.g<=0).length;
+        footHtml=z?'<span class="fg-zero">其中 '+z+' 仓 90 天无涨星（涨星 ≤0，条长 0、标 +0）</span>':'';
+      }else if(tab==='new'){
+        rows=newAll.slice(0,FGTOP);
+        capHtml=cfg.newTitle+' · 口径 = 仓创建日 date ≥ home.json 生成时刻往前 30 天（'+fgNewCut+' 起）· '
+          +'共 '+newAll.length+' 仓'+(newAll.length>FGTOP?' · 按 90 天涨星降序显示 Top '+FGTOP:' · 按 90 天涨星降序全部显示')
+          +' · 90 天无涨星（≤0）条长 0、标 +0（hover 看真实值）· '
+          +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
+        footHtml=newAll.length?'':'<span class="fg-zero">'+cfg.emptyNew+'</span>';
+      }else{
+        rows=grow.slice(0,FGTOP);
+        capHtml=cfg.allTitle+' · 行 = 仓按 90 天涨星降序（末点 stars − 约 90 天前最近点，history 不足窗口用最早点）· 条长 ∝ 90 天涨星 · '
+          +'涨星仓 '+grow.length+' 个，显示 Top '+FGTOP
+          +' · 🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE
+          +' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
+        footHtml=flat?'<span class="fg-zero">'+flat+' 仓 90 天无涨星（涨星 ≤0）</span>':'';
+      }
+      if(cap) cap.innerHTML=capHtml;
+      view=rows;
+      const maxG=rows.length&&rows[0].g>0?rows[0].g:1;
+      box.innerHTML=view.map((o,i)=>{
+        const up=o.g>0;
+        const w=up?Math.max(1.2,o.g/maxG*100):0;   // 最小 1.2%：Top 尾段小涨星也有可见条；无涨星条长 0
+        const fire='trend' in o.e?!!o.e.trend:o.d30>=FIRE30;
+        return '<div class="fg-row" data-i="'+i+'">'
+          +'<div class="fg-name"><span class="fg-dot" style="background:'+cfg.col+'"></span><b>'+esc(o.e.name)+'</b>'
+          +(new Date(o.e.date)>=fgT0?'<span class="fg-badge" title="仓创建 ≤90 天（近三个月新出现）">🆕</span>':'')
+          +(fire?'<span class="fg-badge" title="上过 GitHub Trend'+(TRENDIN?'':'（近似：近 30 天涨星 ≥'+FIRE30+'）')+'">🔥</span>':'')
+          +'<span class="fg-meta">⭐ '+fmtF(o.e.hot||0)+' · 近30 '+(o.d30>=0?'+':'')+fmtF(o.d30)+'</span></div>'
+          +'<div class="fg-track"><span class="fg-bar'+(up?'':' zero')+'" style="width:'+w.toFixed(2)+'%;background:'+cfg.col+'"></span>'
+          +'<span class="fg-gain" data-w="'+w.toFixed(2)+'" style="left:calc('+w.toFixed(2)+'% + 5px)">'+(up?'+'+fmtF(o.g):'+0')+'</span></div>'
+          +'</div>';
+      }).join('');
+      // 条尾 +N 防溢出：会探出条区右缘的（长条）改放条内末端右对齐（白字 + 阴影），窄屏同样成立
+      const tk=box.querySelector('.fg-track');
+      if(tk&&tk.clientWidth>0){
+        const tw=tk.clientWidth;
+        box.querySelectorAll('.fg-gain').forEach(lab=>{
+          const w=parseFloat(lab.dataset.w);
+          if(w+(lab.offsetWidth+6)/tw*100>100){ lab.classList.add('in'); lab.style.left='calc('+w+'% - 5px)'; }
+        });
+      }
+      if(foot) foot.innerHTML=footHtml;
+      // 行交互（on* 属性赋值：重绘不叠挂监听）
+      // glorysdj 2026-12-31：点行 = 新标签页打开该仓 GitHub（不再跳模块页）
+      box.onclick=ev=>{ const row=ev.target.closest&&ev.target.closest('.fg-row');
+        if(row){ const o=view[+row.dataset.i]; if(o&&o.e.url) window.open(o.e.url,'_blank','noopener'); } };
+      box.onmouseover=ev=>{
+        const row=ev.target.closest&&ev.target.closest('.fg-row');
+        if(!row){ tip.style.display='none'; return; }
+        const o=view[+row.dataset.i]; if(!o) return;
+        tip.innerHTML='<b>'+esc(o.e.name)+'</b> <span style="color:var(--text-secondary)">'+esc(o.e.key)+'</span>'
+          +'<br>创建 '+o.e.date+' · ⭐ '+fmtF(o.e.hot||0)+' · 近30 '+(o.d30>=0?'+':'')+fmtF(o.d30)+' · 近90 '+(o.g>=0?'+':'')+fmtF(o.g)
+          +(o.e.desc?'<br><span style="color:var(--text-secondary)">'+esc(o.e.desc)+'</span>':'')
+          +(o.e.url?'<br><span style="color:var(--text-secondary)">'+esc(o.e.url)+'</span>':'');
+        tip.style.display='block'; move(ev); };
+      box.onmousemove=ev=>{ if(tip.style.display==='block') move(ev); };
+      box.onmouseleave=()=>{ tip.style.display='none'; };
     }
-    if(tbox) [...tbox.children].forEach(b=>b.classList.toggle('on',b.dataset.tab===fgTab));
-    let rows,capHtml,footHtml;
-    if(fgTab==='arc'){
-      rows=arcAll;
-      capHtml='Arc 社区榜 · 显式成员清单口径（tooling/gen_home_data.py 的 ARC_REPOS，按仓全名核对、不靠关键词猜）· '
-        +'清单 9 仓 · 数据在库 '+arcAll.length+' 仓（未进库的并入后自动出现）· '
-        +'在库成员按 90 天涨星降序全部显示、不截 Top · 90 天无涨星（≤0）也列出：条长 0、标 +0（hover 看真实值）· '
-        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
-      const z=arcAll.filter(o=>o.g<=0).length;
-      footHtml=z?'<span class="fg-zero">其中 '+z+' 仓 90 天无涨星（涨星 ≤0，条长 0、标 +0）</span>':'';
-    }else if(fgTab==='new'){
-      rows=newAll.slice(0,FGTOP);
-      capHtml='近一月新引擎 · 口径 = 仓创建日 date ≥ home.json 生成时刻往前 30 天（'+fgNewCut+' 起）· '
-        +'共 '+newAll.length+' 仓'+(newAll.length>FGTOP?' · 按 90 天涨星降序显示 Top '+FGTOP:' · 按 90 天涨星降序全部显示')
-        +' · 90 天无涨星（≤0）条长 0、标 +0（hover 看真实值）· '
-        +'🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE+' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
-      footHtml=newAll.length?'':'<span class="fg-zero">近一月无新出现的推理框架仓</span>';
-    }else{
-      rows=grow.slice(0,FGTOP);
-      capHtml='近三个月推理框架涨星榜 · 行 = 仓按 90 天涨星降序（末点 stars − 约 90 天前最近点，history 不足窗口用最早点）· 条长 ∝ 90 天涨星 · '
-        +'涨星仓 '+grow.length+' 个，显示 Top '+FGTOP
-        +' · 🆕 = 仓创建 ≤90 天 · 🔥 = 上过 GitHub Trend'+FIRENOTE
-        +' · hover = 明细 · 点行 = 新窗口打开该仓 GitHub';
-      footHtml=flat?'<span class="fg-zero">'+flat+' 仓 90 天无涨星（涨星 ≤0）</span>':'';
-    }
-    if(cap) cap.innerHTML=capHtml;
-    fgView=rows;
-    const maxG=rows.length&&rows[0].g>0?rows[0].g:1;
-    box.innerHTML=fgView.map((o,i)=>{
-      const up=o.g>0;
-      const w=up?Math.max(1.2,o.g/maxG*100):0;   // 最小 1.2%：Top 尾段小涨星也有可见条；无涨星条长 0
-      const fire='trend' in o.e?!!o.e.trend:o.d30>=FIRE30;
-      return '<div class="fg-row" data-i="'+i+'">'
-        +'<div class="fg-name"><span class="fg-dot" style="background:'+FGCOL+'"></span><b>'+esc(o.e.name)+'</b>'
-        +(new Date(o.e.date)>=fgT0?'<span class="fg-badge" title="仓创建 ≤90 天（近三个月新出现）">🆕</span>':'')
-        +(fire?'<span class="fg-badge" title="上过 GitHub Trend'+(FGTREND?'':'（近似：近 30 天涨星 ≥'+FIRE30+'）')+'">🔥</span>':'')
-        +'<span class="fg-meta">⭐ '+fmtF(o.e.hot||0)+' · 近30 '+(o.d30>=0?'+':'')+fmtF(o.d30)+'</span></div>'
-        +'<div class="fg-track"><span class="fg-bar'+(up?'':' zero')+'" style="width:'+w.toFixed(2)+'%;background:'+FGCOL+'"></span>'
-        +'<span class="fg-gain" data-w="'+w.toFixed(2)+'" style="left:calc('+w.toFixed(2)+'% + 5px)">'+(up?'+'+fmtF(o.g):'+0')+'</span></div>'
-        +'</div>';
-    }).join('');
-    // 条尾 +N 防溢出：会探出条区右缘的（长条）改放条内末端右对齐（白字 + 阴影），窄屏同样成立
-    const tk=box.querySelector('.fg-track');
-    if(tk&&tk.clientWidth>0){
-      const tw=tk.clientWidth;
-      box.querySelectorAll('.fg-gain').forEach(lab=>{
-        const w=parseFloat(lab.dataset.w);
-        if(w+(lab.offsetWidth+6)/tw*100>100){ lab.classList.add('in'); lab.style.left='calc('+w+'% - 5px)'; }
-      });
-    }
-    if(foot) foot.innerHTML=footHtml;
-    // 行交互（on* 属性赋值：重绘不叠挂监听）
-    // glorysdj 2026-12-31：点行 = 新标签页打开该仓 GitHub（不再跳 frames.html）
-    box.onclick=ev=>{ const row=ev.target.closest&&ev.target.closest('.fg-row');
-      if(row){ const o=fgView[+row.dataset.i]; if(o&&o.e.url) window.open(o.e.url,'_blank','noopener'); } };
-    box.onmouseover=ev=>{
-      const row=ev.target.closest&&ev.target.closest('.fg-row');
-      if(!row){ tip.style.display='none'; return; }
-      const o=fgView[+row.dataset.i]; if(!o) return;
-      tip.innerHTML='<b>'+esc(o.e.name)+'</b> <span style="color:var(--text-secondary)">'+esc(o.e.key)+'</span>'
-        +'<br>创建 '+o.e.date+' · ⭐ '+fmtF(o.e.hot||0)+' · 近30 '+(o.d30>=0?'+':'')+fmtF(o.d30)+' · 近90 '+(o.g>=0?'+':'')+fmtF(o.g)
-        +(o.e.desc?'<br><span style="color:var(--text-secondary)">'+esc(o.e.desc)+'</span>':'')
-        +(o.e.url?'<br><span style="color:var(--text-secondary)">'+esc(o.e.url)+'</span>':'');
-      tip.style.display='block'; move(ev); };
-    box.onmousemove=ev=>{ if(tip.style.display==='block') move(ev); };
-    box.onmouseleave=()=>{ tip.style.display='none'; };
+    return draw;
   }
-  let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{render();drawGain();},250);});
-  render(); drawGain();
+  const drawFramesGain=gainChart({t:'frame', col:FGCOL, hasArc:true,
+    capId:'fg-cap', tabsId:'fg-tabs', boxId:'frames-gain', footId:'fg-foot',
+    tabs:[['all','总榜'],['arc','Arc 社区'],['new','近一月新引擎']],
+    titles:{all:'全部推理框架仓按 90 天涨星降序 Top '+FGTOP+'（小字 = 90 天有涨星的仓数）',
+      arc:'Arc 社区显式成员清单（tooling/gen_home_data.py ARC_REPOS）里已进库的仓（小字 = 在库成员数）',
+      new:'仓创建日 date 在 home.json 生成时刻往前 30 天内的 frame（小字 = 近一月新仓数）'},
+    allTitle:'近三个月推理框架涨星榜', newTitle:'近一月新引擎', emptyNew:'近一月无新出现的推理框架仓'});
+  // Agent 框架榜（item24）：同款 fg-* 款式、家族紫 #6f5fc4；只有总榜 / 近一月新 Agent 两个 Tab，
+  // 没有 Arc 社区榜；当前 agents.json 无 trend 字段 → 🔥 走近似口径（近 30 天涨星 ≥500，caption 注明）
+  const drawAgentsGain=gainChart({t:'agent', col:AGCOL, hasArc:false,
+    capId:'ag-cap', tabsId:'ag-tabs', boxId:'agents-gain', footId:'ag-foot',
+    tabs:[['all','总榜'],['new','近一月新 Agent']],
+    titles:{all:'全部 Agent 框架仓按 90 天涨星降序 Top '+FGTOP+'（小字 = 90 天有涨星的仓数）',
+      new:'仓创建日 date 在 home.json 生成时刻往前 30 天内的 agent（小字 = 近一月新仓数）'},
+    allTitle:'Agent 框架近三个月涨星榜', newTitle:'近一月新 Agent', emptyNew:'近一月无新出现的 Agent 框架仓'});
+  let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{render();drawFramesGain();drawAgentsGain();},250);});
+  render(); drawFramesGain(); drawAgentsGain();
 })();
 </script>
 <script src="js/hot.js"></script>
