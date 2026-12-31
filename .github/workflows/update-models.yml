@@ -5,7 +5,15 @@ name: update-models
 # reported in the run summary for human review.
 on:
   schedule:
-    - cron: '30 3 * * *'   # daily 03:30 UTC (Beijing ~11:30) — full chain (same as mode=all)
+    # 每日（周一~周六）03:30 UTC（北京 ~11:30）：全链、增量口径 —— org-watch 入库 +
+    # gallery/configs/dates/stats/webdata/perf + frames/agents 星史（增量只补尾点、
+    # trend 只拉新日、并发 6）+ Trending 未入库候选 + analysis + home 收尾 + 汇报。
+    # gen_frames/gen_agent 增量+并行后（原 77 分钟 → 分钟级），全链日跑成本 ≤15 分钟。
+    - cron: '30 3 * * 1-6'
+    # 周日 03:30 UTC（北京周日 ~11:30）：同一条全链，但 gen_frames/gen_agent 带
+    # FULL=1 全量重建兜底 —— 重拉 star-history/Wayback 重画全史、trend 全窗回填、
+    # 补新增仓近窗 trend。日常绝不降级成 home-only；兜底轮慢（~70 分钟）只发生在周日。
+    - cron: '30 3 * * 0'
   workflow_dispatch:
     inputs:
       mode:
@@ -19,10 +27,15 @@ on:
           - agents
           - all
         default: all
-# Mode gating: steps carry `if: github.event_name == 'schedule' || inputs.mode == '<mode>'
-# || inputs.mode == 'all'` so the daily schedule keeps running the FULL chain exactly as
-# before; a dispatch run picks one chain only. gen_home_data (收尾) and the commit step
-# always run — every mode regenerates home.json. 本机对应物：tooling/update.sh（同链同模式）。
+# Mode gating（2026-12-31 口径修正：每日全链增量 + 周日全量兜底，glorysdj 拍板）：
+# 两条 schedule 都跑全链，重步 if 保持 `github.event_name == 'schedule' || inputs.mode
+# == '<mode>' || inputs.mode == 'all'`（dispatch 按 inputs.mode 选段、逻辑原样；两条
+# cron 都进全链，github.event.schedule 只在 gen_frames/gen_agent 两 step 的 env 里用来
+# 区分周日 → FULL=1 全量重建兜底，平日为空串 → 脚本默认增量）。
+# 恒运行步（所有模式都跑）：gen_home_data（home 收尾）+ Update report + Commit。
+# 日常增量成本已压到分钟级（star 历史只补尾点、trend 只拉新日、并发 6）→ 每日全链
+# ≤15 分钟；全量重建只在周日跑一轮（~70 分钟，重画历史+全窗 trend）。
+# 本机对应物：tooling/update.sh（同链同模式）。
 
 jobs:
   update:
@@ -64,13 +77,22 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 周日那条 cron → 全量重建兜底（重画全史+全窗 trend）；平日空串 → 默认增量
+          FRAMES_FULL: ${{ github.event.schedule == '30 3 * * 0' && '1' || '' }}
         run: python3 -I tooling/gen_frames_data.py
       - name: Refresh agent star history (Agent 框架图 tab)
         if: github.event_name == 'schedule' || inputs.mode == 'agents' || inputs.mode == 'all'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGENTS_FULL: ${{ github.event.schedule == '30 3 * * 0' && '1' || '' }}
         run: python3 -I tooling/gen_agent_data.py
+      - name: Trending candidates not in catalog (Trending 未入库候选,只列不入库)
+        if: github.event_name == 'schedule' || inputs.mode == 'frames' || inputs.mode == 'agents' || inputs.mode == 'all'
+        continue-on-error: true
+        run: |
+          python3 -I tooling/trending_candidates.py >> "$GITHUB_STEP_SUMMARY" \
+            || echo "trending-candidates failed" >> "$GITHUB_STEP_SUMMARY"
       - name: Refresh framework analysis auto fields (框架分析 tab)
         if: github.event_name == 'schedule' || inputs.mode == 'frames' || inputs.mode == 'all'
         continue-on-error: true

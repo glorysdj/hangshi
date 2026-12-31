@@ -9,6 +9,10 @@
 # 注意：
 #   - 本机 frames/agents 需要 gh 已认证 + 代理直连国外源（gen_frame_analysis 走 gh api；
 #     star-history 偶发 403 时可 AGENTS_RESUME=1 / FRAMES_RESUME=1 再跑一遍补漏）。
+#   - gen_frames/gen_agent 默认【增量】（复用旧 history、只补尾点，trend 只拉新日、并发 6）；
+#     想全量重拉用 FRAMES_FULL=1 / AGENTS_FULL=1（对应 workflow 里周日兜底那条）。
+#   - trending_candidates.py 是发现步：只往 stdout 列「Trending 未入库候选」，不自动
+#     入库；基线快照 tooling/trending_seen.json 每次跑会更新、随链提交。
 #   - 严禁 git add -A：主仓 categories/text-gen/models/<org>/<model>/ 下有大量未追踪
 #     junk 目录（与管线新建的合法新模型目录无法按路径区分），只按模式逐文件 add；
 #     categories/ 只 add 已追踪文件的更新（git -u），新模型目录人工过目后手动 add。
@@ -65,6 +69,13 @@ case "$MODE" in
     ;;
 esac
 
+# 发现步（同 workflow：frames/agents/all 模式跑）：只列候选进 stdout，不自动入库
+case "$MODE" in
+  frames|agents|all)
+    step_tolerant trending_candidates.py
+    ;;
+esac
+
 # 收尾：所有模式都重生成 home.json（与 workflow 一致）
 step gen_home_data.py
 # 收尾：更新汇报（工作区新数据 vs HEAD 旧数据 → updatelog.json 追加一条；所有模式恒跑，
@@ -93,17 +104,17 @@ case "$MODE" in
     git add -- web/data/models.json web/data/meta.json web/data/perf.json MODELS.md web/data/home.json web/data/updatelog.json
     ;;
   frames)
-    git add -- web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json web/data/home.json web/data/updatelog.json
+    git add -- web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json web/data/home.json web/data/updatelog.json tooling/trending_seen.json
     ;;
   agents)
     # agent_meta.json 是人工维护、无脚本产出 → 不 add
-    git add -- web/data/agents.json web/data/home.json web/data/updatelog.json
+    git add -- web/data/agents.json web/data/home.json web/data/updatelog.json tooling/trending_seen.json
     ;;
   all)
     add_categories
     git add -- web/data/models.json web/data/meta.json web/data/perf.json MODELS.md \
       web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json \
-      web/data/agents.json web/data/home.json web/data/updatelog.json
+      web/data/agents.json web/data/home.json web/data/updatelog.json tooling/trending_seen.json
     ;;
 esac
 
