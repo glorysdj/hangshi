@@ -12,6 +12,12 @@ that is what made the full load ~2.8MB). One entry per repo/model:
   desc  简介（截断 120 字符，可空）
   url   可跳转链接（frame/agent=GitHub；model=站内模块页）
   仅 model：size 参数量 B（totalB，可空）、act MoE 活跃参数 B（activeB，可空）、
+  dl30 = 近30日下载（stats.downloads30d，ModelScope 无该口径为 null）、
+  trendScore = HF 热度分（stats.trendScore 透传，可缺失——fill_stats.py 从 HF
+  trending list 端点匹配，端点只覆盖前 ~4000 名，匹配不到的模型没有该字段；
+  ModelScope 无此指标）、hf = HF 仓 id（org/model，仅 config 指向 HF 的条目，
+  从 categories/*/data/manifest.json 的 config URL 现取；主页模型热度榜
+  hover/点行拼 https://huggingface.co/<hf> 用）（glorysdj 2026-12-31：模型热度榜）、
   family/fam 家族 slug/显示名、
   color 家族色（glorysdj 2026-12-27：主页总览模型带按谱系图口径染色）、
   cfg 有 config.json（谱系图时间谱同款：缺 config 的圈用虚线描边）
@@ -37,6 +43,7 @@ Run after gen_web_data / gen_frames_data / gen_agent_data:
 import datetime
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "web" / "data"
@@ -58,6 +65,21 @@ ARC_REPOS = [
     "xigh/herbert-vk-q4",
 ]
 ARC_KEYS = {r.lower() for r in ARC_REPOS}
+
+# model 条目 hf id 来源：manifest 的 config URL（与 tooling/fill_stats.py 同一正则口径）。
+# 只认 config 指向 HF/hf-mirror 的条目；ModelScope/无 config 的模型没有 HF 链接。
+HF_CFG = re.compile(r"https://(?:hf-mirror\.com|huggingface\.co)/([^/]+/[^/]+)/resolve/")
+
+
+def hf_by_path() -> dict:
+    """categories/*/data/manifest.json → {path: 'org/model'}（仅 config 指向 HF 的条目）。"""
+    out = {}
+    for p in sorted((ROOT / "categories").glob("*/data/manifest.json")):
+        for e in json.loads(p.read_text()):
+            m = HF_CFG.match(e.get("config") or "")
+            if m and e.get("path"):
+                out[e["path"]] = m.group(1)
+    return out
 
 # 与 web/js/lineage.js 的 PALETTE/colorOf 完全一致（含 h*31 hash、#8a8a8a 占位跳过），
 # 保证主页总览与谱系图家族色跨页一致。
@@ -101,18 +123,21 @@ def main() -> None:
     except (OSError, ValueError):
         brands = {}
 
+    HF = hf_by_path()
     items = []
     for m in models:
         if not m.get("date"):
             continue
         fam = m.get("family") or "misc"
-        items.append({
+        st = m.get("stats") or {}
+        entry = {
             "t": "model",
             "key": m["path"],
             "name": m["label"],
             "band": m["category"],
             "date": m["date"],
-            "hot": (m.get("stats") or {}).get("likes"),
+            "hot": st.get("likes"),
+            "dl30": st.get("downloads30d"),
             "desc": None,
             "url": None,
             "size": m.get("totalB"),
@@ -121,7 +146,13 @@ def main() -> None:
             "fam": m.get("familyName") or fam,
             "color": fam_color(brands, fam),
             "cfg": bool(m.get("hasConfig")),
-        })
+        }
+        if st.get("trendScore") is not None:
+            entry["trendScore"] = st["trendScore"]
+        hf = HF.get(m["path"])
+        if hf:
+            entry["hf"] = hf
+        items.append(entry)
     for src, t in (("frames", "frame"), ("agents", "agent")):
         for r in json.loads((DATA / f"{src}.json").read_text())["repos"]:
             if not r.get("created"):
@@ -187,6 +218,12 @@ def main() -> None:
     src = sum(1 for r in json.loads((DATA / "agents.json").read_text())["repos"]
               if isinstance(r.get("delta90"), (int, float)))
     trend_n = sum(1 for e in ag_items if "trend" in e)
+    m_items = [e for e in items if e["t"] == "model"]
+    m_ts = sum(1 for e in m_items if "trendScore" in e)
+    m_dl = sum(1 for e in m_items if isinstance(e.get("dl30"), (int, float)))
+    m_hf = sum(1 for e in m_items if "hf" in e)
+    print(f"模型热度榜: dl30 {m_dl}/{len(m_items)} · trendScore {m_ts}/{len(m_items)}"
+          f"（HF trending 榜前 4000 名匹配到的才有）· hf id {m_hf}/{len(m_items)}")
     print(f"agent 涨星榜 delta 覆盖: {cov}/{len(ag_items)}"
           f"（源已带 delta 字段 {src} 条、history 现算 {cov - src} 条；trend {trend_n} 条）")
 

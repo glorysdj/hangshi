@@ -101,8 +101,15 @@
   <span class="tagline">开源模型 / 框架总览</span></h1>
 <div class="sub" id="meta">加载中…</div>
 <h2 class="cap">总览 · 时间谱（仅近 3 个月）—— 模型 = 谱系图时间谱同款：钉选家族各一行、Other 家族模型不出（圆大小=参数量 · 颜色=家族色 · 全员完整标注 · 名字=谱系图同款连字符带参数量 · 字体全统一 · 红字🔥=特别火（HF 赞≥1500））
+  · 模型热度 = 近30日下载 / 热度 / 点赞三 Tab 榜（见下方条形图）
   · 推理框架 = 近三个月涨星榜（见下方横向条形图）· Agent 框架 = 近三个月涨星榜（见下方横向条形图）</h2>
 <div id="ovwrap"><svg id="chart-home"></svg></div>
+<h3 class="fgcap" id="mh-cap"></h3>
+<div class="gainwrap">
+  <div class="fw-tabs" id="mh-tabs"></div>
+  <div id="models-heat"></div>
+  <div class="fg-foot" id="mh-foot"></div>
+</div>
 <h3 class="fgcap" id="fg-cap"></h3>
 <div class="gainwrap">
   <div class="fw-tabs" id="fg-tabs"></div>
@@ -528,8 +535,96 @@
     titles:{all:'全部 Agent 框架仓按 90 天涨星降序 Top '+FGTOP+'（小字 = 90 天有涨星的仓数）',
       new:'仓创建日 date 在 home.json 生成时刻往前 30 天内的 agent（小字 = 近一月新仓数）'},
     allTitle:'Agent 框架近三个月涨星榜', newTitle:'近一月新 Agent', emptyNew:'近一月无新出现的 Agent 框架仓'});
-  let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{render();drawFramesGain();drawAgentsGain();},250);});
-  render(); drawFramesGain(); drawAgentsGain();
+  // ---- 模型热度榜：近30日下载 / 热度(trendingScore) / 点赞 三 Tab（glorysdj 2026-12-31）----
+  // 数据只来自 home.json model 条目的 dl30/trendScore/hot(=HF likes)/hf（gen_home_data.py
+  // 从 manifest stats 透传；trendScore 由 fill_stats.py 从 HF trending list 端点分页匹配，
+  // 端点最深覆盖前 ~4000 名——匹配不到的模型没有该字段、热度 Tab 不列，绝不编造数值；
+  // ModelScope 模型无 dl30/likes 口径，自然不上榜）。每 Tab 按数值降序 Top 30。
+  // 款式复用涨星榜 fg-*（条+高亮标签那套）：行首家族色点+模型名（小字=机构）、
+  // 条长 ∝ 数值、条尾直接标注数值（下载/点赞 k/M 格式化，热度为原始分）、热度 Tab 前 5 挂 🔥；
+  // hover 复用 #htip 显示 机构+模型名+三指标+HF 链接、点行 = 新标签页打开该模型 HF 页。
+  const HMTOP=30;
+  const HM_TREND_CAP=4000;   // HF trending list 端点覆盖深度（skip≤3000、每页1000；tooling/fill_stats.py 实测注释）
+  const HM=[['dl30','近30日下载','近30日下载 Top '+HMTOP+'（HF downloads30d 口径，每日随模型谱系链刷新）'],
+            ['trend','热度','HF trendingScore Top '+HMTOP+'（trending 榜前 '+HM_TREND_CAP+' 名内匹配到的才有）'],
+            ['likes','点赞','HF 赞数 Top '+HMTOP+'（与总览时间谱红字🔥同一指标）']];
+  const hmHeat=(e,k)=>k==='dl30'?e.dl30:k==='trend'?e.trendScore:e.hot;
+  let mhTab='dl30', mhView=[];
+  const mhBox=document.getElementById('models-heat'), mhFoot=document.getElementById('mh-foot'),
+        mhCap=document.getElementById('mh-cap'), mhTbox=document.getElementById('mh-tabs');
+  function drawModelsHeat(){
+    const models=HOME.items.filter(e=>e.t==='model');
+    const hm=e=>hmHeat(e,mhTab);
+    const pool=models.filter(e=>Number.isFinite(hm(e))&&hm(e)>0)
+      .sort((a,b)=>hm(b)-hm(a)||String(a.name).localeCompare(String(b.name)));
+    mhView=pool.slice(0,HMTOP);
+    if(!mhTbox.childElementCount){                      // Tab 条只建一次；切换=前端过滤重绘
+      const cnt={}; for(const [k] of HM) cnt[k]=models.filter(e=>Number.isFinite(hmHeat(e,k))&&hmHeat(e,k)>0).length;
+      mhTbox.innerHTML=HM.map(([id,lab,ttl])=>'<button data-tab="'+id+'" title="'+ttl+'">'+lab+'<i>'+cnt[id]+'</i></button>').join('');
+      mhTbox.onclick=ev=>{ const b=ev.target.closest&&ev.target.closest('button[data-tab]');
+        if(b&&b.dataset.tab!==mhTab){ mhTab=b.dataset.tab; drawModelsHeat(); } };
+    }
+    [...mhTbox.children].forEach(b=>b.classList.toggle('on',b.dataset.tab===mhTab));
+    const hmFmt=v=>mhTab==='trend'?String(Math.round(v)):fmtN(v);
+    const capTail='条长 ∝ 数值 · hover = 机构+模型名+HF 链接 · 点行 = 新窗口打开 HF 模型页';
+    if(mhTab==='trend')
+      mhCap.innerHTML='模型热度榜（HF trendingScore）· 每日「Fill popularity stats」步从 HF trending list 端点分页匹配、'
+        +'端点只覆盖前 '+HM_TREND_CAP+' 名——匹配不到的模型没有该字段、不上榜（不编造数值）· ModelScope 模型无此指标 · '
+        +'热度前 5 挂 🔥 · 共 '+pool.length+' 个模型有热度分，显示 Top '+Math.min(pool.length,HMTOP)+' · '+capTail;
+    else if(mhTab==='dl30')
+      mhCap.innerHTML='模型近30日下载榜（HF downloads30d 口径，每日随模型谱系链刷新）· ModelScope 模型无该口径不上榜 · '
+        +'共 '+pool.length+' 个模型有该口径，显示 Top '+Math.min(pool.length,HMTOP)+' · 数值 k/M 格式化 · '+capTail;
+    else
+      mhCap.innerHTML='模型点赞榜（HF likes，即总览时间谱红字🔥同一指标）· 共 '+pool.length+' 个模型有赞数，显示 Top '
+        +Math.min(pool.length,HMTOP)+' · 数值 k/M 格式化 · '+capTail;
+    const maxG=mhView.length?hm(mhView[0]):1;
+    mhBox.innerHTML=mhView.map((e,i)=>{
+      const g=hm(e), w=Math.max(1.2,g/maxG*100), col=e.color||'#3f7fc1';
+      return '<div class="fg-row" data-i="'+i+'">'
+        +'<div class="fg-name"><span class="fg-dot" style="background:'+col+'"></span><b>'+esc(e.name)+'</b>'
+        +(mhTab==='trend'&&i<5?'<span class="fg-badge" title="HF trendingScore 前 5">🔥</span>':'')
+        +'<span class="fg-meta">'+esc(e.hf?e.hf.split('/')[0]:(e.fam||''))+'</span></div>'
+        +'<div class="fg-track"><span class="fg-bar" style="width:'+w.toFixed(2)+'%;background:'+col+'"></span>'
+        +'<span class="fg-gain" data-w="'+w.toFixed(2)+'" style="left:calc('+w.toFixed(2)+'% + 5px)">'+hmFmt(g)+'</span></div>'
+        +'</div>';
+    }).join('');
+    // 条尾数值防溢出（同涨星榜）：长条改放条内末端右对齐
+    const tk=mhBox.querySelector('.fg-track');
+    if(tk&&tk.clientWidth>0){
+      const tw=tk.clientWidth;
+      mhBox.querySelectorAll('.fg-gain').forEach(lab=>{
+        const w=parseFloat(lab.dataset.w);
+        if(w+(lab.offsetWidth+6)/tw*100>100){ lab.classList.add('in'); lab.style.left='calc('+w+'% - 5px)'; }
+      });
+    }
+    if(mhFoot){
+      // 口径与 Tab 按钮一致：只数该指标存在且 >0 的模型
+      const cntN=k=>models.filter(e=>Number.isFinite(hmHeat(e,k))&&hmHeat(e,k)>0).length;
+      const noTs=models.filter(e=>e.hf&&e.trendScore===undefined).length;
+      mhFoot.innerHTML='<span class="fg-zero">数据覆盖：近30日下载 '+cntN('dl30')+' · trendScore '+cntN('trend')
+        +'（另有 '+noTs+' 个 HF 模型未进 trending 榜前 '+HM_TREND_CAP+' 名、无该字段）· 赞 '+cntN('likes')
+        +' · ModelScope 模型无以上口径</span>';
+    }
+    // 行交互（on* 属性赋值：重绘不叠挂监听）
+    mhBox.onclick=ev=>{ const row=ev.target.closest&&ev.target.closest('.fg-row');
+      if(row){ const e=mhView[+row.dataset.i]; if(e&&e.hf) window.open('https://huggingface.co/'+e.hf,'_blank','noopener'); } };
+    mhBox.onmouseover=ev=>{
+      const row=ev.target.closest&&ev.target.closest('.fg-row');
+      if(!row){ tip.style.display='none'; return; }
+      const e=mhView[+row.dataset.i]; if(!e) return;
+      const hf=e.hf?'https://huggingface.co/'+e.hf:null;
+      tip.innerHTML='<b>'+esc(e.hf?e.hf.split('/')[0]+' · '+e.name:e.name)+'</b>'
+        +(e.fam?' <span style="color:var(--text-secondary)">（'+esc(e.fam)+'）</span>':'')
+        +'<br>近30日下载 '+(Number.isFinite(e.dl30)?fmtN(e.dl30):'—')
+        +' · 热度 '+(Number.isFinite(e.trendScore)?String(Math.round(e.trendScore)):'—')
+        +' · 赞 '+(Number.isFinite(e.hot)?fmtN(e.hot):'—')
+        +(hf?'<br><span style="color:var(--text-secondary)">'+esc(hf)+'</span>':'');
+      tip.style.display='block'; move(ev); };
+    mhBox.onmousemove=ev=>{ if(tip.style.display==='block') move(ev); };
+    mhBox.onmouseleave=()=>{ tip.style.display='none'; };
+  }
+  let rzT; addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{render();drawFramesGain();drawAgentsGain();drawModelsHeat();},250);});
+  render(); drawFramesGain(); drawAgentsGain(); drawModelsHeat();
 })();
 </script>
 <script src="js/hot.js"></script>
