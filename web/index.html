@@ -280,7 +280,7 @@
       const marks=models.map(e=>({x:e.dx,y:e.dy,mr:e.mr,self:e}));
       for(const e of [...models].sort((a,b)=>(b.hl?1:0)-(a.hl?1:0)||b.date.localeCompare(a.date))){
         const fire=(e.hot||0)>=FIRE;                                  // 特别火：红字 + 名字前 🔥（glorysdj 2026-12-27）
-        const name=shortN(e), w=name.length*5.7+5+(fire?14:0);  // 统一 9.5px 字号；14 ≈ "🔥 " 的渲染宽
+        const name=shortN(e), w=name.length*6.0+5+(fire?15:0);  // 统一 10px 字号；15 ≈ "🔥 " 的渲染宽
         const rowTop=T+famIdx(e.family)*ROW;
         const cand=[];
         for(const [sx,anchor] of [[10,'start'],[-10,'end']])
@@ -288,7 +288,7 @@
             for(const step of [0,20,45,75])
               cand.push({x:e.dx+sx+(sx>0?step:-step), y:e.dy+oy+3.5, anchor, d:Math.abs(sx+step)+Math.abs(oy)});
         cand.sort((a,b)=>a.d-b.d);
-        const hh=[7.5,2.5];   // 字号统一后包围盒统一
+        const hh=[7.9,2.6];   // 字号统一后包围盒统一
         const rectOf=c=>c.anchor==='start'?[c.x,c.y-hh[0],c.x+w,c.y+hh[1]]:[c.x-w,c.y-hh[0],c.x,c.y+hh[1]];
         const fits=c=>{ const[x0,y0,x1,y1]=rectOf(c);
           if(x1>rightEdge+14||x0<ML-60) return false;
@@ -315,7 +315,11 @@
           sp.textContent=p; t.appendChild(sp);
         });
         t.setAttribute('fill',fire?'var(--hot-red)':'var(--text-secondary)');
-        t.setAttribute('font-size','9.5');
+        t.setAttribute('font-size','10');
+        t.setAttribute('font-weight','600');
+        // highlight（glorysdj 2026-12-31：名字不显眼）：描边光晕——paint-order:stroke 先画
+        // surface-1 底色描边再画字，压过网格线/交替底色，深浅主题都跳出来；字号 9.5→10
+        t.setAttribute('style','paint-order:stroke;stroke:var(--surface-1);stroke-width:2.4px;stroke-linejoin:round');
         svg.appendChild(t);
       }
     }
