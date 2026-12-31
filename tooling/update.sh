@@ -67,6 +67,9 @@ esac
 
 # 收尾：所有模式都重生成 home.json（与 workflow 一致）
 step gen_home_data.py
+# 收尾：更新汇报（工作区新数据 vs HEAD 旧数据 → updatelog.json 追加一条；所有模式恒跑，
+# UPDATE_MODE 前缀传环境；容错同 workflow continue-on-error——汇报失败不炸链）
+UPDATE_MODE="$MODE" step_tolerant gen_update_log.py
 
 add_categories() {
   # 只 add categories/ 里【已追踪】文件的更新（manifest/config/evidence 改动）。
@@ -83,24 +86,24 @@ add_categories() {
 
 case "$MODE" in
   home)
-    git add -- web/data/home.json
+    git add -- web/data/home.json web/data/updatelog.json
     ;;
   lineage)
     add_categories
-    git add -- web/data/models.json web/data/meta.json web/data/perf.json MODELS.md web/data/home.json
+    git add -- web/data/models.json web/data/meta.json web/data/perf.json MODELS.md web/data/home.json web/data/updatelog.json
     ;;
   frames)
-    git add -- web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json web/data/home.json
+    git add -- web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json web/data/home.json web/data/updatelog.json
     ;;
   agents)
     # agent_meta.json 是人工维护、无脚本产出 → 不 add
-    git add -- web/data/agents.json web/data/home.json
+    git add -- web/data/agents.json web/data/home.json web/data/updatelog.json
     ;;
   all)
     add_categories
     git add -- web/data/models.json web/data/meta.json web/data/perf.json MODELS.md \
       web/data/frames.json web/data/frames_meta.json web/data/frame_analysis.json \
-      web/data/agents.json web/data/home.json
+      web/data/agents.json web/data/home.json web/data/updatelog.json
     ;;
 esac
 
