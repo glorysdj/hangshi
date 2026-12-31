@@ -24,11 +24,27 @@
   注：deltas()/trend_map() 为 gen_frames_data.py 同款口径的独立副本
   （两脚本互不 import，防缠死；改口径时两处同步）。
 
+增量与并行（2026-12-31 提速三件套，与 gen_frames_data.py 同款口径）：
+  默认增量：OUT 已有 agents.json 时复用旧文件每仓 history，只补末点之后的新增点
+    （GitHub API 现值锚点 + 尾窗线性摊平，理由见 extend_history），不再全量重拉
+    star-history/Wayback；某仓末点距今 ≤ AGENTS_STALE_DAYS 天（默认 3）→ 本轮该仓
+    完全不发网络请求。无 json（首跑）、AGENTS_FULL=1、created 对不上、末点距今 >
+    EXTEND_MAX_DAYS（30 天）→ 退回原全量管线（行为=改造前）。旧 AGENTS_RESUME=1
+    语义并入增量默认（当日末点必在窗口内 → 复用），env 仍接受。
+  trend 字段同步增量：json meta 新增 trend_cache={"through":…, "days":{…}}，
+    每轮只抓未处理过的日档（详见 trend_map；本清单过滤、全量重拉补全近窗）。
+  网络抓取 ThreadPoolExecutor 并发（AGENTS_WORKERS，默认 6），403/429 退避不变；
+    输出顺序 = REPOS 定义序（稳定，json diff 无乱序噪音）。
+
+新 env：AGENTS_FULL=1 · AGENTS_STALE_DAYS（默认 3）· AGENTS_WORKERS（默认 6）；
+        WAYBACK / TREND / TREND_DAYS / AGENTS_RESUME 行为不变。
+
 用法：python3 -I tooling/gen_agent_data.py
 输出：web/data/agents.json
 """
 import base64
 import json, os, re, shutil, subprocess, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 
@@ -172,6 +188,10 @@ TREND_LINE = re.compile(r"\]\(https://github\.com/([A-Za-z0-9_.\-]+/[A-Za-z0-9_.
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"])}
+STALE_DAYS = int(os.environ.get("AGENTS_STALE_DAYS", "3"))     # 末点距今 ≤ 此天数 → 该仓跳过网络
+EXTEND_MAX_DAYS = 30                                           # 末点距今 > 此天数 → 退回全量重建尾窗
+WORKERS = int(os.environ.get("AGENTS_WORKERS", "6"))           # 网络抓取并发（ThreadPool）
+TREND_KEEP = {r.lower() for r in REPOS}  # trend 存档按日只保留本清单内仓（trend 只查本清单；控 json 体积）
 
 
 def repo_meta(repo):
@@ -432,39 +452,94 @@ def deltas(hist):
             int(round(last_s - stars_at(dn - timedelta(days=90)))))
 
 
-def trend_map(today, days=TREND_DAYS):
-    """larsbijl/trending_archive → {repo_lower: [ISO 日期, ...]}：近 days 天上过
-    GitHub Trending（分语言榜）的仓与各日。1 次 trees API 列路径 + 仅窗口内
-    日档走 Contents（~days 次调用）。单档失败跳过；整体失败返回 {}，本轮不写
-    trend 字段（与 wayback 同款容错）。TREND=0 关闭。
+def extend_history(hist, today, exact):
+    """增量尾窗：旧末点 (ld, ls) 与精确现值 (today, exact) 之间按 STEP_DAYS 线性
+    摊平日点，末点 [today, exact] 精确（全量管线的末点同款锚）。
+    口径选「GitHub API 现值 + 线性摊平」而非「重拉 star-history SVG 只取尾段」：
+      · 现值是本管线唯一精确星数源（全量末点也用它），零重建噪声；
+      · star-history 尾是独立一次重建（±~0.3k），与已缓存中段的旧重建噪声相互独立，
+        拼缝处可能出现 ±0.6k 级假跳变，还会把旧中段也带偏的隐患留给单调性修补；
+      · 代价 = 尾窗（≤EXTEND_MAX_DAYS 天）内的日级起伏被平滑摊平，形状保真度降低
+        （trend 徽章是独立来源不受影响）；超过 30 天则退回全量重建重画历史。
+    中间点沿用旧 history（重建口径不变）→ delta30/delta90 的窗口内插点不变。
+    （gen_frames_data.extend_history 同款口径的独立副本，两脚本互不 import。）"""
+    ld = date.fromisoformat(hist[-1][0])
+    ls = hist[-1][1]
+    end = date.fromisoformat(today)
+    span = (end - ld).days
+    hist2 = [list(p) for p in hist]  # 浅拷贝：不改 cache 里的旧条目
+    d = ld
+    while True:
+        d += timedelta(days=STEP_DAYS)
+        if d >= end:
+            break
+        s = ls + (d - ld).days / span * (exact - ls)
+        hist2.append([d.isoformat(), max(ls, min(int(round(s)), exact))])  # 单调；取现值上限
+    hist2.append([end.isoformat(), exact])
+    diff = abs(hist2[-2][1] - exact) if len(hist2) > 1 else 0
+    if diff > max(1000, 0.03 * exact):
+        print(f"  WARN endpoint diff {diff:,} vs exact {exact:,} (incremental tail gap)",
+              file=sys.stderr)
+    return hist2
+
+
+def trend_map(today, old_cache=None, days=TREND_DAYS):
+    """larsbijl/trending_archive → (trend, trend_cache)：
+    trend = {repo_lower: [ISO 日期, ...]} 近 days 天上过 GitHub Trending（分语言榜）
+    的仓与各日；trend_cache = {"through": 已处理到的存档日期（按日档列出的连续
+    前缀；抓取失败的空洞不越过、下轮重试）, "days": {日期: [当日上榜 ∩ TREND_KEEP
+    的小写仓名]}}，写进 json meta 供下轮增量。
+    增量：1 次 trees 列窗口内日档，只 Contents 抓「窗口内且未处理过」的日档
+    （通常只有上轮以来的新日；整段窗口重拉只发生在无 trend_cache / 换窗口时）。
+    按 TREND_KEEP 过滤为控 json 体积；新增仓的 trend 自加入起计，全量重拉补全近窗。
+    单档失败跳过（不写入 days，through 前缀停在空洞前）；trees 整体失败返回
+    ({}, old_cache)，本轮不写 trend 字段（与 wayback 同款容错）。TREND=0 关闭。
     （gen_frames_data.trend_map 同款口径的独立副本，两脚本互不 import。）"""
     if os.environ.get("TREND", "1") == "0" or days <= 0:
-        return {}
+        return {}, old_cache
     start = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    days_map = {}
+    for d0, v in ((old_cache or {}).get("days") or {}).items():
+        if start <= d0 <= today:
+            days_map[d0] = set(v)  # 窗口内的旧日档直接复用，不再抓取
     try:
         r = subprocess.run([GH, "api", f"repos/{TREND_REPO}/git/trees/HEAD?recursive=1"],
                            capture_output=True, text=True, check=True)
-        dated = []
+        listed = []
         for e in json.loads(r.stdout).get("tree", []):
             if e.get("type") != "blob":
                 continue
             m = re.search(r"(\d{4}-\d{2}-\d{2})\.md$", e["path"])  # 文件名=日期；自动跳过 *_short.md，兼容各年目录布局
             if m and start <= m.group(1) <= today:
-                dated.append((m.group(1), e["path"]))
-        out = {}
-        for d, p in sorted(dated):
+                listed.append((m.group(1), e["path"]))
+        listed.sort()
+        todo = [(d0, p) for d0, p in listed if d0 not in days_map]
+        if todo:
+            print(f"  trend 增量：窗口 {start}..{today} 共 {len(listed)} 个日档，本轮新抓 {len(todo)} 个")
+        for d0, p in todo:
             try:
                 c = subprocess.run([GH, "api", f"repos/{TREND_REPO}/contents/{p}"],
                                    capture_output=True, text=True, check=True)
                 md = base64.b64decode(json.loads(c.stdout)["content"]).decode("utf-8", "replace")
             except Exception:
-                continue  # 单档失败不拖垮整窗
-            for m in TREND_LINE.finditer(md):
-                out.setdefault(m.group(1).lower(), set()).add(d)  # 同日多语言榜重复上榜 → 去重
-        return {k: sorted(v) for k, v in out.items()}
+                continue  # 单档失败不拖垮整窗；through 前缀会停在这个空洞前
+            days_map[d0] = {m.group(1).lower() for m in TREND_LINE.finditer(md)
+                            if m.group(1).lower() in TREND_KEEP}  # 同日多语言榜重复上榜 → set 去重
+        through = None
+        for d0, _ in listed:
+            if d0 in days_map:
+                through = d0
+            else:
+                break
+        trend = {}
+        for d0, s in days_map.items():
+            for rp in s:
+                trend.setdefault(rp, []).append(d0)
+        return ({k: sorted(v) for k, v in trend.items()},
+                {"through": through, "days": {d0: sorted(s) for d0, s in sorted(days_map.items())}})
     except Exception as e:
         print(f"  trend archive failed ({e}) → 本轮跳过 trend 字段", file=sys.stderr)
-        return {}
+        return {}, old_cache
 
 
 def rebuild(svg, created, today, exact, wb=None):
@@ -524,47 +599,69 @@ def rebuild(svg, created, today, exact, wb=None):
 
 def main():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    # AGENTS_RESUME=1：复用现有 agents.json 里「末点日期 == 今天」的条目，只重抓缺失/失败的
-    cache = {}
-    if os.environ.get("AGENTS_RESUME") == "1" and OUT.exists():
+    # 增量默认（旧 AGENTS_RESUME=1 语义并入：OUT 存在即增量，当日末点必落在
+    # ≤STALE_DAYS 窗口 → 复用，env 仍接受、等价默认增量）；AGENTS_FULL=1 强制全链。
+    full = os.environ.get("AGENTS_FULL") == "1"
+    old = {}
+    if OUT.exists() and not full:
         try:
-            cache = {e["repo"]: e for e in json.loads(OUT.read_text()).get("repos", [])}
-        except Exception as e:
-            print(f"  resume 读旧 agents.json 失败：{e}", file=sys.stderr)
-    trend = trend_map(today)  # GitHub Trending 近窗存档；失败 → {}，本轮不写 trend 字段
+            old = json.loads(OUT.read_text())
+        except Exception as exc:
+            print(f"  读旧 agents.json 失败 → 退回全量: {exc}", file=sys.stderr)
+    cache = {e["repo"]: e for e in old.get("repos", []) if e.get("history")}
+    if cache:
+        print(f"增量模式：复用旧文件 {len(cache)} 仓条目"
+              f"（末点 ≤{STALE_DAYS} 天跳过网络 / ≤{EXTEND_MAX_DAYS} 天只补尾窗 / 更早退回全量）")
+    trend, trend_cache = trend_map(today, old.get("trend_cache"))
     if trend:
         print(f"trend archive: 近 {TREND_DAYS} 天 {len(trend)} 个仓上过 Trending")
-    repos = []
-    for r, short in REPOS.items():
+
+    def reuse(r, short, c):
+        """复用旧条目（原则不发网络），trend 按本轮现值刷新、deltas 照旧 history 重算。"""
+        d30, d90 = deltas(c["history"])
+        desc = c.get("desc", None)
+        if desc is None:  # 旧缓存无 desc（2026-12-31 前生成的文件）→ 补抓一次
+            try:
+                desc = repo_meta(r)[3]
+            except Exception:
+                desc = ""
+        e = {"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
+             "created": c["created"], "history": c["history"], "desc": desc,
+             "delta30": d30, "delta90": d90}
+        if trend:
+            td = trend.get(r.lower(), [])
+            e["trend_dates"], e["trend_days"] = td, len(td)
+        return e
+
+    def fetch(r, short):
+        """worker 线程入口：抓取/增补单仓。不抛异常；失败 → 有缓存保旧条目、无缓存 SKIP。
+        返回 (entry|None, 一行日志)。"""
         c = cache.get(r)
-        if c and c.get("history") and c["history"][-1][0] == today:
-            d30, d90 = deltas(c["history"])
-            desc = c.get("desc", None)
-            if desc is None:  # 旧缓存无 desc（2026-12-31 前生成的文件）→ 补抓一次
-                try:
-                    desc = repo_meta(r)[3]
-                except Exception:
-                    desc = ""
-            e = {"repo": r, "short": short, "url": c["url"], "stars": c["stars"],
-                 "created": c["created"], "history": c["history"], "desc": desc,
-                 "delta30": d30, "delta90": d90}
-            if trend:
-                td = trend.get(r.lower(), [])
-                e["trend_dates"], e["trend_days"] = td, len(td)
-            repos.append(e)
-            print(f'{r}: cached {len(c["history"])} pts, {c["stars"]:,} stars')
-            continue
         try:
             url, stars, created, desc = repo_meta(r)
-            wb = None if os.environ.get("WAYBACK", "1") == "0" else wayback_points(r)
-            if wb:
-                print(f"  wayback: {len(wb)} exact snapshot pts")
-            elif os.environ.get("WAYBACK", "1") != "0":
-                print("  wayback unreachable → 仅 star-history 重建（±0.3k）", file=sys.stderr)
-            hist = rebuild(get_svg(r), created, today, stars, wb)
-        except Exception as e:
-            print(f"  SKIP {r}: {e}", file=sys.stderr)
-            continue
+            hist = None
+            if c and c.get("created") == created:  # created 对不上 → 条目不可信，走全量
+                try:
+                    age = (date.fromisoformat(today) - date.fromisoformat(c["history"][-1][0])).days
+                except Exception:
+                    age = None
+                if age is not None and 0 <= age <= EXTEND_MAX_DAYS:
+                    hist = extend_history(c["history"], today, stars)
+            if hist is not None:
+                note = (f"增量尾窗 {c['history'][-1][0]}→{today}"
+                        f"（{len(c['history'])}→{len(hist)} pts）, {stars:,} stars")
+            else:
+                wb = None if os.environ.get("WAYBACK", "1") == "0" else wayback_points(r)
+                if wb:
+                    print(f"  {r}: wayback {len(wb)} exact snapshot pts")
+                elif os.environ.get("WAYBACK", "1") != "0":
+                    print(f"  {r}: wayback unreachable → 仅 star-history 重建（±0.3k）", file=sys.stderr)
+                hist = rebuild(get_svg(r), created, today, stars, wb)
+                note = f"全量 {len(hist)} pts, {stars:,} stars, created {created}"
+        except Exception as exc:
+            if c and c.get("history"):
+                return reuse(r, short, c), f"抓取失败（{exc}）→ 保留旧条目"
+            return None, f"SKIP {r}: {exc}"
         d30, d90 = deltas(hist)
         e = {"repo": r, "short": short, "url": url, "stars": stars,
              "created": created, "history": hist, "desc": desc,
@@ -572,22 +669,49 @@ def main():
         if trend:
             td = trend.get(r.lower(), [])
             e["trend_dates"], e["trend_days"] = td, len(td)
-        repos.append(e)
-        print(f'{r}: {len(hist)} pts, {stars:,} stars, created {created}')
+        return e, note
+
+    entries, todo = {}, []
+    for r, short in REPOS.items():
+        c = cache.get(r)
+        age = None
+        if c and c.get("history"):
+            try:
+                age = (date.fromisoformat(today) - date.fromisoformat(c["history"][-1][0])).days
+            except Exception:
+                age = None
+        if age is not None and 0 <= age <= STALE_DAYS:
+            entries[r] = reuse(r, short, c)
+            print(f'{r}: 末点 {age} 天前（≤{STALE_DAYS}）→ 跳过网络直接复用'
+                  f'（{len(c["history"])} pts, {c["stars"]:,} stars）')
+        else:
+            todo.append((r, short))
+    if todo:
+        with ThreadPoolExecutor(max_workers=max(1, min(WORKERS, len(todo)))) as ex:
+            results = list(ex.map(lambda t: fetch(*t), todo))  # 保序回收
+        for (r, _short), (e, note) in zip(todo, results):
+            if e is not None:
+                entries[r] = e
+            print(f"{r}: {note}")
+    repos = [entries[r] for r in REPOS if r in entries]  # 输出顺序 = REPOS 定义序（稳定）
     OUT.parent.mkdir(parents=True, exist_ok=True)
     data = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "by": "GitHub Action" if os.environ.get("GITHUB_ACTIONS") else "Ice Bear",
         "source": "当前值/创建点 = GitHub API 精确；历史 = Wayback 快照精确读数为主，"
                   "star-history.com SVG 重建补中间点（±~0.3k）；"
+                  "增量模式下旧 history 原样复用、末点后的尾窗按 GitHub 现值线性摊平；"
                   "delta30/delta90 = 末点 stars − history 内插的约 30/90 天前 stars"
                   "（窗口 ±2 天；历史不足窗口时按建仓以来全涨）",
         "repos": repos}
     if trend:
         data["trend_source"] = (f"trend_dates/trend_days = GitHub 仓 {TREND_REPO}"
                                 f"（github.com/trending 分语言榜每日存档，窗口 = 近 {TREND_DAYS} 天）")
+    if trend_cache:
+        data["trend_cache"] = trend_cache
     OUT.write_text(json.dumps(data, ensure_ascii=False) + "\n")
-    print(f"wrote {OUT}")
+    print(f"wrote {OUT}（{len(repos)} repos：直接复用 {len(REPOS) - len(todo)} · "
+          f"抓取 {len(todo)}，并发 {max(1, min(WORKERS, len(todo) or 1))}）")
 
 
 if __name__ == "__main__":
