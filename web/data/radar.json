@@ -1,0 +1,843 @@
+{
+ "updated_utc": "2027-01-01T14:14:08Z",
+ "window_days": 7,
+ "stats": {
+  "arxiv": 169,
+  "hf": 31,
+  "dedup": 193,
+  "lex": 82
+ },
+ "families": [
+  {
+   "name": "KV/Attention",
+   "count": 46,
+   "top": [
+    {
+     "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+     "url": "https://huggingface.co/papers/2612.47616",
+     "date": "2026-12-29",
+     "src": "hf",
+     "up": 19,
+     "gh": "https://github.com/YinHan-Zhang/SketchIn-between",
+     "score": 1
+    },
+    {
+     "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+     "url": "http://arxiv.org/abs/2612.45943v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 13,
+     "gh": "https://github.com/KainingLiu/MemGist",
+     "score": 1
+    },
+    {
+     "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+     "url": "https://huggingface.co/papers/2612.41409",
+     "date": "2026-12-23",
+     "src": "hf",
+     "up": 12,
+     "gh": "https://github.com/Mahfaerac/DaCapo",
+     "score": 2
+    },
+    {
+     "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+     "url": "https://huggingface.co/papers/2612.46632",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 11,
+     "gh": "https://github.com/Younggeun-L/flashlvsm",
+     "score": 3
+    },
+    {
+     "title": "From Pixels to Sounds -- Towards Native Omni-Modal Understanding",
+     "url": "https://huggingface.co/papers/2612.46057",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 7,
+     "gh": "https://github.com/BeierLab/NEO-Omni",
+     "score": 1
+    },
+    {
+     "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+     "url": "http://arxiv.org/abs/2612.45079v1",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 6,
+     "gh": "https://github.com/TUDa-HWAI/LEND",
+     "score": 4
+    },
+    {
+     "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+     "url": "https://huggingface.co/papers/2612.35525",
+     "date": "2026-12-20",
+     "src": "hf",
+     "up": 4,
+     "gh": "https://github.com/robbyant-research/TRACER",
+     "score": 3
+    },
+    {
+     "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+     "url": "https://huggingface.co/papers/2612.42984",
+     "date": "2026-12-25",
+     "src": "hf",
+     "up": 2,
+     "gh": "https://github.com/HJSang/LiveOPD",
+     "score": 2
+    },
+    {
+     "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+     "url": "http://arxiv.org/abs/2612.46915v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 2,
+     "gh": "https://github.com/Frevor/think-long-read-once",
+     "score": 2
+    },
+    {
+     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+     "url": "http://arxiv.org/abs/2612.47059v2",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    }
+   ]
+  },
+  {
+   "name": "Long-context",
+   "count": 26,
+   "top": [
+    {
+     "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+     "url": "http://arxiv.org/abs/2612.45079v1",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 6,
+     "gh": "https://github.com/TUDa-HWAI/LEND",
+     "score": 4
+    },
+    {
+     "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
+     "url": "https://huggingface.co/papers/2612.39124",
+     "date": "2026-12-22",
+     "src": "hf",
+     "up": 4,
+     "gh": "",
+     "score": 1
+    },
+    {
+     "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+     "url": "https://huggingface.co/papers/2612.47348",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 2,
+     "gh": "https://github.com/chenyuen0103/causalmix-benchmark",
+     "score": 1
+    },
+    {
+     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+     "url": "http://arxiv.org/abs/2612.47059v2",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+     "url": "http://arxiv.org/abs/2612.45583v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 7
+    },
+    {
+     "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
+     "url": "http://arxiv.org/abs/2612.49014v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 6
+    },
+    {
+     "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
+     "url": "http://arxiv.org/abs/2612.50393v1",
+     "date": "2026-12-31",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 5
+    },
+    {
+     "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+     "url": "http://arxiv.org/abs/2612.45354v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 4
+    },
+    {
+     "title": "TreeStack: Bounded-State Tree Verification for Language Models with Recurrent Layers",
+     "url": "http://arxiv.org/abs/2612.44947v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 4
+    },
+    {
+     "title": "The Gauge of Low-Precision Fast Matrix Multiplication",
+     "url": "http://arxiv.org/abs/2612.50850v1",
+     "date": "2026-12-31",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 4
+    }
+   ]
+  },
+  {
+   "name": "Decode加速",
+   "count": 37,
+   "top": [
+    {
+     "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+     "url": "http://arxiv.org/abs/2612.44721v4",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 83,
+     "gh": "https://github.com/inclusionAI/LLaDA3.0-Live",
+     "score": 4
+    },
+    {
+     "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+     "url": "https://huggingface.co/papers/2612.37545",
+     "date": "2026-12-21",
+     "src": "hf",
+     "up": 17,
+     "gh": "https://github.com/Rhine-AI-Lab/basil",
+     "score": 4
+    },
+    {
+     "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+     "url": "http://arxiv.org/abs/2612.47240v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 12,
+     "gh": "",
+     "score": 5
+    },
+    {
+     "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+     "url": "http://arxiv.org/abs/2612.45079v1",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 6,
+     "gh": "https://github.com/TUDa-HWAI/LEND",
+     "score": 4
+    },
+    {
+     "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+     "url": "https://huggingface.co/papers/2612.45377",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 4,
+     "gh": "",
+     "score": 3
+    },
+    {
+     "title": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
+     "url": "https://huggingface.co/papers/2612.46283",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 2,
+     "gh": "https://github.com/chenkangjie1123/Instant-RUA",
+     "score": 2
+    },
+    {
+     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+     "url": "http://arxiv.org/abs/2612.47059v2",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+     "url": "http://arxiv.org/abs/2612.48743v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+     "url": "http://arxiv.org/abs/2612.47041v1",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+     "url": "http://arxiv.org/abs/2612.45583v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 7
+    }
+   ]
+  },
+  {
+   "name": "量化",
+   "count": 51,
+   "top": [
+    {
+     "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+     "url": "https://huggingface.co/papers/2612.37545",
+     "date": "2026-12-21",
+     "src": "hf",
+     "up": 17,
+     "gh": "https://github.com/Rhine-AI-Lab/basil",
+     "score": 4
+    },
+    {
+     "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+     "url": "http://arxiv.org/abs/2612.47240v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 12,
+     "gh": "",
+     "score": 5
+    },
+    {
+     "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+     "url": "https://huggingface.co/papers/2612.46632",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 11,
+     "gh": "https://github.com/Younggeun-L/flashlvsm",
+     "score": 3
+    },
+    {
+     "title": "OMNIVIA Technical Report",
+     "url": "https://huggingface.co/papers/2612.45296",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 7,
+     "gh": "https://github.com/ai-forever/russian-omni-duplex",
+     "score": 2
+    },
+    {
+     "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+     "url": "https://huggingface.co/papers/2612.35525",
+     "date": "2026-12-20",
+     "src": "hf",
+     "up": 4,
+     "gh": "https://github.com/robbyant-research/TRACER",
+     "score": 3
+    },
+    {
+     "title": "PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents",
+     "url": "https://huggingface.co/papers/2612.45377",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 4,
+     "gh": "",
+     "score": 3
+    },
+    {
+     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+     "url": "http://arxiv.org/abs/2612.48743v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "Extracting a Bit More from Microscaling Formats",
+     "url": "http://arxiv.org/abs/2612.45276v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+     "url": "http://arxiv.org/abs/2612.47041v1",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
+     "url": "http://arxiv.org/abs/2612.45583v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 7
+    }
+   ]
+  },
+  {
+   "name": "MoE",
+   "count": 34,
+   "top": [
+    {
+     "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+     "url": "http://arxiv.org/abs/2612.44721v4",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 83,
+     "gh": "https://github.com/inclusionAI/LLaDA3.0-Live",
+     "score": 4
+    },
+    {
+     "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+     "url": "https://huggingface.co/papers/2612.43893",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 40,
+     "gh": "",
+     "score": 1
+    },
+    {
+     "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+     "url": "https://huggingface.co/papers/2612.27098",
+     "date": "2026-12-20",
+     "src": "hf",
+     "up": 15,
+     "gh": "https://github.com/Skywalker-yqz/SkydiveDuo",
+     "score": 2
+    },
+    {
+     "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+     "url": "https://huggingface.co/papers/2612.46239",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 12,
+     "gh": "",
+     "score": 3
+    },
+    {
+     "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+     "url": "https://huggingface.co/papers/2612.44397",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 12,
+     "gh": "",
+     "score": 2
+    },
+    {
+     "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+     "url": "https://huggingface.co/papers/2612.27322",
+     "date": "2026-12-16",
+     "src": "hf",
+     "up": 2,
+     "gh": "",
+     "score": 2
+    },
+    {
+     "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
+     "url": "https://huggingface.co/papers/2612.49350",
+     "date": "2026-12-29",
+     "src": "hf",
+     "up": 1,
+     "gh": "",
+     "score": 2
+    },
+    {
+     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+     "url": "http://arxiv.org/abs/2612.48743v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+     "url": "http://arxiv.org/abs/2612.47041v1",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
+     "url": "http://arxiv.org/abs/2612.47734v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 6
+    }
+   ]
+  },
+  {
+   "name": "Serving",
+   "count": 30,
+   "top": [
+    {
+     "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+     "url": "http://arxiv.org/abs/2612.45409v1",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 112,
+     "gh": "https://github.com/YiMu-VidGen/YiMu",
+     "score": 2
+    },
+    {
+     "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+     "url": "https://huggingface.co/papers/2612.37545",
+     "date": "2026-12-21",
+     "src": "hf",
+     "up": 17,
+     "gh": "https://github.com/Rhine-AI-Lab/basil",
+     "score": 4
+    },
+    {
+     "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+     "url": "https://huggingface.co/papers/2612.46239",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 12,
+     "gh": "",
+     "score": 3
+    },
+    {
+     "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+     "url": "https://huggingface.co/papers/2612.41409",
+     "date": "2026-12-23",
+     "src": "hf",
+     "up": 12,
+     "gh": "https://github.com/Mahfaerac/DaCapo",
+     "score": 2
+    },
+    {
+     "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+     "url": "http://arxiv.org/abs/2612.46915v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 2,
+     "gh": "https://github.com/Frevor/think-long-read-once",
+     "score": 2
+    },
+    {
+     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+     "url": "http://arxiv.org/abs/2612.47059v2",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+     "url": "http://arxiv.org/abs/2612.48743v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 9
+    },
+    {
+     "title": "Extracting a Bit More from Microscaling Formats",
+     "url": "http://arxiv.org/abs/2612.45276v1",
+     "date": "2026-12-28",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+     "url": "http://arxiv.org/abs/2612.47041v1",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 8
+    },
+    {
+     "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+     "url": "http://arxiv.org/abs/2612.49167v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 7
+    }
+   ]
+  },
+  {
+   "name": "Kernel",
+   "count": 5,
+   "top": [
+    {
+     "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+     "url": "https://huggingface.co/papers/2612.44332",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 16,
+     "gh": "https://github.com/TinyTigerPan/C2A-Kernel-Bench",
+     "score": 1
+    },
+    {
+     "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
+     "url": "http://arxiv.org/abs/2612.49167v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 7
+    },
+    {
+     "title": "MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference",
+     "url": "http://arxiv.org/abs/2612.48579v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 4
+    },
+    {
+     "title": "Cache Complete Cone Prefill for Local-Attention Decoders",
+     "url": "http://arxiv.org/abs/2612.50232v1",
+     "date": "2026-12-31",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 3
+    },
+    {
+     "title": "Learning When to Forget at Long Contexts",
+     "url": "http://arxiv.org/abs/2612.49109v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 2
+    }
+   ]
+  },
+  {
+   "name": "压缩",
+   "count": 65,
+   "top": [
+    {
+     "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+     "url": "http://arxiv.org/abs/2612.45409v1",
+     "date": "2026-12-28",
+     "src": "arxiv+hf",
+     "up": 112,
+     "gh": "https://github.com/YiMu-VidGen/YiMu",
+     "score": 2
+    },
+    {
+     "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+     "url": "http://arxiv.org/abs/2612.47240v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 12,
+     "gh": "",
+     "score": 5
+    },
+    {
+     "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+     "url": "https://huggingface.co/papers/2612.44397",
+     "date": "2026-12-27",
+     "src": "hf",
+     "up": 12,
+     "gh": "",
+     "score": 2
+    },
+    {
+     "title": "FlashLVSM: A Constant-Time View-Synthesis Transformer",
+     "url": "https://huggingface.co/papers/2612.46632",
+     "date": "2026-12-28",
+     "src": "hf",
+     "up": 11,
+     "gh": "https://github.com/Younggeun-L/flashlvsm",
+     "score": 3
+    },
+    {
+     "title": "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents",
+     "url": "https://huggingface.co/papers/2612.44020",
+     "date": "2026-12-26",
+     "src": "hf",
+     "up": 4,
+     "gh": "",
+     "score": 1
+    },
+    {
+     "title": "In Search of Lost Consistency in Dataset Distillation",
+     "url": "https://huggingface.co/papers/2612.43762",
+     "date": "2026-12-23",
+     "src": "hf",
+     "up": 3,
+     "gh": "https://github.com/Namelessness5/datadistillbed",
+     "score": 1
+    },
+    {
+     "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+     "url": "https://huggingface.co/papers/2612.42984",
+     "date": "2026-12-25",
+     "src": "hf",
+     "up": 2,
+     "gh": "https://github.com/HJSang/LiveOPD",
+     "score": 2
+    },
+    {
+     "title": "Weight-Space Programming as Compilation",
+     "url": "http://arxiv.org/abs/2612.46094v1",
+     "date": "2026-12-29",
+     "src": "arxiv+hf",
+     "up": 2,
+     "gh": "https://github.com/ahmedehabb/wsp-compiler",
+     "score": 1
+    },
+    {
+     "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
+     "url": "http://arxiv.org/abs/2612.47734v1",
+     "date": "2026-12-30",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 6
+    },
+    {
+     "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
+     "url": "http://arxiv.org/abs/2612.46551v1",
+     "date": "2026-12-29",
+     "src": "arxiv",
+     "up": null,
+     "gh": "",
+     "score": 5
+    }
+   ]
+  }
+ ],
+ "hot": [
+  {
+   "title": "YiMu: Direct Your Avatar in Real Time with Versatile Control",
+   "url": "http://arxiv.org/abs/2612.45409v1",
+   "date": "2026-12-28",
+   "up": 112,
+   "gh": "https://github.com/YiMu-VidGen/YiMu",
+   "fams": [
+    "Serving",
+    "压缩"
+   ]
+  },
+  {
+   "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+   "url": "http://arxiv.org/abs/2612.44721v4",
+   "date": "2026-12-28",
+   "up": 83,
+   "gh": "https://github.com/inclusionAI/LLaDA3.0-Live",
+   "fams": [
+    "Decode加速",
+    "MoE"
+   ]
+  },
+  {
+   "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+   "url": "https://huggingface.co/papers/2612.43893",
+   "date": "2026-12-28",
+   "up": 40,
+   "gh": "",
+   "fams": [
+    "MoE"
+   ]
+  },
+  {
+   "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+   "url": "https://huggingface.co/papers/2612.47616",
+   "date": "2026-12-29",
+   "up": 19,
+   "gh": "https://github.com/YinHan-Zhang/SketchIn-between",
+   "fams": [
+    "KV/Attention"
+   ]
+  },
+  {
+   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+   "url": "https://huggingface.co/papers/2612.37545",
+   "date": "2026-12-21",
+   "up": 17,
+   "gh": "https://github.com/Rhine-AI-Lab/basil",
+   "fams": [
+    "Decode加速",
+    "量化",
+    "Serving"
+   ]
+  },
+  {
+   "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+   "url": "https://huggingface.co/papers/2612.44332",
+   "date": "2026-12-27",
+   "up": 16,
+   "gh": "https://github.com/TinyTigerPan/C2A-Kernel-Bench",
+   "fams": [
+    "Kernel"
+   ]
+  },
+  {
+   "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+   "url": "https://huggingface.co/papers/2612.27098",
+   "date": "2026-12-20",
+   "up": 15,
+   "gh": "https://github.com/Skywalker-yqz/SkydiveDuo",
+   "fams": [
+    "MoE"
+   ]
+  },
+  {
+   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+   "url": "http://arxiv.org/abs/2612.45943v1",
+   "date": "2026-12-29",
+   "up": 13,
+   "gh": "https://github.com/KainingLiu/MemGist",
+   "fams": [
+    "KV/Attention"
+   ]
+  },
+  {
+   "title": "DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos",
+   "url": "https://huggingface.co/papers/2612.41409",
+   "date": "2026-12-23",
+   "up": 12,
+   "gh": "https://github.com/Mahfaerac/DaCapo",
+   "fams": [
+    "KV/Attention",
+    "Serving"
+   ]
+  },
+  {
+   "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+   "url": "https://huggingface.co/papers/2612.44397",
+   "date": "2026-12-27",
+   "up": 12,
+   "gh": "",
+   "fams": [
+    "MoE",
+    "压缩"
+   ]
+  }
+ ]
+}
