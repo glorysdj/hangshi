@@ -2,6 +2,11 @@
 // 数据同首页：web/data/radar.json（每周一由 Ice Bear 在仓库外生成提交，站内只消费不抓取）
 // schema 增量（相对首页 PR#19 版）：top[] 新增 abs（≤400 字符英文摘要节选）/ zh（中文译名）/ note（一行中文解读）；
 // hot[] 新增 zh/note。全部可缺 —— 无 zh 时英文标题当主标题，无 note/abs 不显对应块。
+// schema 增量（2027-01 双语补全版）：唯一条目新增 pid（首现 id）+ zh_abs（≤120 字中文摘要译文）；
+// 跨族重复条目缩为占位 {pid,title,src,date,dup_of}，dup_of="<族名>#<该族 top 内 0-based 序号>"。
+// 占位条目渲染成浅色一行索引（↳ 与 <族名> 第 N 条重复 · <中文标题>），锚链接跳首次出现条目
+// （唯一条目 id="pid-<pid>"，N 显示为 1-based）；唯一条目摘要块先中文译文 zh_abs 再英文原文。
+// pid/zh_abs/dup_of 全部可缺：老数据（无 pid/zh_abs、无占位）页面照常工作，解析失败只降级不报错。
 // 加载照 radar.js/hot.js：fetch no-store + try/catch；404/坏 → 页头提示，导航/搜索/正文整块隐藏。
 // 搜索：实时按 title/zh/note/abs 大小写不敏感过滤全部条目，显示命中数，清空恢复，无结果空态。
 // 全站规矩：无「更新」按钮，更新时间随数据刷新。
@@ -42,7 +47,13 @@
       +(Number.isFinite(up)&&up>0?' · <span class="rd-up">▲'+up+'</span>':'')
       +(t.gh?' · <a class="rd-code" href="'+esc(t.gh)+'" target="_blank" rel="noopener" title="代码仓库">[code]</a>':'')
       +'</div>'; };
-  const absH=t=>t.abs?'<details class="rdabs"><summary>原文摘要节选</summary><p>'+esc(t.abs)+'</p></details>':'';
+  // 摘要块：有 zh_abs 先中文译文（标题「摘要」），英文原文跟下小字；只有 abs 走老样式「原文摘要节选」
+  const absH=t=>{ const zh=String(t.zh_abs||'').trim(), en=String(t.abs||'').trim();
+    if(!zh&&!en) return '';
+    return '<details class="rdabs"><summary>'+(zh?'摘要':'原文摘要节选')+'</summary>'
+      +(zh?'<p class="rd-abszh">'+esc(zh)+'</p>':'')
+      +(en?'<p class="rd-absen">'+esc(en)+'</p>':'')
+      +'</details>'; };
   // 搜索匹配源：title/zh/note/abs 合并小写（数据可信度低的内容一律 esc，data-q 属性也 esc）
   const qAttr=t=>esc([t.title,t.zh,t.note,t.abs].filter(Boolean).join(' ').toLowerCase());
   // ---- 热榜区块：hot[] 按数组序渲染（生成端已按 ▲ 排好）；空 → 整块隐藏 ----
@@ -62,6 +73,21 @@
         +'</div>').join('')+'</div>';
     body.appendChild(sec);
   }
+  // ---- 跨族重复占位行：dup_of="<族名>#<0-based 序号>" 解析回首现条目 → 锚链接跳它；解析失败仍显浅色一行（无链接）----
+  const famByName=Object.create(null);
+  R.families.forEach(f=>{ if(f&&f.name&&!(f.name in famByName)) famByName[f.name]=f; });
+  const dupRowH=t=>{
+    const s=String(t.dup_of), h=s.lastIndexOf('#');
+    const fam=h>0?s.slice(0,h):s, n=h>0?parseInt(s.slice(h+1),10):NaN;
+    const tgt=Number.isFinite(n)&&famByName[fam]&&Array.isArray(famByName[fam].top)?famByName[fam].top[n]:null;
+    const anchor=tgt&&tgt.pid?'pid-'+tgt.pid:'';      // 锚点只认首现条目自己挂的 id，拼不出就不链接
+    const zh=(tgt&&tgt.zh)||'';
+    const lab='↳ 与 '+fam+' 第 '+(Number.isFinite(n)?n+1:'?')+' 条重复'+(zh?' · '+zh:(t.title?' · '+t.title:''));
+    const q=esc([t.title,zh].filter(Boolean).join(' ').toLowerCase());  // 占位行按 title（+首现中文标题）参与搜索
+    return '<div class="rditem rd-dup" data-q="'+q+'">'
+      +(anchor?'<a href="#'+esc(anchor)+'" title="跳到首次上榜条目">'+esc(lab)+'</a>':esc(lab))
+      +'</div>';
+  };
   // ---- 八技术族区块：族名 + 本周篇数 + 环比箭头（照首页：仅 delta 存在且 ≠0 才显）+ Top ≤10 ----
   R.families.forEach((f,fi)=>{
     if(!f||!f.name) return;
@@ -75,13 +101,15 @@
     if(!top.length){
       inner+='<p class="rd-empty-in">本周无上榜条目</p>';
     }else{
-      inner+='<div class="rdlist">'+top.map(t=>
-        '<div class="rditem" data-q="'+qAttr(t)+'">'
-        +'<div class="rdmain">'
-        +(t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.zh||t.title)+'</a>':esc(t.zh||t.title))+'</div>'
-        +(t.zh?'<div class="rden">'+esc(t.title)+'</div>':'')
-        +noteH(t)+metaH(t)+absH(t)
-        +'</div>').join('')+'</div>';
+      inner+='<div class="rdlist">'+top.map(t=>{
+        if(t.dup_of) return dupRowH(t);   // 占位条目：一行索引，不渲染 note/abs
+        return '<div class="rditem"'+(t.pid?' id="pid-'+esc(t.pid)+'"':'')+' data-q="'+qAttr(t)+'">'
+          +'<div class="rdmain">'
+          +(t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.zh||t.title)+'</a>':esc(t.zh||t.title))+'</div>'
+          +(t.zh?'<div class="rden">'+esc(t.title)+'</div>':'')
+          +noteH(t)+metaH(t)+absH(t)
+          +'</div>';
+      }).join('')+'</div>';
     }
     sec.innerHTML=inner;
     body.appendChild(sec);
