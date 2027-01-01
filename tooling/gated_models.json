@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "note": "HF gated/法办仓清单：resolve 401/403/451 拿不到 config.json 的仓登记于此。update_configs.py 按 (category,key) 或 repo 匹配直接跳过不再抓；tech_watch.py 按 (category,path) 目录匹配跳过，不算 unparseable。登记格式：repo=org/name，category=分类目录名，key=manifest key，path=manifest path，reason=结论依据，date=登记日。2027-01-01 雷达① 数据修复后建立；当时 22 个坏 config 全部经镜像抓到有效 JSON（含 Cohere gated 经 ModelScope 兜底），故清单为空。",
+ "repos": []
+}
