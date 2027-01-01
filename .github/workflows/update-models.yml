@@ -5,15 +5,17 @@ name: update-models
 # reported in the run summary for human review.
 on:
   schedule:
-    # 每日（周一~周六）03:30 UTC（北京 ~11:30）：全链、增量口径 —— org-watch 入库 +
+    # 每日（周一~周六）18:30 UTC（北京 ~02:30）：全链、增量口径 —— org-watch 入库 +
     # gallery/configs/dates/stats/webdata/perf + frames/agents 星史（增量只补尾点、
     # trend 只拉新日、并发 6）+ Trending 未入库候选 + analysis + home 收尾 + 汇报。
     # gen_frames/gen_agent 增量+并行后（原 77 分钟 → 分钟级），全链日跑成本 ≤15 分钟。
-    - cron: '30 3 * * 1-6'
-    # 周日 03:30 UTC（北京周日 ~11:30）：同一条全链，但 gen_frames/gen_agent 带
+    # （2027-01-01 换时段：03:30 UTC 档 GitHub 调度拥塞，近期天天晚 7-8h 投递且排队被
+    # cancel、元旦直接丢事件；换 UTC 晚间低峰档，另有 Orca 每日 23:30 UTC 兜底补跑。）
+    - cron: '30 18 * * 1-6'
+    # 周日 20:30 UTC（北京周一 ~04:30）：同一条全链，但 gen_frames/gen_agent 带
     # FULL=1 全量重建兜底 —— 重拉 star-history/Wayback 重画全史、trend 全窗回填、
     # 补新增仓近窗 trend。日常绝不降级成 home-only；兜底轮慢（~70 分钟）只发生在周日。
-    - cron: '30 3 * * 0'
+    - cron: '30 20 * * 0'
   workflow_dispatch:
     inputs:
       mode:

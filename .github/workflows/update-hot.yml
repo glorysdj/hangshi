@@ -5,7 +5,7 @@ name: update-hot
 # failures degrade to status=blocked notes instead of failing the run.
 on:
   schedule:
-    - cron: '0 0 * * 0'   # Sunday 00:00 UTC (Beijing ~08:00)
+    - cron: '0 17 * * 0'   # Sunday 17:00 UTC (Beijing ~Mon 01:00)；2027-01-01 从 00:00 挪开 UTC 零点多任务拥塞档，且早于周日 20:30 全链
   workflow_dispatch:
 
 jobs:
