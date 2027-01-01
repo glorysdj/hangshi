@@ -7,10 +7,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-3-flash.webp",
     "config": "https://huggingface.co/inclusionAI/Ling-3.3-flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 7607,
-      "likes": 669,
+      "downloads30d": 8451,
+      "likes": 705,
       "src": "hf",
-      "trendScore": 454
+      "trendScore": 293
     },
     "date": "2026-12-25",
     "dateSource": "gallery"
@@ -23,8 +23,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-1-flash-220b-a12b.webp",
     "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash/resolve/master/config.json",
     "stats": {
-      "downloadsTotal": 2106,
-      "stars": 383,
+      "downloadsTotal": 2148,
+      "stars": 396,
       "src": "modelscope"
     },
     "date": "2026-12-22",
@@ -38,10 +38,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-4.webp",
     "config": "https://huggingface.co/zai-org/GLM-5.4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 26325,
-      "likes": 1454,
+      "downloads30d": 28564,
+      "likes": 1490,
       "src": "hf",
-      "trendScore": 392
+      "trendScore": 357
     },
     "date": "2026-12-23",
     "dateSource": "gallery"
@@ -54,10 +54,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-glimmer-1-5-30b.webp",
     "config": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 115570,
-      "likes": 2611,
+      "downloads30d": 120281,
+      "likes": 2673,
       "src": "hf",
-      "trendScore": 495
+      "trendScore": 439
     },
     "date": "2026-12-18",
     "dateSource": "gallery"
@@ -70,10 +70,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-cascade-3-30b-a3b.webp",
     "config": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 29808,
-      "likes": 1467,
+      "downloads30d": 32667,
+      "likes": 1488,
       "src": "hf",
-      "trendScore": 226
+      "trendScore": 192
     },
     "date": "2026-12-18",
     "dateSource": "gallery"
@@ -86,10 +86,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-flash-preview-422b-a24b.webp",
     "config": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/params.json",
     "stats": {
-      "downloads30d": 15021,
-      "likes": 1208,
+      "downloads30d": 15606,
+      "likes": 1228,
       "src": "hf",
-      "trendScore": 63
+      "trendScore": 57
     },
     "date": "2026-12-17",
     "dateSource": "gallery"
@@ -102,10 +102,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-5-nano-preview-95b-a7b.webp",
     "config": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/params.json",
     "stats": {
-      "downloads30d": 63506,
-      "likes": 3312,
+      "downloads30d": 66182,
+      "likes": 3366,
       "src": "hf",
-      "trendScore": 393
+      "trendScore": 364
     },
     "date": "2026-12-17",
     "dateSource": "gallery"
@@ -118,10 +118,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash-1214.webp",
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/main/config.json",
     "stats": {
-      "downloads30d": 279586,
-      "likes": 5740,
+      "downloads30d": 289252,
+      "likes": 5802,
       "src": "hf",
-      "trendScore": 369
+      "trendScore": 364
     },
     "date": "2026-12-14",
     "dateSource": "gallery"
@@ -144,10 +144,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen4-35b-a3b.webp",
     "config": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 639930,
-      "likes": 12690,
+      "downloads30d": 657885,
+      "likes": 12839,
       "src": "hf",
-      "trendScore": 592
+      "trendScore": 622
     },
     "date": "2026-12-03",
     "dateSource": "gallery"
@@ -160,7 +160,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/openeurollm-prelude-9b.webp",
     "config": "https://huggingface.co/openeurollm/prelude-base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 9299,
+      "downloads30d": 9247,
       "likes": 278,
       "src": "hf",
       "trendScore": 4
@@ -176,10 +176,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/amazon-ergo-1-1t-a55b.webp",
     "config": "https://huggingface.co/Amazon-FMR/Ergo/resolve/main/config.json",
     "stats": {
-      "downloads30d": 98520,
-      "likes": 3475,
+      "downloads30d": 92672,
+      "likes": 3483,
       "src": "hf",
-      "trendScore": 29
+      "trendScore": 28
     },
     "date": "2026-12-01",
     "dateSource": "gallery"
@@ -192,7 +192,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/infix-v1.webp",
     "config": "https://huggingface.co/InfiX-ai/InfiX-V1-base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 4543,
+      "downloads30d": 3659,
       "likes": 1080,
       "src": "hf"
     },
@@ -207,7 +207,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olmicro-2-7b.webp",
     "config": "https://huggingface.co/allenai/olmicro-2.7b-base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 50778,
+      "downloads30d": 43548,
       "likes": 97,
       "src": "hf",
       "trendScore": 3
@@ -223,7 +223,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gigachat-4-708b-a41b.webp",
     "config": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 3512,
+      "downloads30d": 3231,
       "likes": 212,
       "src": "hf",
       "trendScore": 2
@@ -239,8 +239,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-mini.webp",
     "config": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/main/config.json",
     "stats": {
-      "downloads30d": 444071,
-      "likes": 5117,
+      "downloads30d": 440362,
+      "likes": 5140,
       "src": "hf",
       "trendScore": 70
     },
@@ -255,10 +255,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-770b-a49b.webp",
     "config": "https://huggingface.co/tencent/Hy4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 15813,
+      "downloads30d": 15727,
       "likes": 211,
       "src": "hf",
-      "trendScore": 7
+      "trendScore": 6
     },
     "date": "2026-11-20",
     "dateSource": "gallery"
@@ -271,10 +271,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/olala-v1-0-mini-7a1b.webp",
     "config": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 4883,
-      "likes": 173,
+      "downloads30d": 4617,
+      "likes": 175,
       "src": "hf",
-      "trendScore": 4
+      "trendScore": 6
     },
     "date": "2026-11-19",
     "dateSource": "gallery"
@@ -287,7 +287,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/marin-mochi-535b-a23b.webp",
     "config": "https://huggingface.co/open-athena/Marin-Mochi-535B-A23B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1807,
+      "downloads30d": 1707,
       "likes": 53,
       "src": "hf",
       "trendScore": 4
@@ -313,10 +313,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-flash-220b-a12b.webp",
     "config": "https://huggingface.co/tencent/Hy4-flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 28327,
+      "downloads30d": 27755,
       "likes": 630,
       "src": "hf",
-      "trendScore": 5
+      "trendScore": 4
     },
     "date": "2026-11-16",
     "dateSource": "gallery"
@@ -329,10 +329,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling-2-small.webp",
     "config": "https://huggingface.co/thinkingmachines/Inkling-2-Small/resolve/main/config.json",
     "stats": {
-      "downloads30d": 171746,
-      "likes": 778,
+      "downloads30d": 168085,
+      "likes": 779,
       "src": "hf",
-      "trendScore": 15
+      "trendScore": 16
     },
     "date": "2026-11-12",
     "dateSource": "gallery"
@@ -345,10 +345,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nous-research-arete-27b.webp",
     "config": "https://huggingface.co/NousResearch/Arete-27B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 5035,
-      "likes": 646,
+      "downloads30d": 4685,
+      "likes": 648,
       "src": "hf",
-      "trendScore": 5
+      "trendScore": 6
     },
     "date": "2026-11-06",
     "dateSource": "gallery"
@@ -361,7 +361,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ernie-5-5-flash-base.webp",
     "config": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 5119,
+      "downloads30d": 4873,
       "likes": 305,
       "src": "hf",
       "trendScore": 3
@@ -377,8 +377,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3-1-pro.webp",
     "config": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/main/config.json",
     "stats": {
-      "downloads30d": 186210,
-      "likes": 2884,
+      "downloads30d": 186286,
+      "likes": 2911,
       "src": "hf",
       "trendScore": 84
     },
@@ -393,8 +393,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-2-5-1-6t-a48b.webp",
     "config": "https://huggingface.co/meituan-longcat/LongCat-2.5/resolve/main/config.json",
     "stats": {
-      "downloads30d": 4036,
-      "likes": 144,
+      "downloads30d": 3923,
+      "likes": 145,
       "src": "hf"
     },
     "date": "2026-11-02",
@@ -408,10 +408,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-large-4.webp",
     "config": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 814662,
-      "likes": 1700,
+      "downloads30d": 826955,
+      "likes": 1702,
       "src": "hf",
-      "trendScore": 3
+      "trendScore": 4
     },
     "date": "2026-10-29",
     "dateSource": "gallery"
@@ -424,10 +424,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm3-1-7b.webp",
     "config": "https://huggingface.co/LiquidAI/LFM3-1.7B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 218220,
-      "likes": 1586,
+      "downloads30d": 214231,
+      "likes": 1593,
       "src": "hf",
-      "trendScore": 32
+      "trendScore": 37
     },
     "date": "2026-10-27",
     "dateSource": "gallery"
@@ -440,7 +440,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-3-33b.webp",
     "config": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 9934,
+      "downloads30d": 9677,
       "likes": 1036,
       "src": "hf",
       "trendScore": 2
@@ -456,7 +456,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/domyn-edge-3-93b.webp",
     "config": "https://huggingface.co/domyn/Domyn-Edge-Base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2140,
+      "downloads30d": 2035,
       "likes": 10,
       "src": "hf"
     },
@@ -471,10 +471,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.1-flash.webp",
     "config": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 65902,
+      "downloads30d": 66282,
       "likes": 606,
       "src": "hf",
-      "trendScore": 8
+      "trendScore": 6
     },
     "date": "2026-10-19",
     "dateSource": "gallery"
@@ -487,7 +487,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/recursive-flint.webp",
     "config": "https://huggingface.co/RecursiveSI/flint/resolve/main/config.json",
     "stats": {
-      "downloads30d": 12096,
+      "downloads30d": 11775,
       "likes": 1262,
       "src": "hf",
       "trendScore": 4
@@ -503,10 +503,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-1-flash-1017.webp",
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/main/config.json",
     "stats": {
-      "downloads30d": 369481,
-      "likes": 6125,
+      "downloads30d": 357827,
+      "likes": 6123,
       "src": "hf",
-      "trendScore": 27
+      "trendScore": 26
     },
     "date": "2026-10-17",
     "dateSource": "gallery"
@@ -519,7 +519,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/reflection-beam.webp",
     "config": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 14287,
+      "downloads30d": 14112,
       "likes": 360,
       "src": "hf",
       "trendScore": 5
@@ -535,8 +535,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-spark-open.webp",
     "config": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 8797,
-      "likes": 791,
+      "downloads30d": 8320,
+      "likes": 794,
       "src": "hf",
       "trendScore": 5
     },
@@ -551,10 +551,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-super-vl-120b-a12b.webp",
     "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 66410,
+      "downloads30d": 62774,
       "likes": 358,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 5
     },
     "date": "2026-10-15",
     "dateSource": "gallery"
@@ -567,8 +567,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-1-flash.webp",
     "config": "https://huggingface.co/inclusionAI/Ling-3.1-flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 5215,
-      "likes": 197,
+      "downloads30d": 5113,
+      "likes": 199,
       "src": "hf",
       "trendScore": 2
     },
@@ -583,7 +583,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kolibri-1.webp",
     "config": "https://huggingface.co/Aleph-Alpha/Kolibri-1/resolve/main/config.json",
     "stats": {
-      "downloads30d": 13357,
+      "downloads30d": 13333,
       "likes": 981,
       "src": "hf"
     },
@@ -598,7 +598,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/naive-n0-5-flash-309b.webp",
     "config": "https://huggingface.co/NaiveAI/Naive-N0.5-Flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1873,
+      "downloads30d": 1633,
       "likes": 212,
       "src": "hf"
     },
@@ -613,8 +613,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/aliceai-foundation-80b-a3b-base.webp",
     "config": "https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2061,
-      "likes": 412,
+      "downloads30d": 1993,
+      "likes": 413,
       "src": "hf"
     },
     "date": "2026-09-21",
@@ -628,10 +628,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-flash.webp",
     "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/resolve/main/config.json",
     "stats": {
-      "downloads30d": 40614,
-      "likes": 604,
+      "downloads30d": 39694,
+      "likes": 606,
       "src": "hf",
-      "trendScore": 3
+      "trendScore": 5
     },
     "date": "2026-09-21",
     "dateSource": "gallery"
@@ -644,10 +644,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mimo-2.6-pro.webp",
     "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/main/config.json",
     "stats": {
-      "downloads30d": 32882,
-      "likes": 829,
+      "downloads30d": 32569,
+      "likes": 830,
       "src": "hf",
-      "trendScore": 4
+      "trendScore": 5
     },
     "date": "2026-09-21",
     "dateSource": "gallery"
@@ -660,7 +660,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-5.webp",
     "config": "https://huggingface.co/SHSLab/Step-5-Preview-BF16/resolve/main/config.json",
     "stats": {
-      "downloads30d": 177,
+      "downloads30d": 175,
       "likes": 17,
       "src": "hf"
     },
@@ -675,7 +675,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4.webp",
     "config": "https://huggingface.co/tencent/Hy4-preview/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6654,
+      "downloads30d": 6481,
       "likes": 552,
       "src": "hf"
     },
@@ -690,10 +690,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.3-flash.webp",
     "config": "https://huggingface.co/zai-org/GLM-5.3-Flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1865819,
-      "likes": 3370,
+      "downloads30d": 1657916,
+      "likes": 3372,
       "src": "hf",
-      "trendScore": 25
+      "trendScore": 23
     },
     "date": "2026-08-26",
     "dateSource": "gallery"
@@ -706,10 +706,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-flash-next.webp",
     "config": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/resolve/main/config.json",
     "stats": {
-      "downloads30d": 133178,
-      "likes": 7600,
+      "downloads30d": 129810,
+      "likes": 7609,
       "src": "hf",
-      "trendScore": 35
+      "trendScore": 39
     },
     "date": "2026-08-26",
     "dateSource": "gallery"
@@ -722,7 +722,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ornith-1-5-35b-a3b.webp",
     "config": "https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 256619,
+      "downloads30d": 246634,
       "likes": 987,
       "src": "hf",
       "trendScore": 4
@@ -738,10 +738,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-8-27b.webp",
     "config": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 3020026,
-      "likes": 21736,
+      "downloads30d": 2970083,
+      "likes": 21759,
       "src": "hf",
-      "trendScore": 58
+      "trendScore": 57
     },
     "date": "2026-08-14",
     "dateSource": "gallery"
@@ -754,10 +754,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-5-lightning-30b-a3b.webp",
     "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 599875,
-      "likes": 494,
+      "downloads30d": 587154,
+      "likes": 495,
       "src": "hf",
-      "trendScore": 9
+      "trendScore": 10
     },
     "date": "2026-08-11",
     "dateSource": "gallery"
@@ -770,10 +770,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/muse-glimmer-30b.webp",
     "config": "https://huggingface.co/meta-models/Muse-Glimmer-30B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 136236,
-      "likes": 2237,
+      "downloads30d": 133042,
+      "likes": 2238,
       "src": "hf",
-      "trendScore": 21
+      "trendScore": 18
     },
     "date": "2026-08-10",
     "dateSource": "gallery"
@@ -786,7 +786,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-3-0-flash.webp",
     "config": "https://huggingface.co/inclusionAI/Ling-3.0-flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 7863,
+      "downloads30d": 7834,
       "likes": 403,
       "src": "hf"
     },
@@ -801,10 +801,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k3.webp",
     "config": "https://huggingface.co/moonshotai/Kimi-K3/resolve/main/config.json",
     "stats": {
-      "downloads30d": 295987,
-      "likes": 11922,
+      "downloads30d": 271787,
+      "likes": 11920,
       "src": "hf",
-      "trendScore": 17
+      "trendScore": 16
     },
     "date": "2026-07-27",
     "dateSource": "gallery"
@@ -817,7 +817,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/instella-moe-16b-a3b.webp",
     "config": "https://huggingface.co/amd/Instella-MoE-16B-A3B-Base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 438,
+      "downloads30d": 474,
       "likes": 7,
       "src": "hf"
     },
@@ -832,7 +832,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/solar-open-2.webp",
     "config": "https://huggingface.co/upstage/Solar-Open2-250B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 16353,
+      "downloads30d": 14830,
       "likes": 745,
       "src": "hf"
     },
@@ -847,7 +847,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/antares-1b.webp",
     "config": "https://huggingface.co/fdtn-ai/antares-1b/resolve/main/config.json",
     "stats": {
-      "downloads30d": 570,
+      "downloads30d": 558,
       "likes": 354,
       "src": "hf"
     },
@@ -862,7 +862,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-s-2-1.webp",
     "config": "https://huggingface.co/poolside/Laguna-S-2.1/resolve/main/config.json",
     "stats": {
-      "downloads30d": 18657,
+      "downloads30d": 18379,
       "likes": 1056,
       "src": "hf"
     },
@@ -877,7 +877,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/motif-3-beta.webp",
     "config": "https://huggingface.co/Motif-Technologies/Motif-3-Beta/resolve/main/config.json",
     "stats": {
-      "downloads30d": 425,
+      "downloads30d": 430,
       "likes": 215,
       "src": "hf"
     },
@@ -892,7 +892,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-2-3b.webp",
     "config": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6709,
+      "downloads30d": 6492,
       "likes": 857,
       "src": "hf",
       "trendScore": 2
@@ -908,10 +908,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/inkling.webp",
     "config": "https://huggingface.co/thinkingmachines/Inkling/resolve/main/config.json",
     "stats": {
-      "downloads30d": 48439,
-      "likes": 1909,
+      "downloads30d": 46069,
+      "likes": 1910,
       "src": "hf",
-      "trendScore": 9
+      "trendScore": 8
     },
     "date": "2026-07-15",
     "dateSource": "gallery"
@@ -939,7 +939,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs-2-1.webp",
     "config": "https://huggingface.co/poolside/Laguna-XS-2.1/resolve/main/config.json",
     "stats": {
-      "downloads30d": 9386,
+      "downloads30d": 9040,
       "likes": 278,
       "src": "hf"
     },
@@ -954,8 +954,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5.2.webp",
     "config": "https://huggingface.co/zai-org/GLM-5.2/resolve/main/config.json",
     "stats": {
-      "downloads30d": 880087,
-      "likes": 5107,
+      "downloads30d": 886048,
+      "likes": 5108,
       "src": "hf",
       "trendScore": 3
     },
@@ -970,8 +970,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m3.webp",
     "config": "https://huggingface.co/MiniMaxAI/MiniMax-M3/resolve/main/config.json",
     "stats": {
-      "downloads30d": 102802,
-      "likes": 1336,
+      "downloads30d": 95336,
+      "likes": 1337,
       "src": "hf",
       "trendScore": 4
     },
@@ -986,7 +986,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-7-code.webp",
     "config": "https://huggingface.co/moonshotai/Kimi-K2.7-Code/resolve/main/config.json",
     "stats": {
-      "downloads30d": 52392,
+      "downloads30d": 50527,
       "likes": 1419,
       "src": "hf",
       "trendScore": 3
@@ -1002,7 +1002,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/north-mini-code.webp",
     "config": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0/resolve/main/config.json",
     "stats": {
-      "downloads30d": 9565,
+      "downloads30d": 9403,
       "likes": 598,
       "src": "hf"
     },
@@ -1017,8 +1017,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-ultra-550b-a55b.webp",
     "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 28453,
-      "likes": 440,
+      "downloads30d": 28281,
+      "likes": 441,
       "src": "hf",
       "trendScore": 9
     },
@@ -1033,10 +1033,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-12b.webp",
     "config": "https://huggingface.co/google/gemma-4-12B-it/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1290855,
-      "likes": 1871,
+      "downloads30d": 1291034,
+      "likes": 1872,
       "src": "hf",
-      "trendScore": 24
+      "trendScore": 19
     },
     "date": "2026-06-03",
     "dateSource": "gallery"
@@ -1049,7 +1049,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mellum2.webp",
     "config": "https://huggingface.co/JetBrains/Mellum2-12B-A2.5B-Thinking/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2273,
+      "downloads30d": 2118,
       "likes": 336,
       "src": "hf"
     },
@@ -1064,7 +1064,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-1-2b.webp",
     "config": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Thinking/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6763,
+      "downloads30d": 6922,
       "likes": 409,
       "src": "hf"
     },
@@ -1079,7 +1079,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-350m.webp",
     "config": "https://huggingface.co/LiquidAI/LFM2.5-350M/resolve/main/config.json",
     "stats": {
-      "downloads30d": 38662,
+      "downloads30d": 36826,
       "likes": 456,
       "src": "hf",
       "trendScore": 4
@@ -1095,7 +1095,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/lfm2-5-8b-a1b.webp",
     "config": "https://huggingface.co/LiquidAI/LFM2.5-8B-A1B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 30766,
+      "downloads30d": 30292,
       "likes": 817,
       "src": "hf",
       "trendScore": 2
@@ -1111,7 +1111,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/command-a-plus.webp",
     "config": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-w4a4/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1570,
+      "downloads30d": 1531,
       "likes": 251,
       "src": "hf"
     },
@@ -1126,7 +1126,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/zaya1-8b.webp",
     "config": "https://huggingface.co/Zyphra/ZAYA1-8B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6144,
+      "downloads30d": 6146,
       "likes": 599,
       "src": "hf"
     },
@@ -1141,7 +1141,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/granite-4.1.webp",
     "config": "https://huggingface.co/ibm-granite/granite-4.1-30b/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6660,
+      "downloads30d": 6591,
       "likes": 149,
       "src": "hf"
     },
@@ -1156,7 +1156,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/laguna-xs2.webp",
     "config": "https://huggingface.co/poolside/Laguna-XS.2/resolve/main/config.json",
     "stats": {
-      "downloads30d": 13213,
+      "downloads30d": 12902,
       "likes": 321,
       "src": "hf"
     },
@@ -1171,8 +1171,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-flash.webp",
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 483764,
-      "likes": 2392,
+      "downloads30d": 466264,
+      "likes": 2394,
       "src": "hf",
       "trendScore": 12
     },
@@ -1187,10 +1187,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/deepseek-v4-pro.webp",
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/resolve/main/config.json",
     "stats": {
-      "downloads30d": 174713,
-      "likes": 5686,
+      "downloads30d": 176069,
+      "likes": 5689,
       "src": "hf",
-      "trendScore": 15
+      "trendScore": 17
     },
     "date": "2026-04-24",
     "dateSource": "gallery"
@@ -1203,7 +1203,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-6-1t.webp",
     "config": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2282,
+      "downloads30d": 2275,
       "likes": 220,
       "src": "hf"
     },
@@ -1218,7 +1218,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy3.webp",
     "config": "https://huggingface.co/tencent/Hy3-preview/resolve/main/config.json",
     "stats": {
-      "downloads30d": 140771,
+      "downloads30d": 137767,
       "likes": 315,
       "src": "hf",
       "trendScore": 2
@@ -1234,10 +1234,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-27b.webp",
     "config": "https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 835922,
+      "downloads30d": 799343,
       "likes": 2349,
       "src": "hf",
-      "trendScore": 9
+      "trendScore": 8
     },
     "date": "2026-04-22",
     "dateSource": "gallery"
@@ -1250,7 +1250,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo-v2-5-310b.webp",
     "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/resolve/main/config.json",
     "stats": {
-      "downloads30d": 10365,
+      "downloads30d": 10196,
       "likes": 434,
       "src": "hf"
     },
@@ -1265,7 +1265,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/xiaomi-mimo25-pro.webp",
     "config": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/resolve/main/config.json",
     "stats": {
-      "downloads30d": 13886,
+      "downloads30d": 13721,
       "likes": 773,
       "src": "hf",
       "trendScore": 2
@@ -1281,7 +1281,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-6.webp",
     "config": "https://huggingface.co/moonshotai/Kimi-K2.6/resolve/main/config.json",
     "stats": {
-      "downloads30d": 107520,
+      "downloads30d": 104426,
       "likes": 1633,
       "src": "hf",
       "trendScore": 3
@@ -1297,10 +1297,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-6-35b-a3b.webp",
     "config": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2774812,
-      "likes": 3289,
+      "downloads30d": 2685928,
+      "likes": 3292,
       "src": "hf",
-      "trendScore": 12
+      "trendScore": 13
     },
     "date": "2026-04-15",
     "dateSource": "gallery"
@@ -1313,10 +1313,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-1.webp",
     "config": "https://huggingface.co/zai-org/GLM-5.1/resolve/main/config.json",
     "stats": {
-      "downloads30d": 76470,
+      "downloads30d": 74700,
       "likes": 1855,
       "src": "hf",
-      "trendScore": 7
+      "trendScore": 6
     },
     "date": "2026-04-07",
     "dateSource": "gallery"
@@ -1329,10 +1329,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-26b-a4b.webp",
     "config": "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2553060,
-      "likes": 1986,
+      "downloads30d": 2500486,
+      "likes": 1990,
       "src": "hf",
-      "trendScore": 20
+      "trendScore": 22
     },
     "date": "2026-04-02",
     "dateSource": "gallery"
@@ -1345,10 +1345,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-31b.webp",
     "config": "https://huggingface.co/google/gemma-4-31B-it/resolve/main/config.json",
     "stats": {
-      "downloads30d": 3851347,
-      "likes": 4565,
+      "downloads30d": 3720598,
+      "likes": 4566,
       "src": "hf",
-      "trendScore": 22
+      "trendScore": 19
     },
     "date": "2026-04-02",
     "dateSource": "gallery"
@@ -1361,10 +1361,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e2b.webp",
     "config": "https://huggingface.co/google/gemma-4-E2B-it/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2045879,
-      "likes": 1255,
+      "downloads30d": 1980298,
+      "likes": 1257,
       "src": "hf",
-      "trendScore": 15
+      "trendScore": 13
     },
     "date": "2026-04-02",
     "dateSource": "gallery"
@@ -1377,10 +1377,10 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/gemma-4-e4b.webp",
     "config": "https://huggingface.co/google/gemma-4-E4B-it/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2874552,
-      "likes": 2220,
+      "downloads30d": 2823460,
+      "likes": 2224,
       "src": "hf",
-      "trendScore": 34
+      "trendScore": 35
     },
     "date": "2026-04-02",
     "dateSource": "gallery"
@@ -1393,7 +1393,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-7-230b.webp",
     "config": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/resolve/main/config.json",
     "stats": {
-      "downloads30d": 59027,
+      "downloads30d": 54846,
       "likes": 1250,
       "src": "hf"
     },
@@ -1408,7 +1408,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/mistral-small-4.webp",
     "config": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/resolve/main/config.json",
     "stats": {
-      "downloads30d": 45699,
+      "downloads30d": 44584,
       "likes": 501,
       "src": "hf",
       "trendScore": 2
@@ -1424,7 +1424,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-nano-4b.webp",
     "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/resolve/main/config.json",
     "stats": {
-      "downloads30d": 57014,
+      "downloads30d": 55634,
       "likes": 144,
       "src": "hf",
       "trendScore": 2
@@ -1440,7 +1440,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nemotron-3-super-120b-a12b.webp",
     "config": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/main/config.json",
     "stats": {
-      "downloads30d": 628784,
+      "downloads30d": 622808,
       "likes": 434,
       "src": "hf"
     },
@@ -1455,10 +1455,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-105b.webp",
     "config": "https://huggingface.co/sarvamai/sarvam-105b/resolve/main/config.json",
     "stats": {
-      "downloads30d": 3956,
+      "downloads30d": 3926,
       "likes": 336,
-      "src": "hf",
-      "trendScore": 2
+      "src": "hf"
     },
     "date": "2026-03-03",
     "dateSource": "gallery"
@@ -1471,8 +1470,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/sarvam-30b.webp",
     "config": "https://huggingface.co/sarvamai/sarvam-30b/resolve/main/config.json",
     "stats": {
-      "downloads30d": 4883,
-      "likes": 245,
+      "downloads30d": 4844,
+      "likes": 246,
       "src": "hf"
     },
     "date": "2026-03-03",
@@ -1486,7 +1485,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/qwen3-5-397b.webp",
     "config": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 107562,
+      "downloads30d": 102872,
       "likes": 1585,
       "src": "hf",
       "trendScore": 4
@@ -1502,7 +1501,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/ling-2-5-1t.webp",
     "config": "https://huggingface.co/inclusionAI/Ling-2.5-1T/resolve/main/config.json",
     "stats": {
-      "downloads30d": 700,
+      "downloads30d": 705,
       "likes": 113,
       "src": "hf"
     },
@@ -1517,8 +1516,8 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tiny-aya-3-35b.webp",
     "config": "https://huggingface.co/CohereLabs/tiny-aya-base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 6414,
-      "likes": 73,
+      "downloads30d": 5751,
+      "likes": 74,
       "src": "hf"
     },
     "date": "2026-02-13",
@@ -1532,7 +1531,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/minimax-m2-5-230b.webp",
     "config": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/resolve/main/config.json",
     "stats": {
-      "downloads30d": 113737,
+      "downloads30d": 111267,
       "likes": 1393,
       "src": "hf"
     },
@@ -1547,7 +1546,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/glm-5-744b.webp",
     "config": "https://huggingface.co/zai-org/GLM-5/resolve/main/config.json",
     "stats": {
-      "downloads30d": 96296,
+      "downloads30d": 94685,
       "likes": 2025,
       "src": "hf",
       "trendScore": 8
@@ -1563,10 +1562,9 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/nanbeige-4-1-3b.webp",
     "config": "https://huggingface.co/Nanbeige/Nanbeige4.1-3B/resolve/main/config.json",
     "stats": {
-      "downloads30d": 7224,
+      "downloads30d": 7037,
       "likes": 1063,
-      "src": "hf",
-      "trendScore": 2
+      "src": "hf"
     },
     "date": "2026-02-10",
     "dateSource": "gallery"
@@ -1579,7 +1577,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/step-3-5-flash-196b.webp",
     "config": "https://huggingface.co/stepfun-ai/Step-3.5-Flash/resolve/main/config.json",
     "stats": {
-      "downloads30d": 157233,
+      "downloads30d": 154034,
       "likes": 827,
       "src": "hf"
     },
@@ -1594,7 +1592,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/longcat-flash-lite-68-5b-a3b.webp",
     "config": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite/resolve/main/config.json",
     "stats": {
-      "downloads30d": 2237,
+      "downloads30d": 2244,
       "likes": 212,
       "src": "hf"
     },
@@ -1609,7 +1607,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/arcee-ai-trinity-large-400b.webp",
     "config": "https://huggingface.co/arcee-ai/Trinity-Large-Base/resolve/main/config.json",
     "stats": {
-      "downloads30d": 1663,
+      "downloads30d": 1581,
       "likes": 57,
       "src": "hf"
     },
@@ -1624,7 +1622,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/kimi-k2-5.webp",
     "config": "https://huggingface.co/moonshotai/Kimi-K2.5/resolve/main/config.json",
     "stats": {
-      "downloads30d": 195286,
+      "downloads30d": 189800,
       "likes": 2579,
       "src": "hf",
       "trendScore": 6
@@ -1642,10 +1640,10 @@
     "date": "2026-09-10",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 803606,
-      "likes": 5302,
+      "downloads30d": 789706,
+      "likes": 5310,
       "src": "hf",
-      "trendScore": 38
+      "trendScore": 41
     }
   },
   {
@@ -1658,7 +1656,7 @@
     "date": "2026-11-23",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 25708,
+      "downloads30d": 24460,
       "likes": 413,
       "src": "hf",
       "trendScore": 4
@@ -1674,10 +1672,10 @@
     "date": "2026-12-07",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 11300,
+      "downloads30d": 11481,
       "likes": 319,
       "src": "hf",
-      "trendScore": 4
+      "trendScore": 2
     }
   },
   {
@@ -1690,10 +1688,10 @@
     "date": "2026-11-23",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 8971,
-      "likes": 322,
+      "downloads30d": 8856,
+      "likes": 324,
       "src": "hf",
-      "trendScore": 7
+      "trendScore": 6
     }
   },
   {
@@ -1706,7 +1704,7 @@
     "date": "2025-03",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 2290,
+      "downloads30d": 2306,
       "likes": 62,
       "src": "hf"
     }
@@ -1721,7 +1719,7 @@
     "date": "2025-03",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 2594,
+      "downloads30d": 2525,
       "likes": 200,
       "src": "hf"
     }
@@ -1736,7 +1734,7 @@
     "date": "2025-03",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 912,
+      "downloads30d": 936,
       "likes": 30,
       "src": "hf"
     }
@@ -1751,7 +1749,7 @@
     "date": "2024-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 5414,
+      "downloads30d": 5323,
       "likes": 90,
       "src": "hf"
     }
@@ -1766,10 +1764,10 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 8809252,
-      "likes": 1926,
+      "downloads30d": 8525104,
+      "likes": 1931,
       "src": "hf",
-      "trendScore": 20
+      "trendScore": 23
     }
   },
   {
@@ -1782,10 +1780,10 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 2269728,
+      "downloads30d": 2454795,
       "likes": 656,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 4
     }
   },
   {
@@ -1798,10 +1796,10 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3024577,
+      "downloads30d": 3040727,
       "likes": 818,
       "src": "hf",
-      "trendScore": 8
+      "trendScore": 7
     }
   },
   {
@@ -1814,8 +1812,8 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 4313335,
-      "likes": 1619,
+      "downloads30d": 4189675,
+      "likes": 1622,
       "src": "hf",
       "trendScore": 18
     }
@@ -1830,10 +1828,10 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 10278096,
+      "downloads30d": 10136923,
       "likes": 614,
       "src": "hf",
-      "trendScore": 7
+      "trendScore": 6
     }
   },
   {
@@ -1846,10 +1844,10 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 3490337,
-      "likes": 792,
+      "downloads30d": 3395618,
+      "likes": 794,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 7
     }
   },
   {
@@ -1862,7 +1860,7 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 816548,
+      "downloads30d": 778911,
       "likes": 984,
       "src": "hf",
       "trendScore": 2
@@ -1878,7 +1876,7 @@
     "date": "2025-04-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 139553,
+      "downloads30d": 127599,
       "likes": 1120,
       "src": "hf"
     }
@@ -1893,7 +1891,7 @@
     "date": "2025-09-09",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 109695,
+      "downloads30d": 106569,
       "likes": 1022,
       "src": "hf"
     }
@@ -1908,8 +1906,8 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 97174,
-      "likes": 616,
+      "downloads30d": 96235,
+      "likes": 617,
       "src": "hf",
       "trendScore": 2
     }
@@ -1924,8 +1922,8 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 1594949,
-      "likes": 915,
+      "downloads30d": 1508333,
+      "likes": 918,
       "src": "hf",
       "trendScore": 9
     }
@@ -1940,10 +1938,10 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 2374631,
+      "downloads30d": 2326348,
       "likes": 561,
       "src": "hf",
-      "trendScore": 8
+      "trendScore": 7
     }
   },
   {
@@ -1956,10 +1954,10 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 3334899,
-      "likes": 1486,
+      "downloads30d": 3277180,
+      "likes": 1493,
       "src": "hf",
-      "trendScore": 38
+      "trendScore": 37
     }
   },
   {
@@ -1972,10 +1970,10 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 2801657,
-      "likes": 2650,
+      "downloads30d": 2740688,
+      "likes": 2660,
       "src": "hf",
-      "trendScore": 36
+      "trendScore": 38
     }
   },
   {
@@ -1988,10 +1986,10 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 1395960,
-      "likes": 1103,
+      "downloads30d": 1371145,
+      "likes": 1104,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 7
     }
   },
   {
@@ -2004,8 +2002,8 @@
     "date": "2026-02-16",
     "dateSource": "inherit:qwen3-5-397b",
     "stats": {
-      "downloads30d": 433914,
-      "likes": 1571,
+      "downloads30d": 423758,
+      "likes": 1572,
       "src": "hf",
       "trendScore": 4
     }
@@ -2020,7 +2018,7 @@
     "date": "2025-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 10000,
+      "downloads30d": 9634,
       "likes": 1231,
       "src": "hf"
     }
@@ -2035,10 +2033,9 @@
     "date": "2025-08",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 189970,
+      "downloads30d": 186277,
       "likes": 1407,
-      "src": "hf",
-      "trendScore": 2
+      "src": "hf"
     }
   },
   {
@@ -2051,7 +2048,7 @@
     "date": "2025-07-28",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 58145,
+      "downloads30d": 50411,
       "likes": 648,
       "src": "hf"
     }
@@ -2066,7 +2063,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 2729,
+      "downloads30d": 2509,
       "likes": 146,
       "src": "hf"
     }
@@ -2081,7 +2078,7 @@
     "date": "2025-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 140279,
+      "downloads30d": 137885,
       "likes": 2376,
       "src": "hf",
       "trendScore": 5
@@ -2097,7 +2094,7 @@
     "date": "2025-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 12215,
+      "downloads30d": 11916,
       "likes": 304,
       "src": "hf"
     }
@@ -2112,7 +2109,7 @@
     "date": "2025-11",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 29949,
+      "downloads30d": 28808,
       "likes": 1717,
       "src": "hf"
     }
@@ -2127,7 +2124,7 @@
     "date": "2025-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 10897,
+      "downloads30d": 10276,
       "likes": 776,
       "src": "hf"
     }
@@ -2142,7 +2139,7 @@
     "date": "2025-01",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 15946,
+      "downloads30d": 15313,
       "likes": 215,
       "src": "hf"
     }
@@ -2157,7 +2154,7 @@
     "date": "2025-01",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 4243,
+      "downloads30d": 4302,
       "likes": 653,
       "src": "hf"
     }
@@ -2172,7 +2169,7 @@
     "date": "2025-10",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 87851,
+      "downloads30d": 85804,
       "likes": 1502,
       "src": "hf"
     }
@@ -2187,7 +2184,7 @@
     "date": "2025-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 12757,
+      "downloads30d": 12751,
       "likes": 1260,
       "src": "hf"
     }
@@ -2202,7 +2199,7 @@
     "date": "2024-12-26",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1039508,
+      "downloads30d": 1019327,
       "likes": 4094,
       "src": "hf",
       "trendScore": 3
@@ -2218,10 +2215,10 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 3974,
-      "likes": 1709,
+      "downloads30d": 3966,
+      "likes": 1711,
       "src": "hf",
-      "trendScore": 2
+      "trendScore": 3
     }
   },
   {
@@ -2234,10 +2231,10 @@
     "date": "2025-01-20",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 2202088,
-      "likes": 13772,
+      "downloads30d": 1967314,
+      "likes": 13773,
       "src": "hf",
-      "trendScore": 16
+      "trendScore": 13
     }
   },
   {
@@ -2250,7 +2247,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 7247,
+      "downloads30d": 7246,
       "likes": 336,
       "src": "hf"
     }
@@ -2265,7 +2262,7 @@
     "date": "2025-08",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 425014,
+      "downloads30d": 418475,
       "likes": 837,
       "src": "hf"
     }
@@ -2280,7 +2277,7 @@
     "date": "2025-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 99111,
+      "downloads30d": 99023,
       "likes": 1003,
       "src": "hf"
     }
@@ -2295,7 +2292,7 @@
     "date": "2025-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 22913,
+      "downloads30d": 22455,
       "likes": 282,
       "src": "hf"
     }
@@ -2310,7 +2307,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 39084,
+      "downloadsTotal": 39310,
       "stars": 75,
       "src": "modelscope"
     }
@@ -2325,7 +2322,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 10327,
+      "downloadsTotal": 10334,
       "stars": 15,
       "src": "modelscope"
     }
@@ -2340,7 +2337,7 @@
     "date": "2023-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 2980,
+      "downloadsTotal": 2988,
       "stars": 13,
       "src": "modelscope"
     }
@@ -2355,7 +2352,7 @@
     "date": "2024-04-18",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 92261,
+      "downloadsTotal": 92286,
       "stars": 79,
       "src": "modelscope"
     }
@@ -2385,8 +2382,8 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 597400,
-      "stars": 177,
+      "downloadsTotal": 597707,
+      "stars": 178,
       "src": "modelscope"
     }
   },
@@ -2400,7 +2397,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 101633,
+      "downloadsTotal": 101635,
       "stars": 23,
       "src": "modelscope"
     }
@@ -2415,7 +2412,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 4523,
+      "downloadsTotal": 4528,
       "stars": 13,
       "src": "modelscope"
     }
@@ -2430,7 +2427,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 134036,
+      "downloadsTotal": 134063,
       "stars": 56,
       "src": "modelscope"
     }
@@ -2445,7 +2442,7 @@
     "date": "2024-09",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 75962,
+      "downloadsTotal": 76008,
       "stars": 56,
       "src": "modelscope"
     }
@@ -2460,7 +2457,7 @@
     "date": "2024-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 175300,
+      "downloadsTotal": 175303,
       "stars": 49,
       "src": "modelscope"
     }
@@ -2475,7 +2472,7 @@
     "date": "2025-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 54474,
+      "downloadsTotal": 54485,
       "stars": 14,
       "src": "modelscope"
     }
@@ -2490,7 +2487,7 @@
     "date": "2025-04-05",
     "dateSource": "gallery",
     "stats": {
-      "downloadsTotal": 17000,
+      "downloadsTotal": 17002,
       "stars": 8,
       "src": "modelscope"
     }
@@ -2505,10 +2502,10 @@
     "date": "2025-08-04",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 4460881,
-      "likes": 5409,
+      "downloads30d": 4295904,
+      "likes": 5412,
       "src": "hf",
-      "trendScore": 20
+      "trendScore": 18
     }
   },
   {
@@ -2521,10 +2518,10 @@
     "date": "2025-08-04",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 1228609,
-      "likes": 5562,
+      "downloads30d": 1193035,
+      "likes": 5563,
       "src": "hf",
-      "trendScore": 12
+      "trendScore": 13
     }
   },
   {
@@ -2537,7 +2534,7 @@
     "date": "2023-06",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 122052,
+      "downloads30d": 114425,
       "likes": 4160,
       "src": "hf",
       "trendScore": 7
@@ -2553,10 +2550,10 @@
     "date": "2023-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 793786,
-      "likes": 3216,
+      "downloads30d": 781845,
+      "likes": 3215,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 5
     }
   },
   {
@@ -2569,7 +2566,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 1347986,
+      "downloads30d": 1300420,
       "likes": 2901,
       "src": "hf",
       "trendScore": 4
@@ -2585,10 +2582,10 @@
     "date": "2023-12",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 22590,
-      "likes": 1851,
+      "downloads30d": 21903,
+      "likes": 1852,
       "src": "hf",
-      "trendScore": 8
+      "trendScore": 9
     }
   },
   {
@@ -2601,7 +2598,7 @@
     "date": "2024-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 260327,
+      "downloads30d": 255870,
       "likes": 4708,
       "src": "hf"
     }
@@ -2616,7 +2613,7 @@
     "date": "2024-04",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 4901,
+      "downloads30d": 4795,
       "likes": 240,
       "src": "hf"
     }
@@ -2631,7 +2628,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 13859,
+      "downloads30d": 13768,
       "likes": 356,
       "src": "hf"
     }
@@ -2646,7 +2643,7 @@
     "date": "2024-10",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 281038,
+      "downloads30d": 271517,
       "likes": 590,
       "src": "hf"
     }
@@ -2661,7 +2658,7 @@
     "date": "2025-05",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 3841,
+      "downloads30d": 3855,
       "likes": 869,
       "src": "hf"
     }
@@ -2676,7 +2673,7 @@
     "date": "2025-06",
     "dateSource": "manual-public",
     "stats": {
-      "downloads30d": 79321,
+      "downloads30d": 78012,
       "likes": 637,
       "src": "hf",
       "trendScore": 2
@@ -2692,7 +2689,7 @@
     "date": "2025-10-30",
     "dateSource": "gallery",
     "stats": {
-      "downloads30d": 7872,
+      "downloads30d": 7730,
       "likes": 89,
       "src": "hf"
     }
@@ -2707,7 +2704,7 @@
     "date": "2026-06",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 437314,
+      "downloads30d": 451218,
       "likes": 1366,
       "src": "hf",
       "trendScore": 3
@@ -2723,7 +2720,7 @@
     "date": "2024-04-09",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 1292,
+      "downloads30d": 1213,
       "likes": 48,
       "src": "hf"
     }
@@ -2738,7 +2735,7 @@
     "date": "2024-04-07",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 701,
+      "downloads30d": 696,
       "likes": 47,
       "src": "hf"
     }
@@ -2753,7 +2750,7 @@
     "date": "2024-06-03",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 743,
+      "downloads30d": 735,
       "likes": 11,
       "src": "hf"
     }
@@ -2768,7 +2765,7 @@
     "date": "2024-09-03",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 7338,
+      "downloads30d": 7192,
       "likes": 357,
       "src": "hf"
     }
@@ -2783,7 +2780,7 @@
     "date": "2025-06-05",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 25329,
+      "downloads30d": 25760,
       "likes": 79,
       "src": "hf"
     }
@@ -2798,7 +2795,7 @@
     "date": "2025-06-05",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 6493,
+      "downloads30d": 6312,
       "likes": 203,
       "src": "hf"
     }
@@ -2813,7 +2810,7 @@
     "date": "2025-09-02",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 7101,
+      "downloads30d": 7246,
       "likes": 226,
       "src": "hf"
     }
@@ -2828,7 +2825,7 @@
     "date": "2026-02-11",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 4263,
+      "downloads30d": 4225,
       "likes": 518,
       "src": "hf"
     }
@@ -2843,10 +2840,10 @@
     "date": "2026-05-21",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 262108,
+      "downloads30d": 260422,
       "likes": 983,
       "src": "hf",
-      "trendScore": 5
+      "trendScore": 4
     }
   },
   {
@@ -2859,10 +2856,10 @@
     "date": "2026-09-06",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 1403241,
-      "likes": 1393,
+      "downloads30d": 1397986,
+      "likes": 1391,
       "src": "hf",
-      "trendScore": 16
+      "trendScore": 15
     }
   },
   {
@@ -2875,10 +2872,10 @@
     "date": "2026-11-18",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 218511,
-      "likes": 1458,
+      "downloads30d": 230111,
+      "likes": 1463,
       "src": "hf",
-      "trendScore": 37
+      "trendScore": 38
     }
   },
   {
@@ -2891,7 +2888,7 @@
     "date": "2026-12-02",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 12919,
+      "downloads30d": 12621,
       "likes": 432,
       "src": "hf",
       "trendScore": 14
@@ -2907,7 +2904,7 @@
     "date": "2026-10-09",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 6679,
+      "downloads30d": 6636,
       "likes": 61,
       "src": "hf"
     }
@@ -2922,10 +2919,10 @@
     "date": "2026-12-02",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 17116,
+      "downloads30d": 17364,
       "likes": 230,
       "src": "hf",
-      "trendScore": 3
+      "trendScore": 2
     }
   },
   {
@@ -2938,10 +2935,10 @@
     "date": "2026-11-24",
     "dateSource": "hf-created",
     "stats": {
-      "downloads30d": 32387,
-      "likes": 119,
+      "downloads30d": 33012,
+      "likes": 120,
       "src": "hf",
-      "trendScore": 6
+      "trendScore": 7
     }
   },
   {
@@ -2969,8 +2966,8 @@
     "date": "2026-11-18",
     "dateSource": "modelscope",
     "stats": {
-      "downloadsTotal": 349,
-      "stars": 113,
+      "downloadsTotal": 350,
+      "stars": 114,
       "src": "modelscope"
     }
   },
@@ -2984,7 +2981,7 @@
     "date": "2026-10-29",
     "dateSource": "modelscope",
     "stats": {
-      "downloadsTotal": 600,
+      "downloadsTotal": 601,
       "stars": 175,
       "src": "modelscope"
     }
@@ -2999,8 +2996,8 @@
     "date": "2026-12-08",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 33982,
-      "likes": 1868,
+      "downloads30d": 34635,
+      "likes": 1869,
       "src": "hf"
     }
   },
@@ -3014,10 +3011,10 @@
     "date": "2026-12-30",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 214,
-      "likes": 43,
+      "downloads30d": 596,
+      "likes": 46,
       "src": "hf",
-      "trendScore": 41
+      "trendScore": 44
     }
   },
   {
@@ -3030,10 +3027,10 @@
     "date": "2026-12-28",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 1106,
-      "likes": 210,
+      "downloads30d": 1402,
+      "likes": 259,
       "src": "hf",
-      "trendScore": 138
+      "trendScore": 147
     }
   },
   {
@@ -3046,8 +3043,8 @@
     "date": "2026-12-17",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 51,
-      "likes": 21,
+      "downloads30d": 67,
+      "likes": 23,
       "src": "hf",
       "trendScore": 6
     }
@@ -3062,10 +3059,10 @@
     "date": "2026-12-17",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 23,
-      "likes": 91,
+      "downloads30d": 231,
+      "likes": 144,
       "src": "hf",
-      "trendScore": 89
+      "trendScore": 121
     }
   },
   {
@@ -3078,9 +3075,10 @@
     "date": "2026-11-15",
     "dateSource": "hf",
     "stats": {
-      "downloads30d": 26063,
-      "likes": 20,
-      "src": "hf"
+      "downloads30d": 22571,
+      "likes": 21,
+      "src": "hf",
+      "trendScore": 2
     }
   }
 ]

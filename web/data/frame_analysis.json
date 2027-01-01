@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T14:36:31+00:00",
+  "generated": "2027-01-01T23:35:44+00:00",
   "by": "GitHub Action",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
@@ -16,7 +16,7 @@
       "short": "vllm",
       "url": "https://github.com/vllm-project/vllm",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.36.0",
@@ -172,7 +172,7 @@
         "cadence": "~biweekly（约每 2 周一版 minor，patch 见缝插针；近 30 版间隔中位数 11 天）"
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#72871",
@@ -257,7 +257,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -835,8 +835,13 @@
       "short": "intel-arc-inference-server",
       "url": "https://github.com/urakozz/intel-arc-inference-server",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v2.2.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/urakozz/intel-arc-inference-server/releases/tag/v2.2.0"
+          },
           {
             "version": "v2.1.0",
             "date": "2026-12-31",
@@ -981,20 +986,15 @@
             "version": "v1.2.0",
             "date": "2026-11-27",
             "url": "https://github.com/urakozz/intel-arc-inference-server/releases/tag/v1.2.0"
-          },
-          {
-            "version": "v1.0.0",
-            "date": "2026-11-24",
-            "url": "https://github.com/urakozz/intel-arc-inference-server/releases/tag/v1.0.0"
           }
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -1100,7 +1100,7 @@
       "short": "arcint",
       "url": "https://github.com/marfrit/arcint",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v2.0.1",
@@ -1235,11 +1235,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1345,7 +1345,7 @@
       "short": "machx-inference-engine",
       "url": "https://github.com/Red-Weasel/machx-inference-engine",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.2.54",
@@ -1500,11 +1500,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1578,7 +1578,7 @@
       "short": "XeMaya",
       "url": "https://github.com/Jumbomuffin777/XeMaya",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "xemaya-0.4.0",
@@ -1613,11 +1613,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1676,6 +1676,14 @@
             "url": "https://github.com/Jumbomuffin777/XeMaya/pull/12"
           },
           {
+            "kind": "pr",
+            "title": "nemochonk: host-RAM multi-conversation prefix cache",
+            "date": "2026-12-26",
+            "heat": "0 👍 · 1 💬",
+            "topic": "?",
+            "url": "https://github.com/Jumbomuffin777/XeMaya/pull/9"
+          },
+          {
             "kind": "issue",
             "title": "nemochonk: alternating sessions thrash prefix cache to 0% reuse (single GPU KV slot)",
             "date": "2026-12-30",
@@ -1706,14 +1714,6 @@
             "heat": "0 👍 · 0 💬",
             "topic": "?",
             "url": "https://github.com/Jumbomuffin777/XeMaya/pull/6"
-          },
-          {
-            "kind": "pr",
-            "title": "nemochonk: host-RAM multi-conversation prefix cache",
-            "date": "2026-12-26",
-            "heat": "0 👍 · 0 💬",
-            "topic": "?",
-            "url": "https://github.com/Jumbomuffin777/XeMaya/pull/9"
           }
         ]
       }
@@ -1723,15 +1723,15 @@
       "short": "herbert-vk-q4",
       "url": "https://github.com/xigh/herbert-vk-q4",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": []
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1749,7 +1749,7 @@
       "short": "inferrax",
       "url": "https://github.com/erfanzar/inferrax",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.2.0",
@@ -1769,11 +1769,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1879,7 +1879,7 @@
       "short": "konyok",
       "url": "https://github.com/oy-ai/konyok",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.1.0",
@@ -1889,11 +1889,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1910,14 +1910,6 @@
             "heat": "0 👍 · 1 💬",
             "topic": "?",
             "url": "https://github.com/oy-ai/konyok/issues/2"
-          },
-          {
-            "kind": "issue",
-            "title": "Konyok x AI/ML API (optional cloud fallback / hybrid guide)",
-            "date": "2026-12-29",
-            "heat": "0 👍 · 1 💬",
-            "topic": "?",
-            "url": "https://github.com/oy-ai/konyok/issues/4"
           }
         ]
       }
@@ -1927,8 +1919,58 @@
       "short": "WenFeng",
       "url": "https://github.com/ZackO2o/WenFeng",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v1.30.2",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.30.2"
+          },
+          {
+            "version": "v1.30.1",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.30.1"
+          },
+          {
+            "version": "v1.30.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.30.0"
+          },
+          {
+            "version": "v1.29.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.29.0"
+          },
+          {
+            "version": "v1.28.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.28.0"
+          },
+          {
+            "version": "v1.27.1",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.27.1"
+          },
+          {
+            "version": "v1.27.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.27.0"
+          },
+          {
+            "version": "v1.26.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.26.0"
+          },
+          {
+            "version": "v1.25.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.25.0"
+          },
+          {
+            "version": "v1.24.2",
+            "date": "2026-12-31",
+            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.24.2"
+          },
           {
             "version": "v1.24.1",
             "date": "2026-12-31",
@@ -2028,74 +2070,16 @@
             "version": "v1.18.4",
             "date": "2026-12-27",
             "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.18.4"
-          },
-          {
-            "version": "v1.18.3",
-            "date": "2026-12-27",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.18.3"
-          },
-          {
-            "version": "v1.18.2",
-            "date": "2026-12-27",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.18.2"
-          },
-          {
-            "version": "v1.18.1",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.18.1"
-          },
-          {
-            "version": "v1.18.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.18.0"
-          },
-          {
-            "version": "v1.17.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.17.0"
-          },
-          {
-            "version": "v1.16.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.16.0"
-          },
-          {
-            "version": "v1.15.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.15.0"
-          },
-          {
-            "version": "v1.14.1",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.14.1"
-          },
-          {
-            "version": "v1.14.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.14.0"
-          },
-          {
-            "version": "v1.13.0",
-            "date": "2026-12-26",
-            "url": "https://github.com/ZackO2o/WenFeng/releases/tag/v1.13.0"
           }
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
-          {
-            "kind": "issue",
-            "title": "[Vision] Could four DGX Sparks share image encoding while keeping text decode responsive?",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 9 💬",
-            "topic": "?",
-            "url": "https://github.com/ZackO2o/WenFeng/issues/85"
-          },
           {
             "kind": "pr",
             "title": "fix(serve,cli): prevent stream/tool preemption & WebP/JPEG DoS, backfill KV-blocked requests, tighten DSML & zero-alloc decode",
@@ -2162,27 +2146,35 @@
           },
           {
             "kind": "issue",
-            "title": "[api] n>1, non-empty logit_bias and non-zero min_p are silently accepted but ignored",
-            "date": "2026-12-29",
+            "title": "[guard] e93f526 container vocab still misses singular/derived wrappers (queryParameter, formArgument, queryVariable, optionJson, bodyContent, queryValues, …) — 18 cases +1",
+            "date": "2027-01-01",
             "heat": "0 👍 · 1 💬",
             "topic": "?",
-            "url": "https://github.com/ZackO2o/WenFeng/issues/90"
+            "url": "https://github.com/ZackO2o/WenFeng/issues/256"
           },
           {
             "kind": "issue",
-            "title": "[serve] Malformed image content blocks are silently dropped (HTTP 200 text-only answer) in chat, Anthropic and Responses",
-            "date": "2026-12-29",
+            "title": "[guard] e93f526 qualified default-policy docs still misclassified as timeout events (default request timeout is 30s, default retry limit is 3, default 30s request timeout, …) — 15 cases +1",
+            "date": "2027-01-01",
             "heat": "0 👍 · 1 💬",
             "topic": "?",
-            "url": "https://github.com/ZackO2o/WenFeng/issues/88"
+            "url": "https://github.com/ZackO2o/WenFeng/issues/257"
           },
           {
             "kind": "issue",
-            "title": "[api] Remaining /v1 endpoints still return flat {\"error\":\"...\"} strings instead of the unified error envelope",
-            "date": "2026-12-29",
+            "title": "[guard] v1.24.1 paging value allowlist still misses input/variables/form/formData/request/queryParams containers",
+            "date": "2026-12-31",
             "heat": "0 👍 · 1 💬",
             "topic": "?",
-            "url": "https://github.com/ZackO2o/WenFeng/issues/91"
+            "url": "https://github.com/ZackO2o/WenFeng/issues/229"
+          },
+          {
+            "kind": "issue",
+            "title": "[guard] v1.24.0 is_gui_action_tool misses keyboard/navigation/browser-automation GUI tools (press_key, send_keys, browser_navigate, browser_scroll, fill, …); GUI page args still mask p2 loops",
+            "date": "2026-12-31",
+            "heat": "0 👍 · 1 💬",
+            "topic": "?",
+            "url": "https://github.com/ZackO2o/WenFeng/issues/226"
           }
         ]
       }
@@ -2192,7 +2184,7 @@
       "short": "NaiZi",
       "url": "https://github.com/ZackO2o/NaiZi",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v1.5.0",
@@ -2242,11 +2234,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -2272,8 +2264,18 @@
       "short": "extensa",
       "url": "https://github.com/dialectmaterial/extensa",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v1.2.0",
+            "date": "2027-01-01",
+            "url": "https://github.com/dialectmaterial/extensa/releases/tag/v1.2.0"
+          },
+          {
+            "version": "v1.1.0",
+            "date": "2026-12-31",
+            "url": "https://github.com/dialectmaterial/extensa/releases/tag/v1.1.0"
+          },
           {
             "version": "v1.0.0",
             "date": "2026-12-30",
@@ -2347,20 +2349,12 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
-          {
-            "kind": "issue",
-            "title": "[docs] Successful port to Windows-11 via MSYS/UCRT64 - RTX-4070 8GB VRAM",
-            "date": "2026-12-08",
-            "heat": "0 👍 · 14 💬",
-            "topic": "?",
-            "url": "https://github.com/dialectmaterial/extensa/issues/4"
-          },
           {
             "kind": "issue",
             "title": "Feedback from working deep with the codebase",
@@ -2370,12 +2364,12 @@
             "url": "https://github.com/dialectmaterial/extensa/issues/3"
           },
           {
-            "kind": "issue",
-            "title": "Windows 11 Vulkan: intermittent localhost resets on non-streaming chat completions despite finish=stop",
-            "date": "2026-12-29",
-            "heat": "0 👍 · 4 💬",
+            "kind": "pr",
+            "title": "fix(qwen4): cancel long prefills, preserve retry KV and isolate the NPU probe",
+            "date": "2026-12-23",
+            "heat": "0 👍 · 5 💬",
             "topic": "?",
-            "url": "https://github.com/dialectmaterial/extensa/issues/48"
+            "url": "https://github.com/dialectmaterial/extensa/pull/23"
           },
           {
             "kind": "pr",
@@ -2411,19 +2405,11 @@
           },
           {
             "kind": "issue",
-            "title": "EXTENSA_DENSE_BF16=1 causes CUDA illegal memory access",
+            "title": "Parallelism support",
             "date": "2026-12-23",
             "heat": "0 👍 · 2 💬",
             "topic": "?",
-            "url": "https://github.com/dialectmaterial/extensa/issues/22"
-          },
-          {
-            "kind": "issue",
-            "title": "RTX 4070 (sm_89) tuning notes: v0.8.1 tuned 140→218 tok/s median; MOE_STREAM8 + warmup, ABBA follow-up, and C2 drift repro (see #20)",
-            "date": "2026-12-23",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/dialectmaterial/extensa/issues/21"
+            "url": "https://github.com/dialectmaterial/extensa/issues/26"
           },
           {
             "kind": "pr",
@@ -2432,6 +2418,14 @@
             "heat": "0 👍 · 2 💬",
             "topic": "?",
             "url": "https://github.com/dialectmaterial/extensa/pull/7"
+          },
+          {
+            "kind": "pr",
+            "title": "perf(vision): defer patchification until cache miss and add an image token budget",
+            "date": "2026-12-23",
+            "heat": "0 👍 · 2 💬",
+            "topic": "?",
+            "url": "https://github.com/dialectmaterial/extensa/pull/24"
           },
           {
             "kind": "pr",
@@ -2448,6 +2442,14 @@
             "heat": "0 👍 · 1 💬",
             "topic": "?",
             "url": "https://github.com/dialectmaterial/extensa/issues/30"
+          },
+          {
+            "kind": "issue",
+            "title": "--expert-store mmap: prefetch missed experts during decode (~4× faster tok/s on low-RAM hosts)",
+            "date": "2026-12-11",
+            "heat": "0 👍 · 1 💬",
+            "topic": "?",
+            "url": "https://github.com/dialectmaterial/extensa/issues/8"
           }
         ]
       }
@@ -2457,15 +2459,15 @@
       "short": "baremetal.llm",
       "url": "https://github.com/quanliew28/baremetal.llm",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": []
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -2571,8 +2573,23 @@
       "short": "Tundra",
       "url": "https://github.com/alesha-pro/Tundra",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v0.3.2",
+            "date": "2027-01-01",
+            "url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.3.2"
+          },
+          {
+            "version": "v0.3.1",
+            "date": "2027-01-01",
+            "url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.3.1"
+          },
+          {
+            "version": "v0.3.0",
+            "date": "2026-12-31",
+            "url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.3.0"
+          },
           {
             "version": "v0.2.2",
             "date": "2026-12-30",
@@ -2596,27 +2613,83 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
+          {
+            "kind": "issue",
+            "title": "0.2.2 vs 0.3.0",
+            "date": "2026-12-31",
+            "heat": "1 👍 · 4 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/issues/79"
+          },
           {
             "kind": "pr",
             "title": "[Engine] dsv41: faster prompts on multi-GPU Ampere (2.4x on 120K, 4x RTX 3090)",
             "date": "2026-12-28",
-            "heat": "2 👍 · 2 💬",
+            "heat": "2 👍 · 3 💬",
             "topic": "?",
             "url": "https://github.com/alesha-pro/Tundra/pull/14"
           },
           {
             "kind": "issue",
+            "title": "Реализовать бенчмарк",
+            "date": "2026-12-27",
+            "heat": "2 👍 · 2 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/issues/1"
+          },
+          {
+            "kind": "issue",
             "title": "[Engine] Low-memory vision and GGUF mmproj support for Glimmer SM86",
             "date": "2026-12-28",
-            "heat": "1 👍 · 2 💬",
+            "heat": "1 👍 · 3 💬",
             "topic": "?",
             "url": "https://github.com/alesha-pro/Tundra/issues/20"
+          },
+          {
+            "kind": "issue",
+            "title": "[Benchmark] DeepSeek-V4.1-Flash on a single RTX A6000 48 GB — cold prefill ~944 tok/s, decode ~34.6 tok/s (Tundra 0.2.2, NVMe expert offload)",
+            "date": "2026-12-31",
+            "heat": "0 👍 · 4 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/issues/78"
+          },
+          {
+            "kind": "pr",
+            "title": "[Engine] Keep STRATA_PF_GEMM_W8A8 opt-in on Ada (sm_89), matching sm_86",
+            "date": "2026-12-28",
+            "heat": "0 👍 · 4 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/pull/6"
+          },
+          {
+            "kind": "issue",
+            "title": "Pin `tokenizers`",
+            "date": "2026-12-30",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/issues/57"
+          },
+          {
+            "kind": "pr",
+            "title": "[NemoChonk] Add multi-slot parallel decoding (--parallel N, true batch & host-RAM swap)",
+            "date": "2026-12-31",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/pull/74"
+          },
+          {
+            "kind": "pr",
+            "title": "[Engine] Hoist MXFP4 E2M1 dequant out of inner NE loop in dsv41",
+            "date": "2026-12-28",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/pull/9"
           },
           {
             "kind": "pr",
@@ -2628,27 +2701,11 @@
           },
           {
             "kind": "issue",
-            "title": "Реализовать бенчмарк",
-            "date": "2026-12-27",
-            "heat": "2 👍 · 0 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/issues/1"
-          },
-          {
-            "kind": "issue",
             "title": "[Other] `bench run` doesn't work from the 0.2.0 Windows zip: standard-v1 files are missing",
             "date": "2026-12-29",
             "heat": "0 👍 · 2 💬",
             "topic": "?",
             "url": "https://github.com/alesha-pro/Tundra/issues/35"
-          },
-          {
-            "kind": "issue",
-            "title": "[Windows] configs/prepare.py glimmer: case-insensitive glob matches mmproj -> \"found 2\"",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/issues/16"
           },
           {
             "kind": "pr",
@@ -2657,46 +2714,6 @@
             "heat": "0 👍 · 2 💬",
             "topic": "?",
             "url": "https://github.com/alesha-pro/Tundra/pull/18"
-          },
-          {
-            "kind": "pr",
-            "title": "[TUI] Drop the trailing space from the Server header",
-            "date": "2026-12-29",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/pull/27"
-          },
-          {
-            "kind": "pr",
-            "title": "[Engine] add an isolated two-rank mapped-host component test mode",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/pull/4"
-          },
-          {
-            "kind": "pr",
-            "title": "[Engine] Keep STRATA_PF_GEMM_W8A8 opt-in on Ada (sm_89), matching sm_86",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/pull/6"
-          },
-          {
-            "kind": "pr",
-            "title": "[Engine] Add native ada-89 CMake preset with overlay and companion engines",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/pull/8"
-          },
-          {
-            "kind": "issue",
-            "title": "Glimmer unknown endpoint",
-            "date": "2026-12-30",
-            "heat": "0 👍 · 1 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/issues/71"
           }
         ]
       }
@@ -2706,8 +2723,23 @@
       "short": "AmaFloat",
       "url": "https://github.com/AmaLS367/AmaFloat",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "torch-v0.4.1",
+            "date": "2027-01-01",
+            "url": "https://github.com/AmaLS367/AmaFloat/releases/tag/torch-v0.4.1"
+          },
+          {
+            "version": "v0.4.0",
+            "date": "2026-12-31",
+            "url": "https://github.com/AmaLS367/AmaFloat/releases/tag/v0.4.0"
+          },
+          {
+            "version": "torch-v0.4.0",
+            "date": "2026-12-31",
+            "url": "https://github.com/AmaLS367/AmaFloat/releases/tag/torch-v0.4.0"
+          },
           {
             "version": "v0.3.0",
             "date": "2026-12-26",
@@ -2741,11 +2773,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -2851,15 +2883,24 @@
       "short": "caldera",
       "url": "https://github.com/yassinsolim/caldera",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": []
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
-        "items": []
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "items": [
+          {
+            "id": "#140",
+            "title": "RFC: direct zero-conversion GGUF loading (starting with qwen4exp)",
+            "date": "2027-01-01",
+            "state": "open",
+            "summary": "Is there appetite for loading raw `.gguf` files directly in Caldera without converting them to a `.caldera` or `.basalt` pack on disk? I hav",
+            "url": "https://github.com/yassinsolim/caldera/issues/140"
+          }
+        ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -2868,22 +2909,6 @@
             "heat": "0 👍 · 16 💬",
             "topic": "?",
             "url": "https://github.com/yassinsolim/caldera/issues/57"
-          },
-          {
-            "kind": "issue",
-            "title": "Roadmap: close the gap with upstream Basalt (v0.8.0 → v0.12.0) — suggested plan",
-            "date": "2026-12-24",
-            "heat": "0 👍 · 12 💬",
-            "topic": "?",
-            "url": "https://github.com/yassinsolim/caldera/issues/18"
-          },
-          {
-            "kind": "issue",
-            "title": "museglimmer: KV elastic-array GPU write fault on gfx1100/ROCm 7.1 (every prompt fails: KV cells could not be mapped)",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 9 💬",
-            "topic": "?",
-            "url": "https://github.com/yassinsolim/caldera/issues/53"
           },
           {
             "kind": "pr",
@@ -2956,6 +2981,22 @@
             "heat": "0 👍 · 3 💬",
             "topic": "?",
             "url": "https://github.com/yassinsolim/caldera/issues/46"
+          },
+          {
+            "kind": "pr",
+            "title": "web: port upstream console, i18n and multi-model UI",
+            "date": "2026-12-20",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/yassinsolim/caldera/pull/7"
+          },
+          {
+            "kind": "pr",
+            "title": "museglimmer: invalidate window and split batch graphs when kv_trim frees backing",
+            "date": "2026-12-30",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/yassinsolim/caldera/pull/104"
           }
         ]
       }
@@ -2965,7 +3006,7 @@
       "short": "qwen4_fast",
       "url": "https://github.com/chenwainuo/qwen4_fast",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.4.1",
@@ -2995,7 +3036,7 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#37",
@@ -3016,7 +3057,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -3092,6 +3133,14 @@
           },
           {
             "kind": "issue",
+            "title": "Fresh install broken: tokenizers 1.0.0 removed token_to_id, serve.py tokenizer fallback crashes",
+            "date": "2026-12-20",
+            "heat": "0 👍 · 1 💬",
+            "topic": "?",
+            "url": "https://github.com/chenwainuo/qwen4_fast/issues/90"
+          },
+          {
+            "kind": "issue",
             "title": "RFC: An optional GUI launcher for qwen4_fast — model selection, hardware recommendations, profiles and services",
             "date": "2026-12-14",
             "heat": "0 👍 · 1 💬",
@@ -3105,14 +3154,6 @@
             "heat": "0 👍 · 1 💬",
             "topic": "?",
             "url": "https://github.com/chenwainuo/qwen4_fast/issues/2"
-          },
-          {
-            "kind": "issue",
-            "title": "[serve.py] reasoning_budget_tokens ignored in both placements (v0.4.0) — per-request thinking budget has no effect",
-            "date": "2026-12-13",
-            "heat": "0 👍 · 1 💬",
-            "topic": "?",
-            "url": "https://github.com/chenwainuo/qwen4_fast/issues/27"
           }
         ]
       }
@@ -3122,8 +3163,13 @@
       "short": "wizza-engine",
       "url": "https://github.com/siriwiz/wizza-engine",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v2.5.20",
+            "date": "2027-01-01",
+            "url": "https://github.com/siriwiz/wizza-engine/releases/tag/v2.5.20"
+          },
           {
             "version": "v2.5.19",
             "date": "2026-12-27",
@@ -3237,11 +3283,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -3301,6 +3347,14 @@
           },
           {
             "kind": "issue",
+            "title": "ERROR: failed to boot native engine: Native host failed during startup (exit). Check server stderr",
+            "date": "2027-01-01",
+            "heat": "0 👍 · 1 💬",
+            "topic": "?",
+            "url": "https://github.com/siriwiz/wizza-engine/issues/24"
+          },
+          {
+            "kind": "issue",
             "title": "XML tool arguments JSON-decode string parameters (e.g. `write.content` becomes an object)",
             "date": "2026-12-28",
             "heat": "0 👍 · 1 💬",
@@ -3330,14 +3384,6 @@
             "heat": "0 👍 · 1 💬",
             "topic": "?",
             "url": "https://github.com/siriwiz/wizza-engine/pull/8"
-          },
-          {
-            "kind": "issue",
-            "title": "Request: build provenance for release binaries (and a note on where the drafters come from)",
-            "date": "2026-12-26",
-            "heat": "0 👍 · 0 💬",
-            "topic": "?",
-            "url": "https://github.com/siriwiz/wizza-engine/issues/13"
           }
         ]
       }
@@ -3347,7 +3393,7 @@
       "short": "ocak",
       "url": "https://github.com/Mechres/ocak",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.22.1",
@@ -3502,17 +3548,17 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
             "title": "Kudos + Intel Iris Xe benchmark results from a local fleet",
             "date": "2026-12-19",
-            "heat": "0 👍 · 33 💬",
+            "heat": "0 👍 · 34 💬",
             "topic": "?",
             "url": "https://github.com/Mechres/ocak/issues/9"
           },
@@ -3539,6 +3585,14 @@
             "heat": "0 👍 · 6 💬",
             "topic": "?",
             "url": "https://github.com/Mechres/ocak/issues/3"
+          },
+          {
+            "kind": "issue",
+            "title": "HIP backend on RDNA 1 (RX 5500 XT, gfx1012, Windows): `ocak kv-probe --backend hip` intermittently returns NaN logits",
+            "date": "2027-01-01",
+            "heat": "0 👍 · 6 💬",
+            "topic": "?",
+            "url": "https://github.com/Mechres/ocak/issues/172"
           },
           {
             "kind": "issue",
@@ -3581,28 +3635,20 @@
             "url": "https://github.com/Mechres/ocak/pull/52"
           },
           {
+            "kind": "issue",
+            "title": "Ocak turns quoted tool examples into tool_calls on Qwen4 and Gemma 4",
+            "date": "2027-01-01",
+            "heat": "0 👍 · 4 💬",
+            "topic": "?",
+            "url": "https://github.com/Mechres/ocak/issues/177"
+          },
+          {
             "kind": "pr",
             "title": "Qwen4 Vulkan: add expert-cache and float-matmul tuning knobs",
             "date": "2026-12-22",
             "heat": "0 👍 · 4 💬",
             "topic": "?",
             "url": "https://github.com/Mechres/ocak/pull/24"
-          },
-          {
-            "kind": "pr",
-            "title": "feat(vk): support non-FP16 GPUs and scale defaults for low-VRAM GPUs        ",
-            "date": "2026-12-27",
-            "heat": "0 👍 · 4 💬",
-            "topic": "?",
-            "url": "https://github.com/Mechres/ocak/pull/50"
-          },
-          {
-            "kind": "pr",
-            "title": "feat(qwen4-vk): opt-in CECAR cache-aware routing, CASE miss skip, and cache transfer diagnostics",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 4 💬",
-            "topic": "?",
-            "url": "https://github.com/Mechres/ocak/pull/91"
           }
         ]
       }
@@ -3612,7 +3658,7 @@
       "short": "qix",
       "url": "https://github.com/Iturainfra/qix",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2026-12-31）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.1.5",
@@ -3642,11 +3688,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2026-12-31）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2026-12-31）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",

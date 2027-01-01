@@ -1,5 +1,16 @@
 [
   {
+    "time": "2027-01-01T23:35:44+00:00",
+    "mode": "all",
+    "bullets": [
+      "推理框架 总 stars 1,402,530→1,403,432（+902）",
+      "推理框架 涨星 Top5: Niko1221/Strata +555, jesdga95/basalt +340, ai-dynamo/dynamo +7",
+      "Agent 框架 总 stars 4,726,896→4,727,938（+1,042）",
+      "Agent 框架 涨星 Top5: bytedance/deer-flow +533, NousResearch/hermes-agent +294, ruvnet/ruflo +138, zhayujie/CowAgent +42, jackwener/OpenCLI +25",
+      "Agent 框架 trend 徽章 29→30"
+    ]
+  },
+  {
     "time": "2027-01-01T04:13:08+00:00",
     "mode": "lineage",
     "bullets": [
