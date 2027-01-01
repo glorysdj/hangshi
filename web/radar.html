@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>行什 hangshi · 推理技术雷达</title>
+<link rel="stylesheet" href="css/site.css">
+<style>
+  /* 推理技术雷达独立页（web/data/radar.json 每周一在仓库外生成提交；渲染 js/radar_page.js；
+     款式复用首页雷达 .rd-* + .cap + .hotcol 描边卡片变量；全站规矩：无「更新」按钮） */
+  #rmeta { font-size:12.5px; color:var(--text-secondary); margin:4px 0 0; }
+  #rmeta b { color:var(--text-primary); }
+  /* 锚点导航：吸顶，横向排（移动端自动换行） */
+  .rdnav { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:7px;
+           margin:0 0 14px; padding:9px 0 8px; background:var(--page);
+           border-bottom:1px solid var(--grid); }
+  .rdnav a { font-size:12.5px; color:var(--text-secondary); text-decoration:none; white-space:nowrap;
+             border:1px solid var(--axis); border-radius:999px; padding:3px 11px; background:var(--surface-1); }
+  .rdnav a:hover { color:var(--accent); border-color:var(--accent); }
+  /* 搜索行 */
+  #rsearchrow { display:flex; align-items:center; gap:10px; margin:0 0 10px; flex-wrap:wrap; }
+  #rsearch { flex:1 1 260px; max-width:560px; font:inherit; font-size:13px; padding:7px 12px;
+             border:1px solid var(--axis); border-radius:8px; background:var(--surface-1); color:var(--text-primary); }
+  #rsearch:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 2px var(--ring); }
+  #rhit { font-size:12.5px; color:var(--text-secondary); }
+  #rempty { display:none; border:1px dashed var(--axis); border-radius:10px; background:var(--surface-1);
+            padding:18px 16px; margin:0 0 18px; font-size:13px; color:var(--text-secondary); }
+  /* 族区块：目标留吸顶导航的让位空间 */
+  .rdsec { scroll-margin-top:56px; margin:0 0 20px; }
+  .rdsec h2 { margin-top:2px; }
+  .rd-count { display:inline-block; margin-left:8px; font:inherit; font-size:11px; font-weight:400;
+              color:var(--text-secondary); border:1px solid var(--axis); border-radius:999px; padding:1px 9px; }
+  .rd-delta { display:inline-block; margin-left:7px; font:inherit; font-size:11.5px; font-weight:700; white-space:nowrap; }
+  .rd-empty-in { font-size:12.5px; color:var(--text-secondary); margin:6px 0 0; }
+  /* 条目列表：桌面双列、移动端自动单列 */
+  .rdlist { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:12px; }
+  .rditem { border:1px solid var(--axis); border-radius:12px; background:var(--surface-1);
+            padding:10px 13px; min-width:0; overflow-wrap:anywhere; }
+  .rdmain { font-size:14px; font-weight:600; line-height:1.45; }
+  .rdmain a { color:var(--text-primary); text-decoration:none; }
+  .rdmain a:hover { color:var(--accent); text-decoration:underline; }
+  .rden { margin-top:2px; font-size:11.5px; color:var(--text-secondary); line-height:1.45; }
+  .rdnote { margin:6px 0 0; padding-top:5px; border-top:1px solid var(--grid);
+            font-size:12px; color:var(--text-secondary); line-height:1.6; }
+  .rdmeta { margin-top:6px; font-size:11px; color:var(--text-secondary); }
+  .rd-up { color:var(--text-secondary); white-space:nowrap; }
+  .rd-code { color:var(--text-secondary); text-decoration:none; }
+  .rd-code:hover { color:var(--accent); text-decoration:underline; }
+  .rd-fams { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .rd-fam { font-size:10.5px; padding:0 7px; border:1px solid var(--axis); border-radius:999px;
+            color:var(--text-secondary); }
+  .rd-rank { font-family:var(--serif); font-weight:700; color:var(--gold); }
+  .rdabs { margin-top:7px; }
+  .rdabs summary { cursor:pointer; font-size:11.5px; color:var(--accent); }
+  .rdabs p { margin:5px 0 0; font-size:11.5px; color:var(--text-secondary); line-height:1.6; }
+</style>
+</head>
+<body class="viz-root">
+<h1><a class="backhome" href="index.html" title="返回行什主页">← 主页</a><img class="sitelogo" src="logo.png" alt="行什">
+  <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
+  <span class="tagline">推理技术雷达 · 近一周 arXiv + HuggingFace 推理向论文 · 八技术族 Top 榜 + 本期热榜</span></h1>
+<div class="sub"><span id="rmeta">加载中…</span><br>
+  中英双语标题 + 一行亮点解读 + 原文摘要节选（点开）· 榜单口径与首页雷达板块相同，本页为全量版（每族 Top ≤10 + 热榜全量）。</div>
+<div id="rsearchrow"><input id="rsearch" type="search" placeholder="实时搜索：标题 / 中文译名 / 亮点解读 / 英文摘要…" aria-label="搜索雷达条目"><span id="rhit"></span></div>
+<nav class="rdnav" id="rnav"><a href="#hot">🔥 本期热榜</a></nav>
+<div id="rempty">没有匹配的条目 —— 换个关键词试试（搜索范围：标题 / 中文译名 / 亮点解读 / 英文摘要）</div>
+<div id="rbody"></div>
+<script src="js/radar_page.js"></script>
+</body>
+</html>
