@@ -20,7 +20,11 @@ zh 翻译（glorysdj 2026-12-31：简报全英文要中文）：每条非中文 
 达），兜底 MyMemory；逐条串行、单请求 8s 超时、失败重试 1 次后换兜底，仍失败则
 该条缺 zh（其余字段不受影响）。含中文字符的标题/描述（知乎等）直接跳过。
 
-输出 {generated, window_days:7, sources:[...]}。
+inference_watch（glorysdj 2027-01-01）：对六源全部条目做关键词主题聚合的
+「LLM 推理技术热点」分析块（主题词表=口径本身，去重后按主题分组；纯确定性，
+无模型臆测），随 hot.json 输出并渲染在六列简报之后。
+
+输出 {generated, window_days:7, sources:[...], inference_watch:{note,themes}}。
 本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理；twikit 走 httpx，
 显式 trust_env=True），CI 直连且无 cookie（行为与旧版完全一致）。
 
@@ -443,6 +447,114 @@ SOURCES = [
 ]
 
 
+# ---- LLM 推理技术热点（glorysdj 2027-01-01）：确定性关键词主题聚合，绝不造结论 --
+
+INFERENCE_THEMES = [
+    ("推理框架与服务", ["vllm", "sglang", "tensorrt-llm", "text-generation-inference", "tgi",
+                  "llama.cpp", "mlc-llm", "inference engine", "inference framework",
+                  "serving", "推理框架", "推理引擎", "推理服务", "模型部署", "本地部署",
+                  "私有化部署"]),
+    ("量化与压缩", ["quantiz", "quant", "awq", "gptq", "gguf", "int4", "int8", "fp8", "fp4",
+                "distill", "prun", "compress", "量化", "蒸馏", "剪枝", "压缩", "稀疏化"]),
+    ("缓存与长上下文", ["kv cache", "kvcache", "pagedattention", "prompt cach", "prefix cach",
+                   "attention", "long context", "context window", "长上下文", "上下文窗口", "缓存"]),
+    ("解码与吞吐", ["speculative", "draft model", "batching", "throughput", "latency",
+                "tokens/s", "tokens per second", "ttft", "投机解码", "批处理", "吞吐",
+                "延迟", "加速", "显存", "vram", "offload"]),
+    ("MoE 与稀疏专家", ["moe", "mixture-of-experts", "mixture of experts", "sparse expert",
+                   "expert routing", "混合专家", "稀疏专家"]),
+    ("其它推理相关", ["inference", "推理"]),
+]
+
+# 非 LLM 语境的 "inference"（type/statistical inference 等），且无 LLM 上下文词时整条剔除
+INF_NEG = ["type inferenc", "statistical inferenc", "bayesian inferenc",
+           "probabilistic inferenc", "logical inferenc", "fuzzy inferenc"]
+INF_CTX = ["llm", "model", "gpt", " ai ", "transformer", "token", "deepseek", "qwen",
+           "llama", "neural", "moe", "embedding", "chatbot", "agent", "gpu", "大模型"]
+
+
+def _inf_extra_items(now: datetime.datetime) -> list[dict]:
+    """推理专题补充检索（六源以 agent/通用热点为主，推理话题常常不上总榜）：
+    HN 按 inference 检索 + GitHub 按 inference 检索近期活跃仓库。查询串即口径，
+    失败静默跳过（不影响六源关键词结果）。"""
+    t0 = int(now.timestamp()) - WINDOW_DAYS * 86400
+    d0 = (now - datetime.timedelta(days=WINDOW_DAYS)).date().isoformat()
+    out: list[dict] = []
+    try:
+        j = get("https://hn.algolia.com/api/v1/search?query=inference&tags=story"
+                f"&numericFilters=created_at_i>{t0},points>40&hitsPerPage=15").json()
+        for h in j.get("hits", []):
+            if not h.get("title"):
+                continue
+            url = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
+            out.append({"src": "HN 检索", "title": h["title"], "url": url,
+                        "meta": f"▲ {h.get('points') or 0} · {h.get('num_comments') or 0} 评论",
+                        "ts": (h.get("created_at") or "")[:10]})
+    except Exception:
+        pass
+    for q, src, tag in ((f"inference in:name,description pushed:>{d0}",
+                         "GitHub 检索", "活跃至 "),
+                        (f"inference in:name,description created:>{d0}",
+                         "GitHub 本周新仓", "本周新建 · ")):
+        try:
+            j = get("https://api.github.com/search/repositories"
+                    f"?q={requests.utils.quote(q)}&sort=stars&order=desc&per_page=15").json()
+            for r in j.get("items", []):
+                when = (r.get("pushed_at") if tag == "活跃至 "
+                        else r.get("created_at") or "")[:10]
+                desc = clean(r.get("description") or "")[:90]
+                entry = {"src": src, "title": r.get("full_name") or "",
+                         "url": r.get("html_url") or "",
+                         "meta": f"⭐ {r.get('stargazers_count') or 0} · {tag}{when}",
+                         "ts": when}
+                if desc:
+                    entry["desc"] = desc
+                out.append(entry)
+        except Exception:
+            pass
+    return out
+
+
+def build_inference_watch(sources: list[dict],
+                          now: datetime.datetime | None = None) -> dict:
+    """LLM 推理技术热点分析：①扫六源全部 items（title+desc+meta）按关键词表匹配；
+    ②推理专题补充检索（HN/GitHub，见 _inf_extra_items）。按首个命中主题归类、url
+    去重。词表与查询串即口径，可核对；纯确定性筛选，不做模型式臆测。"""
+    themes = {name: [] for name, _ in INFERENCE_THEMES}
+    seen, seen_t, total = set(), set(), 0
+    pools = [(s["items"], s["name"]) for s in sources]
+    cand = [(it, src) for items, src in pools for it in items]
+    if now is not None:
+        for it in _inf_extra_items(now):
+            cand.append((it, it.pop("src", "")))
+    for it, src in cand:
+        total += 1
+        hay = (f"{it.get('title','')} {(it.get('desc') or '')} {it.get('meta','')}").lower()
+        if any(n in hay for n in INF_NEG) and not any(c in hay for c in INF_CTX):
+            continue
+        for name, kws in INFERENCE_THEMES:
+            if not any(k in hay for k in kws):
+                continue
+            url, tt = it.get("url") or "", (it.get("title") or "").strip().lower()
+            if url not in seen and tt not in seen_t:
+                seen.add(url)
+                seen_t.add(tt)
+                entry = {"src": src, "title": it["title"], "url": url,
+                         "meta": it.get("meta", ""), "ts": it.get("ts", "")}
+                if it.get("zh"):
+                    entry["zh"] = it["zh"]
+                if it.get("desc") and not it.get("zh"):
+                    entry["desc"] = it["desc"]
+                themes[name].append(entry)
+            break
+    th = [{"name": n, "items": items} for n, items in themes.items() if items]
+    count = sum(len(t["items"]) for t in th)
+    return {"note": f"口径：六源关键词匹配 + 推理专题补充检索（HN/GitHub 按 inference，"
+                    f"共看 {total} 条；词表与查询串见 gen_hot_data.py），命中 {count} 条，"
+                    f"按首个命中主题归类、url 去重；纯确定性筛选，无模型臆测",
+            "themes": th}
+
+
 # ---- --x-patch：只经 gh api 补丁远端 main 的 x_hot，不写本地工作区 ----------
 
 def gh_cli() -> str:
@@ -541,7 +653,13 @@ def main() -> None:
     else:
         print("--no-translate：跳过 zh 翻译")
 
-    out = {"generated": iso(now), "window_days": WINDOW_DAYS, "sources": sources}
+    iw = build_inference_watch(sources, now)
+    n_hit = sum(len(t["items"]) for t in iw["themes"])
+    print(f"inference_watch: {len(iw['themes'])} 主题 / {n_hit} 条命中"
+          + "".join(f" · {t['name']}{len(t['items'])}" for t in iw["themes"]))
+
+    out = {"generated": iso(now), "window_days": WINDOW_DAYS, "sources": sources,
+           "inference_watch": iw}
     (DATA / "hot.json").write_text(
         json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     n = len((DATA / "hot.json").read_text().encode())
