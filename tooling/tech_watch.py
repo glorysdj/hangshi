@@ -26,6 +26,31 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CAT = ROOT / "categories"
 LEXICON = ROOT / "tooling" / "tech_lexicon.json"
+GATED = ROOT / "tooling" / "gated_models.json"
+
+
+def gated_dirs() -> set:
+    """tooling/gated_models.json 登记的仓目录（相对 CAT）。这些仓的 config
+    拿不到（HF gated 401/403/451），扫描按清单跳过，不算 unparseable。"""
+    out = set()
+    if not GATED.exists():
+        return out
+    try:
+        doc = json.loads(GATED.read_text())
+    except Exception:
+        return out
+    for r in doc.get("repos", []):
+        if r.get("category") and r.get("path"):
+            out.add(f"{r['category']}/{r['path']}")
+    return out
+
+
+def is_gated(f: pathlib.Path, gdirs: set) -> bool:
+    try:
+        rel = f.parent.relative_to(CAT)
+    except ValueError:
+        return False
+    return str(rel) in gdirs
 
 # 单文件里 dict 子键多于这个数就 wildcard 折叠（id2label / quantized_layers 这类
 # 按层名/索引展开的万级 map，逐键入库会淹死词典）：只采样前 3 个子树，子键归一为 "*"。
@@ -126,9 +151,13 @@ def repo_label(p: pathlib.Path) -> str:
 
 
 def collect(files):
-    """返回 (keys, vals, parse_fail, n_ok)。"""
-    keys, vals, fails, n_ok = {}, {}, [], 0
+    """返回 (keys, vals, parse_fail, n_ok, gated_skipped)。gated 清单里的仓按登记跳过。"""
+    keys, vals, fails, n_ok, skipped = {}, {}, [], 0, []
+    gdirs = gated_dirs()
     for f in files:
+        if is_gated(f, gdirs):
+            skipped.append(f)
+            continue
         try:
             cfg = json.loads(f.read_text())
         except Exception as e:
@@ -137,15 +166,16 @@ def collect(files):
         n_ok += 1
         CUR_REPO[0] = repo_label(f)
         walk(cfg, "", keys, vals)
-    return keys, vals, fails, n_ok
+    return keys, vals, fails, n_ok, skipped
 
 
 def build_lexicon(files) -> dict:
-    keys, vals, fails, n_ok = collect(files)
+    keys, vals, fails, n_ok, skipped = collect(files)
     return {
         "version": 1,
         "config_files": n_ok,
         "unparseable": [str(f.relative_to(ROOT)) for f, _ in fails],
+        "gated_skipped": [str(f.relative_to(ROOT)) for f in skipped],
         "ignore_keys": sorted(IGNORE_KEYS),
         "keys": sorted(keys),
         "values": {k: sorted(vs) for k, vs in sorted(vals.items())},
@@ -153,7 +183,7 @@ def build_lexicon(files) -> dict:
 
 
 def scan(files, lex: dict) -> str:
-    keys, vals, fails, n_ok = collect(files)
+    keys, vals, fails, n_ok, skipped = collect(files)
     known_keys = set(lex["keys"])
     known_vals = {k: set(vs) for k, vs in lex["values"].items()}
     new_keys = {k: e for k, e in keys.items() if k not in known_keys}
@@ -201,6 +231,14 @@ def scan(files, lex: dict) -> str:
     else:
         L.append("- （无）")
     L.append("")
+    if skipped:
+        L.append(f"## 已登记 gated（按 tooling/gated_models.json 跳过，不算数据质量）：{len(skipped)}")
+        for f in sorted(skipped, key=lambda x: str(x)):
+            try:
+                name = str(f.relative_to(ROOT))
+            except ValueError:
+                name = str(f)
+            L.append(f"- `{name}`")
     if fails:
         L.append(f"## 无法解析的 config（数据质量，非指纹异常）：{len(fails)}")
         for f, why in sorted(fails, key=lambda x: str(x[0])):
