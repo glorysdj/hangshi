@@ -2,6 +2,9 @@
 // 照 hot.js 渲染模式：fetch no-store → meta（更新时间/窗口/统计）→ 本期热榜小条（hot 按 ▲ 排序取前 5）
 // → 八技术族卡片（本周篇数 + 环比箭头 + Top 5 论文）。优雅降级：文件 404/坏 → meta 提示；
 // 某族缺 top → 卡内空态文案；hot 空 → 热榜条整块保持隐藏；up/gh/prev/delta 缺 → 只不显对应部分。
+// schema 增量（2027-01 双语补全版）：top[] 跨族重复条目为占位 {pid,title,src,date,dup_of}（dup_of="<族名>#<0-based 序号>"）
+// → 只渲染浅色一行「↳ 同 <族名>·第 N 条」（N 显示 1-based），pid 在就拼 radar.html#pid-<pid> 跳独立页锚点；
+// 唯一条目多 pid/zh_abs（摘要译文只在独立页显，板块不显 details）。字段全可缺，老数据照常渲染。
 // 全站规矩：无「更新」按钮，更新时间随数据刷新。
 (async()=>{
   const meta=document.getElementById('radarmeta'), hotbar=document.getElementById('radarhot'),
@@ -52,6 +55,13 @@
       inner+='<p class="hn2">本周无上榜条目</p>';
     }else{
       inner+='<ol>'+top.slice(0,5).map(t=>{
+        if(t.dup_of){   // 跨族重复占位：浅色一行索引，能拼锚点就链到独立页
+          const s=String(t.dup_of), h=s.lastIndexOf('#');
+          const fam=h>0?s.slice(0,h):s, n=h>0?parseInt(s.slice(h+1),10):NaN;
+          const lab='↳ 同 '+fam+(Number.isFinite(n)?'·第 '+(n+1)+' 条':'');
+          const href=t.pid?'radar.html#pid-'+esc(String(t.pid)):'';
+          return '<li class="rd-dupline">'+(href?'<a href="'+href+'" title="跳到雷达页首次上榜条目">'+esc(lab)+'</a>':esc(lab))+'</li>';
+        }
         const up=Number(t.up);
         return '<li>'
           +(t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.zh||t.title)+'</a>':esc(t.zh||t.title))

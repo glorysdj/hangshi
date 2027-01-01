@@ -54,6 +54,16 @@
   .rdabs { margin-top:7px; }
   .rdabs summary { cursor:pointer; font-size:11.5px; color:var(--accent); }
   .rdabs p { margin:5px 0 0; font-size:11.5px; color:var(--text-secondary); line-height:1.6; }
+  .rdabs .rd-abszh { font-size:12px; color:var(--text-primary); }
+  .rdabs .rd-absen { margin-top:6px; font-size:11px; color:var(--text-secondary); }
+  /* 锚点跳转：让位吸顶导航 + 命中条目描边高亮一下 */
+  .rditem[id] { scroll-margin-top:56px; }
+  .rditem:target { box-shadow:0 0 0 2px var(--ring); }
+  /* 跨族重复索引占位：虚线框浅色一行，点击锚跳首次上榜条目 */
+  .rd-dup { border-style:dashed; background:transparent; padding:7px 12px; }
+  .rd-dup a { font-size:11.5px; color:var(--text-secondary); text-decoration:none; line-height:1.5;
+              overflow-wrap:anywhere; }
+  .rd-dup a:hover { color:var(--accent); text-decoration:underline; }
 </style>
 </head>
 <body class="viz-root">
@@ -61,7 +71,8 @@
   <span class="name">行什</span><span class="hangshi-romaji">hangshi</span>
   <span class="tagline">推理技术雷达 · 近一周 arXiv + HuggingFace 推理向论文 · 八技术族 Top 榜 + 本期热榜</span></h1>
 <div class="sub"><span id="rmeta">加载中…</span><br>
-  中英双语标题 + 一行亮点解读 + 原文摘要节选（点开）· 榜单口径与首页雷达板块相同，本页为全量版（每族 Top ≤10 + 热榜全量）。</div>
+  中英双语标题 + 一行亮点解读 + 摘要（中文译文 + 英文原文，点开）· 跨族重复条目以「↳ 索引行」指回首次上榜条目 ·
+  榜单口径与首页雷达板块相同，本页为全量版（每族 Top ≤10 + 热榜全量）。</div>
 <div id="rsearchrow"><input id="rsearch" type="search" placeholder="实时搜索：标题 / 中文译名 / 亮点解读 / 英文摘要…" aria-label="搜索雷达条目"><span id="rhit"></span></div>
 <nav class="rdnav" id="rnav"><a href="#hot">🔥 本期热榜</a></nav>
 <div id="rempty">没有匹配的条目 —— 换个关键词试试（搜索范围：标题 / 中文译名 / 亮点解读 / 英文摘要）</div>
