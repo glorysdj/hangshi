@@ -56,6 +56,14 @@ jobs:
       - name: Update configs on change
         if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/update_configs.py
+      - name: Tech radar config fingerprint watch (推理技术雷达①)
+        # 新架构指纹报警：config key/枚举值 vs tooling/tech_lexicon.json diff，只写
+        # step summary，不改任何数据、不 auto-commit（词典更新走人工 --build-lexicon review）
+        if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
+        continue-on-error: true
+        run: |
+          python3 -I tooling/tech_watch.py >> "$GITHUB_STEP_SUMMARY" \
+            || echo "tech_watch failed" >> "$GITHUB_STEP_SUMMARY"
       - name: Fill release dates
         if: github.event_name == 'schedule' || inputs.mode == 'lineage' || inputs.mode == 'all'
         run: python3 -I tooling/fill_dates.py
