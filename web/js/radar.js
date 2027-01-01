@@ -31,7 +31,7 @@
       const up=Number(h.up);
       const fams=(Array.isArray(h.fams)?h.fams:[]).filter(Boolean);
       return '<li><span class="rd-rank">'+(i+1)+'</span> '
-        +(h.url?'<a href="'+esc(h.url)+'" target="_blank" rel="noopener">'+esc(h.title)+'</a>':esc(h.title))
+        +(h.url?'<a href="'+esc(h.url)+'" target="_blank" rel="noopener">'+esc(h.zh||h.title)+'</a>':esc(h.zh||h.title))
         +(Number.isFinite(up)&&up>0?'<span class="rd-up">▲'+up+'</span>':'')
         +(h.gh?'<a class="rd-code" href="'+esc(h.gh)+'" target="_blank" rel="noopener" title="代码仓库">[code]</a>':'')
         +(fams.length?'<span class="rd-fams">'+fams.map(f=>'<span class="rd-fam">'+esc(f)+'</span>').join('')+'</span>':'')
@@ -54,7 +54,7 @@
       inner+='<ol>'+top.slice(0,5).map(t=>{
         const up=Number(t.up);
         return '<li>'
-          +(t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.title)+'</a>':esc(t.title))
+          +(t.url?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.zh||t.title)+'</a>':esc(t.zh||t.title))
           +(String(t.src||'').includes('hf')&&Number.isFinite(up)&&up>0?'<span class="rd-up">▲'+up+'</span>':'')
           +(t.gh?'<a class="rd-code" href="'+esc(t.gh)+'" target="_blank" rel="noopener" title="代码仓库">[code]</a>':'')
           +'<span class="hm">'+esc(t.date||'')+(t.src?' · '+esc(t.src):'')+'</span></li>';
