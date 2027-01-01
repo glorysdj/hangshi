@@ -22,7 +22,9 @@
      "score": 1,
      "abs": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer fro",
      "zh": "MemGist：面向大模型的自主混合记忆",
-     "note": "把记忆操作做进模型自身计算（原生记忆架构），服务长期交互与长程 agent 任务，不靠外挂检索。"
+     "note": "把记忆操作做进模型自身计算（原生记忆架构），服务长期交互与长程 agent 任务，不靠外挂检索。",
+     "pid": "2612.45943",
+     "zh_abs": "LLM在长期交互和长程智能体任务中需要高效可靠的记忆机制。现有原生记忆架构将记忆操作融入LLM计算，支持端到端训练，但往往存在不足。"
     },
     {
      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
@@ -34,7 +36,9 @@
      "score": 4,
      "abs": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K",
      "zh": "LEND：超长上下文投机解码只需要一个 Reader",
-     "note": "长输入下 drafter 要做长上下文训练、KV 还持续增长；作者发现只需一个 Reader 读长输入，避开滑窗丢文与 KV 代价。"
+     "note": "长输入下 drafter 要做长上下文训练、KV 还持续增长；作者发现只需一个 Reader 读长输入，避开滑窗丢文与 KV 代价。",
+     "pid": "2612.45079",
+     "zh_abs": "在 speculative decoding 中，小 drafter 预测多个 token，目标模型一次验证。长输入下，全文关注需长上下文训练和增长 KV cache，滑动窗口又丢前文。已读全文的目标模型可用一组 attention heads 替 drafter 读取。"
     },
     {
      "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
@@ -46,7 +50,9 @@
      "score": 2,
      "abs": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updat",
      "zh": "LiveOPD：异步 on-policy 蒸馏中，优势新鲜度决定稳定性",
-     "note": "异步蒸馏去掉了掉队者等待，但过期 rollout 会破坏 reverse-KL；60 个数学 run 与 64K 上下文多轮 agent 验证优势新鲜度是稳定开关。"
+     "note": "异步蒸馏去掉了掉队者等待，但过期 rollout 会破坏 reverse-KL；60 个数学 run 与 64K 上下文多轮 agent 验证优势新鲜度是稳定开关。",
+     "pid": "2612.42984",
+     "zh_abs": "异步蒸馏消除 straggler waits，但 stale rollouts 破坏 reverse-KL。实验比较 advantage 内保持 student probability live 与更新后重建 KV cache。"
     },
     {
      "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
@@ -58,7 +64,9 @@
      "score": 2,
      "abs": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rathe",
      "zh": "想长、只读一次：推理模型照样为输入规模付费",
-     "note": "prefill 后输入 KV 冻结、只读一次；往输入加候选事实，多跳准确率反降 10.4–24.0 个百分点——长 CoT 模型有「不再看题」的盲区。"
+     "note": "prefill 后输入 KV 冻结、只读一次；往输入加候选事实，多跳准确率反降 10.4–24.0 个百分点——长 CoT 模型有「不再看题」的盲区。",
+     "pid": "2612.46915",
+     "zh_abs": "推理模型在长链思考上耗费大量算力，却在 prefill 后冻结 KV cache，只读取一次 prompt。四个推理模型中，增加候选事实使多跳准确率下降 10.4–24.0 个百分点。匹配长度与目标位置的对照恢复 9.4–15.9 个百分点汇总准确率，表明下降主要来自候选数量。"
     },
     {
      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
@@ -70,7 +78,9 @@
      "score": 9,
      "abs": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU req",
      "zh": "Bifocal：近私享·远共享解耦 KV 起草的长上下文投机解码",
-     "note": "长上下文接受率依赖远处上下文，O(1) 滑窗 drafter 省内存但丢远信息；近 KV 私有、远 KV 共享两条路解开内存-上下文取舍。"
+     "note": "长上下文接受率依赖远处上下文，O(1) 滑窗 drafter 省内存但丢远信息；近 KV 私有、远 KV 共享两条路解开内存-上下文取舍。",
+     "pid": "2612.47059",
+     "zh_abs": "speculative decoding 用轻量 drafter 和并行 target verification 加速推理。长上下文里，高接受率依赖远距离上下文，形成内存与上下文权衡：滑窗 drafter 丢弃长程证据，full-history drafter 维护 O(L) KV cache，挤占并发 GPU 请求。"
     },
     {
      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
@@ -82,7 +92,9 @@
      "score": 8,
      "abs": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-stat",
      "zh": "ZeroLattice：单张 32GB RTX 5090 上 2M 上下文跑 95B 模型",
-     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。"
+     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。",
+     "pid": "2612.47041",
+     "zh_abs": "Mistral 5 Nano 95.2B 原生 4-bit 需 58GB，超过 RTX 5090 的 32GB；溢出到 RAM 会降至 3.3 tok/s。仅压缩 routed MoE 不够，因为每 token 读取字节中 87.7% 来自非 MoE，且 Python overhead、KV-cache growth 和 recurrent-state 也造成瓶颈。"
     },
     {
      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
@@ -94,7 +106,9 @@
      "score": 7,
      "abs": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheS",
      "zh": "CacheSplice：长上下文推理的高效自投机系统",
-     "note": "长上下文下 KV 同时卡显存与解码速度；自投机（self-speculative）路线整合现有 KV/投机优化。"
+     "note": "长上下文下 KV 同时卡显存与解码速度；自投机（self-speculative）路线整合现有 KV/投机优化。",
+     "pid": "2612.45583",
+     "zh_abs": "长上下文 LLM 推理中，KV cache 成为 GPU 显存和解码速度瓶颈，现有方法难以同时实现低 GPU 显存、高速度与高精度。CacheSplice 提出一种高效 self-speculative decoding 系统，以缓解该问题。"
     },
     {
      "title": "Draft Sparse Attention for Parallel Speculative Decoding",
@@ -104,7 +118,11 @@
      "up": null,
      "gh": "",
      "score": 7,
-     "abs": "Parallel speculative decoding accelerates autoregressive generation through drafting and verification. However, the drafting latency still increases with context length. Although the common solution, Sliding Window Attention, could address this computational overhead, it may discard long-range information and reduce the acceptance length. In this work, we propose DSparse, a target-aligned sparse a"
+     "abs": "Parallel speculative decoding accelerates autoregressive generation through drafting and verification. However, the drafting latency still increases with context length. Although the common solution, Sliding Window Attention, could address this computational overhead, it may discard long-range information and reduce the acceptance length. In this work, we propose DSparse, a target-aligned sparse a",
+     "zh": "Draft Sparse Attention：并行投机起草的稀疏注意力",
+     "note": "并行投机的起草延迟随上下文增长、滑窗又丢远信息；给 drafter 做稀疏起草注意力——与 Bifocal/DSparse 同题。",
+     "pid": "2612.46644",
+     "zh_abs": "并行 speculative decoding 通过草稿与验证加速自回归生成，但草稿延迟随上下文增长。滑动窗口注意力可缓解开销，却可能丢弃长程信息并降低接受长度。DSparse 采用目标对齐稀疏注意力以改善这一问题。"
     },
     {
      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
@@ -116,7 +134,9 @@
      "score": 7,
      "abs": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, ",
      "zh": "超越 kernel：LLM 推理引擎滑窗注意力缺陷实证研究",
-     "note": "自称首个实证：各大推理引擎都得给 kernel、KV 缓存、投机解码补 SWA/attention sink 的课，缺陷模式值得细读。"
+     "note": "自称首个实证：各大推理引擎都得给 kernel、KV 缓存、投机解码补 SWA/attention sink 的课，缺陷模式值得细读。",
+     "pid": "2612.49167",
+     "zh_abs": "sliding-window attention 与 attention sinks 已标配，引擎需在 kernels、KV cache、speculative decoding 中适配。我们据知首研其缺陷，分析七栈 3171 个 issue/PR。"
     },
     {
      "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
@@ -128,7 +148,9 @@
      "score": 6,
      "abs": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component b",
      "zh": "三个 bit 就够：KV 缓存的免训练变换编码",
-     "note": "按 attention sink、分隔符、普通内容等 token 类别分开编码，免训练把 KV 压到 3bit 级——与 BC5 等 KV 压缩同方向。"
+     "note": "按 attention sink、分隔符、普通内容等 token 类别分开编码，免训练把 KV 压到 3bit 级——与 BC5 等 KV 压缩同方向。",
+     "pid": "2612.49014",
+     "zh_abs": "长上下文推理中，KV cache 占据主要内存，并跨存储层级共享。FaP 是免训练的 KV cache 变换编码器。它按 attention sink、分隔符和普通内容等 token 统计差异学习多组主成分基。"
     }
    ]
   },
@@ -137,16 +159,11 @@
    "count": 26,
    "top": [
     {
+     "pid": "2612.45079",
      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
-     "url": "http://arxiv.org/abs/2612.45079v1",
-     "date": "2026-12-28",
      "src": "arxiv+hf",
-     "up": 6,
-     "gh": "https://github.com/TUDa-HWAI/LEND",
-     "score": 4,
-     "abs": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K",
-     "zh": "LEND：超长上下文投机解码只需要一个 Reader",
-     "note": "长输入下 drafter 要做长上下文训练、KV 还持续增长；作者发现只需一个 Reader 读长输入，避开滑窗丢文与 KV 代价。"
+     "date": "2026-12-28",
+     "dup_of": "KV/Attention#1"
     },
     {
      "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
@@ -158,7 +175,9 @@
      "score": 1,
      "abs": "Training corpora drawn from the same sources can supply different supervision. Extracting a table as prose may retain its values but lose their units. Keeping a search result in an agent's context does not require training the model to predict that result. We survey how such decisions shape text and visual data for pretraining and mid-training, including continued pretraining and annealing. For te",
      "zh": "多模态智能的数据根基（第一部）：预训练与中期训练的文本和视觉数据构造",
-     "note": "同源语料可给出不同监督：表格转散文丢单位、agent 上下文里的检索结果未必适合当训练目标——数据表示决策如何影响训练的综述。"
+     "note": "同源语料可给出不同监督：表格转散文丢单位、agent 上下文里的检索结果未必适合当训练目标——数据表示决策如何影响训练的综述。",
+     "pid": "2612.39124",
+     "zh_abs": "同一来源的训练语料可提供不同监督：表格转成散文可能保留数值却丢失单位，把搜索结果放入 agent 上下文也不等于训练模型预测该结果。本文综述这些取舍如何塑造 pretraining 与 mid-training 的文本和视觉数据，包括 continued pretraining 和 annealing。"
     },
     {
      "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
@@ -170,43 +189,30 @@
      "score": 1,
      "abs": "Classical causal discovery methods infer structure from numerical data. Large language models (LLMs) can also draw on prior knowledge about variables and causal mechanisms. Does combining these sources improve graph recovery? When variable names and samples suggest the same graph, a correct prediction alone cannot reveal which source the model used. We formalize hybrid causal discovery as graph re",
      "zh": "CausalMix：语言模型混合因果发现基准",
-     "note": "检验数值数据与 LLM 先验知识结合能否提升因果图恢复——偏因果/数据研究，因 Long-context 词面入选。"
+     "note": "检验数值数据与 LLM 先验知识结合能否提升因果图恢复——偏因果/数据研究，因 Long-context 词面入选。",
+     "pid": "2612.47348",
+     "zh_abs": "传统因果发现从数值数据推断结构，LLM 可结合变量与因果机制先验知识。若变量名和样本指向同一图，仅凭正确预测无法判断模型依赖哪种来源。该研究将 hybrid causal discovery 形式化为图恢复问题。"
     },
     {
+     "pid": "2612.47059",
      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
-     "url": "http://arxiv.org/abs/2612.47059v2",
+     "src": "arxiv",
      "date": "2026-12-29",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU req",
-     "zh": "Bifocal：近私享·远共享解耦 KV 起草的长上下文投机解码",
-     "note": "长上下文接受率依赖远处上下文，O(1) 滑窗 drafter 省内存但丢远信息；近 KV 私有、远 KV 共享两条路解开内存-上下文取舍。"
+     "dup_of": "KV/Attention#4"
     },
     {
+     "pid": "2612.45583",
      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
-     "url": "http://arxiv.org/abs/2612.45583v1",
-     "date": "2026-12-28",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheS",
-     "zh": "CacheSplice：长上下文推理的高效自投机系统",
-     "note": "长上下文下 KV 同时卡显存与解码速度；自投机（self-speculative）路线整合现有 KV/投机优化。"
+     "date": "2026-12-28",
+     "dup_of": "KV/Attention#6"
     },
     {
+     "pid": "2612.49014",
      "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
-     "url": "http://arxiv.org/abs/2612.49014v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component b",
-     "zh": "三个 bit 就够：KV 缓存的免训练变换编码",
-     "note": "按 attention sink、分隔符、普通内容等 token 类别分开编码，免训练把 KV 压到 3bit 级——与 BC5 等 KV 压缩同方向。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#9"
     },
     {
      "title": "Share the Cache, Rewrite the State: Early-Exit Prefill for Hybrid Linear-Attention LLMs",
@@ -216,7 +222,11 @@
      "up": null,
      "gh": "",
      "score": 5,
-     "abs": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, direc"
+     "abs": "Hybrid linear-attention models replace most full-attention layers with linear attention to cut decoding KV-cache memory, yet long-context prefill still propagates every prompt token through all layers. Cross-layer cache sharing enables early-exit prefill at an intermediate layer, but existing designs target only full-attention or sparse-attention models. On hybrid linear-attention backbones, direc",
+     "zh": "共享缓存、重写状态：混合线性注意力模型的早退预填充",
+     "note": "混合线性注意力模型省了 decode KV，但 prefill 仍要全 token 过全部层；跨层缓存共享+早退 prefill 让部分 token 提前离开深层。",
+     "pid": "2612.50393",
+     "zh_abs": "混合 linear attention 模型用 linear attention 降低 decoding KV cache，但长上下文 prefill 仍传播全部 token。跨层 cache sharing 可 early-exit prefill，现有方法只适配 full-attention 或 sparse-attention。"
     },
     {
      "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
@@ -226,7 +236,11 @@
      "up": null,
      "gh": "",
      "score": 4,
-     "abs": "Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass. As sequences grow longer, caching and attending to the full history of hidden states becomes increasingly expensive. Restricting the drafter to a local window bounds both costs but can exclude earlier passages that recur later in generation. We show that a small subset of target att"
+     "abs": "Parallel speculative drafters condition on target hidden states to propose multiple tokens in a single forward pass. As sequences grow longer, caching and attending to the full history of hidden states becomes increasingly expensive. Restricting the drafter to a local window bounds both costs but can exclude earlier passages that recur later in generation. We show that a small subset of target att",
+     "zh": "DSparse：并行投机解码的长上下文 KV 检索",
+     "note": "并行 drafter 以 target hidden states 为条件，序列一长缓存与注意力成本爆炸；用长上下文检索挑选条件范围——与 LastKV/并行投机同向。",
+     "pid": "2612.45354",
+     "zh_abs": "并行 speculative drafting 基于 target hidden states 一次提出多个 token。序列变长后，缓存并 attend 全部历史很贵；local window 降本，却可能漏掉后续复现的早期内容。"
     },
     {
      "title": "TreeStack: Bounded-State Tree Verification for Language Models with Recurrent Layers",
@@ -236,7 +250,11 @@
      "up": null,
      "gh": "",
      "score": 4,
-     "abs": "Tree-structured speculative decoding can improve token acceptance over linear chains by verifying branching continuations in one pass; however, in language models with recurrent layers, in-place state updates overwrite parent states needed by sibling branches, forcing snapshot-based verifiers to clone large per-node states across layers and starve KV and prefix caches. We present TreeStack, an exa"
+     "abs": "Tree-structured speculative decoding can improve token acceptance over linear chains by verifying branching continuations in one pass; however, in language models with recurrent layers, in-place state updates overwrite parent states needed by sibling branches, forcing snapshot-based verifiers to clone large per-node states across layers and starve KV and prefix caches. We present TreeStack, an exa",
+     "zh": "TreeStack：带循环层模型的有界状态树验证",
+     "note": "树形投机一次验证多个分支，但循环层原地更新会覆盖父节点状态；TreeStack 给树验证做有界状态管理。",
+     "pid": "2612.44947",
+     "zh_abs": "树状 speculative decoding 可一次验证分支续写，提升 token 接受率；但 recurrent layers 会原地覆盖父状态，迫使 snapshot-based verifier 克隆大状态，挤占 KV 和 prefix caches。"
     },
     {
      "title": "The Gauge of Low-Precision Fast Matrix Multiplication",
@@ -246,7 +264,11 @@
      "up": null,
      "gh": "",
      "score": 4,
-     "abs": "Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplications with seven. Each input row represents a token, so adding a large row to a small one in FP8 lets rounding corrupt the small row. Under a rounding-error model, we prove why this error grows with the size mismatch and why averaging squared error over the entire matrix "
+     "abs": "Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplications with seven. Each input row represents a token, so adding a large row to a small one in FP8 lets rounding corrupt the small row. Under a rounding-error model, we prove why this error grows with the size mismatch and why averaging squared error over the entire matrix ",
+     "zh": "低精度快速矩阵乘法的度量",
+     "note": "Strassen 式快乘把 8 次块乘降到 7 次可加速 prefill，但 FP8 下大小块相加的精度取舍要度量——误差口径是重点。",
+     "pid": "2612.50850",
+     "zh_abs": "快速矩阵乘法可在 prefill 阶段先对矩阵块求和，将八次块乘法减为七次以加速 LLM。输入每行代表一个 token，因此 FP8 下把大行加到小行会因舍入破坏小行。在舍入误差模型下，我们证明该误差随尺寸失配增大，并说明整矩阵平均平方误差的影响。"
     }
    ]
   },
@@ -264,7 +286,9 @@
      "score": 4,
      "abs": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-st",
      "zh": "Basil 1B：资源高效训练的推理型扩散语言模型",
-     "note": "1B 块扩散 LM 做数学/代码/科学推理，89B tokens+1500 H200 时单机跑完全流程且开源——非自回归推理路线的成本已经可行。"
+     "note": "1B 块扩散 LM 做数学/代码/科学推理，89B tokens+1500 H200 时单机跑完全流程且开源——非自回归推理路线的成本已经可行。",
+     "pid": "2612.37545",
+     "zh_abs": "Basil 1B 是十亿参数 block diffusion language model，从零训练用于数学、代码和科学推理。预训练与微调约用 89B tokens、单节点 1500 H200 GPU-hours；含 RL 全流程约 2×10^21 FLOPs，远低于对比模型。"
     },
     {
      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
@@ -276,19 +300,16 @@
      "score": 5,
      "abs": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delt",
      "zh": "Dory2.0 4B：会自我教学的循环语言模型",
-     "note": "Gated DeltaProduct+attention 混合，共享递归块重复 1–4 次、精度随循环数上升——一个 checkpoint 推理时拿深度换算力。"
+     "note": "Gated DeltaProduct+attention 混合，共享递归块重复 1–4 次、精度随循环数上升——一个 checkpoint 推理时拿深度换算力。",
+     "pid": "2612.47240",
+     "zh_abs": "Dory2.0 是 4B 参数 looped language model，每个 token 循环越多精度越高。它混合 Gated DeltaProduct 与 attention layers，复用 shared recurrent block 1 到 4 次，使单个 checkpoint 适配不同 inference compute budgets 且不增参数。"
     },
     {
+     "pid": "2612.45079",
      "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
-     "url": "http://arxiv.org/abs/2612.45079v1",
-     "date": "2026-12-28",
      "src": "arxiv+hf",
-     "up": 6,
-     "gh": "https://github.com/TUDa-HWAI/LEND",
-     "score": 4,
-     "abs": "In speculative decoding, a small drafter predicts several tokens ahead, and the target model checks them in one pass. On long inputs, attending to the whole input needs long-context training and a growing KV cache, while a sliding window drops the text before it. We find that the target, which has already read the whole input, can read for the drafter with one group of its attention heads: from 4K",
-     "zh": "LEND：超长上下文投机解码只需要一个 Reader",
-     "note": "长输入下 drafter 要做长上下文训练、KV 还持续增长；作者发现只需一个 Reader 读长输入，避开滑窗丢文与 KV 代价。"
+     "date": "2026-12-28",
+     "dup_of": "KV/Attention#1"
     },
     {
      "title": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
@@ -300,19 +321,16 @@
      "score": 2,
      "abs": "Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion. Yet they may still plan the same task from scratch each time. Instant-RUA shifts the focus from faster reasoning to less reasoning. It reuses successful programs by aligning each contact independently and calls a language model when transfer or local repair fails. With a fixed library and g",
      "zh": "Instant-RUA：靠技能与程序复用减少推理",
-     "note": "机器人 agent 从「更快推理」转向「更少推理」：复用成功程序并对齐任务，不再每次从头规划——agent 推理降本的直接打法。"
+     "note": "机器人 agent 从「更快推理」转向「更少推理」：复用成功程序并对齐任务，不再每次从头规划——agent 推理降本的直接打法。",
+     "pid": "2612.46283",
+     "zh_abs": "机器人使用智能体通过 speculative decoding 或推理与运动重叠降低延迟，但仍可能每次从头规划同一任务。Instant-RUA 转向更少推理，复用成功程序，独立对齐每次接触，并在迁移或局部修复失败时调用语言模型。"
     },
     {
+     "pid": "2612.47059",
      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
-     "url": "http://arxiv.org/abs/2612.47059v2",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU req",
-     "zh": "Bifocal：近私享·远共享解耦 KV 起草的长上下文投机解码",
-     "note": "长上下文接受率依赖远处上下文，O(1) 滑窗 drafter 省内存但丢远信息；近 KV 私有、远 KV 共享两条路解开内存-上下文取舍。"
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#4"
     },
     {
      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
@@ -324,53 +342,37 @@
      "score": 9,
      "abs": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent stat",
      "zh": "GGUFlash：量化 GGUF 模型的快速无损投机解码引擎",
-     "note": "单流自回归被每 token 读权重带宽卡死；在量化 GGUF+混合架构上做无损投机解码——与 llama.cpp/GGUF 本地部署直接相关。"
+     "note": "单流自回归被每 token 读权重带宽卡死；在量化 GGUF+混合架构上做无损投机解码——与 llama.cpp/GGUF 本地部署直接相关。",
+     "pid": "2612.48743",
+     "zh_abs": "量化 GGUF checkpoints 常用于部署 LLMs，但单流 decoding 受 memory-bandwidth 限制。speculative decoding 可摊薄成本，却可能改变 floating-point reductions 并破坏 recurrent state。"
     },
     {
+     "pid": "2612.47041",
      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
-     "url": "http://arxiv.org/abs/2612.47041v1",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 8,
-     "abs": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-stat",
-     "zh": "ZeroLattice：单张 32GB RTX 5090 上 2M 上下文跑 95B 模型",
-     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。"
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#5"
     },
     {
+     "pid": "2612.45583",
      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
-     "url": "http://arxiv.org/abs/2612.45583v1",
+     "src": "arxiv",
      "date": "2026-12-28",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheS",
-     "zh": "CacheSplice：长上下文推理的高效自投机系统",
-     "note": "长上下文下 KV 同时卡显存与解码速度；自投机（self-speculative）路线整合现有 KV/投机优化。"
+     "dup_of": "KV/Attention#6"
     },
     {
+     "pid": "2612.46644",
      "title": "Draft Sparse Attention for Parallel Speculative Decoding",
-     "url": "http://arxiv.org/abs/2612.46644v1",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Parallel speculative decoding accelerates autoregressive generation through drafting and verification. However, the drafting latency still increases with context length. Although the common solution, Sliding Window Attention, could address this computational overhead, it may discard long-range information and reduce the acceptance length. In this work, we propose DSparse, a target-aligned sparse a"
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#7"
     },
     {
+     "pid": "2612.49167",
      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
-     "url": "http://arxiv.org/abs/2612.49167v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, ",
-     "zh": "超越 kernel：LLM 推理引擎滑窗注意力缺陷实证研究",
-     "note": "自称首个实证：各大推理引擎都得给 kernel、KV 缓存、投机解码补 SWA/attention sink 的课，缺陷模式值得细读。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#8"
     }
    ]
   },
@@ -379,40 +381,25 @@
    "count": 51,
    "top": [
     {
+     "pid": "2612.37545",
      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-     "url": "https://huggingface.co/papers/2612.37545",
-     "date": "2026-12-21",
      "src": "hf",
-     "up": 17,
-     "gh": "https://github.com/Rhine-AI-Lab/basil",
-     "score": 4,
-     "abs": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-st",
-     "zh": "Basil 1B：资源高效训练的推理型扩散语言模型",
-     "note": "1B 块扩散 LM 做数学/代码/科学推理，89B tokens+1500 H200 时单机跑完全流程且开源——非自回归推理路线的成本已经可行。"
+     "date": "2026-12-21",
+     "dup_of": "Decode加速#0"
     },
     {
+     "pid": "2612.47240",
      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
-     "url": "http://arxiv.org/abs/2612.47240v1",
-     "date": "2026-12-29",
      "src": "arxiv+hf",
-     "up": 12,
-     "gh": "",
-     "score": 5,
-     "abs": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delt",
-     "zh": "Dory2.0 4B：会自我教学的循环语言模型",
-     "note": "Gated DeltaProduct+attention 混合，共享递归块重复 1–4 次、精度随循环数上升——一个 checkpoint 推理时拿深度换算力。"
+     "date": "2026-12-29",
+     "dup_of": "Decode加速#1"
     },
     {
+     "pid": "2612.48743",
      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
-     "url": "http://arxiv.org/abs/2612.48743v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent stat",
-     "zh": "GGUFlash：量化 GGUF 模型的快速无损投机解码引擎",
-     "note": "单流自回归被每 token 读权重带宽卡死；在量化 GGUF+混合架构上做无损投机解码——与 llama.cpp/GGUF 本地部署直接相关。"
+     "date": "2026-12-30",
+     "dup_of": "Decode加速#5"
     },
     {
      "title": "Extracting a Bit More from Microscaling Formats",
@@ -424,43 +411,30 @@
      "score": 8,
      "abs": "LLM serving can benefit from low-precision data formats that reduce memory requirements and accelerate computation, but reducing precision can degrade model quality. To maintain model quality while capturing these benefits, we introduce MXpand(4,6), a weight format that expands the choice of codewords while preserving compact storage and native low-precision execution. The design capitalizes on tw",
      "zh": "从 Microscaling 格式里再榨一点：MXpand(4,6) 权重格式",
-     "note": "权重按低比特存、按更高精度展开算，在不掉质量前提下同时吃带宽和算力收益——MX 家族的格式设计。"
+     "note": "权重按低比特存、按更高精度展开算，在不掉质量前提下同时吃带宽和算力收益——MX 家族的格式设计。",
+     "pid": "2612.45276",
+     "zh_abs": "LLM服务可用低精度数据格式降低内存并加速计算，但精度下降会损害模型质量。为兼顾质量与收益，我们提出MXpand(4,6)权重格式，在保持紧凑存储和原生低精度执行的同时扩展codewords选择。"
     },
     {
+     "pid": "2612.47041",
      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
-     "url": "http://arxiv.org/abs/2612.47041v1",
+     "src": "arxiv",
      "date": "2026-12-29",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 8,
-     "abs": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-stat",
-     "zh": "ZeroLattice：单张 32GB RTX 5090 上 2M 上下文跑 95B 模型",
-     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。"
+     "dup_of": "KV/Attention#5"
     },
     {
+     "pid": "2612.45583",
      "title": "CacheSplice: An Efficient Self-Speculative System for Long-Context Large Language Model Inference",
-     "url": "http://arxiv.org/abs/2612.45583v1",
-     "date": "2026-12-28",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Large language models (LLMs) are increasingly used in long-context applications, such as code understanding, document analysis, and agents. In long-context inference, the key-value (KV) cache becomes the bottleneck of both GPU memory and decoding speed. Existing optimizations for long-context inference cannot achieve low GPU memory, high speed, and high accuracy at the same time. We present CacheS",
-     "zh": "CacheSplice：长上下文推理的高效自投机系统",
-     "note": "长上下文下 KV 同时卡显存与解码速度；自投机（self-speculative）路线整合现有 KV/投机优化。"
+     "date": "2026-12-28",
+     "dup_of": "KV/Attention#6"
     },
     {
+     "pid": "2612.49014",
      "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
-     "url": "http://arxiv.org/abs/2612.49014v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component b",
-     "zh": "三个 bit 就够：KV 缓存的免训练变换编码",
-     "note": "按 attention sink、分隔符、普通内容等 token 类别分开编码，免训练把 KV 压到 3bit 级——与 BC5 等 KV 压缩同方向。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#9"
     },
     {
      "title": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
@@ -470,7 +444,11 @@
      "up": null,
      "gh": "",
      "score": 6,
-     "abs": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless con"
+     "abs": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless con",
+     "zh": "MXFP4-BP211：零开销渐进位平面分解，统一内存 Blackwell MoE 的按请求精度缩放",
+     "note": "统一内存集群跑 2.78T MoE 撞上带宽-精度墙：MXFP4 权重按位平面分解、零开销逐请求恢复精度——量化服务向重点。",
+     "pid": "2612.50342",
+     "zh_abs": "在统一内存工作站集群上服务万亿参数 MoE 会遭遇带宽与精度墙。Kimi-K3.1-Pro 多数路由专家驻留主机内存并经 NVLink-C2C 流式传输。对 96 个真实专家的审计确立了 block-32 无损压缩基线。"
     },
     {
      "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
@@ -480,7 +458,11 @@
      "up": null,
      "gh": "",
      "score": 5,
-     "abs": "On-device large language model (LLM) inference enables low-latency and privacy-preserving computation but faces challenges from limited memory capacity and bandwidth. While quantization can fit a model into limited memory, it degrades accuracy at low bit widths. To recover the loss, existing compensation methods keep residuals alongside the quantized weights or fetch them from the host memory of a"
+     "abs": "On-device large language model (LLM) inference enables low-latency and privacy-preserving computation but faces challenges from limited memory capacity and bandwidth. While quantization can fit a model into limited memory, it degrades accuracy at low bit widths. To recover the loss, existing compensation methods keep residuals alongside the quantized weights or fetch them from the host memory of a",
+     "zh": "QUESO：设备端推理的存储辅助量化误差补偿",
+     "note": "端侧量化保容量会伤质量；用额外存储做误差补偿换精度——端侧部署的取舍新解。",
+     "pid": "2612.44512",
+     "zh_abs": "端侧 LLM 推理可实现低延迟和隐私保护，但受内存容量和带宽限制。量化能适配有限内存，却在低位宽下降低精度，现有补偿方法通过保留残差或从主机内存读取残差来恢复损失。"
     },
     {
      "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
@@ -490,7 +472,11 @@
      "up": null,
      "gh": "",
      "score": 5,
-     "abs": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), "
+     "abs": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), ",
+     "zh": "SLIM-Q：端侧小模型的绑定嵌入压缩、词表剪枝与非对称量化",
+     "note": "0.8B–8B-A1B 端侧受 LPDDR5 带宽与预算限制：绑定嵌入、词表剪枝、逐层非对称量化的实证清单。",
+     "pid": "2612.46551",
+     "zh_abs": "移动端小语言模型受LPDDR5带宽、RAM/存储和内核覆盖限制。TQ2_0/Q1_0适合35B级MoE，不适合0.8B-2B dense和narrow-expert MoE。llama.cpp的ARM64 CPU_REPACK加速Q4_0/Q4_K。"
     }
    ]
   },
@@ -508,7 +494,9 @@
      "score": 2,
      "abs": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever g",
      "zh": "Skydive Duo：别让 LLM 生吞——可微潜桥接实现无漂移多模态与全双工语音",
-     "note": "反对 brute-force 对齐生吞原始 token，用可微潜桥接保住 post-trained 智能并支持连续语音流——偏多模态架构。"
+     "note": "反对 brute-force 对齐生吞原始 token，用可微潜桥接保住 post-trained 智能并支持连续语音流——偏多模态架构。",
+     "pid": "2612.27098",
+     "zh_abs": "跨模态桥接决定 LLM 如何感知、推理并作用于连续感官流，且不牺牲 post-trained intelligence。现有方法要么用 brute-force alignment 吞 raw tokens 伤推理，要么用 discrete text harnesses 串 frozen models 丢 paralinguistic cues。"
     },
     {
      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
@@ -520,7 +508,9 @@
      "score": 3,
      "abs": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping als",
      "zh": "Cast：多智能体服务的位置感知 co-location 调度",
-     "note": "prefix KV 复用能否命中，取决于哪些 agent 落在同一实例；按 KV 流量决定 co-location 延长 prefix 存活——与 prefix cache 调度同题。"
+     "note": "prefix KV 复用能否命中，取决于哪些 agent 落在同一实例；按 KV 流量决定 co-location 延长 prefix 存活——与 prefix cache 调度同题。",
+     "pid": "2612.46239",
+     "zh_abs": "多智能体系统反复调用可识别 agent 并处理不断增长的 context，带来大量 prefix KV cache 复用机会。能否命中 KV cache 取决于哪些 agent 共享 serving instance：其 KV 流量决定 prefix 存活，未命中会引入 prefill 并拖慢 co-located decoding。"
     },
     {
      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
@@ -532,7 +522,9 @@
      "score": 2,
      "abs": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) f",
      "zh": "ReDAPT：大推理模型的递归深度自适应",
-     "note": "两阶段流水线把完全 post-trained 的非循环模型转成 Looped Transformer，逐 token 靠重复层加算——现成模型 looping 化的工程路径。"
+     "note": "两阶段流水线把完全 post-trained 的非循环模型转成 Looped Transformer，逐 token 靠重复层加算——现成模型 looping 化的工程路径。",
+     "pid": "2612.44397",
+     "zh_abs": "Looped Transformers 通过重复相同层增加每个 token 的计算。现有方法多从头训练或改造预训练模型以使用 loops。ReDAPT 用两阶段流程把 post-trained 非 recurrent Transformer 转为 loops 模型，并让中间层经过三次 passes。"
     },
     {
      "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
@@ -544,7 +536,9 @@
      "score": 2,
      "abs": "Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-source efforts improve reproducibility, they remain largely English-centric, limiting the study of training strategies that treat multiple languages as equally central. To address this, we introduce MinervaE, an open-source multilingual Mix",
      "zh": "MinervaE：用两门枢轴语言训练开源多语 MoE",
-     "note": "公开数据与训练过程的多语 MoE，用两门枢轴语言研究训练策略——模型训练经验，非推理侧。"
+     "note": "公开数据与训练过程的多语 MoE，用两门枢轴语言研究训练策略——模型训练经验，非推理侧。",
+     "pid": "2612.27322",
+     "zh_abs": "LLM 能力增强，但数据与训练过程常不透明。开源工作虽提升可复现性，却仍以英语为中心，限制多语言同等核心的训练策略研究。为此我们提出开源多语言 MoE 模型 MinervaE。"
     },
     {
      "title": "PAVE: Paired Asymmetric Views for Efficient and Unified Medical Image Representation Learning",
@@ -556,31 +550,23 @@
      "score": 2,
      "abs": "DINOv3's multi-crop recipe makes its continued self-supervised learning (SSL) costly on high-resolution medical images. We introduce PAVE (Paired Asymmetric Views for Efficient continued SSL), which eliminates local crops and pairs a masked global view with an overlapping full-context view, reusing one grid of teacher patch targets for both. In the masked view, the student encodes only visible pat",
      "zh": "PAVE：成对非对称视图的医学影像高效继续自监督学习",
-     "note": "去掉 DINOv3 式 local crops，masked 全局视图+重叠全覆盖视图配对做高分辨率医学 SSL——噪声条目，MoE 词面入选。"
+     "note": "去掉 DINOv3 式 local crops，masked 全局视图+重叠全覆盖视图配对做高分辨率医学 SSL——噪声条目，MoE 词面入选。",
+     "pid": "2612.49350",
+     "zh_abs": "DINOv3 的 multi-crop 使高分辨率医学图像上的 continued SSL 成本高昂。PAVE 去掉 local crops，将 masked global view 与 overlapping full-context view 配对，并复用同一组 teacher patch targets。masked view 中 student 只编码 visible patches。"
     },
     {
+     "pid": "2612.48743",
      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
-     "url": "http://arxiv.org/abs/2612.48743v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent stat",
-     "zh": "GGUFlash：量化 GGUF 模型的快速无损投机解码引擎",
-     "note": "单流自回归被每 token 读权重带宽卡死；在量化 GGUF+混合架构上做无损投机解码——与 llama.cpp/GGUF 本地部署直接相关。"
+     "date": "2026-12-30",
+     "dup_of": "Decode加速#5"
     },
     {
+     "pid": "2612.47041",
      "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
-     "url": "http://arxiv.org/abs/2612.47041v1",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 8,
-     "abs": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-stat",
-     "zh": "ZeroLattice：单张 32GB RTX 5090 上 2M 上下文跑 95B 模型",
-     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。"
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#5"
     },
     {
      "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
@@ -590,27 +576,25 @@
      "up": null,
      "gh": "",
      "score": 6,
-     "abs": "Speculative decoding (SD) accelerates generation as verifying multiple drafted tokens in parallel reuses the weights one decoding step already loads. In a Mixture-of-Experts (MoE) target, the sparsity that makes decoding cheap also limits this reuse: verification loads the union of the experts its tokens select, so a longer draft costs more and can erase the gain. It remains unclear, in any given "
+     "abs": "Speculative decoding (SD) accelerates generation as verifying multiple drafted tokens in parallel reuses the weights one decoding step already loads. In a Mixture-of-Experts (MoE) target, the sparsity that makes decoding cheap also limits this reuse: verification loads the union of the experts its tokens select, so a longer draft costs more and can erase the gain. It remains unclear, in any given ",
+     "zh": "投机解码在 MoE 模型上还剩多少加速？",
+     "note": "MoE 的稀疏性让 decode 便宜，但也让 draft token 的专家命中变碎——量化投机加速在 MoE 上的上限，Qwen4+MTP 必读对照。",
+     "pid": "2612.47734",
+     "zh_abs": "speculative decoding 通过并行验证草稿 token 复用权重来加速生成。MoE 的稀疏性使解码便宜，却限制复用：验证会加载所选专家并集，更长草稿可能抵消收益。给定模型与负载下剩余加速空间仍不明确。"
     },
     {
+     "pid": "2612.50342",
      "title": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
-     "url": "http://arxiv.org/abs/2612.50342v1",
-     "date": "2026-12-31",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless con"
+     "date": "2026-12-31",
+     "dup_of": "量化#7"
     },
     {
+     "pid": "2612.46551",
      "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
-     "url": "http://arxiv.org/abs/2612.46551v1",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 5,
-     "abs": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), "
+     "date": "2026-12-29",
+     "dup_of": "量化#9"
     }
    ]
   },
@@ -619,122 +603,74 @@
    "count": 30,
    "top": [
     {
+     "pid": "2612.37545",
      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-     "url": "https://huggingface.co/papers/2612.37545",
+     "src": "hf",
      "date": "2026-12-21",
-     "src": "hf",
-     "up": 17,
-     "gh": "https://github.com/Rhine-AI-Lab/basil",
-     "score": 4,
-     "abs": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-st",
-     "zh": "Basil 1B：资源高效训练的推理型扩散语言模型",
-     "note": "1B 块扩散 LM 做数学/代码/科学推理，89B tokens+1500 H200 时单机跑完全流程且开源——非自回归推理路线的成本已经可行。"
+     "dup_of": "Decode加速#0"
     },
     {
+     "pid": "2612.46239",
      "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-     "url": "https://huggingface.co/papers/2612.46239",
-     "date": "2026-12-28",
      "src": "hf",
-     "up": 12,
-     "gh": "",
-     "score": 3,
-     "abs": "Multi-agent systems repeatedly invoke identifiable agents over growing contexts, creating substantial opportunities for prefix KV reuse. Whether these opportunities become cache hits depends on which agents share a serving instance: their KV traffic determines prefix survival, and missed prefixes introduce prefill that delays co-located decoding. On Mixture-of-Experts models, the same grouping als",
-     "zh": "Cast：多智能体服务的位置感知 co-location 调度",
-     "note": "prefix KV 复用能否命中，取决于哪些 agent 落在同一实例；按 KV 流量决定 co-location 延长 prefix 存活——与 prefix cache 调度同题。"
-    },
-    {
-     "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
-     "url": "http://arxiv.org/abs/2612.46915v1",
-     "date": "2026-12-29",
-     "src": "arxiv+hf",
-     "up": 2,
-     "gh": "https://github.com/Frevor/think-long-read-once",
-     "score": 2,
-     "abs": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rathe",
-     "zh": "想长、只读一次：推理模型照样为输入规模付费",
-     "note": "prefill 后输入 KV 冻结、只读一次；往输入加候选事实，多跳准确率反降 10.4–24.0 个百分点——长 CoT 模型有「不再看题」的盲区。"
-    },
-    {
-     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
-     "url": "http://arxiv.org/abs/2612.47059v2",
-     "date": "2026-12-29",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU req",
-     "zh": "Bifocal：近私享·远共享解耦 KV 起草的长上下文投机解码",
-     "note": "长上下文接受率依赖远处上下文，O(1) 滑窗 drafter 省内存但丢远信息；近 KV 私有、远 KV 共享两条路解开内存-上下文取舍。"
-    },
-    {
-     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
-     "url": "http://arxiv.org/abs/2612.48743v1",
-     "date": "2026-12-30",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 9,
-     "abs": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent stat",
-     "zh": "GGUFlash：量化 GGUF 模型的快速无损投机解码引擎",
-     "note": "单流自回归被每 token 读权重带宽卡死；在量化 GGUF+混合架构上做无损投机解码——与 llama.cpp/GGUF 本地部署直接相关。"
-    },
-    {
-     "title": "Extracting a Bit More from Microscaling Formats",
-     "url": "http://arxiv.org/abs/2612.45276v1",
      "date": "2026-12-28",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 8,
-     "abs": "LLM serving can benefit from low-precision data formats that reduce memory requirements and accelerate computation, but reducing precision can degrade model quality. To maintain model quality while capturing these benefits, we introduce MXpand(4,6), a weight format that expands the choice of codewords while preserving compact storage and native low-precision execution. The design capitalizes on tw",
-     "zh": "从 Microscaling 格式里再榨一点：MXpand(4,6) 权重格式",
-     "note": "权重按低比特存、按更高精度展开算，在不掉质量前提下同时吃带宽和算力收益——MX 家族的格式设计。"
+     "dup_of": "MoE#1"
     },
     {
-     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
-     "url": "http://arxiv.org/abs/2612.47041v1",
+     "pid": "2612.46915",
+     "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+     "src": "arxiv+hf",
      "date": "2026-12-29",
-     "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 8,
-     "abs": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3.3 tok/s. Yet shrinking the routed Mixture-of-Experts weights alone misses the bigger problem: 87.7% of the bytes read per token are non-MoE, while Python overhead, KV-cache growth, and recurrent-stat",
-     "zh": "ZeroLattice：单张 32GB RTX 5090 上 2M 上下文跑 95B 模型",
-     "note": "95B 模型 4bit 也要 58GB，溢出到内存塌到 3.3 tok/s；只压 routed experts 摸不到瓶颈——完整手法待跟，与 LastKV 同方向。"
+     "dup_of": "KV/Attention#3"
     },
     {
+     "pid": "2612.47059",
+     "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+     "src": "arxiv",
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#4"
+    },
+    {
+     "pid": "2612.48743",
+     "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+     "src": "arxiv",
+     "date": "2026-12-30",
+     "dup_of": "Decode加速#5"
+    },
+    {
+     "pid": "2612.45276",
+     "title": "Extracting a Bit More from Microscaling Formats",
+     "src": "arxiv",
+     "date": "2026-12-28",
+     "dup_of": "量化#3"
+    },
+    {
+     "pid": "2612.47041",
+     "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+     "src": "arxiv",
+     "date": "2026-12-29",
+     "dup_of": "KV/Attention#5"
+    },
+    {
+     "pid": "2612.49167",
      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
-     "url": "http://arxiv.org/abs/2612.49167v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, ",
-     "zh": "超越 kernel：LLM 推理引擎滑窗注意力缺陷实证研究",
-     "note": "自称首个实证：各大推理引擎都得给 kernel、KV 缓存、投机解码补 SWA/attention sink 的课，缺陷模式值得细读。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#8"
     },
     {
+     "pid": "2612.49014",
      "title": "Three Bits Are Enough: Training-Free Transform Coding of the Key-Value Cache",
-     "url": "http://arxiv.org/abs/2612.49014v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "The key-value (KV) cache dominates the memory of long-context inference and is increasingly stored and shared across memory tiers. We present FaP, a training-free transform coder for the KV cache. Tokens of different kinds, such as attention sinks, delimiters and ordinary content, have different statistics, so no single basis suits them all. The coder therefore learns several principal-component b",
-     "zh": "三个 bit 就够：KV 缓存的免训练变换编码",
-     "note": "按 attention sink、分隔符、普通内容等 token 类别分开编码，免训练把 KV 压到 3bit 级——与 BC5 等 KV 压缩同方向。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#9"
     },
     {
+     "pid": "2612.50342",
      "title": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
-     "url": "http://arxiv.org/abs/2612.50342v1",
-     "date": "2026-12-31",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless con"
+     "date": "2026-12-31",
+     "dup_of": "量化#7"
     }
    ]
   },
@@ -752,19 +688,16 @@
      "score": 1,
      "abs": "Cross-architecture kernel migration requires both functional correctness and high performance. Adapting to architectural differences often involves repeated profiling, optimization, and validation on target hardware, a feedback-driven process we call Continuous Kernel Evolution. Autonomous coding agents offer a promising path to automating it. Continually refining optimization strategies from hard",
      "zh": "C2A-Kernel-Bench：CUDA→昇腾迁移的连续 kernel 进化基准",
-     "note": "把跨架构 kernel 迁移定义为目标硬件上 profiling–优化–验证的反馈循环并给基准——LLM 自动迁移 kernel 方向可对照。"
+     "note": "把跨架构 kernel 迁移定义为目标硬件上 profiling–优化–验证的反馈循环并给基准——LLM 自动迁移 kernel 方向可对照。",
+     "pid": "2612.44332",
+     "zh_abs": "跨架构 kernel 迁移需兼顾正确性与性能，适配差异依赖目标硬件上的反复 profiling、优化与验证，即 Continuous Kernel Evolution。自主 coding agent 有望自动化该过程，并从困难案例中持续改进优化策略。"
     },
     {
+     "pid": "2612.49167",
      "title": "Beyond the Kernel: An Empirical Study of Sliding-Window Attention Defects in LLM Inference Engines",
-     "url": "http://arxiv.org/abs/2612.49167v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 7,
-     "abs": "Sliding-window attention and attention sinks have become standard in open-weight language models, and every major inference engine has had to retrofit them into its kernels, key-value caches and speculative decoding paths. We report what is, to our knowledge, the first empirical study of the defects this has produced. From 3,171 GitHub issues and pull requests across seven inference stacks (vLLM, ",
-     "zh": "超越 kernel：LLM 推理引擎滑窗注意力缺陷实证研究",
-     "note": "自称首个实证：各大推理引擎都得给 kernel、KV 缓存、投机解码补 SWA/attention sink 的课，缺陷模式值得细读。"
+     "date": "2026-12-30",
+     "dup_of": "KV/Attention#8"
     },
     {
      "title": "MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference",
@@ -776,7 +709,9 @@
      "score": 4,
      "abs": "Hybrid language models reduce KV cache growth through recurrent layers, yet per-request recurrent states can dominate GPU memory in large-batch serving. State quantization reduces storage but can discard small updates through repeated rounding. We observe that recurrent state energy concentrates in a few singular directions that evolve during decoding, and that singular values alone do not fully c",
      "zh": "MambaMolt：递归状态低秩截断+迭代 SVD 的省内存混合 Mamba 推理",
-     "note": "混合模型的每请求递归状态在大 batch 吃显存，直接量化会把小更新反复舍掉；低秩截断+迭代 SVD 保住状态能量。"
+     "note": "混合模型的每请求递归状态在大 batch 吃显存，直接量化会把小更新反复舍掉；低秩截断+迭代 SVD 保住状态能量。",
+     "pid": "2612.48579",
+     "zh_abs": "混合模型用 recurrent layers 抑制 KV cache，但大 batch 下 recurrent states 仍占 GPU memory。量化省存储，却因反复 rounding 丢失小更新。状态 energy 集中在少数随 decoding 演化的 singular directions，singular values 不足。"
     },
     {
      "title": "Cache Complete Cone Prefill for Local-Attention Decoders",
@@ -788,7 +723,9 @@
      "score": 3,
      "abs": "Prefill processes a prompt before generation begins and contributes directly to the time to first token. In decoders with local attention, part of this work affects neither the next token nor any later one. We propose Cache Complete Cone Prefill (C3P), a training- and calibration-free accelerator for local-attention decoders that retains pretrained weights and the native decoding interface. C3P tr",
      "zh": "C3P：局部注意力解码器的计算锥完整缓存预填充",
-     "note": "局部注意力解码器的 prefill 有一部分既不影响当下也不影响任何后续 token；免训练免校准砍掉白算的 prefill，直接降 TTFT。"
+     "note": "局部注意力解码器的 prefill 有一部分既不影响当下也不影响任何后续 token；免训练免校准砍掉白算的 prefill，直接降 TTFT。",
+     "pid": "2612.50232",
+     "zh_abs": "prefill 影响 TTFT。局部注意力解码器中，部分 prefill 计算不影响后续 token。C3P 免训练、免校准，保留权重与原生解码接口，加速局部注意力解码。"
     },
     {
      "title": "Learning When to Forget at Long Contexts",
@@ -800,7 +737,9 @@
      "score": 2,
      "abs": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding enti",
      "zh": "长上下文里学会何时遗忘",
-     "note": "衰减式位置编码（ALiBi/FoX）的近因偏置助外推也让模型忘远——学「何时遗忘」，位置编码层的取舍研究。"
+     "note": "衰减式位置编码（ALiBi/FoX）的近因偏置助外推也让模型忘远——学「何时遗忘」，位置编码层的取舍研究。",
+     "pid": "2612.49109",
+     "zh_abs": "ALiBi、FoX 等衰减式 position encoding 会压低远距离 token，利于语言建模和训练长度外推，但导致模型遗忘远距离信息，损害长上下文 recall。完全移除 position encoding 则走向另一极端。"
     }
    ]
   },
@@ -809,28 +748,18 @@
    "count": 65,
    "top": [
     {
+     "pid": "2612.47240",
      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
-     "url": "http://arxiv.org/abs/2612.47240v1",
-     "date": "2026-12-29",
      "src": "arxiv+hf",
-     "up": 12,
-     "gh": "",
-     "score": 5,
-     "abs": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delt",
-     "zh": "Dory2.0 4B：会自我教学的循环语言模型",
-     "note": "Gated DeltaProduct+attention 混合，共享递归块重复 1–4 次、精度随循环数上升——一个 checkpoint 推理时拿深度换算力。"
+     "date": "2026-12-29",
+     "dup_of": "Decode加速#1"
     },
     {
+     "pid": "2612.44397",
      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-     "url": "https://huggingface.co/papers/2612.44397",
-     "date": "2026-12-27",
      "src": "hf",
-     "up": 12,
-     "gh": "",
-     "score": 2,
-     "abs": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained non-recurrent Transformers into looped models with three passes through their middle layers. Supervised fine-tuning (SFT) f",
-     "zh": "ReDAPT：大推理模型的递归深度自适应",
-     "note": "两阶段流水线把完全 post-trained 的非循环模型转成 Looped Transformer，逐 token 靠重复层加算——现成模型 looping 化的工程路径。"
+     "date": "2026-12-27",
+     "dup_of": "MoE#2"
     },
     {
      "title": "Sim-to-Real Distillation and Adapter Scaling for Autonomous Laboratory Agents",
@@ -842,7 +771,9 @@
      "score": 1,
      "abs": "Measurement automation is a long-horizon task in which later steps depend on earlier instrument states and readings. An autonomous agent must verify instrument identity, match load, range and time base to the signal, allow circuits to settle, acquire fresh readings after each change and safely disable all outputs. A wrong load setting or a stale waveform can invalidate subsequent measurements even",
      "zh": "仿真实到真实的蒸馏与 Adapter 扩展：自主实验室 agent",
-     "note": "仪器核验、量程匹配、等待读数稳定等长周期实验自动化任务——噪声条目，蒸馏词面入选。"
+     "note": "仪器核验、量程匹配、等待读数稳定等长周期实验自动化任务——噪声条目，蒸馏词面入选。",
+     "pid": "2612.44020",
+     "zh_abs": "测量自动化是长程任务，后续步骤依赖先前仪器状态与读数。自主智能体须核验仪器身份，匹配负载、量程和时基，等待电路稳定，并在每次变更后获取新读数、安全关闭所有输出。错误负载或过期波形会使后续测量失效。"
     },
     {
      "title": "In Search of Lost Consistency in Dataset Distillation",
@@ -854,19 +785,16 @@
      "score": 1,
      "abs": "Dataset Distillation (DD) condenses large datasets into compact synthetic ones, promising comparable performance at a fraction of the training cost. This would make hyperparameter optimization and neural architecture search feasible even for increasingly large foundation models. Recent DD methods report impressive accuracy, but does dataset distillation truly deliver on its promises? We argue that",
      "zh": "寻找数据集蒸馏中丢失的一致性",
-     "note": "数据集蒸馏合成的紧凑数据集真能训出等效模型吗？一致性存疑——数据侧，非推理。"
+     "note": "数据集蒸馏合成的紧凑数据集真能训出等效模型吗？一致性存疑——数据侧，非推理。",
+     "pid": "2612.43762",
+     "zh_abs": "Dataset Distillation 将大数据集压缩为小型合成数据集，以更低训练成本实现相近性能，使超参数优化和神经架构搜索在大型基础模型上可行。近期方法报告了高准确率，但 Dataset Distillation 是否真正兑现承诺？"
     },
     {
+     "pid": "2612.42984",
      "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
-     "url": "https://huggingface.co/papers/2612.42984",
-     "date": "2026-12-25",
      "src": "hf",
-     "up": 2,
-     "gh": "https://github.com/HJSang/LiveOPD",
-     "score": 2,
-     "abs": "Asynchronous on-policy distillation removes the straggler waits of training a student model on its own rollouts with teacher feedback, but stale rollouts destabilize reverse-KL learning. Across 60 math runs and 64k-context multi-turn agents using one teacher score per token, we compare keeping the student probability live inside the advantage against rebuilding rollout KV caches after weight updat",
-     "zh": "LiveOPD：异步 on-policy 蒸馏中，优势新鲜度决定稳定性",
-     "note": "异步蒸馏去掉了掉队者等待，但过期 rollout 会破坏 reverse-KL；60 个数学 run 与 64K 上下文多轮 agent 验证优势新鲜度是稳定开关。"
+     "date": "2026-12-25",
+     "dup_of": "KV/Attention#2"
     },
     {
      "title": "Weight-Space Programming as Compilation",
@@ -878,27 +806,23 @@
      "score": 1,
      "abs": "Recent work on Weight-Space Programming (WSP) asks frontier LLMs to read, edit, or write neural network weights directly as if they were code. Because this relies on closed-source models iterating over repeated rollouts, the process is opaque, expensive, and carries no formal guarantees. We introduce wsp-compiler, an open-source framework for deterministic weight-space programming that separates w",
      "zh": "权重空间编程即编译",
-     "note": "让 LLM 把网络权重当代码直接读写，但依赖闭源 rollout、昂贵且无保证；本文改写成编译问题——与编译期证明路线共鸣。"
+     "note": "让 LLM 把网络权重当代码直接读写，但依赖闭源 rollout、昂贵且无保证；本文改写成编译问题——与编译期证明路线共鸣。",
+     "pid": "2612.46094",
+     "zh_abs": "WSP 让 LLMs 像代码一样读写权重。依赖 closed-source models 反复 rollouts，导致不透明、昂贵且无保证。wsp-compiler 提供 deterministic 权重空间编程框架。"
     },
     {
+     "pid": "2612.47734",
      "title": "How Much Speedup Is Left for Speculative Decoding on MoE Models?",
-     "url": "http://arxiv.org/abs/2612.47734v1",
-     "date": "2026-12-30",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 6,
-     "abs": "Speculative decoding (SD) accelerates generation as verifying multiple drafted tokens in parallel reuses the weights one decoding step already loads. In a Mixture-of-Experts (MoE) target, the sparsity that makes decoding cheap also limits this reuse: verification loads the union of the experts its tokens select, so a longer draft costs more and can erase the gain. It remains unclear, in any given "
+     "date": "2026-12-30",
+     "dup_of": "MoE#7"
     },
     {
+     "pid": "2612.46551",
      "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
-     "url": "http://arxiv.org/abs/2612.46551v1",
-     "date": "2026-12-29",
      "src": "arxiv",
-     "up": null,
-     "gh": "",
-     "score": 5,
-     "abs": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), "
+     "date": "2026-12-29",
+     "dup_of": "量化#9"
     },
     {
      "title": "Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models",
@@ -908,7 +832,11 @@
      "up": null,
      "gh": "",
      "score": 4,
-     "abs": "Intra-expert channel pruning reduces memory consumption and per-token computation in mixture-of-experts (MoE) language models while preserving the pretrained router and all experts. However, existing methods often adopt uniform expert widths or couple capacity allocation with calibration statistics, leaving underexplored how capacity should be distributed under an exact global pruning budget. We p"
+     "abs": "Intra-expert channel pruning reduces memory consumption and per-token computation in mixture-of-experts (MoE) language models while preserving the pretrained router and all experts. However, existing methods often adopt uniform expert widths or couple capacity allocation with calibration statistics, leaving underexplored how capacity should be distributed under an exact global pruning budget. We p",
+     "zh": "容量该放哪：重新思考 MoE 的通道剪枝",
+     "note": "专家内通道剪枝保住 router 与全部专家，但均匀分配预算不优——通道级预算该怎么分。",
+     "pid": "2612.46404",
+     "zh_abs": "MoE模型可保留router和experts，并用channel pruning降低显存与每token计算。现有方法常固定expert宽度或绑定calibration，未明确global budget下capacity如何分配。"
     },
     {
      "title": "Recovering Pruned MoEs by Adapting Expert Outputs",
@@ -918,7 +846,11 @@
      "up": null,
      "gh": "",
      "score": 4,
-     "abs": "Pruning experts reduces the memory footprint of mixture-of-experts language models but can sharply reduce arithmetic accuracy. We study where to allocate a fixed recovery budget. Training one vector per retained expert matches the router's parameter count. We use next-token knowledge distillation (KD) to learn channel scales or rank-one corrections and merge them into the expert weights before inf"
+     "abs": "Pruning experts reduces the memory footprint of mixture-of-experts language models but can sharply reduce arithmetic accuracy. We study where to allocate a fixed recovery budget. Training one vector per retained expert matches the router's parameter count. We use next-token knowledge distillation (KD) to learn channel scales or rank-one corrections and merge them into the expert weights before inf",
+     "zh": "靠适配专家输出恢复被剪的 MoE",
+     "note": "剪专家伤算术精度严重；固定恢复预算放哪最值：每保留专家一个向量 vs 更贵的方案。",
+     "pid": "2612.47585",
+     "zh_abs": "剪枝 MoE 专家能降低显存占用，却会显著降低算术精度。我们在固定恢复预算下，用 next-token KD 学习 channel scales 或 rank-one corrections，并在推理前合并到专家权重。"
     }
    ]
   }
