@@ -56,6 +56,27 @@
   .hotcol li .hz { display:block; margin-top:2px; font-size:11px; color:var(--text-secondary);
                    overflow-wrap:anywhere; }
   .hotcol.dim { opacity:.6; }
+  /* LLM 推理技术热点（hot.json 的 inference_watch，gen_hot_data.py 关键词主题聚合） */
+  .inf-note { font-size:12px; color:var(--text-secondary); margin:2px 0 10px; line-height:1.6; }
+  .infwatch { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:14px;
+              margin-bottom:26px; }
+  .infwatch .theme { border:1px solid var(--axis); border-radius:12px; background:var(--surface-1);
+                     padding:12px 14px; min-width:0; }
+  .infwatch .theme b { display:block; font-family:var(--serif); font-size:14.5px;
+                       color:var(--text-primary); margin-bottom:4px; }
+  .infwatch .theme b .cnt { font-family:inherit; font-weight:400; font-size:11px;
+                            color:var(--text-secondary); }
+  .infwatch .theme ol { list-style:none; margin:0; padding:0; }
+  .infwatch .theme li { padding:5px 0; border-top:1px solid var(--grid); font-size:12.5px;
+                        line-height:1.5; }
+  .infwatch .theme li:first-child { border-top:none; }
+  .infwatch .theme li a { color:var(--text-primary); text-decoration:none; overflow-wrap:anywhere; }
+  .infwatch .theme li a:hover { color:var(--accent); text-decoration:underline; }
+  .infwatch .src { display:inline-block; font-size:10px; color:var(--text-secondary);
+                   border:1px solid var(--axis); border-radius:4px; padding:0 5px;
+                   margin-right:6px; vertical-align:1px; }
+  .infwatch .hm, .infwatch .hz { display:block; margin-top:2px; font-size:11px;
+                                 color:var(--text-secondary); }
   .hotcol .hnote { margin:0; padding-top:4px; font-size:12px; color:var(--text-secondary);
                    line-height:1.6; overflow-wrap:anywhere; }
   /* 近三个月涨星榜两块（推理框架 + Agent 框架，glorysdj 2026-12-31：替换总览里的
@@ -128,7 +149,16 @@
   <a href="analysis.html"><b><i style="background:#c2579b"></i>框架分析</b>
     <p id="cd-analysis">roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?</p></a>
 </div>
-<!-- 更新汇报：gen_update_log.py 每次更新链收尾自动生成（data/updatelog.json）；无数据则整块隐藏 -->
+<h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
+<div id="hotmeta">加载中…</div>
+<div class="hotgrid" id="hotgrid"></div>
+<div id="infwatchwrap" style="display:none">
+<h2 class="cap">⚡ LLM 推理技术热点 —— 六源热榜按关键词主题聚合（推理框架与服务 · 量化与压缩 · 缓存与长上下文 · 解码与吞吐 · MoE 与稀疏专家 · 其它推理相关）· 每周日更新</h2>
+<div class="inf-note" id="infwatch-note"></div>
+<div class="infwatch" id="infwatch"></div>
+</div>
+<!-- 更新汇报：gen_update_log.py 每次更新链收尾自动生成（data/updatelog.json）；无数据则整块隐藏。
+     位置：glorysdj 2027-01-01 要求挪到总览页最后面（周热点简报之后）。 -->
 <div id="updatelog" style="display:none">
 <h2 class="cap">🔄 更新汇报（自动生成）</h2>
 <div id="ul-list"></div>
@@ -157,9 +187,6 @@
 })();
 </script>
 </div>
-<h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
-<div id="hotmeta">加载中…</div>
-<div class="hotgrid" id="hotgrid"></div>
 <div id="htip"></div>
 <script>
 // 旧 URL 兼容：单页时代的 hash 直达对应模块页（含外部书签 / 分享链接）。

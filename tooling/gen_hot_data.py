@@ -20,7 +20,11 @@ zh 翻译（glorysdj 2026-12-31：简报全英文要中文）：每条非中文 
 达），兜底 MyMemory；逐条串行、单请求 8s 超时、失败重试 1 次后换兜底，仍失败则
 该条缺 zh（其余字段不受影响）。含中文字符的标题/描述（知乎等）直接跳过。
 
-输出 {generated, window_days:7, sources:[...]}。
+inference_watch（glorysdj 2027-01-01）：对六源全部条目做关键词主题聚合的
+「LLM 推理技术热点」分析块（主题词表=口径本身，去重后按主题分组；纯确定性，
+无模型臆测），随 hot.json 输出并渲染在六列简报之后。
+
+输出 {generated, window_days:7, sources:[...], inference_watch:{note,themes}}。
 本机跑走 ~/.bashrc 的 Intel 代理（requests 默认读环境代理；twikit 走 httpx，
 显式 trust_env=True），CI 直连且无 cookie（行为与旧版完全一致）。
 
@@ -443,6 +447,212 @@ SOURCES = [
 ]
 
 
+# ---- LLM 推理技术热点（glorysdj 2027-01-01）：确定性关键词主题聚合，绝不造结论 --
+
+INFERENCE_THEMES = [
+    ("推理框架与服务", ["vllm", "sglang", "tensorrt-llm", "text-generation-inference", "tgi",
+                  "llama.cpp", "mlc-llm", "inference engine", "inference framework",
+                  " serving", "推理框架", "推理引擎", "推理服务", "模型部署", "本地部署",
+                  "私有化部署"]),
+    # 注：serving 要带前导空格（hay 每段前也有空格），否则 preserving/observing 误命中；
+    # 不收裸 quant（finance "quantamental" 误命中），quantized/quantization 走 quantiz
+    ("量化与压缩", ["quantiz", "awq", "gptq", "gguf", "int4", "int8", "fp8", "fp4",
+                "distill", "prun", "compress", "量化", "蒸馏", "剪枝", "压缩", "稀疏化"]),
+    ("缓存与长上下文", ["kv cache", "kvcache", "kv", "pagedattention", "prompt cach", "prefix cach",
+                   "attention", "long context", "context window", "长上下文", "上下文窗口", "缓存"]),
+    ("解码与吞吐", ["speculative", "draft model", "batching", "throughput", "latency",
+                "tokens/s", "tokens per second", "ttft", "投机解码", "批处理", "吞吐",
+                "延迟", "加速", "显存", "vram", "offload"]),
+    ("MoE 与稀疏专家", ["moe", "mixture-of-experts", "mixture of experts", "sparse expert",
+                   "expert routing", "混合专家", "稀疏专家"]),
+    ("其它推理相关", ["inference", "推理"]),
+]
+
+# 非 LLM 语境的 "inference"（type/statistical inference 等），且无 LLM 上下文词时整条剔除
+INF_NEG = ["type inferenc", "statistical inferenc", "bayesian inferenc",
+           "probabilistic inferenc", "logical inferenc", "fuzzy inferenc"]
+INF_CTX = ["llm", "model", "gpt", " ai ", "transformer", "token", "deepseek", "qwen",
+           "llama", "neural", "moe", "embedding", "chatbot", "agent", "gpu", "大模型"]
+
+
+def _env_proxy_candidates() -> list[str]:
+    """本机大小写两个 Intel 代理并配且各站点表现不同（requests 只认大写那台）：
+    返回去重后的候选，供逐台兜底重试（同 x_hot._pick_proxy 的思路）。"""
+    cands, seen = [], set()
+    for k in ("https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"):
+        v = os.environ.get(k, "").strip()
+        if v and v not in seen:
+            seen.add(v)
+            cands.append(v)
+    return cands
+
+
+def get_alt(url: str, **kw):
+    """get() + 显式代理逐台兜底（如 arXiv 走大写那台 504、913 那台 200）。
+    全挂时抛 RuntimeError（调用方自行静默跳过）。"""
+    try:
+        return get(url, **kw)
+    except Exception as e0:
+        for p in _env_proxy_candidates():
+            try:
+                r = requests.get(url, headers={"User-Agent": UA},
+                                 proxies={"http": p, "https": p},
+                                 timeout=kw.get("timeout", TIMEOUT))
+                if r.status_code == 200:
+                    return r
+            except Exception:
+                continue
+        raise RuntimeError(f"{type(e0).__name__}: {str(e0)[:120]}")
+
+
+def _inf_extra_items(now: datetime.datetime) -> list[dict]:
+    """推理专题补充检索（glorysdj 2027-01-01 口径：看论文/技术/博客的趋势热点）：
+    HN 博客新闻 + arXiv 近 7 天论文 + HF daily papers 热榜；外加窄桶「GitHub 本周
+    新热仓」兜 LastKV 型（本周创建+stars>300，须命中推理主题词）——论文/博客看不见
+    的原生爆点，不是仓库清单。查询串即口径，失败静默跳过。"""
+    t0 = int(now.timestamp()) - WINDOW_DAYS * 86400
+    out: list[dict] = []
+    try:  # HN：近 7 天 inference 相关博客/新闻
+        j = get_alt("https://hn.algolia.com/api/v1/search?query=inference&tags=story"
+                    f"&numericFilters=created_at_i>{t0},points>40&hitsPerPage=15").json()
+        for h in j.get("hits", []):
+            if not h.get("title"):
+                continue
+            url = h.get("url") or f"https://news.ycombinator.com/item?id={h.get('objectID')}"
+            out.append({"src": "HN 检索", "title": h["title"], "url": url,
+                        "meta": f"▲ {h.get('points') or 0} · {h.get('num_comments') or 0} 评论",
+                        "ts": (h.get("created_at") or "")[:10]})
+    except Exception:
+        pass
+    # arXiv：双查询——submittedDate 拿新鲜度、relevance 拿主题显著度，7 天窗内取并集
+    q = ('(cat:cs.CL OR cat:cs.LG OR cat:cs.AI) AND (abs:inference OR abs:"KV cache" '
+         'OR abs:quantization OR abs:"speculative decoding" OR abs:serving OR abs:decoding)')
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    cutoff = (now - datetime.timedelta(days=WINDOW_DAYS)).date().isoformat()
+    for sortby, mx in (("submittedDate", 60), ("relevance", 30)):
+        try:
+            xml = get_alt("https://export.arxiv.org/api/query?search_query="
+                          f"{requests.utils.quote(q)}&sortBy={sortby}"
+                          "&sortOrder=descending" f"&max_results={mx}").text
+            for e in ET.fromstring(xml).findall("a:entry", ns)[:mx]:
+                title = clean(e.findtext("a:title", "", ns))
+                pub = (e.findtext("a:published", "", ns) or "")[:10]
+                if not title or pub < cutoff:
+                    continue
+                link = next((l.get("href") for l in e.findall("a:link", ns)
+                             if l.get("rel") == "alternate"), "")
+                summ = clean(e.findtext("a:summary", "", ns))[:120]
+                entry = {"src": "arXiv 论文", "title": title, "url": link,
+                         "meta": f"arXiv · {pub}", "ts": pub}
+                if summ:
+                    entry["desc"] = summ
+                out.append(entry)
+        except Exception:
+            continue
+    # HF daily papers：社区顶起来的热门论文，按 upvotes 取前 12。
+    # 注：本机两台 Intel 代理对 huggingface.co 做 TLS MITM，链缺中间证书，python requests
+    # 验不过（curl 走系统 CA 可以）→ 本机静默跳过；CI 直连可通，不构成数据缺口谎报。
+    try:
+        j = get_alt("https://huggingface.co/api/daily_papers?limit=100").json()
+        rows = []
+        for p in j:
+            paper = p.get("paper") or {}
+            title = clean(paper.get("title") or "")
+            summ = clean(paper.get("summary") or "")
+            hay = f"{title} {summ}".lower()
+            if not title or not any(k in hay for k in
+                                    ("inference", "serving", "quantiz", "kv cache",
+                                     "speculative", "decoding", "attention", "moe",
+                                     "llm", "推理")):
+                continue
+            up = int(paper.get("upvotes") or 0)
+            pub = (paper.get("publishedAt") or "")[:10]
+            rows.append((up, {"src": "HF 热榜论文", "title": title,
+                              "url": f"https://huggingface.co/papers/{paper.get('id')}",
+                              "meta": f"HF daily papers · ▲{up}", "ts": pub,
+                              "desc": summ[:120]}))
+        rows.sort(key=lambda r: r[0], reverse=True)
+        out += [r[1] for r in rows[:12]]
+    except Exception:
+        pass
+    # GitHub 本周新热仓（LastKV 型：GitHub 原生爆火但没论文没博客报道，纯论文/博客
+    # 口径看不见）——窄桶不是仓库清单：本周创建 + stars>300 的 Top30，按主题词
+    # （名称+描述+topics，此桶对短词放宽为子串 kv/moe/llm）过滤，非推理主题丢弃
+    d0 = (now - datetime.timedelta(days=WINDOW_DAYS)).date().isoformat()
+    loose = [k for _, kws in INFERENCE_THEMES for k in kws] + ["kv", "moe", "llm", "大模型"]
+    try:
+        j = get_alt("https://api.github.com/search/repositories?q=created:%3E"
+                    f"{d0}+stars:%3E300&sort=stars&order=desc&per_page=30").json()
+        for r in j.get("items", []):
+            hay = (f"{r.get('full_name','')} {r.get('description') or ''} "
+                   f"{' '.join(r.get('topics') or [])}").lower()
+            if not any(k in hay for k in loose):
+                continue
+            desc = clean(r.get("description") or "")[:90]
+            created = (r.get("created_at") or "")[:10]
+            entry = {"src": "GitHub 本周新仓", "title": r.get("full_name") or "",
+                     "url": r.get("html_url") or "",
+                     "meta": f"⭐ {r.get('stargazers_count') or 0} · 本周新建",
+                     "ts": created}
+            if desc:
+                entry["desc"] = desc
+            out.append(entry)
+    except Exception:
+        pass
+    for it in out:  # 补充检索多为英文条目 → 给热点标题补中文
+        # GitHub 本周新仓的 title=仓库全名（专有名词，同 gh_trending 口径不译）
+        if it.get("src") == "GitHub 本周新仓":
+            continue
+        if not it.get("zh") and not is_cjk(it.get("title") or ""):
+            zh = translate(it["title"])
+            if zh:
+                it["zh"] = zh
+            time.sleep(0.35)
+    return out
+
+
+def build_inference_watch(sources: list[dict],
+                          now: datetime.datetime | None = None) -> dict:
+    """LLM 推理技术热点分析：①扫六源全部 items（title+desc+meta）按关键词表匹配；
+    ②推理专题补充检索（HN/arXiv/HF daily papers，见 _inf_extra_items）。按首个命中
+    主题归类、url 去重。词表与查询串即口径，可核对；纯确定性筛选，不做模型式臆测。"""
+    themes = {name: [] for name, _ in INFERENCE_THEMES}
+    seen, seen_t, total = set(), set(), 0
+    pools = [(s["items"], s["name"]) for s in sources]
+    cand = [(it, src) for items, src in pools for it in items]
+    if now is not None:
+        for it in _inf_extra_items(now):
+            cand.append((it, it.pop("src", "")))
+    for it, src in cand:
+        total += 1
+        # 前导空格让 " serving" 这类带边界词也能命中段首（title 开头）
+        hay = f" {it.get('title','')} {(it.get('desc') or '')} {it.get('meta','')}".lower()
+        if any(n in hay for n in INF_NEG) and not any(c in hay for c in INF_CTX):
+            continue
+        for name, kws in INFERENCE_THEMES:
+            if not any(k in hay for k in kws):
+                continue
+            url, tt = it.get("url") or "", (it.get("title") or "").strip().lower()
+            if url not in seen and tt not in seen_t:
+                seen.add(url)
+                seen_t.add(tt)
+                entry = {"src": src, "title": it["title"], "url": url,
+                         "meta": it.get("meta", ""), "ts": it.get("ts", "")}
+                if it.get("zh"):
+                    entry["zh"] = it["zh"]
+                if it.get("desc") and not it.get("zh"):
+                    entry["desc"] = it["desc"]
+                themes[name].append(entry)
+            break
+    th = [{"name": n, "items": items} for n, items in themes.items() if items]
+    count = sum(len(t["items"]) for t in th)
+    return {"note": f"口径：六源关键词匹配 + 推理专题补充检索（HN 博客新闻 / arXiv 近 7 天"
+                    f"论文 / HF daily papers 热榜 / GitHub 本周新热仓〔本周创建且 stars>300，"
+                    f"论文博客看不到的原生爆点〕，共看 {total} 条；查询串见 gen_hot_data.py），"
+                    f"命中 {count} 条，按首个命中主题归类、url 去重；纯确定性筛选，无模型臆测",
+            "themes": th}
+
+
 # ---- --x-patch：只经 gh api 补丁远端 main 的 x_hot，不写本地工作区 ----------
 
 def gh_cli() -> str:
@@ -541,7 +751,13 @@ def main() -> None:
     else:
         print("--no-translate：跳过 zh 翻译")
 
-    out = {"generated": iso(now), "window_days": WINDOW_DAYS, "sources": sources}
+    iw = build_inference_watch(sources, now)
+    n_hit = sum(len(t["items"]) for t in iw["themes"])
+    print(f"inference_watch: {len(iw['themes'])} 主题 / {n_hit} 条命中"
+          + "".join(f" · {t['name']}{len(t['items'])}" for t in iw["themes"]))
+
+    out = {"generated": iso(now), "window_days": WINDOW_DAYS, "sources": sources,
+           "inference_watch": iw}
     (DATA / "hot.json").write_text(
         json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     n = len((DATA / "hot.json").read_text().encode())

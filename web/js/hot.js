@@ -39,4 +39,24 @@
     col.innerHTML=inner;
     grid.appendChild(col);
   }
+  // ⚡ LLM 推理技术热点：hot.json 的 inference_watch（gen_hot_data.py 关键词主题聚合，
+  // 确定性口径可核对）；无数据（旧 hot.json/全没命中）整块保持隐藏。
+  const iwwrap=document.getElementById('infwatchwrap'), iw=document.getElementById('infwatch');
+  const W=HOT.inference_watch;
+  if(iwwrap&&iw&&W&&Array.isArray(W.themes)&&W.themes.length){
+    const note=document.getElementById('infwatch-note');
+    if(note) note.textContent=W.note||'';
+    let h='';
+    for(const t of W.themes){
+      h+=`<div class="theme"><b>${esc(t.name)} <span class="cnt">${t.items.length} 条</span></b><ol>`;
+      for(const it of t.items.slice(0,8))
+        h+=`<li><span class="src">${esc(it.src)}</span>`
+          +`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.zh||it.title)}</a>`
+          +(it.zh?`<span class="hz">${esc(it.title)}</span>`:'')
+          +`<span class="hm">${esc(it.meta)}${it.ts?` · ${esc(it.ts)}`:''}</span></li>`;
+      h+='</ol></div>';
+    }
+    iw.innerHTML=h;
+    iwwrap.style.display='';
+  }
 })();
