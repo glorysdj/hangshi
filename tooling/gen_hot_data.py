@@ -473,16 +473,45 @@ INF_CTX = ["llm", "model", "gpt", " ai ", "transformer", "token", "deepseek", "q
            "llama", "neural", "moe", "embedding", "chatbot", "agent", "gpu", "大模型"]
 
 
-def _inf_extra_items(now: datetime.datetime) -> list[dict]:
-    """推理专题补充检索（六源以 agent/通用热点为主，推理话题常常不上总榜）：
-    HN 按 inference 检索 + GitHub 按 inference 检索近期活跃仓库。查询串即口径，
-    失败静默跳过（不影响六源关键词结果）。"""
-    t0 = int(now.timestamp()) - WINDOW_DAYS * 86400
-    d0 = (now - datetime.timedelta(days=WINDOW_DAYS)).date().isoformat()
-    out: list[dict] = []
+def _env_proxy_candidates() -> list[str]:
+    """本机大小写两个 Intel 代理并配且各站点表现不同（requests 只认大写那台）：
+    返回去重后的候选，供逐台兜底重试（同 x_hot._pick_proxy 的思路）。"""
+    cands, seen = [], set()
+    for k in ("https_proxy", "HTTPS_PROXY", "http_proxy", "HTTP_PROXY"):
+        v = os.environ.get(k, "").strip()
+        if v and v not in seen:
+            seen.add(v)
+            cands.append(v)
+    return cands
+
+
+def get_alt(url: str, **kw):
+    """get() + 显式代理逐台兜底（如 arXiv 走大写那台 504、913 那台 200）。
+    全挂时抛 RuntimeError（调用方自行静默跳过）。"""
     try:
-        j = get("https://hn.algolia.com/api/v1/search?query=inference&tags=story"
-                f"&numericFilters=created_at_i>{t0},points>40&hitsPerPage=15").json()
+        return get(url, **kw)
+    except Exception as e0:
+        for p in _env_proxy_candidates():
+            try:
+                r = requests.get(url, headers={"User-Agent": UA},
+                                 proxies={"http": p, "https": p},
+                                 timeout=kw.get("timeout", TIMEOUT))
+                if r.status_code == 200:
+                    return r
+            except Exception:
+                continue
+        raise RuntimeError(f"{type(e0).__name__}: {str(e0)[:120]}")
+
+
+def _inf_extra_items(now: datetime.datetime) -> list[dict]:
+    """推理专题补充检索（glorysdj 2027-01-01 口径：看论文/技术/博客的趋势热点，
+    不是扫仓库）：HN 博客新闻 + arXiv 近 7 天论文 + HuggingFace daily papers 热榜。
+    查询串即口径，失败静默跳过（不影响六源关键词结果）。"""
+    t0 = int(now.timestamp()) - WINDOW_DAYS * 86400
+    out: list[dict] = []
+    try:  # HN：近 7 天 inference 相关博客/新闻
+        j = get_alt("https://hn.algolia.com/api/v1/search?query=inference&tags=story"
+                    f"&numericFilters=created_at_i>{t0},points>40&hitsPerPage=15").json()
         for h in j.get("hits", []):
             if not h.get("title"):
                 continue
@@ -492,34 +521,69 @@ def _inf_extra_items(now: datetime.datetime) -> list[dict]:
                         "ts": (h.get("created_at") or "")[:10]})
     except Exception:
         pass
-    for q, src, tag in ((f"inference in:name,description pushed:>{d0}",
-                         "GitHub 检索", "活跃至 "),
-                        (f"inference in:name,description created:>{d0}",
-                         "GitHub 本周新仓", "本周新建 · ")):
-        try:
-            j = get("https://api.github.com/search/repositories"
-                    f"?q={requests.utils.quote(q)}&sort=stars&order=desc&per_page=15").json()
-            for r in j.get("items", []):
-                when = (r.get("pushed_at") if tag == "活跃至 "
-                        else r.get("created_at") or "")[:10]
-                desc = clean(r.get("description") or "")[:90]
-                entry = {"src": src, "title": r.get("full_name") or "",
-                         "url": r.get("html_url") or "",
-                         "meta": f"⭐ {r.get('stargazers_count') or 0} · {tag}{when}",
-                         "ts": when}
-                if desc:
-                    entry["desc"] = desc
-                out.append(entry)
-        except Exception:
-            pass
+    try:  # arXiv：近 7 天投稿里按 submittedDate 取推理相关论文
+        q = ('(cat:cs.CL OR cat:cs.LG OR cat:cs.AI) AND (abs:inference OR abs:"KV cache" '
+             'OR abs:quantization OR abs:"speculative decoding" OR abs:serving OR abs:decoding)')
+        xml = get_alt("https://export.arxiv.org/api/query?search_query="
+                      f"{requests.utils.quote(q)}&sortBy=submittedDate&sortOrder=descending"
+                      "&max_results=40").text
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        cutoff = (now - datetime.timedelta(days=WINDOW_DAYS)).date().isoformat()
+        for e in ET.fromstring(xml).findall("a:entry", ns)[:40]:
+            title = clean(e.findtext("a:title", "", ns))
+            pub = (e.findtext("a:published", "", ns) or "")[:10]
+            if not title or pub < cutoff:
+                continue
+            link = next((l.get("href") for l in e.findall("a:link", ns)
+                         if l.get("rel") == "alternate"), "")
+            summ = clean(e.findtext("a:summary", "", ns))[:120]
+            entry = {"src": "arXiv 论文", "title": title, "url": link,
+                     "meta": f"arXiv · {pub}", "ts": pub}
+            if summ:
+                entry["desc"] = summ
+            out.append(entry)
+    except Exception:
+        pass
+    # HF daily papers：社区顶起来的热门论文，按 upvotes 取前 12。
+    # 注：本机两台 Intel 代理对 huggingface.co 做 TLS MITM，链缺中间证书，python requests
+    # 验不过（curl 走系统 CA 可以）→ 本机静默跳过；CI 直连可通，不构成数据缺口谎报。
+    try:
+        j = get_alt("https://huggingface.co/api/daily_papers?limit=100").json()
+        rows = []
+        for p in j:
+            paper = p.get("paper") or {}
+            title = clean(paper.get("title") or "")
+            summ = clean(paper.get("summary") or "")
+            hay = f"{title} {summ}".lower()
+            if not title or not any(k in hay for k in
+                                    ("inference", "serving", "quantiz", "kv cache",
+                                     "speculative", "decoding", "attention", "moe",
+                                     "llm", "推理")):
+                continue
+            up = int(paper.get("upvotes") or 0)
+            pub = (paper.get("publishedAt") or "")[:10]
+            rows.append((up, {"src": "HF 热榜论文", "title": title,
+                              "url": f"https://huggingface.co/papers/{paper.get('id')}",
+                              "meta": f"HF daily papers · ▲{up}", "ts": pub,
+                              "desc": summ[:120]}))
+        rows.sort(key=lambda r: r[0], reverse=True)
+        out += [r[1] for r in rows[:12]]
+    except Exception:
+        pass
+    for it in out:  # 补充检索多为英文条目 → 给热点标题补中文
+        if not it.get("zh") and not is_cjk(it.get("title") or ""):
+            zh = translate(it["title"])
+            if zh:
+                it["zh"] = zh
+            time.sleep(0.35)
     return out
 
 
 def build_inference_watch(sources: list[dict],
                           now: datetime.datetime | None = None) -> dict:
     """LLM 推理技术热点分析：①扫六源全部 items（title+desc+meta）按关键词表匹配；
-    ②推理专题补充检索（HN/GitHub，见 _inf_extra_items）。按首个命中主题归类、url
-    去重。词表与查询串即口径，可核对；纯确定性筛选，不做模型式臆测。"""
+    ②推理专题补充检索（HN/arXiv/HF daily papers，见 _inf_extra_items）。按首个命中
+    主题归类、url 去重。词表与查询串即口径，可核对；纯确定性筛选，不做模型式臆测。"""
     themes = {name: [] for name, _ in INFERENCE_THEMES}
     seen, seen_t, total = set(), set(), 0
     pools = [(s["items"], s["name"]) for s in sources]
@@ -549,9 +613,9 @@ def build_inference_watch(sources: list[dict],
             break
     th = [{"name": n, "items": items} for n, items in themes.items() if items]
     count = sum(len(t["items"]) for t in th)
-    return {"note": f"口径：六源关键词匹配 + 推理专题补充检索（HN/GitHub 按 inference，"
-                    f"共看 {total} 条；词表与查询串见 gen_hot_data.py），命中 {count} 条，"
-                    f"按首个命中主题归类、url 去重；纯确定性筛选，无模型臆测",
+    return {"note": f"口径：六源关键词匹配 + 推理专题补充检索（HN 博客新闻 / arXiv 近 7 天"
+                    f"论文 / HF daily papers 热榜，共看 {total} 条；查询串见 gen_hot_data.py），"
+                    f"命中 {count} 条，按首个命中主题归类、url 去重；纯确定性筛选，无模型臆测",
             "themes": th}
 
 
