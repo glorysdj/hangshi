@@ -64,8 +64,9 @@ GH = gh_bin()
 
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
 # 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
-# 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 bytedance/UI-TARS-desktop
-# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 104；
+# 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 UI-TARS-desktop 仓
+# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；2027-01-03 撤 AutoGen、TaskWeaver、Flowise、gpt-engineer、AgentGPT、UI-TARS 六仓（gh api 实测均 archived=true 已归档，照 2026-12-31 撤 UI-TARS-desktop 先例，glorysdj 拍板撤出），共 127；2027-01-03 补 Robot Use 策略层 9 仓（openvla、Isaac GR00T、diffusion_policy、mobile-aloha、starVLA、dexbotic、aloha、octo、RDT），共 136。
+# robot 类口径（2027-01-03 定）：收机器人策略／VLA 模型／模仿学习与策略学习框架；仿真器与物理引擎一律不收（Genesis、MuJoCo、CARLA、isaac-sim/IsaacLab、ManiSkill、robosuite、bullet4 等＝环境层）；commaai/openpilot 暂不收（非 VLA/LLM 驱动的机器人 agent，待 glorysdj 点头）；GUI-VLA（Mininglamp-AI/Mano-P、showlab/ShowUI）归 computer 不归 robot；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -74,7 +75,6 @@ REPOS = {
     "langchain-ai/langgraph": "LangGraph",
     "langchain-ai/langgraphjs": "LangGraph.js",
     "langchain-ai/deepagents": "DeepAgents",
-    "microsoft/autogen": "AutoGen",
     "ag2ai/ag2": "AG2",
     "microsoft/semantic-kernel": "Semantic Kernel",
     "crewAIInc/crewAI": "CrewAI",
@@ -89,10 +89,9 @@ REPOS = {
     "pydantic/pydantic-ai": "PydanticAI",
     "agno-agi/agno": "Agno",
     "letta-ai/letta": "Letta",
-    "microsoft/TaskWeaver": "TaskWeaver",
     "microsoft/promptflow": "PromptFlow",
     "julep-ai/julep": "Julep",
-    "firebase/genkit": "Genkit",
+    "genkit-ai/genkit": "Genkit",
     "vercel/ai": "Vercel AI SDK",
     "mastra-ai/mastra": "Mastra",
     "VoltAgent/voltagent": "VoltAgent",
@@ -100,7 +99,7 @@ REPOS = {
     "google/adk-js": "ADK JS",
     "google/adk-java": "ADK Java",
     "google/ax": "Google AX",
-    "strands-agents/sdk-python": "Strands Agents",
+    "strands-agents/harness-sdk": "Strands Agents",
     "elizaOS/eliza": "ElizaOS",
     "SciSharp/BotSharp": "BotSharp",
     "agentuniverse-ai/agentUniverse": "agentUniverse",
@@ -118,22 +117,27 @@ REPOS = {
     "TencentCloudADP/youtu-agent": "Youtu-Agent",
     "google-antigravity/antigravity-sdk-python": "Antigravity SDK",
     "kagent-dev/kagent": "Kagent",
+    # ---- 2027-01-03 收录漏收大仓（口径复核定稿）----
+    "microsoft/agent-framework": "Agent Framework",
+    "omnigent-ai/omnigent": "Omnigent",
     # ---- 低代码 / 平台 ----
     "langgenius/dify": "Dify",
     "langflow-ai/langflow": "Langflow",
-    "FlowiseAI/Flowise": "Flowise",
     "n8n-io/n8n": "n8n",
-    "Kortix-ai/suna": "Suna",
+    "kortix-ai/CompanyOS": "Suna",
     "CopilotKit/CopilotKit": "CopilotKit",
     "ComposioHQ/composio": "Composio",
+    "activepieces/activepieces": "Activepieces",
+    "1Panel-dev/MaxKB": "MaxKB",
+    "paperclipai/paperclip": "Paperclip",
     # ---- Coding Agent / harness（下六仓 babyagi…QwenPaw 是经典自主代理/助手应用，kind 归编排框架与低代码）----
     "openclaw/openclaw": "OpenClaw",
-    "sst/opencode": "OpenCode",
+    "anomalyco/opencode": "OpenCode",
     "stablyai/orca": "Orca",
     "deepseek-ai/deepseek-harness": "DeepSeek Harness",
     "NousResearch/hermes-agent": "Hermes-Agent",
     "google-gemini/gemini-cli": "Gemini CLI",
-    "All-Hands-AI/OpenHands": "OpenHands",
+    "OpenHands/OpenHands": "OpenHands",
     "SWE-agent/SWE-agent": "SWE-agent",
     "Aider-AI/aider": "Aider",
     "cline/cline": "Cline",
@@ -144,35 +148,65 @@ REPOS = {
     "codewhale-hq/Codewhale": "Codewhale",
     "tinyhumansai/openhuman": "OpenHuman",
     "openinterpreter/openinterpreter": "Open Interpreter",
-    "AntonOsika/gpt-engineer": "gpt-engineer",
     "yoheinakajima/babyagi": "BabyAGI",
     "Significant-Gravitas/AutoGPT": "AutoGPT",
-    "reworkd/AgentGPT": "AgentGPT",
     "HKUDS/nanobot": "nanobot",
     "zhayujie/CowAgent": "CowAgent",
     "agentscope-ai/QwenPaw": "QwenPaw",
+    "anthropics/claude-code": "Claude Code",
+    "openai/codex": "Codex CLI",
+    "ultraworkers/claw-code": "Claw Code",
+    "earendil-works/pi": "Pi",
+    "QwenLM/qwen-code": "Qwen Code",
+    "bytedance/trae-agent": "Trae Agent",
     # ---- Browser Use ----
     "browser-use/browser-use": "Browser Use",
     "browserbase/stagehand": "Stagehand",
     "Skyvern-AI/skyvern": "Skyvern",
+    "nanobrowser/nanobrowser": "Nanobrowser",
     # ---- Computer Use ----
     "jackwener/OpenCLI": "OpenCLI",
     "Core-Mate/OpenGUI": "OpenGUI",
+    "trycua/cua": "cua",
+    "vercel-labs/agent-desktop": "agent-desktop",
+    "simular-ai/Agent-S": "Agent S",
+    "OthersideAI/self-operating-computer": "Self-Operating Computer",
+    "microsoft/magentic-ui": "MagenticLite",
     # ---- 记忆层 ----
     "mem0ai/mem0": "Mem0",
     "getzep/graphiti": "Graphiti",
     "topoteretes/cognee": "Cognee",
     "hindsightai/hindsight": "Hindsight",
+    "thedotmack/claude-mem": "Claude-Mem",
+    "volcengine/OpenViking": "OpenViking",
+    "supermemoryai/supermemory": "Supermemory",
+    "MemoriLabs/Memori": "Memori",
+    "NevaMind-AI/memU": "memU",
+    "EverMind-AI/EverOS": "EverOS",
     # ---- 研究代理 ----
     "assafelovic/gpt-researcher": "GPT-Researcher",
     "bytedance/deer-flow": "DeerFlow",
     "MiroMindAI/MiroFlow": "MiroFlow",
+    "karpathy/autoresearch": "autoresearch",
+    "stanford-oval/storm": "STORM",
+    "Alibaba-NLP/DeepResearch": "Tongyi DeepResearch",
+    "LearningCircuit/local-deep-research": "Local Deep Research",
+    "MiroMindAI/MiroThinker": "MiroThinker",
     # ---- 二波补充（2026-12-17）Computer Use：UI-TARS 系 / 手机 GUI 代理 ----
-    "bytedance/UI-TARS": "UI-TARS",
     "X-PLUG/MobileAgent": "Mobile-Agent",
     # ---- 二波补充 Robot Use ----
     "huggingface/lerobot": "LeRobot",
     "Physical-Intelligence/openpi": "openpi",
+    # ---- 2027-01-03 补 Robot Use：机器人策略/VLA 模型/策略学习框架（glorysdj 拍板）----
+    "openvla/openvla": "OpenVLA",
+    "NVIDIA/Isaac-GR00T": "Isaac GR00T",
+    "real-stanford/diffusion_policy": "Diffusion Policy",
+    "MarkFzp/mobile-aloha": "Mobile ALOHA",
+    "starVLA/starVLA": "starVLA",
+    "dexmal/dexbotic": "Dexbotic",
+    "tonyzhaozh/aloha": "ALOHA",
+    "octo-models/octo": "Octo",
+    "thu-ml/RoboticsDiffusionTransformer": "RDT-1B",
     # ---- 二波补充 Skydive 线（语音+屏幕 computer-use，2026-12-17 三波）----
     "walidboulanouar/freefall": "freefall",
     "Anil-matcha/open-skydive": "open-skydive",
@@ -183,7 +217,7 @@ REPOS = {
     "milind-soni/tiptour-macos": "TipTour",
     "icodehq/icode-dive": "icode-dive",
     "MiG-NJU/MiniSkydive": "MiniSkydive",
-    "Valen-Team/open-skydive": "open-skydive (Valen)",
+    "Valen-Team/Valen-Skydive": "open-skydive (Valen)",
     "EschatiaLabs/localdive": "localdive",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "agents.json"
