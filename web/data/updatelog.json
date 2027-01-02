@@ -1,5 +1,15 @@
 [
   {
+    "time": "2027-01-02T00:03:27+00:00",
+    "mode": "schedule",
+    "bullets": [
+      "推理框架 总 stars 1,403,432→1,403,442（+10）",
+      "推理框架 涨星 Top5: Niko1221/Strata +9, jesdga95/basalt +1",
+      "Agent 框架 总 stars 4,727,938→4,727,945（+7）",
+      "Agent 框架 涨星 Top5: bytedance/deer-flow +7, ruvnet/ruflo +1"
+    ]
+  },
+  {
     "time": "2027-01-01T23:35:44+00:00",
     "mode": "all",
     "bullets": [

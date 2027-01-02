@@ -8,9 +8,9 @@
     "config": "https://huggingface.co/inclusionAI/Ling-3.3-flash/resolve/main/config.json",
     "stats": {
       "downloads30d": 8451,
-      "likes": 705,
+      "likes": 707,
       "src": "hf",
-      "trendScore": 293
+      "trendScore": 291
     },
     "date": "2026-12-25",
     "dateSource": "gallery"
@@ -23,7 +23,7 @@
     "figure": "https://sebastianraschka.com/llm-architecture-gallery/images/architectures/tencent-hy4-1-flash-220b-a12b.webp",
     "config": "https://modelscope.cn/models/Tencent-Hunyuan/Hy4.1-flash/resolve/master/config.json",
     "stats": {
-      "downloadsTotal": 2148,
+      "downloadsTotal": 2149,
       "stars": 396,
       "src": "modelscope"
     },
@@ -39,9 +39,9 @@
     "config": "https://huggingface.co/zai-org/GLM-5.4/resolve/main/config.json",
     "stats": {
       "downloads30d": 28564,
-      "likes": 1490,
+      "likes": 1495,
       "src": "hf",
-      "trendScore": 357
+      "trendScore": 356
     },
     "date": "2026-12-23",
     "dateSource": "gallery"
@@ -55,7 +55,7 @@
     "config": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/resolve/main/config.json",
     "stats": {
       "downloads30d": 120281,
-      "likes": 2673,
+      "likes": 2674,
       "src": "hf",
       "trendScore": 439
     },
@@ -71,7 +71,7 @@
     "config": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/resolve/main/config.json",
     "stats": {
       "downloads30d": 32667,
-      "likes": 1488,
+      "likes": 1489,
       "src": "hf",
       "trendScore": 192
     },
@@ -87,7 +87,7 @@
     "config": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/params.json",
     "stats": {
       "downloads30d": 15606,
-      "likes": 1228,
+      "likes": 1231,
       "src": "hf",
       "trendScore": 57
     },
@@ -103,9 +103,9 @@
     "config": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/params.json",
     "stats": {
       "downloads30d": 66182,
-      "likes": 3366,
+      "likes": 3368,
       "src": "hf",
-      "trendScore": 364
+      "trendScore": 365
     },
     "date": "2026-12-17",
     "dateSource": "gallery"
@@ -119,9 +119,9 @@
     "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/main/config.json",
     "stats": {
       "downloads30d": 289252,
-      "likes": 5802,
+      "likes": 5803,
       "src": "hf",
-      "trendScore": 364
+      "trendScore": 365
     },
     "date": "2026-12-14",
     "dateSource": "gallery"
@@ -145,9 +145,9 @@
     "config": "https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/main/config.json",
     "stats": {
       "downloads30d": 657885,
-      "likes": 12839,
+      "likes": 12845,
       "src": "hf",
-      "trendScore": 622
+      "trendScore": 625
     },
     "date": "2026-12-03",
     "dateSource": "gallery"
@@ -240,9 +240,9 @@
     "config": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/resolve/main/config.json",
     "stats": {
       "downloads30d": 440362,
-      "likes": 5140,
+      "likes": 5145,
       "src": "hf",
-      "trendScore": 70
+      "trendScore": 71
     },
     "date": "2026-11-20",
     "dateSource": "gallery"
@@ -378,7 +378,7 @@
     "config": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/resolve/main/config.json",
     "stats": {
       "downloads30d": 186286,
-      "likes": 2911,
+      "likes": 2912,
       "src": "hf",
       "trendScore": 84
     },
@@ -427,7 +427,7 @@
       "downloads30d": 214231,
       "likes": 1593,
       "src": "hf",
-      "trendScore": 37
+      "trendScore": 36
     },
     "date": "2026-10-27",
     "dateSource": "gallery"
@@ -739,7 +739,7 @@
     "config": "https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/config.json",
     "stats": {
       "downloads30d": 2970083,
-      "likes": 21759,
+      "likes": 21762,
       "src": "hf",
       "trendScore": 57
     },
@@ -2200,9 +2200,9 @@
     "dateSource": "gallery",
     "stats": {
       "downloads30d": 1019327,
-      "likes": 4094,
+      "likes": 4095,
       "src": "hf",
-      "trendScore": 3
+      "trendScore": 4
     }
   },
   {
@@ -2382,7 +2382,7 @@
     "date": "2024-07",
     "dateSource": "manual-public",
     "stats": {
-      "downloadsTotal": 597707,
+      "downloadsTotal": 597710,
       "stars": 178,
       "src": "modelscope"
     }
@@ -2891,7 +2891,7 @@
       "downloads30d": 12621,
       "likes": 432,
       "src": "hf",
-      "trendScore": 14
+      "trendScore": 13
     }
   },
   {
@@ -3028,7 +3028,7 @@
     "dateSource": "hf",
     "stats": {
       "downloads30d": 1402,
-      "likes": 259,
+      "likes": 260,
       "src": "hf",
       "trendScore": 147
     }
@@ -3060,7 +3060,7 @@
     "dateSource": "hf",
     "stats": {
       "downloads30d": 231,
-      "likes": 144,
+      "likes": 148,
       "src": "hf",
       "trendScore": 121
     }

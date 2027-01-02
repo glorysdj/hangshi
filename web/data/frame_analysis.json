@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T23:35:44+00:00",
+  "generated": "2027-01-02T00:03:27+00:00",
   "by": "GitHub Action",
   "source": "框架分析 · 每个框架五块：roadmap / rfc / releases / features / hot。auto 字段（releases、rfc、hot）由 tooling/gen_frame_analysis.py 抓 GitHub API；roadmap 与 features 为人工整理，只认仓库明文（ROADMAP.md / 官方 blog / release notes），出处记在各块 evidence；未明文一律标 \"?\"，不编造。",
   "schema": {
@@ -1749,7 +1749,7 @@
       "short": "inferrax",
       "url": "https://github.com/erfanzar/inferrax",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.2.0",
@@ -1769,11 +1769,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1879,7 +1879,7 @@
       "short": "konyok",
       "url": "https://github.com/oy-ai/konyok",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.1.0",
@@ -1889,11 +1889,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -1919,7 +1919,7 @@
       "short": "WenFeng",
       "url": "https://github.com/ZackO2o/WenFeng",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v1.30.2",
@@ -2074,11 +2074,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -2184,7 +2184,7 @@
       "short": "NaiZi",
       "url": "https://github.com/ZackO2o/NaiZi",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v1.5.0",
@@ -2234,11 +2234,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -2264,7 +2264,7 @@
       "short": "extensa",
       "url": "https://github.com/dialectmaterial/extensa",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v1.2.0",
@@ -2349,11 +2349,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -2459,15 +2459,15 @@
       "short": "baremetal.llm",
       "url": "https://github.com/quanliew28/baremetal.llm",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": []
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -2573,7 +2573,7 @@
       "short": "Tundra",
       "url": "https://github.com/alesha-pro/Tundra",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.3.2",
@@ -2613,11 +2613,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -2700,20 +2700,20 @@
             "url": "https://github.com/alesha-pro/Tundra/pull/46"
           },
           {
+            "kind": "pr",
+            "title": "[Engine] Add native ada-89 CMake preset with overlay and companion engines",
+            "date": "2026-12-28",
+            "heat": "0 👍 · 3 💬",
+            "topic": "?",
+            "url": "https://github.com/alesha-pro/Tundra/pull/8"
+          },
+          {
             "kind": "issue",
             "title": "[Other] `bench run` doesn't work from the 0.2.0 Windows zip: standard-v1 files are missing",
             "date": "2026-12-29",
             "heat": "0 👍 · 2 💬",
             "topic": "?",
             "url": "https://github.com/alesha-pro/Tundra/issues/35"
-          },
-          {
-            "kind": "pr",
-            "title": "[Engine] Cover IQ1_S in the deterministic dequantization and MMVQ reference test",
-            "date": "2026-12-28",
-            "heat": "0 👍 · 2 💬",
-            "topic": "?",
-            "url": "https://github.com/alesha-pro/Tundra/pull/18"
           }
         ]
       }
@@ -2723,7 +2723,7 @@
       "short": "AmaFloat",
       "url": "https://github.com/AmaLS367/AmaFloat",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "torch-v0.4.1",
@@ -2773,11 +2773,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -2883,11 +2883,11 @@
       "short": "caldera",
       "url": "https://github.com/yassinsolim/caldera",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": []
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#140",
@@ -2900,7 +2900,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -3006,7 +3006,7 @@
       "short": "qwen4_fast",
       "url": "https://github.com/chenwainuo/qwen4_fast",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.4.1",
@@ -3036,7 +3036,7 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": [
           {
             "id": "#37",
@@ -3057,7 +3057,7 @@
         ]
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
@@ -3163,8 +3163,13 @@
       "short": "wizza-engine",
       "url": "https://github.com/siriwiz/wizza-engine",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
+          {
+            "version": "v2.5.21",
+            "date": "2027-01-01",
+            "url": "https://github.com/siriwiz/wizza-engine/releases/tag/v2.5.21"
+          },
           {
             "version": "v2.5.20",
             "date": "2027-01-01",
@@ -3283,11 +3288,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -3393,7 +3398,7 @@
       "short": "ocak",
       "url": "https://github.com/Mechres/ocak",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.22.1",
@@ -3548,11 +3553,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "issue",
@@ -3658,7 +3663,7 @@
       "short": "qix",
       "url": "https://github.com/Iturainfra/qix",
       "releases": {
-        "evidence": "GitHub releases API（抓取于 2027-01-01）· 间隔由页面按日期计算",
+        "evidence": "GitHub releases API（抓取于 2027-01-02）· 间隔由页面按日期计算",
         "items": [
           {
             "version": "v0.1.5",
@@ -3688,11 +3693,11 @@
         ]
       },
       "rfc": {
-        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-01）· summary 为正文首行截断，非人工归纳",
+        "evidence": "GitHub search/issues：label:rfc ∪ 标题含 RFC，按互动排序（抓取于 2027-01-02）· summary 为正文首行截断，非人工归纳",
         "items": []
       },
       "hot": {
-        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-01）· topic 待人工归纳",
+        "evidence": "GitHub search/issues：issue 按 reactions、PR 按 interactions，合并后按 👍+💬 降序（抓取于 2027-01-02）· topic 待人工归纳",
         "items": [
           {
             "kind": "pr",
