@@ -65,7 +65,7 @@ GH = gh_bin()
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
 # 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
 # 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 bytedance/UI-TARS-desktop
-# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；
+# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -118,6 +118,9 @@ REPOS = {
     "TencentCloudADP/youtu-agent": "Youtu-Agent",
     "google-antigravity/antigravity-sdk-python": "Antigravity SDK",
     "kagent-dev/kagent": "Kagent",
+    # ---- 2027-01-03 收录漏收大仓（口径复核定稿）----
+    "microsoft/agent-framework": "Agent Framework",
+    "omnigent-ai/omnigent": "Omnigent",
     # ---- 低代码 / 平台 ----
     "langgenius/dify": "Dify",
     "langflow-ai/langflow": "Langflow",
@@ -126,6 +129,9 @@ REPOS = {
     "kortix-ai/CompanyOS": "Suna",
     "CopilotKit/CopilotKit": "CopilotKit",
     "ComposioHQ/composio": "Composio",
+    "activepieces/activepieces": "Activepieces",
+    "1Panel-dev/MaxKB": "MaxKB",
+    "paperclipai/paperclip": "Paperclip",
     # ---- Coding Agent / harness（下六仓 babyagi…QwenPaw 是经典自主代理/助手应用，kind 归编排框架与低代码）----
     "openclaw/openclaw": "OpenClaw",
     "anomalyco/opencode": "OpenCode",
@@ -151,22 +157,45 @@ REPOS = {
     "HKUDS/nanobot": "nanobot",
     "zhayujie/CowAgent": "CowAgent",
     "agentscope-ai/QwenPaw": "QwenPaw",
+    "anthropics/claude-code": "Claude Code",
+    "openai/codex": "Codex CLI",
+    "ultraworkers/claw-code": "Claw Code",
+    "earendil-works/pi": "Pi",
+    "QwenLM/qwen-code": "Qwen Code",
+    "bytedance/trae-agent": "Trae Agent",
     # ---- Browser Use ----
     "browser-use/browser-use": "Browser Use",
     "browserbase/stagehand": "Stagehand",
     "Skyvern-AI/skyvern": "Skyvern",
+    "nanobrowser/nanobrowser": "Nanobrowser",
     # ---- Computer Use ----
     "jackwener/OpenCLI": "OpenCLI",
     "Core-Mate/OpenGUI": "OpenGUI",
+    "trycua/cua": "cua",
+    "vercel-labs/agent-desktop": "agent-desktop",
+    "simular-ai/Agent-S": "Agent S",
+    "OthersideAI/self-operating-computer": "Self-Operating Computer",
+    "microsoft/magentic-ui": "MagenticLite",
     # ---- 记忆层 ----
     "mem0ai/mem0": "Mem0",
     "getzep/graphiti": "Graphiti",
     "topoteretes/cognee": "Cognee",
     "hindsightai/hindsight": "Hindsight",
+    "thedotmack/claude-mem": "Claude-Mem",
+    "volcengine/OpenViking": "OpenViking",
+    "supermemoryai/supermemory": "Supermemory",
+    "MemoriLabs/Memori": "Memori",
+    "NevaMind-AI/memU": "memU",
+    "EverMind-AI/EverOS": "EverOS",
     # ---- 研究代理 ----
     "assafelovic/gpt-researcher": "GPT-Researcher",
     "bytedance/deer-flow": "DeerFlow",
     "MiroMindAI/MiroFlow": "MiroFlow",
+    "karpathy/autoresearch": "autoresearch",
+    "stanford-oval/storm": "STORM",
+    "Alibaba-NLP/DeepResearch": "Tongyi DeepResearch",
+    "LearningCircuit/local-deep-research": "Local Deep Research",
+    "MiroMindAI/MiroThinker": "MiroThinker",
     # ---- 二波补充（2026-12-17）Computer Use：UI-TARS 系 / 手机 GUI 代理 ----
     "bytedance/UI-TARS": "UI-TARS",
     "X-PLUG/MobileAgent": "Mobile-Agent",
