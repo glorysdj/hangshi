@@ -64,8 +64,8 @@ GH = gh_bin()
 
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
 # 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
-# 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 bytedance/UI-TARS-desktop
-# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；
+# 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 UI-TARS-desktop 仓
+# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；2027-01-03 撤 AutoGen、TaskWeaver、Flowise、gpt-engineer、AgentGPT、UI-TARS 六仓（gh api 实测均 archived=true 已归档，照 2026-12-31 撤 UI-TARS-desktop 先例，glorysdj 拍板撤出），共 127；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -74,7 +74,6 @@ REPOS = {
     "langchain-ai/langgraph": "LangGraph",
     "langchain-ai/langgraphjs": "LangGraph.js",
     "langchain-ai/deepagents": "DeepAgents",
-    "microsoft/autogen": "AutoGen",
     "ag2ai/ag2": "AG2",
     "microsoft/semantic-kernel": "Semantic Kernel",
     "crewAIInc/crewAI": "CrewAI",
@@ -89,7 +88,6 @@ REPOS = {
     "pydantic/pydantic-ai": "PydanticAI",
     "agno-agi/agno": "Agno",
     "letta-ai/letta": "Letta",
-    "microsoft/TaskWeaver": "TaskWeaver",
     "microsoft/promptflow": "PromptFlow",
     "julep-ai/julep": "Julep",
     "genkit-ai/genkit": "Genkit",
@@ -124,7 +122,6 @@ REPOS = {
     # ---- 低代码 / 平台 ----
     "langgenius/dify": "Dify",
     "langflow-ai/langflow": "Langflow",
-    "FlowiseAI/Flowise": "Flowise",
     "n8n-io/n8n": "n8n",
     "kortix-ai/CompanyOS": "Suna",
     "CopilotKit/CopilotKit": "CopilotKit",
@@ -150,10 +147,8 @@ REPOS = {
     "codewhale-hq/Codewhale": "Codewhale",
     "tinyhumansai/openhuman": "OpenHuman",
     "openinterpreter/openinterpreter": "Open Interpreter",
-    "AntonOsika/gpt-engineer": "gpt-engineer",
     "yoheinakajima/babyagi": "BabyAGI",
     "Significant-Gravitas/AutoGPT": "AutoGPT",
-    "reworkd/AgentGPT": "AgentGPT",
     "HKUDS/nanobot": "nanobot",
     "zhayujie/CowAgent": "CowAgent",
     "agentscope-ai/QwenPaw": "QwenPaw",
@@ -197,7 +192,6 @@ REPOS = {
     "LearningCircuit/local-deep-research": "Local Deep Research",
     "MiroMindAI/MiroThinker": "MiroThinker",
     # ---- 二波补充（2026-12-17）Computer Use：UI-TARS 系 / 手机 GUI 代理 ----
-    "bytedance/UI-TARS": "UI-TARS",
     "X-PLUG/MobileAgent": "Mobile-Agent",
     # ---- 二波补充 Robot Use ----
     "huggingface/lerobot": "LeRobot",

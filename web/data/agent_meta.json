@@ -69,23 +69,6 @@
       }
     },
     {
-      "repo": "microsoft/autogen",
-      "short": "AutoGen",
-      "kind": "orchestrate",
-      "language": "Python",
-      "origin": "Microsoft",
-      "models": [
-        "OpenAI（README:51,55 GPT-4o / gpt-4.1）"
-      ],
-      "core_design": "多智能体 AI 应用框架：自主或人机协作（README:16）；AgentChat + MCP workbench（README:73-97）；已归档、官方建议迁移 Microsoft Agent Framework（README:19-29）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "README:21 Microsoft",
-        "models": "README:51,55",
-        "core_design": "README:16,19-29"
-      }
-    },
-    {
       "repo": "ag2ai/ag2",
       "short": "AG2",
       "kind": "orchestrate",
@@ -318,24 +301,6 @@
         "origin": "README:5",
         "models": "README 未点名",
         "core_design": "README:3,5,29-31,38"
-      }
-    },
-    {
-      "repo": "microsoft/TaskWeaver",
-      "short": "TaskWeaver",
-      "kind": "orchestrate",
-      "language": "Python",
-      "origin": "Microsoft（GitHub owner microsoft）",
-      "models": [
-        "api_type: azure or openai（README:168）；配置示例 OpenAI（README:97-99）",
-        "可接本地部署的较小 LLM（README:30）"
-      ],
-      "core_design": "code-first agent 框架：把用户请求解析成代码片段、以函数形态插件有状态协调执行数据分析任务（README:13-15）；Planner/CodeInterpreter 角色 + container 沙箱代码执行（README:33）；角色间共享 memory（README:28）、静态/动态 experience 选择（README:29）、AgentOps 可观测（README:27）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner microsoft",
-        "models": "README:30,97-99,168",
-        "core_design": "README:13-15,27-29,33"
       }
     },
     {
@@ -857,21 +822,6 @@
       }
     },
     {
-      "repo": "FlowiseAI/Flowise",
-      "short": "Flowise",
-      "kind": "lowcode",
-      "language": "TypeScript",
-      "origin": "FlowiseAI（GitHub owner；Flowise Cloud）",
-      "models": "?（README 未点名供应商）",
-      "core_design": "可视化搭建 AI agent（README:22 Build AI Agents, Visually）；⚠ README 顶部声明仓库已归档、见 Future of Flowise 讨论（README:20）；npm 全局装 + npx flowise start 起 localhost:3000（README:45-53）；Docker Compose/镜像与多云自部署文档（README:57-66,179-184）；Flowise Cloud 托管（README:221）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner FlowiseAI",
-        "models": "README 未点名",
-        "core_design": "README:20,22,45-53,57-66,179-184,221"
-      }
-    },
-    {
       "repo": "n8n-io/n8n",
       "short": "n8n",
       "kind": "lowcode",
@@ -1204,24 +1154,6 @@
       }
     },
     {
-      "repo": "AntonOsika/gpt-engineer",
-      "short": "gpt-engineer",
-      "kind": "coding",
-      "language": "Python",
-      "origin": "AntonOsika / gpt-engineer-org（GitHub owner；关系至商业版 gptengineer.app README:84）",
-      "models": [
-        "默认支持 OpenAI 模型（OpenAI API 或 Azure OpenAI API）及 Anthropic 模型（README:105）",
-        "custom model 文档支持 local model、azure 等（README:46-47）；上手配 OPENAI_API_KEY（README:42-45）"
-      ],
-      "core_design": "自称 \"The OG code generation experimentation platform\"——自然语言描述软件、看 AI 写并执行代码、再让 AI 改进（README:10,17-20）；README 顶部即指路后继：托管服务去 gptengineer.app、要 hackable CLI 去 aider（README:12-14）；Pre-prompts 预置角色（README:92）、Vision 输入（README:97）、benchmark custom agents（README:68）、开源/本地/替代模型支持（README:103）；Docker 与浏览器内运行（README:51-53）；定位实验平台而非产品，维护性让位于 aider（README:14）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner AntonOsika; README:84",
-        "models": "README:42-47,105",
-        "core_design": "README:10,12-14,17-20,51-53,68,92,97,103"
-      }
-    },
-    {
       "repo": "yoheinakajima/babyagi",
       "short": "BabyAGI",
       "kind": "orchestrate",
@@ -1251,23 +1183,6 @@
         "origin": "GitHub owner Significant-Gravitas",
         "models": "README:136-142 未点名",
         "core_design": "README:7,24,52,54-61,136-142,147-152,175"
-      }
-    },
-    {
-      "repo": "reworkd/AgentGPT",
-      "short": "AgentGPT",
-      "kind": "lowcode",
-      "language": "TypeScript",
-      "origin": "reworkd（GitHub owner；agentgpt.reworkd.ai README:31）",
-      "models": [
-        "OpenAI：前置要求明确要一个 OpenAI API key（README:53）；setup CLI 写入 .env 的 API Keys（README:40）"
-      ],
-      "core_design": "浏览器里组装/配置/部署自主 AI agent（README:5）：给 AI 起名、指定任意目标，它循环\"想任务→执行→从结果学习\"逼近目标（README:24-26）；官方在线 demo 站点（README:31）；自带自动 setup CLI 一条龙：.env+凭据、MySQL 数据库、FastAPI 后端、Next.js 前端（README:39-43）；依赖 Docker + Node + Git（README:50-52）；起好后 localhost:3000 使用（README:77）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner reworkd; README:31",
-        "models": "README:40,53",
-        "core_design": "README:5,24-26,31,39-43,50-52,77"
       }
     },
     {
@@ -1535,25 +1450,6 @@
         "origin": "GitHub owner MiroMindAI; README:21",
         "models": "README:83,129",
         "core_design": "README:21,34-35,56-60,66-68,121,147-155"
-      }
-    },
-    {
-      "repo": "bytedance/UI-TARS",
-      "short": "UI-TARS",
-      "kind": "computer",
-      "language": "Python",
-      "origin": "字节跳动 Seed（seed-tars.com；论文 arXiv:2501.12326）",
-      "models": [
-        "本体即 GUI 原生模型：UI-TARS-1.5 开源在 HF ByteDance-Seed/UI-TARS-1.5-7B（README:9,22）",
-        "UI-TARS-2「All In One」：GUI/Game/Code/Tool 一体（README:21）",
-        "built upon a powerful vision-language model（README:27）；Qwen2.5-VL 绝对坐标 grounding（README:18,73）"
-      ],
-      "core_design": "GUI 原生代理：VLM 上接 RL 推理，think-before-action（README:27-29）；三套 prompt 模板 COMPUTER_USE/MOBILE_USE/GROUNDING（README:88-115）；action parser 把模型输出转 pyautogui 代码（README:64-81）；OSWorld 42.5 / Android World 64.2 / ScreenSpot-V2 94.2 等 SOTA（README:123-136）",
-      "evidence": {
-        "language": "GitHub API language",
-        "origin": "GitHub owner bytedance; README:9 seed-tars.com; README:10 arxiv 2501.12326",
-        "models": "README:9,18,21-22,27,73",
-        "core_design": "README:27-29,64-81,88-115,123-136"
       }
     },
     {
