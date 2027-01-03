@@ -2028,14 +2028,15 @@
       "language": "Python",
       "origin": "EverMind-AI",
       "models": [
-        "?（README 未点名模型）"
+        "?（未点名本体模型；provider 见 README:81）",
+        "OpenRouter 为默认，支持任意 OpenAI-compatible provider 或 Ollama（README:81）"
       ],
-      "core_design": "给所有 AI agent 的共享、本地优先 Markdown 记忆（README:3）；磁盘上是真实 Markdown 文件，不是数据库黑盒也不是虚拟文件系统（README:18）；agent 一条命令接入共享长期记忆（README:35）；本地 MCP（uvx everos-mcp + everos server start）与 everos-memory 技能（README:71）；Apache-2.0，31 种 agent + 边缘硬件，LoCoMo 94.61%/LongMemEval 94.00%（README:19）",
+      "core_design": "给所有 AI agent 的共享、本地优先 Markdown 记忆（README:3）；磁盘上是真实 Markdown 文件，不是数据库黑盒也不是虚拟文件系统（README:18）；把一段安装提示粘给 agent 即可接入共享长期记忆（README:31,35）；本地 MCP（uvx everos-mcp + everos server start）与 everos-memory 技能（README:71）；Apache-2.0，31 种 agent + 边缘硬件，LoCoMo 94.61%/LongMemEval 94.00%（README:19）",
       "evidence": {
         "language": "GitHub API language",
         "origin": "GitHub owner EverMind-AI",
-        "models": "未点名",
-        "core_design": "README:3,18-19,35,71"
+        "models": "未点名；README:81",
+        "core_design": "README:3,18-19,31,35,71"
       }
     },
     {
@@ -2101,12 +2102,12 @@
         "Ollama 或任意 OpenAI-compatible LLM 端点（README:91）",
         "UI 里 Connect LLM 选 provider、填模型 ID（README:103）；示例拉 gpt-oss:20b（README:50）"
       ],
-      "core_design": "深度 agentic 研究的 AI 研究助手：多 LLM + 多引引擎做深度研究并带规范引用（README:28,30）；自托管：Ollama（或兼容端点）+ SearXNG 搜索引擎容器起服务（README:57-64,91）",
+      "core_design": "深度 agentic 研究的 AI 研究助手：多 LLM + 多引引擎做深度研究并带规范引用（README:28,30）；自托管：Ollama（或兼容端点）+ SearXNG 搜索引擎容器起服务（README:48-53,60-65,91）",
       "evidence": {
         "language": "GitHub API language",
         "origin": "GitHub owner LearningCircuit",
         "models": "README:50,91,103",
-        "core_design": "README:28,30,91"
+        "core_design": "README:28,30,48-53,60-65,91"
       }
     },
     {
@@ -2327,7 +2328,7 @@
       "models": [
         "本体 Octo：transformer-based diffusion policy 通用机器人策略（GRP），800k 机器人轨迹多样混合训练（README:8-9）"
       ],
-      "core_design": "训练与微调 Octo 通用机器人策略（GRPs）的官方仓（README:8）；Octo 模型 = transformer 式 diffusion policy、800k 轨迹混训（README:9）；Colab 预训练推理入门示例（README:2）",
+      "core_design": "训练与微调 Octo 通用机器人策略（GRPs）的仓（README:8）；Octo 模型 = transformer 式 diffusion policy、800k 轨迹混训（README:9）；Colab 预训练推理入门示例（README:2）",
       "evidence": {
         "language": "GitHub API language",
         "origin": "GitHub owner octo-models",
