@@ -65,7 +65,7 @@ GH = gh_bin()
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
 # 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
 # 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 bytedance/UI-TARS-desktop
-# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 104；
+# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -92,7 +92,7 @@ REPOS = {
     "microsoft/TaskWeaver": "TaskWeaver",
     "microsoft/promptflow": "PromptFlow",
     "julep-ai/julep": "Julep",
-    "firebase/genkit": "Genkit",
+    "genkit-ai/genkit": "Genkit",
     "vercel/ai": "Vercel AI SDK",
     "mastra-ai/mastra": "Mastra",
     "VoltAgent/voltagent": "VoltAgent",
@@ -100,7 +100,7 @@ REPOS = {
     "google/adk-js": "ADK JS",
     "google/adk-java": "ADK Java",
     "google/ax": "Google AX",
-    "strands-agents/sdk-python": "Strands Agents",
+    "strands-agents/harness-sdk": "Strands Agents",
     "elizaOS/eliza": "ElizaOS",
     "SciSharp/BotSharp": "BotSharp",
     "agentuniverse-ai/agentUniverse": "agentUniverse",
@@ -123,17 +123,17 @@ REPOS = {
     "langflow-ai/langflow": "Langflow",
     "FlowiseAI/Flowise": "Flowise",
     "n8n-io/n8n": "n8n",
-    "Kortix-ai/suna": "Suna",
+    "kortix-ai/CompanyOS": "Suna",
     "CopilotKit/CopilotKit": "CopilotKit",
     "ComposioHQ/composio": "Composio",
     # ---- Coding Agent / harness（下六仓 babyagi…QwenPaw 是经典自主代理/助手应用，kind 归编排框架与低代码）----
     "openclaw/openclaw": "OpenClaw",
-    "sst/opencode": "OpenCode",
+    "anomalyco/opencode": "OpenCode",
     "stablyai/orca": "Orca",
     "deepseek-ai/deepseek-harness": "DeepSeek Harness",
     "NousResearch/hermes-agent": "Hermes-Agent",
     "google-gemini/gemini-cli": "Gemini CLI",
-    "All-Hands-AI/OpenHands": "OpenHands",
+    "OpenHands/OpenHands": "OpenHands",
     "SWE-agent/SWE-agent": "SWE-agent",
     "Aider-AI/aider": "Aider",
     "cline/cline": "Cline",
@@ -183,7 +183,7 @@ REPOS = {
     "milind-soni/tiptour-macos": "TipTour",
     "icodehq/icode-dive": "icode-dive",
     "MiG-NJU/MiniSkydive": "MiniSkydive",
-    "Valen-Team/open-skydive": "open-skydive (Valen)",
+    "Valen-Team/Valen-Skydive": "open-skydive (Valen)",
     "EschatiaLabs/localdive": "localdive",
 }
 OUT = Path(__file__).resolve().parent.parent / "web" / "data" / "agents.json"

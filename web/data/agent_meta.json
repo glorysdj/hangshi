@@ -373,7 +373,7 @@
       }
     },
     {
-      "repo": "firebase/genkit",
+      "repo": "genkit-ai/genkit",
       "short": "Genkit",
       "kind": "orchestrate",
       "language": "TypeScript",
@@ -513,7 +513,7 @@
       }
     },
     {
-      "repo": "strands-agents/sdk-python",
+      "repo": "strands-agents/harness-sdk",
       "short": "Strands Agents",
       "kind": "orchestrate",
       "language": "TypeScript",
@@ -889,7 +889,7 @@
       }
     },
     {
-      "repo": "Kortix-ai/suna",
+      "repo": "kortix-ai/CompanyOS",
       "short": "Suna",
       "kind": "lowcode",
       "language": "TypeScript",
@@ -954,7 +954,7 @@
       }
     },
     {
-      "repo": "sst/opencode",
+      "repo": "anomalyco/opencode",
       "short": "OpenCode",
       "kind": "coding",
       "language": "Rust",
@@ -1020,7 +1020,7 @@
       }
     },
     {
-      "repo": "All-Hands-AI/OpenHands",
+      "repo": "OpenHands/OpenHands",
       "short": "OpenHands",
       "kind": "coding",
       "language": "TypeScript",
@@ -1756,7 +1756,7 @@
       }
     },
     {
-      "repo": "Valen-Team/open-skydive",
+      "repo": "Valen-Team/Valen-Skydive",
       "short": "open-skydive (Valen)",
       "kind": "computer",
       "language": "JavaScript",

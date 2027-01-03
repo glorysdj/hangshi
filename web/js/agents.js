@@ -55,18 +55,18 @@ const ORDER = ["langchain-ai/langchain","langchain-ai/langgraph","langchain-ai/l
   "crewaiinc/crewai","foundationagents/metagpt","openbmb/chatdev","openbmb/xagent",
   "camel-ai/camel","huggingface/smolagents","agentscope-ai/agentscope","openai/swarm",
   "openai/openai-agents-python","pydantic/pydantic-ai","agno-agi/agno","letta-ai/letta",
-  "microsoft/taskweaver","microsoft/promptflow","julep-ai/julep","firebase/genkit",
+  "microsoft/taskweaver","microsoft/promptflow","julep-ai/julep","genkit-ai/genkit",
   "vercel/ai","mastra-ai/mastra","voltagent/voltagent","google/adk-python","google/adk-js",
-  "google/adk-java","google/ax","strands-agents/sdk-python","elizaos/eliza",
+  "google/adk-java","google/ax","strands-agents/harness-sdk","elizaos/eliza",
   "scisharp/botsharp","agentuniverse-ai/agentuniverse","trpc-group/trpc-agent-go",
   "agentera/agently","wanxingai/lightagent","agentjido/jido","thousandbirdsinc/chidori",
   "yomorun/yomo","go-kratos/blades","clacky-ai/openclacky","evalstate/fast-agent",
   "demondamon/agenticx","shenseanchen/waku-agent","tencentcloudadp/youtu-agent",
   "google-antigravity/antigravity-sdk-python","kagent-dev/kagent",
   "langgenius/dify","langflow-ai/langflow","flowiseai/flowise","n8n-io/n8n",
-  "kortix-ai/suna","copilotkit/copilotkit","composiohq/composio",
-  "openclaw/openclaw","sst/opencode","deepseek-ai/deepseek-harness","nousresearch/hermes-agent",
-  "google-gemini/gemini-cli","all-hands-ai/openhands","swe-agent/swe-agent","aider-ai/aider",
+  "kortix-ai/companyos","copilotkit/copilotkit","composiohq/composio",
+  "openclaw/openclaw","anomalyco/opencode","deepseek-ai/deepseek-harness","nousresearch/hermes-agent",
+  "google-gemini/gemini-cli","openhands/openhands","swe-agent/swe-agent","aider-ai/aider",
   "cline/cline","aaif-goose/goose","ruvnet/ruflo","herdrdev/herdr","kilo-org/kilocode",
   "codewhale-hq/codewhale","tinyhumansai/openhuman","openinterpreter/openinterpreter",
   "antonosika/gpt-engineer","yoheinakajima/babyagi","significant-gravitas/autogpt",
@@ -76,7 +76,7 @@ const ORDER = ["langchain-ai/langchain","langchain-ai/langgraph","langchain-ai/l
   "hindsightai/hindsight","assafelovic/gpt-researcher","bytedance/deer-flow","miromindai/miroflow",
   "bytedance/ui-tars","bytedance/ui-tars-desktop","x-plug/mobileagent","huggingface/lerobot","physical-intelligence/openpi",
   "walidboulanouar/freefall","anil-matcha/open-skydive","saadkamal/opensky","lymvista/deskdive",
-  "web-casa/divemakeup","milind-soni/tiptour-macos","icodehq/icode-dive","mig-nju/miniskydive","valen-team/open-skydive","eschatialabs/localdive"];
+  "web-casa/divemakeup","milind-soni/tiptour-macos","icodehq/icode-dive","mig-nju/miniskydive","valen-team/valen-skydive","eschatialabs/localdive"];
 let manualCi = ORDER.length;
 repos.forEach(r=>{ const ix = ORDER.indexOf(r.repo.toLowerCase()); r.ci = ix>=0 ? ix : manualCi++; });
 
