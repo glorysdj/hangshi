@@ -154,6 +154,26 @@
   <a href="analysis.html"><b><i style="background:#c2579b"></i>框架分析</b>
     <p id="cd-analysis">roadmap / RFC 讨论 / release 时间线 / 热门技术讨论 · 只信明文，未明文标 ?</p></a>
 </div>
+<h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
+<div id="hotmeta">加载中…</div>
+<div class="hotgrid" id="hotgrid"></div>
+<!-- 推理技术雷达：web/data/radar.json 每周一在仓库外生成提交，站内只消费该文件（渲染 js/radar.js；
+     无「更新」按钮 —— 更新时间随数据刷新） -->
+<h2 class="cap">推理技术雷达 —— 近一周 arXiv + HuggingFace 推理向论文 · 八技术族 Top 榜 + 本期热榜 · 每周一更新 <a href="radar.html" style="font-family:system-ui,sans-serif;font-size:12.5px;font-weight:400;color:var(--accent);text-decoration:none;white-space:nowrap">查看完整雷达 →</a></h2>
+<div id="radarmeta">加载中…</div>
+<div class="rd-hot" id="radarhot" style="display:none"></div>
+<div class="radargrid" id="radargrid"></div>
+<div id="htip"></div>
+<script>
+// 旧 URL 兼容：单页时代的 hash 直达对应模块页（含外部书签 / 分享链接）。
+(()=>{
+  const M={'':'','charts':'lineage.html','pop':'lineage.html#pop','forward':'forward.html',
+           'frames':'frames.html','agents':'agents.html','analysis':'analysis.html'};
+  const h=(location.hash||'').replace(/^#/,'');
+  if(h&&h in M&&M[h]) location.replace(M[h]);
+})();
+</script>
+
 <!-- 更新汇报：gen_update_log.py 每次更新链收尾自动生成（data/updatelog.json）；无数据则整块隐藏 -->
 <div id="updatelog" style="display:none">
 <h2 class="cap">🔄 更新汇报（自动生成）</h2>
@@ -183,25 +203,6 @@
 })();
 </script>
 </div>
-<h2 class="cap">周热点简报 —— 近 7 天社区热榜（HN · GitHub Trending · Product Hunt · Reddit · 知乎 · X）· 每周日更新</h2>
-<div id="hotmeta">加载中…</div>
-<div class="hotgrid" id="hotgrid"></div>
-<!-- 推理技术雷达：web/data/radar.json 每周一在仓库外生成提交，站内只消费该文件（渲染 js/radar.js；
-     无「更新」按钮 —— 更新时间随数据刷新） -->
-<h2 class="cap">推理技术雷达 —— 近一周 arXiv + HuggingFace 推理向论文 · 八技术族 Top 榜 + 本期热榜 · 每周一更新 <a href="radar.html" style="font-family:system-ui,sans-serif;font-size:12.5px;font-weight:400;color:var(--accent);text-decoration:none;white-space:nowrap">查看完整雷达 →</a></h2>
-<div id="radarmeta">加载中…</div>
-<div class="rd-hot" id="radarhot" style="display:none"></div>
-<div class="radargrid" id="radargrid"></div>
-<div id="htip"></div>
-<script>
-// 旧 URL 兼容：单页时代的 hash 直达对应模块页（含外部书签 / 分享链接）。
-(()=>{
-  const M={'':'','charts':'lineage.html','pop':'lineage.html#pop','forward':'forward.html',
-           'frames':'frames.html','agents':'agents.html','analysis':'analysis.html'};
-  const h=(location.hash||'').replace(/^#/,'');
-  if(h&&h in M&&M[h]) location.replace(M[h]);
-})();
-</script>
 <script>
 (async()=>{
   const SVGNS='http://www.w3.org/2000/svg';
