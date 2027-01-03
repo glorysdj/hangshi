@@ -4,7 +4,7 @@
    2026-12-17 新建（glorysdj："接下来新建一个Agent框架图，将github上的agent 框架信息也整理出来"）。
    机制与推理框架图 tab 同款克隆：固定色系 14+ 槽固定顺序、x 轴共用谱系图坐标、
    右侧纵坐标 + 线尾直接标注 + 图例过滤 + 表格四栏元数据。档位按 agent 生态的量级重定：
-   ≥100k ⭐ 每 50k / 20k–100k 每 10k / <20k 每 2k；127 仓全量上图（无 <1k 门槛那种过滤）。
+   ≥100k ⭐ 每 50k / 20k–100k 每 10k / <20k 每 2k；136 仓全量上图（无 <1k 门槛那种过滤）。
    当前值 = GitHub API 精确；历史 = Wayback 快照精确读数 + star-history 曲线重建补洞。*/
 window.__initAgents = async function(onStep){
 // 刷新 = 整块重跑：先换新空 svg（旧 hover 监听随旧节点一并废弃），再清空图例/形状条/表/洞察容器
@@ -49,7 +49,7 @@ try {
   fm.meta.forEach(m=>{ AMETA[m.repo.toLowerCase()] = m; });
 } catch(e){ /* 元数据文件缺失：表格只出 ⭐ 与创建，四栏留 ? */ }
 // 颜色按固定名单映射（缺库/手动增删不串色）；手动系列从名单尾往后取色。
-// ORDER = gen_agent_data.py REPOS 同款顺序、一律小写（2026-12-17 首波 90 仓 + 二波补 5 + 三波补 Skydive 线 4 + 四波补 Skydive 平替 6，共 105；2027-01-03 收录漏收 28 仓至 133、再撤已归档 6 仓并清 UI-TARS-desktop 残留，共 127；追加不重排）。
+// ORDER = gen_agent_data.py REPOS 同款顺序、一律小写（2026-12-17 首波 90 仓 + 二波补 5 + 三波补 Skydive 线 4 + 四波补 Skydive 平替 6，共 105；2027-01-03 收录漏收 28 仓至 133、撤已归档 6 仓并清 UI-TARS-desktop 残留至 127、再补 robot 策略层 9 仓，共 136；追加不重排）。
 const ORDER = ["langchain-ai/langchain","langchain-ai/langgraph","langchain-ai/langgraphjs",
   "langchain-ai/deepagents","ag2ai/ag2","microsoft/semantic-kernel",
   "crewaiinc/crewai","foundationagents/metagpt","openbmb/chatdev","openbmb/xagent",
@@ -84,6 +84,7 @@ const ORDER = ["langchain-ai/langchain","langchain-ai/langgraph","langchain-ai/l
   "assafelovic/gpt-researcher","bytedance/deer-flow","miromindai/miroflow",
   "karpathy/autoresearch","stanford-oval/storm","alibaba-nlp/deepresearch","learningcircuit/local-deep-research","miromindai/mirothinker",
   "x-plug/mobileagent","huggingface/lerobot","physical-intelligence/openpi",
+  "openvla/openvla","nvidia/isaac-gr00t","real-stanford/diffusion_policy","markfzp/mobile-aloha","starvla/starvla","dexmal/dexbotic","tonyzhaozh/aloha","octo-models/octo","thu-ml/roboticsdiffusiontransformer",
   "walidboulanouar/freefall","anil-matcha/open-skydive","saadkamal/opensky","lymvista/deskdive",
   "web-casa/divemakeup","milind-soni/tiptour-macos","icodehq/icode-dive","mig-nju/miniskydive","valen-team/valen-skydive","eschatialabs/localdive"];
 let manualCi = ORDER.length;
@@ -278,7 +279,7 @@ function setHl(i){
 }
 onLabelHover = setHl;
 
-// ---- legend chips: 点击过滤（127 仓全量上图，chip 全给；形状 = 用法类别）----
+// ---- legend chips: 点击过滤（136 仓全量上图，chip 全给；形状 = 用法类别）----
 const note = document.createElement('span');
 note.textContent = '点图例过滤 · 当前值 = GitHub API 精确 · 历史 = Wayback 快照 + star-history 重建（中间点 ≈）· 手动添加存本浏览器 · 刷新于 '+meta.generated.slice(0,10);
 leg.innerHTML=''; leg.appendChild(note);
@@ -430,7 +431,7 @@ function renderInsights(){
     }).join('')+'</table>';
   const note = document.createElement('div');
   note.className = 'frnote';
-  note.innerHTML = '趋势卡片 = 正则命中 127 仓 <code>agent_meta.json</code> 明文栏（models / core_design）的仓数，页内实时算，随每日刷新变动 · '+
+  note.innerHTML = '趋势卡片 = 正则命中 136 仓 <code>agent_meta.json</code> 明文栏（models / core_design）的仓数，页内实时算，随每日刷新变动 · '+
     '例证 = 同样命中该正则的仓（未命中自动不显示） · 榜单 = <code>agents.json</code> history 按近 30 天涨星排序 · hover 行高亮对应曲线';
   box.innerHTML = html;
   box.appendChild(note);

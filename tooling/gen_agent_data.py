@@ -65,7 +65,8 @@ GH = gh_bin()
 # Agent 框架图仓清单（2026-12-17 首波定稿：GitHub topic/关键词巡检 450 候选 →
 # 按「agent 框架」口径人工圈定 90 仓、2026-12-17 二波补 5 仓、三波补 Skydive 线 4 仓、
 # 2026-12-22 四波补 Skydive 平替 6 仓；2026-12-31 撤 UI-TARS-desktop 仓
-# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；2027-01-03 撤 AutoGen、TaskWeaver、Flowise、gpt-engineer、AgentGPT、UI-TARS 六仓（gh api 实测均 archived=true 已归档，照 2026-12-31 撤 UI-TARS-desktop 先例，glorysdj 拍板撤出），共 127；
+# （已从 GitHub 删除 404、无重定向，glorysdj 拍板撤出），共 105；2027-01-03 收录口径复核定稿的漏收大仓 28 仓，共 133；2027-01-03 撤 AutoGen、TaskWeaver、Flowise、gpt-engineer、AgentGPT、UI-TARS 六仓（gh api 实测均 archived=true 已归档，照 2026-12-31 撤 UI-TARS-desktop 先例，glorysdj 拍板撤出），共 127；2027-01-03 补 Robot Use 策略层 9 仓（openvla、Isaac GR00T、diffusion_policy、mobile-aloha、starVLA、dexbotic、aloha、octo、RDT），共 136。
+# robot 类口径（2027-01-03 定）：收机器人策略／VLA 模型／模仿学习与策略学习框架；仿真器与物理引擎一律不收（Genesis、MuJoCo、CARLA、isaac-sim/IsaacLab、ManiSkill、robosuite、bullet4 等＝环境层）；commaai/openpilot 暂不收（非 VLA/LLM 驱动的机器人 agent，待 glorysdj 点头）；GUI-VLA（Mininglamp-AI/Mano-P、showlab/ShowUI）归 computer 不归 robot；
 # awesome 清单 / 教程 / skills 合集 / 聊天 UI /
 # RAG·爬取基建 / 安全·交易等域应用一律不收）。类别见 web/data/agent_meta.json。
 REPOS = {
@@ -196,6 +197,16 @@ REPOS = {
     # ---- 二波补充 Robot Use ----
     "huggingface/lerobot": "LeRobot",
     "Physical-Intelligence/openpi": "openpi",
+    # ---- 2027-01-03 补 Robot Use：机器人策略/VLA 模型/策略学习框架（glorysdj 拍板）----
+    "openvla/openvla": "OpenVLA",
+    "NVIDIA/Isaac-GR00T": "Isaac GR00T",
+    "real-stanford/diffusion_policy": "Diffusion Policy",
+    "MarkFzp/mobile-aloha": "Mobile ALOHA",
+    "starVLA/starVLA": "starVLA",
+    "dexmal/dexbotic": "Dexbotic",
+    "tonyzhaozh/aloha": "ALOHA",
+    "octo-models/octo": "Octo",
+    "thu-ml/RoboticsDiffusionTransformer": "RDT-1B",
     # ---- 二波补充 Skydive 线（语音+屏幕 computer-use，2026-12-17 三波）----
     "walidboulanouar/freefall": "freefall",
     "Anil-matcha/open-skydive": "open-skydive",
