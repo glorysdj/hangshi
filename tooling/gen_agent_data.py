@@ -129,6 +129,7 @@ REPOS = {
     # ---- Coding Agent / harness（下六仓 babyagi…QwenPaw 是经典自主代理/助手应用，kind 归编排框架与低代码）----
     "openclaw/openclaw": "OpenClaw",
     "sst/opencode": "OpenCode",
+    "stablyai/orca": "Orca",
     "deepseek-ai/deepseek-harness": "DeepSeek Harness",
     "NousResearch/hermes-agent": "Hermes-Agent",
     "google-gemini/gemini-cli": "Gemini CLI",
